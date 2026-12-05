@@ -57,6 +57,8 @@ git -C data/apache-beam/upstream.git rev-list --count dfa76d747fa258ed4b343b3630
 
 ## Work together
 
+Put Python modules shared by multiple project analyses in [`COMMON/`](COMMON/README.md).
+
 - Create a branch from `main` for each change and ask a teammate to review the pull request.
 - Agree on the project and language scope, test-to-production matching rules, and how commit ancestry, timestamps, merges and renames will be handled. Pilot the rules against manually checked cases before scaling the analysis.
 - Record each source URL, analysed commit or range, tool version, command and corresponding report output as the analysis develops.
