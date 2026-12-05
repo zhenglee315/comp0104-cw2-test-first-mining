@@ -21,8 +21,8 @@ The project uses Python 3.12. PyDriller is available in the locked environment f
 
 | Project | Source | Local folder | Initial state |
 | --- | --- | --- | --- |
-| Apache Airflow | [apache/airflow](https://github.com/apache/airflow) | `data/apache-airflow/` | History acquired |
-| Apache Beam | [apache/beam](https://github.com/apache/beam) | `data/apache-beam/` | History acquired |
+| Apache Airflow | [apache/airflow](https://github.com/apache/airflow) | `data/apache-airflow/` | [History acquired · analysis](data/apache-airflow/ANALYSIS.md) |
+| Apache Beam | [apache/beam](https://github.com/apache/beam) | `data/apache-beam/` | [History acquired · analysis](data/apache-beam/ANALYSIS.md) |
 | Apache Iceberg | [apache/iceberg](https://github.com/apache/iceberg) | `data/apache-iceberg/` | Folder ready |
 | Apache Iceberg Python | [apache/iceberg-python](https://github.com/apache/iceberg-python) | `data/apache-iceberg-python/` | Folder ready |
 | Apache Superset | [apache/superset](https://github.com/apache/superset) | `data/apache-superset/` | Folder ready |
