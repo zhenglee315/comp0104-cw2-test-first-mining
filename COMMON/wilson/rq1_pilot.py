@@ -1,8 +1,11 @@
-"""Run the RQ1 pilot on Git clones stored under data/."""
+"""Pair Python tests and modules, then compare when Git records their additions."""
 
 import argparse
 import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 from git.exc import GitCommandError
@@ -13,8 +16,7 @@ from .python_matching import PythonMatching
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
-RESULTS = ROOT / "results" / "rq1-pilot"
-SAMPLE_SIZE = 20
+RESULTS = ROOT / "results"
 PINNED_TIPS = {
     "apache-airflow": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
     "apache-beam": "dfa76d747fa258ed4b343b3630007be32cb768e0",
@@ -97,7 +99,11 @@ def choose_source(sources: dict[str, Source]) -> Source | None:
         print(f"{source.folder.name}: {source.message}")
 
 
-def analyze(source: Source, requested_revision: str | None) -> tuple[str, list[dict[str, str | int]]]:
+def analyze(
+    source: Source,
+    requested_revision: str | None,
+    limit: int | None,
+) -> tuple[str, list[dict[str, str | int]]]:
     name = source.folder.name
     if source.repository is None:
         raise ValueError(f"{name}: {source.message}")
@@ -105,45 +111,60 @@ def analyze(source: Source, requested_revision: str | None) -> tuple[str, list[d
     revision = requested_revision or PINNED_TIPS.get(name, "HEAD")
     history = GitHistory(source.repository, revision)
     matcher = PythonMatching(name, history.python_paths())
-
-    print(f"{name}: ranking {len(matcher.tests):,} test files at {history.revision[:12]}.", flush=True)
     if not matcher.tests:
         raise ValueError(f"{name}: no Python test files matched the discovery rules at this revision.")
 
-    counts = history.touch_counts(matcher.tests)
-    selected = sorted(matcher.tests, key=lambda path: (-counts.get(path, 0), path))[:SAMPLE_SIZE]
+    selected = matcher.tests
+    counts = history.touch_counts(selected)
+    if limit is not None:
+        selected = sorted(selected, key=lambda path: (-counts[path], path))[:limit]
+
+    matches = [(test_path, matcher.match(test_path)) for test_path in selected]
+    coverage = Counter(match.status for _, match in matches)
+    print(
+        f"{name}: paired {coverage['Matched']:,} of {len(matches):,} tests at {history.revision[:12]} "
+        f"({coverage['Unmatched']:,} unmatched, {coverage['Ambiguous']:,} ambiguous).",
+        flush=True,
+    )
+
+    traced = 0
     rows = []
-
-    for index, test_path in enumerate(selected, start=1):
-        print(f"{name}: tracing {index}/{len(selected)} {test_path}", flush=True)
-        match = matcher.match(test_path)
-        test = history.origin(test_path)
-        module = history.origin(match.module_path) if match.module_path else None
-        timing = ""
-        notes = [f"Test: {test.reason}"]
-        if module is not None:
-            notes.append(f"Module: {module.reason}")
-            timing = (
-                history.timing(test.commit, module.commit)
-                if test.commit and module.commit
-                else "History unresolved"
-            )
-
-        rows.append({
+    for test_path, match in matches:
+        row = {
             "repo": name,
             "test_path": test_path,
-            "history_commits": counts.get(test_path, 0),
+            "name_key": match.name_key,
+            "history_commits": counts[test_path],
             "match_status": match.status,
             "match_rule": match.rule,
             "module_path": match.module_path or "",
             "candidates": "; ".join(match.candidates),
-            "test_add_commit": test.commit or "",
-            "module_add_commit": module.commit if module and module.commit else "",
-            "test_renames": test.rename_count,
-            "module_renames": module.rename_count if module else "",
-            "timing": timing,
-            "history_note": " ".join(notes),
-        })
+            "test_add_commit": "",
+            "module_add_commit": "",
+            "test_renames": "",
+            "module_renames": "",
+            "timing": "",
+            "history_note": "",
+        }
+        if match.module_path:
+            test = history.origin(test_path)
+            module = history.origin(match.module_path)
+            row.update(
+                test_add_commit=test.commit or "",
+                module_add_commit=module.commit or "",
+                test_renames=test.rename_count,
+                module_renames=module.rename_count,
+                timing=(
+                    history.timing(test.commit, module.commit)
+                    if test.commit and module.commit
+                    else "History unresolved"
+                ),
+                history_note=f"Test: {test.reason} Module: {module.reason}",
+            )
+            traced += 1
+            if traced == 1 or traced % 25 == 0 or traced == coverage["Matched"]:
+                print(f"{name}: traced {traced:,}/{coverage['Matched']:,} matched pairs.", flush=True)
+        rows.append(row)
     return history.revision, rows
 
 
@@ -157,7 +178,13 @@ def main() -> int:
         "--revision", metavar="REF",
         help="Override the snapshot commit when selecting one repository.",
     )
+    parser.add_argument(
+        "--top", type=int, metavar="N",
+        help="Analyze only the N most frequently changed test paths for a pilot sample.",
+    )
     args = parser.parse_args()
+    if args.top is not None and args.top < 1:
+        parser.error("--top must be a positive number.")
 
     if not DATA.is_dir():
         parser.error(f"Data directory not found: {DATA}")
@@ -182,20 +209,23 @@ def main() -> int:
     if args.revision and len(selected) != 1:
         parser.error("--revision can only be used with one repository.")
 
-    output = RESULTS / "-and-".join(source.folder.name for source in selected)
+    scope = "rq1-full" if args.top is None else f"rq1-top-{args.top}"
+    output = RESULTS / scope / "-and-".join(source.folder.name for source in selected)
+    analyze_source = partial(analyze, requested_revision=args.revision, limit=args.top)
     snapshots = {}
     rows = []
     try:
-        for source in selected:
-            snapshot, selected_rows = analyze(source, args.revision)
-            snapshots[source.folder.name] = snapshot
-            rows.extend(selected_rows)
-        write_reports(output, rows, snapshots)
+        with ThreadPoolExecutor(max_workers=min(len(selected), 2)) as executor:
+            for source, result in zip(selected, executor.map(analyze_source, selected), strict=True):
+                snapshot, selected_rows = result
+                snapshots[source.folder.name] = snapshot
+                rows.extend(selected_rows)
+        write_reports(output, rows, snapshots, limit=args.top)
     except (ValueError, OSError, RuntimeError, GitCommandError) as error:
-        print(f"Pilot failed: {error}", file=sys.stderr)
+        print(f"Analysis failed: {error}", file=sys.stderr)
         return 1
 
-    print(f"Saved {len(rows)} test-file records and the reports to {output.relative_to(ROOT)}.")
+    print(f"Saved {len(rows):,} test-file records and the reports to {output.relative_to(ROOT)}.")
     return 0
 
 

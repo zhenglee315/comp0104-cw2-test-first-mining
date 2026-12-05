@@ -1,6 +1,7 @@
 """Select Python tests and propose production-module matches from a Git tree."""
 
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
@@ -30,6 +31,7 @@ class Match:
     rule: str
     module_path: str | None
     candidates: tuple[str, ...]
+    name_key: str
 
 
 def test_module_stem(stem: str, *, suffix_first: bool = False) -> str | None:
@@ -51,6 +53,7 @@ class PythonMatching:
         self.tests: list[str] = []
         self._test_stems: dict[str, str] = {}
         self._modules: dict[str, list[str]] = defaultdict(list)
+        self._modules_by_path_key: dict[str, list[str]] = defaultdict(list)
 
         for name in sorted(set(paths)):
             path = PurePosixPath(name)
@@ -62,6 +65,19 @@ class PythonMatching:
                 self._test_stems[name] = stem
             elif self._is_module(path):
                 self._modules[path.stem].append(name)
+                for key in self._path_keys(path):
+                    self._modules_by_path_key[key].append(name)
+
+    def _path_keys(self, path: PurePosixPath) -> Iterator[str]:
+        if self.repo_name == "apache-airflow":
+            path = path.relative_to(AIRFLOW_MODULE_ROOT)
+        elif self.repo_name == "apache-beam":
+            path = path.relative_to(BEAM_ROOT)
+
+        # Build aliases from real path components so each component keeps its underscores.
+        parts = path.with_suffix("").parts
+        for start in range(len(parts) - 1):
+            yield "_".join(parts[start:])
 
     def _test_stem(self, path: PurePosixPath) -> str | None:
         if self.repo_name == "apache-airflow" and not path.is_relative_to(AIRFLOW_TEST_ROOT):
@@ -98,24 +114,54 @@ class PythonMatching:
         relative = package / module_name
         return {str(relative), str(PurePosixPath("src") / relative)}
 
+    def _match_basename(
+        self, test: PurePosixPath, stem: str, rule: str, name_key: str
+    ) -> Match | None:
+        module_name = f"{stem}.py"
+        candidates = tuple(self._modules.get(stem, ()))
+        if not candidates:
+            return None
+
+        colocated = str(test.with_name(module_name))
+        mirrored_paths = self._mirrored_paths(test, module_name)
+        if rule == "drop_last_word":
+            aligned_paths = mirrored_paths | {colocated}
+            aligned = tuple(path for path in candidates if path in aligned_paths)
+            if len(aligned) == 1:
+                return Match("Matched", rule, aligned[0], candidates, name_key)
+            if aligned:
+                return Match("Ambiguous", rule, None, candidates, name_key)
+            return Match("Unmatched", "", None, candidates, name_key)
+
+        if colocated in candidates:
+            return Match("Matched", rule, colocated, candidates, name_key)
+
+        mirrored = tuple(path for path in candidates if path in mirrored_paths)
+        if len(mirrored) == 1:
+            return Match("Matched", rule, mirrored[0], candidates, name_key)
+        if len(candidates) == 1:
+            return Match("Matched", rule, candidates[0], candidates, name_key)
+        return Match("Ambiguous", rule, None, candidates, name_key)
+
     def match(self, test_path: str) -> Match:
-        stem = self._test_stems.get(test_path)
-        if stem is None:
+        name_key = self._test_stems.get(test_path)
+        if name_key is None:
             raise ValueError(f"Path is outside the selected test scope: {test_path}")
 
         test = PurePosixPath(test_path)
-        module_name = f"{stem}.py"
-        candidates = tuple(self._modules.get(stem, ()))
-        colocated = str(test.with_name(module_name))
-        if colocated in candidates:
-            return Match("Matched", "co-located module", colocated, candidates)
+        exact = self._match_basename(test, name_key, "same_name", name_key)
+        if exact is not None:
+            return exact
 
-        mirrored_paths = self._mirrored_paths(test, module_name)
-        mirrored = tuple(path for path in candidates if path in mirrored_paths)
-        if len(mirrored) == 1:
-            return Match("Matched", "mirrored package path", mirrored[0], candidates)
-        if len(candidates) == 1:
-            return Match("Matched", "unique module basename", candidates[0], candidates)
-        if candidates:
-            return Match("Ambiguous", "multiple module candidates", None, candidates)
-        return Match("Unmatched", "no module candidate", None, candidates)
+        path_matches = tuple(self._modules_by_path_key.get(name_key, ()))
+        if len(path_matches) == 1:
+            return Match("Matched", "name_as_path", path_matches[0], path_matches, name_key)
+        if path_matches:
+            return Match("Ambiguous", "name_as_path", None, path_matches, name_key)
+
+        shortened, separator, suffix = name_key.rpartition("_")
+        if shortened and separator and suffix:
+            fallback = self._match_basename(test, shortened, "drop_last_word", name_key)
+            if fallback is not None:
+                return fallback
+        return Match("Unmatched", "", None, (), name_key)

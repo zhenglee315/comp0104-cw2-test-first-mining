@@ -3,9 +3,9 @@
 import os
 import re
 import subprocess
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path, PurePosixPath
 
 from git import GitCommandError, NULL_TREE
@@ -64,25 +64,37 @@ class GitHistory:
         counts = Counter(entry for entry in log.split(b"\0") if entry in encoded)
         return {path: counts[os.fsencode(path)] for path in paths}
 
-    def _has_path(self, revision: str, path: str) -> bool:
-        return bool(self._git("ls-tree", "-z", revision, "--", path))
-
-    def _additions(self, revision: str, path: str) -> list[tuple[str, list[str]]]:
-        # Full history retains additions on merged side branches. A merge that
-        # received the path from any parent is not itself an introduction.
+    @cached_property
+    def _addition_index(self) -> dict[bytes, list[tuple[str, tuple[str, ...]]]]:
+        """Index path additions across the full pinned history with one Git walk."""
         log = self._git(
-            "log", "--full-history", "--diff-merges=separate", "--no-renames",
-            "--diff-filter=A", "--name-only", "--format=%H", revision, "--", path,
+            "log", "--full-history", "--diff-merges=combined", "--no-renames",
+            "--diff-filter=A", "--raw", "-z", "--format=%x00%x00%H%x00%P", self.revision,
         )
-        hashes = dict.fromkeys(re.findall(rb"^[0-9a-f]{40,64}$", log, flags=re.MULTILINE))
-        additions = []
-        for raw_hash in hashes:
-            commit = self._driller.get_commit(raw_hash.decode("ascii"))
-            parents = commit.parents
-            inherited = len(parents) > 1 and any(self._has_path(parent, path) for parent in parents)
-            if not inherited:
-                additions.append((commit.hash, parents))
-        return additions
+        index = defaultdict(list)
+        # The format places two NULs before each commit SHA and its parent list.
+        headers = list(re.finditer(rb"\0\0([0-9a-f]{40,64})\0([0-9a-f ]*)\0", log))
+        for offset, header in enumerate(headers):
+            commit, parents = header.groups()
+            end = headers[offset + 1].start() if offset + 1 < len(headers) else len(log)
+            changes = log[header.end():end]
+            addition = (commit.decode("ascii"), tuple(parents.decode("ascii").split()))
+            fields = changes.lstrip(b"\0\n").split(b"\0")
+            for metadata, path in zip(fields[::2], fields[1::2]):
+                # Combined diffs give one status per parent. Keep a merge
+                # addition only when the path was absent from every parent.
+                status = metadata.rpartition(b" ")[2]
+                if status and not status.strip(b"A"):
+                    index[path].append(addition)
+        return index
+
+    def _additions(self, revision: str, path: str) -> list[tuple[str, tuple[str, ...]]]:
+        additions = self._addition_index.get(os.fsencode(path), [])
+        if revision == self.revision:
+            return additions
+        # A rename can take us behind one parent of a merge. Keep only the
+        # additions reachable from that older parent.
+        return [addition for addition in additions if self._is_ancestor(addition[0], revision)]
 
     @cache
     def _diff_without_renames(self, commit_hash: str, parent_hash: str | None):
@@ -171,6 +183,7 @@ class GitHistory:
         except GitCommandError:
             return Origin(None, "Git could not read the data needed to verify this path's history.", renames)
 
+    @cache
     def _is_ancestor(self, earlier: str, later: str) -> bool:
         result = self._run("merge-base", "--is-ancestor", earlier, later)
         if result.returncode not in (0, 1):

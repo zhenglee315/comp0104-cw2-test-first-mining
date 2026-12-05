@@ -55,7 +55,7 @@ git -C data/apache-beam/upstream.git rev-parse --is-shallow-repository
 git -C data/apache-beam/upstream.git rev-list --count dfa76d747fa258ed4b343b3630007be32cb768e0
 ```
 
-## Run the RQ1 pilot
+## Run the RQ1 test-to-module analysis
 
 After synchronizing the uv environment and acquiring an upstream clone, open the repository picker from the team repository root.
 
@@ -63,13 +63,13 @@ After synchronizing the uv environment and acquiring an upstream clone, open the
 uv run --locked python -m COMMON.wilson.rq1_pilot
 ```
 
-The picker lists each folder under `data/` and identifies folders that still need a Git clone. To rerun the Airflow and Beam comparison directly, use the following command.
+The picker lists each folder under `data/` and identifies folders that still need a Git clone. The default pairs all eligible Python tests at the pinned snapshot before tracing matched histories. To run the Airflow and Beam comparison directly, use the following command.
 
 ```bash
 uv run --locked python -m COMMON.wilson.rq1_pilot --repo apache-airflow --repo apache-beam
 ```
 
-See the [Wilson's pilot instructions](COMMON/wilson/README.md) for the sample selection and counting rules. The [first pilot summary](results/rq1-pilot/apache-airflow-and-apache-beam/SUMMARY.md) links to its per-file CSV and Seaborn chart. The [validation notes](results/rq1-pilot/apache-airflow-and-apache-beam/VALIDATION.md) record the manual checks and illustrate where the filename and timing rules need care.
+See [Wilson's analysis instructions](COMMON/wilson/README.md) for the three pairing rules and the `--top N` option. The [full Airflow and Beam summary](results/rq1-full/apache-airflow-and-apache-beam/SUMMARY.md) links to the pairing and timing reports. The [initial Top 20 pilot](results/rq1-pilot/apache-airflow-and-apache-beam/SUMMARY.md) and its [validation notes](results/rq1-pilot/apache-airflow-and-apache-beam/VALIDATION.md) record the earlier sample and manual checks.
 
 ## Work together
 
