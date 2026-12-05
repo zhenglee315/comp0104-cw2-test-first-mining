@@ -1,0 +1,72 @@
+# COMP0104 Coursework 2 · Test-first development in Apache projects
+
+UCL Software Development Practice · Group 002
+
+We will use public Apache Git histories to investigate when test files first appear relative to the production files they exercise, and check how reliably the repository evidence supports that classification. A test and a production file introduced in the same commit leave their edit order unknown. An earlier test may have exercised different behaviour. Git commits do not record when tests ran.
+
+The group will agree on the research question, analysis range and matching rules before mining. This workspace currently contains the environment setup, the upstream source list and initial history snapshots.
+
+## Set up the workspace
+
+Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). Accept the team repository invitation, clone it from GitHub, then run these commands from the repository root.
+
+```bash
+uv sync --locked
+uv run --locked python --version
+```
+
+The project uses Python 3.12. PyDriller is available in the locked environment for repository inspection. The setup was verified with Git 2.54.0, uv 0.12.10 and Python 3.12.14.
+
+## Upstream projects
+
+| Project | Source | Local folder | Initial state |
+| --- | --- | --- | --- |
+| Apache Airflow | [apache/airflow](https://github.com/apache/airflow) | `data/apache-airflow/` | History acquired |
+| Apache Beam | [apache/beam](https://github.com/apache/beam) | `data/apache-beam/` | History acquired |
+| Apache Iceberg | [apache/iceberg](https://github.com/apache/iceberg) | `data/apache-iceberg/` | Folder ready |
+| Apache Iceberg Python | [apache/iceberg-python](https://github.com/apache/iceberg-python) | `data/apache-iceberg-python/` | Folder ready |
+| Apache Superset | [apache/superset](https://github.com/apache/superset) | `data/apache-superset/` | Folder ready |
+| Apache Spark | [apache/spark](https://github.com/apache/spark) | `data/apache-spark/` | Folder ready |
+
+For Iceberg's Python history, record the relevant range in each source and check for overlapping commits if the analysis spans both repositories.
+
+## Recreate the Airflow and Beam history inputs
+
+Run these commands once per working copy. Each bare, blobless clone preserves the commit ancestry and trees reachable from upstream branches and tags. Git fetches file contents on demand. The `upstream.git/` directories are ignored by the team repository.
+
+```bash
+git clone --bare --filter=blob:none https://github.com/apache/airflow.git data/apache-airflow/upstream.git
+git clone --bare --filter=blob:none https://github.com/apache/beam.git data/apache-beam/upstream.git
+```
+
+The initial snapshots were collected on 5 December 2026. The default-branch pins identify the exact ancestry counted below, even if upstream branch tips move. The group will record the final analysis range separately.
+
+| Project | Default branch | Pinned tip | Commits reachable from pinned tip | Unique commits across all fetched refs |
+| --- | --- | --- | ---: | ---: |
+| Airflow | `main` | `3d1c11431dd33273b5971e257d51225fd2dbf4f2` | 43,674 | 62,302 |
+| Beam | `master` | `dfa76d747fa258ed4b343b3630007be32cb768e0` | 49,369 | 113,303 |
+
+Verify that both snapshots are present. The shallow checks should print `false`. The pinned counts should print `43674` and `49369`.
+
+```bash
+git -C data/apache-airflow/upstream.git rev-parse --is-shallow-repository
+git -C data/apache-airflow/upstream.git rev-list --count 3d1c11431dd33273b5971e257d51225fd2dbf4f2
+git -C data/apache-beam/upstream.git rev-parse --is-shallow-repository
+git -C data/apache-beam/upstream.git rev-list --count dfa76d747fa258ed4b343b3630007be32cb768e0
+```
+
+## Work together
+
+- Create a branch from `main` for each change and ask a teammate to review the pull request.
+- Agree on the project and language scope, test-to-production matching rules, and how commit ancestry, timestamps, merges and renames will be handled. Pilot the rules against manually checked cases before scaling the analysis.
+- Record each source URL, analysed commit or range, tool version, command and corresponding report output as the analysis develops.
+- Collect the metadata needed for the research question and report at project or aggregate level. Keep contributor identifiers and raw clones out of shared outputs. Consult the module lecturer before collecting or analysing any data for which the need for ethics approval is unclear.
+- Keep examples of AI prompts and responses and note how the team verified the resulting suggestions, code or outputs. The group writes the report and draws its own conclusions.
+
+## Submission
+
+The deadline is 16:00 UK time on Monday, 11 January 2027. The group submits one ACM-format report PDF and one reproducibility ZIP containing code, necessary supporting data and repeatable commands. The two files have a combined limit of 500 MB. Each member completes IPAC by the same deadline.
+
+The report has up to four main pages, including figures and tables, up to one page of references and one page of ethical considerations. The AI Usage and Declarations sections follow in the appendix.
+
+See the [Moodle coursework brief and submission page](https://moodle.ucl.ac.uk/mod/assign/view.php?id=8512825).

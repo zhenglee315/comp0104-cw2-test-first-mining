@@ -1,0 +1,14 @@
+# Python and uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local configuration and system files
+.env
+.DS_Store
+
+# Upstream Git objects can contain contributor metadata.
+# Share source URLs, commit pins and necessary derived data through this repo.
+/data/*/upstream.git/
