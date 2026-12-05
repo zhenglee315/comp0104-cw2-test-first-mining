@@ -1,6 +1,6 @@
 # Wilson's RQ1 test-to-module analysis
 
-`COMMON/wilson/` contains the Airflow and Beam analysis and its reusable modules for Git history, Python test matching and report generation.
+`rq1_pilot.py` contains the `RQ1Analysis` class for repository selection, Python test matching, Git history and report generation. The numbered steps in `main()` show how to run those parts in order.
 
 ## Run the analysis
 
