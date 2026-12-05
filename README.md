@@ -55,6 +55,22 @@ git -C data/apache-beam/upstream.git rev-parse --is-shallow-repository
 git -C data/apache-beam/upstream.git rev-list --count dfa76d747fa258ed4b343b3630007be32cb768e0
 ```
 
+## Run the RQ1 pilot
+
+After synchronizing the uv environment and acquiring an upstream clone, open the repository picker from the team repository root.
+
+```bash
+uv run --locked python COMMON/rq1_pilot.py
+```
+
+The picker lists each folder under `data/` and identifies folders that still need a Git clone. To rerun the Airflow and Beam comparison directly, use the following command.
+
+```bash
+uv run --locked python COMMON/rq1_pilot.py --repo apache-airflow --repo apache-beam
+```
+
+See the [pilot instructions](COMMON/README.md) for the sample selection and counting rules. The [first pilot summary](results/rq1-pilot/apache-airflow-and-apache-beam/SUMMARY.md) links to its per-file CSV and Seaborn chart. The [validation notes](results/rq1-pilot/apache-airflow-and-apache-beam/VALIDATION.md) record the manual checks and illustrate where the filename and timing rules need care.
+
 ## Work together
 
 Put Python modules shared by multiple project analyses in [`COMMON/`](COMMON/README.md).
