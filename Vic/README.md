@@ -20,6 +20,24 @@ Vic/
 
 ## What the script does
 
+```mermaid
+flowchart TD
+    A["Download repo<br/>git clone, full history of main"] --> B
+
+    subgraph M["mine.py"]
+        B["1. List<br/>test files and module files at HEAD"]
+        C["2. Link<br/>each test → the module it tests, by file name"]
+        D["3. Birth<br/>first commit that added each file, following renames"]
+        E["4. Details<br/>size and message of each birth commit"]
+        F["5. Order<br/>compare the two birth commits: before / same / after"]
+        G["6. Flags<br/>copied history, time gap, moved-code hints"]
+        H["7. Inside the PR (optional)<br/>for 'same' pairs: which file came first inside the squashed PR"]
+        B --> C --> D --> E --> F --> G --> H
+    end
+
+    H --> I["pairs.csv → results table"]
+```
+
 | Step | What | How | Output |
 |---|---|---|---|
 | 1 List | Test files and module files in the HEAD commit | `git ls-tree -r --name-only HEAD` (works in normal and bare clones) | printed |
