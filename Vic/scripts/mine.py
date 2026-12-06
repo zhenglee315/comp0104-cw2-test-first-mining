@@ -14,6 +14,9 @@ Built one step at a time. Steps done so far:
   Step 6  FLAGS  per pair: gap_days, dates_agree, transplant (--copied-until), size of both birth commits,
                  moved-code hints for the manual check (keyword in message / lines lost in another file), per side
                  added as extra columns to --pairs-out
+  Step 7  PR ORDER  (optional, --pr-order) for 'same' pairs outside copied history: fetch the GitHub copy of the
+                 squashed PR (refs/pull/<N>/head) and order the two files inside the PR; pr_* columns in --pairs-out
+                 (the step-5 'order' column is never changed)
 
 Example (PyIceberg):
   python3 scripts/mine.py --repo repo/iceberg-python --src pyiceberg --tests tests \
@@ -454,6 +457,99 @@ def add_flags(repo, pairs, commits, copied_until, src_dirs=(), test_dirs=()):
 
 
 # ---------------------------------------------------------------------------
+# Step 7 (optional, --pr-order): look INSIDE the pull request of each 'same' pair
+#
+#   Squash merge turns all commits of a PR into ONE commit on main, so step 5 can only say 'same'.
+#   GitHub keeps a copy of each PR's own commits in the same repo as refs/pull/<N>/head.
+#     1. PR number = the "(#N)" at the end of the birth commit's message (GitHub adds it on squash merge)
+#     2. fetch refs/pull/<N>/head into our clone as refs/pr/<N>   (main and HEAD do not move)
+#     3. the PR's own commits = on refs/pr/<N> but not on main before the squash  (refs/pr/<N> ^<squash>^)
+#     4. walk them oldest first, like step 3: first commit that ADDS the test file / the module file
+#     5. compare the two by ancestry, like step 5
+#   pr_order:  before / same / after  (inside the PR; same meaning as 'order')
+#              a PR with only 1 commit (squashed by the developer before pushing) gives 'same'; pr_commits = 1 shows it
+#              no_pr       no "(#N)" in the message (pushed straight to main)
+#              no_ref      the PR copy could not be fetched
+#              not_found   a file is not added in the PR's commits (check by hand)
+#              empty       not looked at: order is not 'same', or the pair is in copied history (transplant):
+#                          copied commits carry PR numbers of the OLD repo, so refs/pull/<N> here is another PR.
+# ---------------------------------------------------------------------------
+PR_NUMBER = re.compile(r"\(#(\d+)\)\s*$")
+
+
+def has_ref(repo, ref):
+    return subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", ref + "^{commit}"],
+                          capture_output=True).returncode == 0
+
+
+def fetch_prs(repo, remote, numbers):
+    """Fetch refs/pull/<N>/head as refs/pr/<N> for PRs not fetched yet. Returns the numbers that are available."""
+    missing = [n for n in numbers if not has_ref(repo, f"refs/pr/{n}")]
+    if missing:
+        try:                                                # one fetch for all PRs
+            git(repo, "fetch", "--no-tags", remote, *[f"refs/pull/{n}/head:refs/pr/{n}" for n in missing])
+        except subprocess.CalledProcessError:              # one failed -> fetch one by one, skip the failures
+            for n in missing:
+                try:
+                    git(repo, "fetch", "--no-tags", remote, f"refs/pull/{n}/head:refs/pr/{n}")
+                except subprocess.CalledProcessError:
+                    print(f"  could not fetch PR #{n}")
+    return {n for n in numbers if has_ref(repo, f"refs/pr/{n}")}
+
+
+def pr_births(repo, ref, squash_sha, rename_threshold):
+    """Commit where each file was first added INSIDE the PR (oldest first, following renames, like step 3)."""
+    log = git(repo, "log", "--reverse", "--topo-order", f"-M{rename_threshold}%", "--name-status", "--format=@%H",
+              ref, f"^{squash_sha}^")
+    born, sha = {}, None
+    for line in log.splitlines():
+        if line.startswith("@"):
+            sha = line[1:]
+            continue
+        parts = line.split("\t")
+        if parts[0] == "A" and parts[1] not in born:
+            born[parts[1]] = sha
+        elif parts[0].startswith("R") and parts[1] in born and parts[2] not in born:
+            born[parts[2]] = born[parts[1]]                 # renamed inside the PR: keep the birth
+    return born
+
+
+def pr_order(repo, pairs, commits, remote, rename_threshold):
+    """Add pr_number, pr_commits, pr_test_sha, pr_module_sha, pr_order to the 'same' pairs (in place)."""
+    message = {c["sha"]: c["message"] for c in commits}
+    todo = [p for p in pairs if p["order"] == "same" and p.get("transplant") is not True]
+    for p in todo:
+        found = PR_NUMBER.search(message.get(p["test_sha"], ""))
+        p["pr_number"] = found and found.group(1)
+        if not found:
+            p["pr_order"] = "no_pr"
+    fetched = fetch_prs(repo, remote, sorted({p["pr_number"] for p in todo if p["pr_number"]}, key=int))
+    for p in todo:
+        n = p["pr_number"]
+        if not n:
+            continue
+        if n not in fetched:
+            p["pr_order"] = "no_ref"
+            continue
+        ref, squash = f"refs/pr/{n}", p["test_sha"]
+        p["pr_commits"] = int(git(repo, "rev-list", "--count", ref, f"^{squash}^").strip())
+        born = pr_births(repo, ref, squash, rename_threshold)
+        t, m = born.get(p["test_first_path"]), born.get(p["module_first_path"])
+        p["pr_test_sha"], p["pr_module_sha"] = t, m
+        if not t or not m:
+            p["pr_order"] = "not_found"
+        elif t == m:
+            p["pr_order"] = "same"
+        elif is_ancestor(repo, t, m):
+            p["pr_order"] = "before"
+        elif is_ancestor(repo, m, t):
+            p["pr_order"] = "after"
+        else:
+            p["pr_order"] = "unclear"
+    return todo
+
+
+# ---------------------------------------------------------------------------
 # Helper: save a list of dicts as a CSV file (empty cell for None)
 # ---------------------------------------------------------------------------
 def save_csv(rows, path, columns):
@@ -482,6 +578,10 @@ def main():
     ap.add_argument("--commits-out", help="CSV file to save the step-4 commit details, e.g. data/pyiceberg_commits.csv")
     ap.add_argument("--pairs-out", help="CSV file to save the step-5 pair order, e.g. data/pyiceberg_pairs.csv")
     ap.add_argument("--copied-until", help="last commit of copied (transplanted) history, e.g. b44b00a9 for PyIceberg")
+    ap.add_argument("--pr-order", action="store_true",
+                    help="step 7: for 'same' pairs, fetch the GitHub PR copy (refs/pull/<N>/head) and order the files inside the PR")
+    ap.add_argument("--pr-remote", default="origin",
+                    help="where to fetch PR copies from: remote name or URL, default origin")
     args = ap.parse_args()
 
     head = git(args.repo, "rev-parse", "HEAD").strip()
@@ -590,13 +690,26 @@ def main():
         if hits:
             print(f"    {p['order']:7} {p['test_path'].split('/')[-1]:32} {', '.join(hits)}")
 
+    # Step 7 (optional)
+    if args.pr_order:
+        looked = pr_order(args.repo, pairs, commits, args.pr_remote, args.rename_threshold)
+        print(f"\nStep 7: order inside the PR for {len(looked)} 'same' pairs (not transplant), PR copies from {args.pr_remote}")
+        for label in ["before", "same", "after", "unclear", "not_found", "no_pr", "no_ref"]:
+            n = sum(1 for p in looked if p.get("pr_order") == label)
+            if n or label in ("before", "same", "after"):
+                print(f"  {label:10} {n:3}")
+        for p in sorted(looked, key=lambda p: str(p.get("pr_order"))):
+            print(f"    {str(p.get('pr_order')):10} PR #{str(p.get('pr_number')):5} {str(p.get('pr_commits') or ''):>3} commits  "
+                  f"{p['test_path'].split('/')[-1]}")
+
     if args.pairs_out:
         save_csv(pairs, args.pairs_out, ["test_path", "module_path", "link_rule", "module_kind", "test_sha", "module_sha",
                                          "test_author_date", "module_author_date", "test_renames", "module_renames", "order",
                                          "gap_days", "dates_agree", "transplant", "test_commit_files", "module_commit_files",
                                          "test_first_path", "module_first_path",
                                          "module_keyword_hint", "module_lines_hint", "module_lines_from",
-                                         "test_keyword_hint", "test_lines_hint", "test_lines_from"])
+                                         "test_keyword_hint", "test_lines_hint", "test_lines_from",
+                                         "pr_number", "pr_commits", "pr_test_sha", "pr_module_sha", "pr_order"])
         print(f"\n  Saved {len(pairs)} rows to {args.pairs_out}")
 
 
