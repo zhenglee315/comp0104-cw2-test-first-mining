@@ -1,0 +1,604 @@
+"""
+mine.py - find when each Python test file was created compared with the module it tests (RQ1).
+
+Built one step at a time. Steps done so far:
+  Step 1  LIST   test files and module files that exist at HEAD (git ls-tree; works in normal and bare clones)
+  Step 2  LINK   each test file -> module, by file names (rules: same_name, test_init, name_as_path, drop_last_word)
+                 saved to --links-out (one row per test: test_path, module_path, link_status, link_rule, module_kind)
+  Step 3  BORN   commit where each linked file was first added, following renames (one git log -M pass)
+                 saved to --history-out (one row per file: birth commit, dates, first name, rename chain)
+  Step 4  DETAILS  each birth commit read with PyDriller (size, Python files, merge, first message line)
+                 saved to --commits-out (one row per birth commit)
+  Step 5  ORDER  each linked pair: same / before / after / unclear, by commit ancestry (git merge-base --is-ancestor)
+                 saved to --pairs-out (one row per pair: both birth commits, author dates, renames, order)
+  Step 6  FLAGS  per pair: gap_days, dates_agree, transplant (--copied-until), size of both birth commits,
+                 moved-code hints for the manual check (keyword in message / lines lost in another file), per side
+                 added as extra columns to --pairs-out
+
+Example (PyIceberg):
+  python3 scripts/mine.py --repo repo/iceberg-python --src pyiceberg --tests tests \
+      --pattern 'test_*.py' --exclude tests/integration tests/benchmark tests/notebooks
+
+Reads only the repo's history and file paths. Collects no author names or emails.
+"""
+
+import argparse
+import csv
+import fnmatch
+import re
+import subprocess
+
+
+# ---------------------------------------------------------------------------
+# Helper: run a git command inside the repo and return its output as text
+# ---------------------------------------------------------------------------
+def git(repo, *args):
+    # "git -C <repo> ..." = run git as if we were inside that folder
+    result = subprocess.run(["git", "-C", repo, *args],
+                            capture_output=True, text=True, check=True)
+    return result.stdout
+
+
+# ---------------------------------------------------------------------------
+# Step 1: list test files and module files at HEAD
+# ---------------------------------------------------------------------------
+def is_test_name(path, patterns):
+    """True if the file name (last part of the path) matches one of the test patterns."""
+    filename = path.split("/")[-1]
+    return any(fnmatch.fnmatch(filename, p) for p in patterns)
+
+
+def is_excluded(path, exclude_dirs):
+    """True if the path is inside one of the excluded folders."""
+    return any(path == d or path.startswith(d.rstrip("/") + "/") for d in exclude_dirs)
+
+
+def list_files(repo, src_dirs, test_dirs, patterns, exclude_dirs):
+    """
+    Return (tests, modules): two sorted lists of paths that exist at HEAD.
+      tests   = .py files under the test folders whose name matches a test pattern,
+                minus excluded folders
+      modules = .py files under the source folders that are NOT test files
+                (needed for Beam, where tests sit next to the code)
+    """
+    # git ls-tree -r --name-only HEAD = every file in the HEAD commit's snapshot.
+    # (Not git ls-files: that reads the checked-out folder's index, which a bare clone such as
+    #  data/<project>/upstream.git does not have -> it would silently list 0 files.)
+    tests = []
+    for path in git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", *test_dirs).splitlines():
+        if path.endswith(".py") and is_test_name(path, patterns) and not is_excluded(path, exclude_dirs):
+            tests.append(path)
+
+    modules = []
+    for path in git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", *src_dirs).splitlines():
+        if path.endswith(".py") and not is_test_name(path, patterns) and not is_excluded(path, exclude_dirs):
+            modules.append(path)
+
+    return sorted(tests), sorted(modules)
+
+
+# ---------------------------------------------------------------------------
+# Step 2: link each test file to the module it tests (by file NAMES only)
+#
+#   Rules, tried in this order (the first that finds something wins):
+#   same_name       test_X.py / X_test.py -> X.py (a file) or X/__init__.py (a package = folder X)
+#                   several found -> keep the one in the same sub-folder (tests/table <-> pyiceberg/table)
+#   test_init       test_init.py -> __init__.py of the sub-folder the test sits in
+#   name_as_path    read "_" as a folder step: test_rest_auth -> rest/auth.py
+#                   (split test files named after folder + file)
+#   drop_last_word  nothing found -> drop the last "_word" and do the same_name lookup again
+#                   test_catalog_behaviors -> catalog_behaviors? no -> catalog? yes (catalog/__init__.py)
+#
+#   Result per test: link_status = linked / unmatched / ambiguous
+#                    link_rule   = same_name / test_init / name_as_path / drop_last_word
+#                    module_kind = file (X.py) / package (X/__init__.py)
+# ---------------------------------------------------------------------------
+def strip_test_name(path, patterns):
+    """'tests/table/test_inspect.py' -> 'inspect'  (works for 'test_*.py' and '*_test.py' patterns)."""
+    filename = path.split("/")[-1]
+    for p in patterns:
+        before, after = p.split("*")          # 'test_*.py' -> ('test_', '.py')
+        if filename.startswith(before) and filename.endswith(after):
+            return filename[len(before):len(filename) - len(after)]
+    return None
+
+
+def relative_folder(path, roots):
+    """Folder of the file, relative to its root: ('tests/table/test_x.py', ['tests']) -> 'table'."""
+    folder = "/".join(path.split("/")[:-1])
+    for root in roots:
+        root = root.rstrip("/")
+        if folder == root:
+            return ""
+        if folder.startswith(root + "/"):
+            return folder[len(root) + 1:]
+    return folder
+
+
+def index_modules(modules, src_dirs):
+    """
+    Map each module NAME to its paths and the sub-folder(s) where its test would sit:
+      pyiceberg/table/inspect.py         -> name 'inspect', places {'table'}
+      pyiceberg/io/__init__.py           -> name 'io',      places {'', 'io'}   (a package: its test can sit
+                                                                               next to it or inside its folder)
+    """
+    index = {}
+    for m in modules:
+        parts = m.split("/")
+        if parts[-1] == "__init__.py":
+            name = parts[-2]                                   # package name = folder name
+            parent = relative_folder("/".join(parts[:-1]), src_dirs)
+            places = {parent, "/".join(p for p in [parent, name] if p)}
+        else:
+            name = parts[-1][:-3]                              # drop ".py"
+            places = {relative_folder(m, src_dirs)}
+        index.setdefault(name, []).append((m, places))
+    return index
+
+
+def find_by_name(name, test_place, index):
+    """Look up one name. Returns (status, module): linked / ambiguous / unmatched."""
+    candidates = index.get(name, [])
+    if len(candidates) == 1:
+        return "linked", candidates[0][0]
+    if len(candidates) > 1:
+        same_place = [m for m, places in candidates if test_place in places]
+        if len(same_place) == 1:
+            return "linked", same_place[0]
+        return "ambiguous", None
+    return "unmatched", None
+
+
+def find_as_path(name, test_place, modules, src_dirs):
+    """
+    Read '_' as a folder step. 'rest_auth' -> look for a module ending in 'rest/auth.py' (or 'rest/auth/__init__.py').
+    Longer names try every split: 'a_b_c' -> 'a/b_c', 'a_b/c'. Returns (status, module) like find_by_name.
+    """
+    words = name.split("_")
+    endings = []
+    for i in range(1, len(words)):
+        folder, file = "/".join(words[:i]), "_".join(words[i:])
+        endings += [f"/{folder}/{file}.py", f"/{folder}/{file}/__init__.py"]
+    candidates = sorted({m for m in modules if any(m.endswith(e) for e in endings)})
+    if len(candidates) == 1:
+        return "linked", candidates[0]
+    if len(candidates) > 1:
+        # several: keep the one under the test's own sub-folder (tests/catalog -> pyiceberg/catalog/...)
+        same_place = [m for m in candidates
+                      if any(m.startswith("/".join(p for p in [src.rstrip("/"), test_place] if p) + "/") for src in src_dirs)]
+        if len(same_place) == 1:
+            return "linked", same_place[0]
+        return "ambiguous", None
+    return "unmatched", None
+
+
+def link_test(test, patterns, test_dirs, src_dirs, modules, index):
+    """Apply same_name -> test_init -> name_as_path -> drop_last_word to one test. Returns a dict for the CSV row."""
+    name = strip_test_name(test, patterns)
+    place = relative_folder(test, test_dirs)
+
+    # rule same_name
+    status, module = find_by_name(name, place, index)
+    if status != "unmatched":
+        return {"module_path": module, "link_status": status, "link_rule": "same_name"}
+
+    # rule test_init: test_init.py -> __init__.py of the same sub-folder
+    if name == "init":
+        for src in src_dirs:
+            candidate = "/".join(p for p in [src.rstrip("/"), place, "__init__.py"] if p)
+            if candidate in modules:
+                return {"module_path": candidate, "link_status": "linked", "link_rule": "test_init"}
+
+    # rule name_as_path: 'rest_auth' -> rest/auth.py
+    if "_" in name:
+        status, module = find_as_path(name, place, modules, src_dirs)
+        if status != "unmatched":
+            return {"module_path": module, "link_status": status, "link_rule": "name_as_path"}
+
+    # rule drop_last_word: drop the last "_word" until something matches
+    shorter = name
+    while "_" in shorter:
+        shorter = shorter.rsplit("_", 1)[0]                    # 'rest_auth' -> 'rest'
+        status, module = find_by_name(shorter, place, index)
+        if status != "unmatched":
+            return {"module_path": module, "link_status": status, "link_rule": "drop_last_word"}
+
+    return {"module_path": None, "link_status": "unmatched", "link_rule": None}
+
+
+def link_all(tests, modules, patterns, test_dirs, src_dirs):
+    """Step 2 for every test. Returns a list of rows (one dict per test)."""
+    index = index_modules(modules, src_dirs)
+    module_set = set(modules)
+    rows = []
+    for t in tests:
+        row = {"test_path": t}
+        row.update(link_test(t, patterns, test_dirs, src_dirs, module_set, index))
+        m = row["module_path"]
+        row["module_kind"] = None if m is None else ("package" if m.endswith("/__init__.py") else "file")
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# Step 3: find the commit where each file was BORN (first added), following renames
+#
+#   Git stores snapshots, not renames. "git log -M" compares each commit with its parent and reports
+#     A  path           file added
+#     R058 old new      file renamed/moved (58% of the content kept; counted as a rename if >= the threshold)
+#     D  path           file deleted
+#   We read the WHOLE history once, oldest commit first, and keep a notebook:
+#     current name -> {birth commit, first name, all names so far, ...}
+#   A  -> new entry (born here)
+#   R  -> move the entry from the old name to the new name (birth commit stays the same)
+#   D  -> put the entry aside; if the same path is added again later we keep the EARLIEST birth and flag it
+# ---------------------------------------------------------------------------
+def first_adds(repo, rename_threshold):
+    """Return {path at HEAD: info} for every file, with info = birth commit, dates, first name, rename chain."""
+    log = git(repo, "log", "--reverse", f"-M{rename_threshold}%", "--name-status",
+              "--format=@%H|%as|%cs")
+    current, deleted = {}, {}
+    sha = author_date = commit_date = None
+    for line in log.splitlines():
+        if line.startswith("@"):                                   # a new commit starts
+            sha, author_date, commit_date = line[1:].split("|")
+            continue
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        status = parts[0]
+        if status == "A":
+            path = parts[1]
+            if path in deleted:                                    # added again after a delete
+                info = deleted.pop(path)
+                info["readded"] = True
+            else:
+                info = {"first_add_sha": sha, "first_add_author_date": author_date,
+                        "first_add_commit_date": commit_date, "first_path": path,
+                        "names": [path], "renames": 0, "readded": False}
+            current[path] = info
+        elif status.startswith("R"):
+            old, new = parts[1], parts[2]
+            info = current.pop(old, None)
+            if info is None:                                       # should not happen; treat as born here
+                info = {"first_add_sha": sha, "first_add_author_date": author_date,
+                        "first_add_commit_date": commit_date, "first_path": old,
+                        "names": [old], "renames": 0, "readded": False}
+            info = dict(info, names=info["names"] + [new], renames=info["renames"] + 1)
+            current[new] = info
+        elif status == "D":
+            path = parts[1]
+            if path in current:
+                deleted[path] = current.pop(path)
+    return current
+
+
+def history_rows(rows, births):
+    """One row per linked file (test or module) with its birth commit and rename chain, for the step-3 CSV."""
+    out, seen = [], set()
+    for r in rows:
+        if r["link_status"] != "linked":
+            continue
+        for role, path in (("test", r["test_path"]), ("module", r["module_path"])):
+            if path in seen:
+                continue
+            seen.add(path)
+            b = births.get(path, {})
+            out.append({"path": path, "role": role,
+                        "first_add_sha": b.get("first_add_sha"),
+                        "first_add_author_date": b.get("first_add_author_date"),
+                        "first_add_commit_date": b.get("first_add_commit_date"),
+                        "first_path": b.get("first_path"),
+                        "renames": b.get("renames"),
+                        "rename_chain": " -> ".join(b.get("names", [])),
+                        "readded": b.get("readded")})
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Step 4: details of each BIRTH commit, read with PyDriller
+#
+#   Step 3 tells us WHERE each file was born. Step 4 looks inside that commit to see WHAT KIND of commit it was:
+#   how big (files / lines), how many Python files, merge or not, the first line of its message.
+#   Several files share one birth commit, so we read each birth commit only once.
+#   Only the FIRST line of the message is kept: later lines can hold names (Co-authored-by, Signed-off-by).
+#   Author name / email are never read into the output.
+# ---------------------------------------------------------------------------
+def commit_details(repo, hist):
+    """One row per birth commit: dates, size, merge, first message line, and which of our files were born there."""
+    from pydriller import Repository          # imported here so steps 1-3 also run without PyDriller
+    from datetime import timezone              # dates saved in UTC: comparable, and no author time zone kept
+
+    born = {}                                  # sha -> {"tests": n, "modules": n}
+    for h in hist:
+        if h["first_add_sha"]:
+            b = born.setdefault(h["first_add_sha"], {"tests": 0, "modules": 0})
+            b["tests" if h["role"] == "test" else "modules"] += 1
+
+    out = []
+    for c in Repository(repo, only_commits=list(born)).traverse_commits():
+        changes = [{"type": f.change_type.name, "path": f.new_path or f.old_path, "old_path": f.old_path,
+                    "added": f.added_lines, "deleted": f.deleted_lines} for f in c.modified_files]
+        py_files = sum(1 for f in changes if (f["path"] or "").endswith(".py"))
+        out.append({"sha": c.hash,
+                    "author_date": c.author_date.astimezone(timezone.utc).isoformat(),
+                    "commit_date": c.committer_date.astimezone(timezone.utc).isoformat(),
+                    "files_changed": c.files,
+                    "py_files_changed": py_files,
+                    "lines_added": c.insertions,
+                    "lines_deleted": c.deletions,
+                    "merge": c.merge,
+                    "parents": len(c.parents),
+                    "message": c.msg.splitlines()[0] if c.msg else "",
+                    "tests_born": born[c.hash]["tests"],
+                    "modules_born": born[c.hash]["modules"],
+                    "_changes": changes})           # per-file changes, used by step 6 hints (not saved to CSV)
+    out.sort(key=lambda r: r["commit_date"])
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Step 5: CLASSIFY each pair by commit ancestry (not by dates)
+#
+#   For each linked pair take the two birth commits from step 3:
+#     same hash                              -> same    (test and module born in one commit)
+#     test commit is an ancestor of module   -> before  (test born first)
+#     module commit is an ancestor of test   -> after   (module born first)
+#     neither                                -> unclear (born on parallel branches; needs merges, so never in PyIceberg)
+#   "A is an ancestor of B" = walking B's parent links back from B reaches A (git merge-base --is-ancestor A B).
+# ---------------------------------------------------------------------------
+def is_ancestor(repo, a, b):
+    """True if commit a is in the history of commit b (exit code 0 = yes, 1 = no)."""
+    result = subprocess.run(["git", "-C", repo, "merge-base", "--is-ancestor", a, b], capture_output=True)
+    if result.returncode not in (0, 1):
+        raise RuntimeError(f"git merge-base failed for {a} {b}: {result.stderr.decode()}")
+    return result.returncode == 0
+
+
+def classify_pairs(repo, rows, births):
+    """One row per linked pair: both birth commits, their author dates, rename counts and the order label."""
+    out = []
+    for r in rows:
+        if r["link_status"] != "linked":
+            continue
+        t, m = births.get(r["test_path"]), births.get(r["module_path"])
+        if not t or not m:
+            order = "missing"                  # a file without a birth commit (should not happen)
+        elif t["first_add_sha"] == m["first_add_sha"]:
+            order = "same"
+        elif is_ancestor(repo, t["first_add_sha"], m["first_add_sha"]):
+            order = "before"
+        elif is_ancestor(repo, m["first_add_sha"], t["first_add_sha"]):
+            order = "after"
+        else:
+            order = "unclear"
+        out.append({"test_path": r["test_path"], "module_path": r["module_path"],
+                     "link_rule": r["link_rule"], "module_kind": r["module_kind"],
+                     "test_sha": t and t["first_add_sha"], "module_sha": m and m["first_add_sha"],
+                     "test_author_date": t and t["first_add_author_date"],
+                     "module_author_date": m and m["first_add_author_date"],
+                     "test_renames": t and t["renames"], "module_renames": m and m["renames"],
+                     "test_first_path": t and t["first_path"], "module_first_path": m and m["first_path"],
+                     "order": order})
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Step 6: FLAGS - extra facts per pair that help to interpret the order label (they never change it)
+#
+#   gap_days       test birth minus module birth, in days, from full author timestamps (UTC, step 4).
+#                  > 0 = test written later; 0 = same commit. Author date = when the change was written,
+#                  which survives copying (the commit date of copied history is the copy day).
+#   dates_agree    do the author dates give the same order as the ancestry label?  yes / no / tie
+#                  (the brief: ancestry and timestamps do not necessarily give the same order)
+#   transplant     is either birth commit in the copied history? = the commit is --copied-until or older
+#                  (ancestry check). Empty when --copied-until is not given (repos without copied history).
+#   test_commit_files / module_commit_files   size of each birth commit (files changed, step 4)
+# ---------------------------------------------------------------------------
+MOVE_WORDS = re.compile(r"\b(move|moving|split|extract|refactor|break(s|ing)? down|rename|consolidat)", re.IGNORECASE)
+
+
+def moved_lines_from(changes, born_path, roots, min_share=0.3, min_lines=10):
+    """Other .py files under roots that LOST many lines in the commit where born_path was added.
+
+    'Many' = at least min_share of the new file's added lines, and at least min_lines.
+    A sign that code (or tests) was moved into the new file rather than written new.
+    Returns e.g. "tests/catalog/test_base.py -577; tests/catalog/test_sql.py -1505" (empty if none).
+    """
+    added = next((c["added"] for c in changes if c["type"] == "ADD" and c["path"] == born_path), 0)
+    need = max(min_lines, min_share * added)
+    donors = [c for c in changes
+              if c["path"] != born_path and c["type"] in ("MODIFY", "DELETE", "RENAME")
+              and (c["old_path"] or c["path"] or "").endswith(".py")
+              and any((c["old_path"] or c["path"]).startswith(r.rstrip("/") + "/") for r in roots)
+              and c["deleted"] >= need]
+    return "; ".join(f"{c['old_path'] or c['path']} -{c['deleted']}" for c in donors)
+
+
+def add_flags(repo, pairs, commits, copied_until, src_dirs=(), test_dirs=()):
+    """Add gap_days, dates_agree, transplant and commit sizes to each pair (in place)."""
+    from datetime import datetime
+    info = {c["sha"]: c for c in commits}
+    copied = {}                                             # sha -> True/False, each commit checked once
+
+    def is_copied(sha):
+        if sha not in copied:
+            copied[sha] = is_ancestor(repo, sha, copied_until)
+        return copied[sha]
+
+    for p in pairs:
+        t, m = info.get(p["test_sha"]), info.get(p["module_sha"])
+        if not t or not m:
+            continue
+        t_time = datetime.fromisoformat(t["author_date"])
+        m_time = datetime.fromisoformat(m["author_date"])
+        p["gap_days"] = round((t_time - m_time).total_seconds() / 86400, 2)
+        if p["order"] == "same":
+            p["dates_agree"] = "yes"                        # one commit = one date
+        elif t_time == m_time:
+            p["dates_agree"] = "tie"
+        else:
+            dates_say = "before" if t_time < m_time else "after"
+            p["dates_agree"] = "yes" if dates_say == p["order"] else "no"
+        p["transplant"] = (is_copied(p["test_sha"]) or is_copied(p["module_sha"])) if copied_until else None
+        p["test_commit_files"] = t["files_changed"]
+        p["module_commit_files"] = m["files_changed"]
+        # hints for the manual check (they never change the order label)
+        p["module_keyword_hint"] = bool(MOVE_WORDS.search(m["message"]))
+        p["module_lines_from"] = moved_lines_from(m["_changes"], p["module_first_path"], src_dirs)
+        p["module_lines_hint"] = bool(p["module_lines_from"])
+        p["test_keyword_hint"] = bool(MOVE_WORDS.search(t["message"]))
+        p["test_lines_from"] = moved_lines_from(t["_changes"], p["test_first_path"], test_dirs)
+        p["test_lines_hint"] = bool(p["test_lines_from"])
+    return pairs
+
+
+# ---------------------------------------------------------------------------
+# Helper: save a list of dicts as a CSV file (empty cell for None)
+# ---------------------------------------------------------------------------
+def save_csv(rows, path, columns):
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=columns)
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: ("" if r.get(c) is None else r[c]) for c in columns})
+
+
+# ---------------------------------------------------------------------------
+# Command line
+# ---------------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description="Mine test-first hints from a Git repo (RQ1).")
+    ap.add_argument("--repo", required=True, help="path to the cloned repo")
+    ap.add_argument("--src", nargs="+", required=True, help="source folder(s), e.g. pyiceberg")
+    ap.add_argument("--tests", nargs="+", required=True, help="test folder(s), e.g. tests")
+    ap.add_argument("--pattern", nargs="+", default=["test_*.py"],
+                    help="test file name pattern(s), e.g. 'test_*.py' '*_test.py'")
+    ap.add_argument("--exclude", nargs="*", default=[], help="folders to leave out")
+    ap.add_argument("--links-out", help="CSV file to save the step-2 links, e.g. data/pyiceberg_links.csv")
+    ap.add_argument("--rename-threshold", type=int, default=50,
+                    help="min %% of content kept to count as a rename (git -M), default 50")
+    ap.add_argument("--history-out", help="CSV file to save the step-3 birth commits, e.g. data/pyiceberg_history.csv")
+    ap.add_argument("--commits-out", help="CSV file to save the step-4 commit details, e.g. data/pyiceberg_commits.csv")
+    ap.add_argument("--pairs-out", help="CSV file to save the step-5 pair order, e.g. data/pyiceberg_pairs.csv")
+    ap.add_argument("--copied-until", help="last commit of copied (transplanted) history, e.g. b44b00a9 for PyIceberg")
+    args = ap.parse_args()
+
+    head = git(args.repo, "rev-parse", "HEAD").strip()
+    print(f"HEAD: {head}")
+
+    # Step 1
+    tests, modules = list_files(args.repo, args.src, args.tests, args.pattern, args.exclude)
+    print(f"Step 1: {len(tests)} test files, {len(modules)} module files")
+    print("  first 3 tests:  ", tests[:3])
+    print("  first 3 modules:", modules[:3])
+
+    # Step 2
+    rows = link_all(tests, modules, args.pattern, args.tests, args.src)
+    print("\nStep 2: links")
+    counts = {}
+    for r in rows:
+        key = (r["link_status"], r["link_rule"], r["module_kind"])
+        counts[key] = counts.get(key, 0) + 1
+    print(f"  {'status':9} {'link_rule':14} {'module_kind':11} tests")
+    for (status, rule, kind), n in sorted(counts.items(), key=lambda kv: -kv[1]):
+        print(f"  {status:9} {rule or '-':14} {kind or '-':11} {n}")
+
+    print("\n  Links made by test_init, name_as_path and drop_last_word -> check each by hand:")
+    for r in rows:
+        if r["link_rule"] in ("test_init", "name_as_path", "drop_last_word"):
+            print(f"    [{r['link_rule']}, {r['module_kind']}] {r['test_path']}  ->  {r['module_path']}")
+
+    print("\n  Ambiguous / unmatched:")
+    for r in rows:
+        if r["link_status"] != "linked":
+            print(f"    [{r['link_status']}] {r['test_path']}")
+
+    if args.links_out:
+        save_csv(rows, args.links_out, ["test_path", "module_path", "link_status", "link_rule", "module_kind"])
+        print(f"\n  Saved {len(rows)} rows to {args.links_out}")
+
+    # Step 3
+    births = first_adds(args.repo, args.rename_threshold)
+    hist = history_rows(rows, births)
+    tests_h = [h for h in hist if h["role"] == "test"]
+    mods_h = [h for h in hist if h["role"] == "module"]
+    print(f"\nStep 3: birth commits (rename threshold {args.rename_threshold}%)")
+    print(f"  tests:   {len(tests_h)} files, {sum(1 for h in tests_h if h['renames'])} renamed at least once")
+    print(f"  modules: {len(mods_h)} files, {sum(1 for h in mods_h if h['renames'])} renamed at least once")
+    print(f"  added again after a delete: {sum(1 for h in hist if h['readded'])}")
+    print(f"  not found in history: {sum(1 for h in hist if not h['first_add_sha'])}")
+    print("  most renamed:")
+    for h in sorted(hist, key=lambda h: -(h["renames"] or 0))[:3]:
+        print(f"    {h['renames']}x  {h['rename_chain']}  (born {h['first_add_sha'][:8]} {h['first_add_author_date']})")
+    if args.history_out:
+        save_csv(hist, args.history_out, ["path", "role", "first_add_sha", "first_add_author_date",
+                                          "first_add_commit_date", "first_path", "renames", "rename_chain", "readded"])
+        print(f"\n  Saved {len(hist)} rows to {args.history_out}")
+
+    # Step 4
+    commits = commit_details(args.repo, hist)
+    sizes = sorted(c["files_changed"] for c in commits)
+    print(f"\nStep 4: details of {len(commits)} birth commits (PyDriller)")
+    print(f"  files changed per commit: min {sizes[0]}, median {sizes[len(sizes) // 2]}, max {sizes[-1]}")
+    print(f"  merge commits: {sum(1 for c in commits if c['merge'])}")
+    print("  biggest:")
+    for c in sorted(commits, key=lambda c: -c["files_changed"])[:3]:
+        print(f"    {c['files_changed']:4} files  {c['sha'][:8]} {c['author_date'][:10]}  {c['message'][:60]}")
+    if args.commits_out:
+        save_csv(commits, args.commits_out, ["sha", "author_date", "commit_date", "files_changed", "py_files_changed",
+                                             "lines_added", "lines_deleted", "merge", "parents", "message",
+                                             "tests_born", "modules_born"])
+        print(f"\n  Saved {len(commits)} rows to {args.commits_out}")
+
+    # Step 5
+    pairs = classify_pairs(args.repo, rows, births)
+    print(f"\nStep 5: order of {len(pairs)} pairs (by commit ancestry)")
+    for label in ["before", "same", "after", "unclear", "missing"]:
+        n = sum(1 for p in pairs if p["order"] == label)
+        if n or label in ("before", "same", "after"):
+            print(f"  {label:8} {n:3}  ({100 * n / len(pairs):.0f}%)")
+    print("  'before' pairs (check each by hand, e.g. for code split out of another file):")
+    for p in pairs:
+        if p["order"] == "before":
+            print(f"    {p['test_path']}  ->  {p['module_path']}   test {p['test_sha'][:8]} {p['test_author_date']}"
+                  f"  module {p['module_sha'][:8]} {p['module_author_date']}")
+
+    # Step 6
+    add_flags(args.repo, pairs, commits, args.copied_until, args.src, args.tests)
+    print("\nStep 6: flags")
+    if args.copied_until:
+        native = [p for p in pairs if p.get("transplant") is False]
+        print(f"  transplant (copied history, up to {args.copied_until}): {len(pairs) - len(native)} of {len(pairs)} pairs")
+        print("  order without transplant pairs: " +
+              ", ".join(f"{o} {sum(1 for p in native if p['order'] == o)}" for o in ["before", "same", "after"]))
+    gaps = sorted(p["gap_days"] for p in pairs if p["order"] == "after" and "gap_days" in p)
+    if gaps:
+        print(f"  gap for 'after' pairs (days): min {gaps[0]}, median {gaps[len(gaps) // 2]}, max {gaps[-1]}")
+    print("  dates vs ancestry: " +
+          ", ".join(f"{v} {sum(1 for p in pairs if p.get('dates_agree') == v)}" for v in ["yes", "no", "tie"]))
+    same = [p for p in pairs if p["order"] == "same" and "test_commit_files" in p]
+    print(f"  'same' pairs by commit size: <=5 files {sum(1 for p in same if p['test_commit_files'] <= 5)}, "
+          f"6-15 {sum(1 for p in same if 5 < p['test_commit_files'] <= 15)}, "
+          f">15 {sum(1 for p in same if p['test_commit_files'] > 15)}")
+    hint_cols = ["module_keyword_hint", "module_lines_hint", "test_keyword_hint", "test_lines_hint"]
+    print("  moved-code hints (for the manual check): " +
+          ", ".join(f"{h} {sum(1 for p in pairs if p.get(h))}" for h in hint_cols))
+    print("  pairs with any hint:")
+    for p in pairs:
+        hits = [h.replace("_hint", "") for h in hint_cols if p.get(h)]
+        if hits:
+            print(f"    {p['order']:7} {p['test_path'].split('/')[-1]:32} {', '.join(hits)}")
+
+    if args.pairs_out:
+        save_csv(pairs, args.pairs_out, ["test_path", "module_path", "link_rule", "module_kind", "test_sha", "module_sha",
+                                         "test_author_date", "module_author_date", "test_renames", "module_renames", "order",
+                                         "gap_days", "dates_agree", "transplant", "test_commit_files", "module_commit_files",
+                                         "test_first_path", "module_first_path",
+                                         "module_keyword_hint", "module_lines_hint", "module_lines_from",
+                                         "test_keyword_hint", "test_lines_hint", "test_lines_from"])
+        print(f"\n  Saved {len(pairs)} rows to {args.pairs_out}")
+
+
+if __name__ == "__main__":
+    main()
