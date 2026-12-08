@@ -1,0 +1,689 @@
+"""Write compact repository summaries and render Seaborn comparison charts."""
+
+import csv
+import json
+from collections import Counter
+from contextlib import contextmanager
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from COMMON.tools_match import MatchTreeSitter
+from COMMON.tools_repo import RepoTestAnalysis
+
+
+SCOPE_FIELDS = ("scope_status", "scope_rules", "scope_notes", "excluded_in_both", "excluded_only_in_mode",
+                "pytest_unit_items", "pytest_non_unit_items", "pytest_unknown_items", "pytest_mixed_files")
+
+
+def discovery_source(record):
+    """Report the detectors that admitted this path to the candidate count."""
+    if MatchTreeSitter._file_status(record) != "test_candidates":
+        return None
+    if record.get("pattern_match"):
+        return "both" if record["test_functions"] else "pattern"
+    return "tree_sitter"
+
+
+def _scope_summary(result, mode, configured, include_discovery):
+    report = result.exclusion_report or {}
+    status = report.get("status", "unknown")
+    if mode == "included":
+        status = "baseline"
+    elif mode == "manual":
+        if not configured:
+            status = "not_configured"
+        elif status == "disabled":
+            status = "configured_empty"
+    # Many class-specific rules share the same build declarations. Store the source
+    # once per rule and retain all affected paths for reproducibility.
+    groups = {}
+    for row in report.get("folders", []):
+        key = (row["source"], row["reason"], row.get("kind", "folder"))
+        group = groups.setdefault(key, {"source": key[0], "reason": key[1], "kind": key[2], "targets": []})
+        target = {"path": row["folder"], "eligible": row["skipped_files"]}
+        if row.get("also_supported_by"):
+            target["also_supported_by"] = row["also_supported_by"]
+        group["targets"].append(target)
+    item_counts = Counter()
+    detectors = Counter()
+    mixed = 0
+    for record in result.records:
+        items = record.get("pytest_items", {})
+        item_counts.update(value for name, value in items.items() if "<" not in name)
+        mixed += {"unit", "non_unit"}.issubset(items.values())
+        if include_discovery:
+            source = discovery_source(record)
+            if source is not None:
+                detectors[source] += 1
+    data = {"scope_status": status, "scope_rules": json.dumps(list(groups.values()), ensure_ascii=True),
+            "scope_notes": json.dumps(report.get("notes", []), ensure_ascii=True)}
+    if item_counts:
+        data.update({f"pytest_{kind}_items": item_counts[kind] for kind in ("unit", "non_unit", "unknown")})
+        data["pytest_mixed_files"] = mixed
+    if include_discovery:
+        data.update(patterns=json.dumps(result.patterns), test_folders=json.dumps(result.test_folders),
+                    tree_sitter_only=detectors["tree_sitter"], pattern_only=detectors["pattern"],
+                    both_detectors=detectors["both"])
+    return data
+
+
+@contextmanager
+def _csv_writer(path, fields):
+    """Publish a complete report only after every row has been written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="", dir=path.parent,
+                                prefix=f".{path.name}.", suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            yield writer
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def rq1_csv_values(summary):
+    """Keep nested counts and evidence machine-readable in both RQ1 summary writers."""
+    return {
+        key: json.dumps(value, sort_keys=key == "rq1_recovered_modules") if isinstance(value, dict) else value
+        for key, value in summary.items()
+    }
+
+
+def write_summary_csv(active, comparison, output_path, *, manual_configured=None, rq1=None):
+    """Write all repository/mode summaries to one file, using the cached scans."""
+    path = Path(output_path)
+    fields = ("repo", "sha", "mode", "active", "total", "test_candidates", "other_parsed",
+              "parse_errors", "incomplete_artifacts", "test_functions", "excluded_files", *SCOPE_FIELDS)
+    include_discovery = any(result.patterns for result in active.values())
+    if include_discovery:
+        fields += ("patterns", "test_folders", "tree_sitter_only", "pattern_only", "both_detectors")
+    if rq1:
+        fields += (*RepoTestAnalysis.SUMMARY_FIELDS, "rq1_scope_excluded_files")
+        if any("rq1_recovered_modules" in row for modes in rq1.values() for row in modes.values()):
+            fields += ("rq1_recovered_modules",)
+    with _csv_writer(path, fields) as writer:
+        for name, modes in comparison.items():
+            baseline = sum(modes["included"].statistics["files"].values())
+            configured = (manual_configured or {}).get(name, False)
+            excluded = {}
+            if configured:
+                original = {r["path"] for r in modes["included"].records}
+                for mode in ("automatic", "manual"):
+                    excluded[mode] = original.difference(r["path"] for r in modes[mode].records)
+                both = len(excluded["automatic"] & excluded["manual"])
+            selected = active[name]
+            if not any(result is selected for result in modes.values()):
+                modes = {**modes, "active": selected}
+            for mode, result in modes.items():
+                files = result.statistics["files"]
+                total = sum(files.values())
+                extra = _scope_summary(result, mode, configured, include_discovery)
+                if mode in excluded:
+                    extra.update(excluded_in_both=both, excluded_only_in_mode=len(excluded[mode]) - both)
+                if rq1:
+                    extra.update(rq1_csv_values(rq1[name].get(mode, {"rq1_status": "not_compared"})))
+                    if extra.get("rq1_selected") is not None:
+                        extra["rq1_scope_excluded_files"] = files["test_candidates"] - int(extra["rq1_selected"])
+                writer.writerow({"repo": name, "sha": result.revision, "mode": mode,
+                                 "active": result is selected, "total": total, **files,
+                                 "test_functions": result.statistics["test_functions"],
+                                 "excluded_files": baseline - total, **extra})
+    print(f"[RepositoryAnalysis] Summary CSV exported: {path}", flush=True)
+    return path
+
+
+def write_pairs_csv(rows, output_path, *, include_discovery=False):
+    """Write one row per repository, selection mode and eligible test file."""
+    path = Path(output_path)
+    fields = RepoTestAnalysis.PAIR_FIELDS
+    if include_discovery:
+        fields += ("discovery_source",)
+    with _csv_writer(path, fields) as writer:
+        writer.writerows(rows)
+    print(f"[RepositoryAnalysis] RQ1 pairs CSV exported: {path}", flush=True)
+    return path
+
+
+def plot_exclusion_comparison(results, output_path=None, manual_configured=None):
+    """Render retained source file counts from the collected mode results."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import StrMethodFormatter
+
+    categories = ("No exclusions", "Automatic exclusions", "Manual exclusions")
+    rows = [
+        {"repo": name, "scope": category, "files": sum(modes[mode].statistics["files"].values())}
+        for name, modes in results.items()
+        for mode, category in zip(("included", "automatic", "manual"), categories)
+    ]
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        palette = dict(zip(categories, MatchTreeSitter.GRAPH_PALETTE[1:]))
+        figure, ax = plt.subplots(figsize=(max(8, 2.2 * len(results)), 6.8), layout="constrained")
+        sns.barplot(
+            data={key: [row[key] for row in rows] for key in ("repo", "scope", "files")},
+            x="repo", y="files", hue="scope", order=list(results), hue_order=categories,
+            palette=palette, saturation=1, errorbar=None, width=0.8, ax=ax,
+        )
+        for bars in ax.containers:
+            ax.bar_label(bars, labels=[f"{bar.get_height():,.0f}" for bar in bars],
+                         padding=4, fontsize=9, fontweight="bold")
+        missing = [i for i, name in enumerate(results) if (manual_configured or {}).get(name) is False]
+        for index in missing:
+            ax.containers[2][index].set_hatch("//")
+        ax.set_title("Folder exclusion results by repository", fontsize=15, fontweight="bold", pad=42)
+        ax.set_ylabel("Analyzed source files")
+        ax.set_xlabel("")
+        ax.set_ylim(0, max(1, max(row["files"] for row in rows)) * 1.2)
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        ax.tick_params(axis="x", rotation=90)
+        ax.grid(axis="x", visible=False)
+        ax.set_axisbelow(True)
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.015), ncol=3,
+                  frameon=False, fontsize=10, title=None)
+        if missing:
+            ax.get_legend().get_texts()[2].set_text("Manual exclusions (hatched = unset)")
+        sns.despine(ax=ax, left=True)
+
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    print("[RepositoryAnalysis] Folder exclusion chart generated.", flush=True)
+    return figure
+
+
+def plot_stacked_exclusion_comparison(results, output_path=None, manual_configured=None):
+    """Draw a group of three file-classification stacks for each repository."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import StrMethodFormatter
+
+    scopes = ("included", "automatic", "manual")
+    categories = ("Others", "Test files", "Parse errors", "Incomplete files")
+    status_keys = ("other_parsed", "test_candidates", "parse_errors", "incomplete_artifacts")
+    short_labels = ("others", "tests", "errors", "incomp.")
+    highlight_colors = {
+        "test_candidates": MatchTreeSitter.GRAPH_TEST_COLOR,
+        **{key: MatchTreeSitter.GRAPH_WARNING_COLOR
+           for key in MatchTreeSitter.GRAPH_WARNING_STATUSES},
+    }
+    bars = [(name, scope, modes[scope].statistics["files"])
+            for name, modes in results.items() for scope in scopes]
+    identifiers = [f"{index}:{name}:{scope}" for index, (name, scope, _) in enumerate(bars)]
+    counts = [[files[key] for _, _, files in bars] for key in status_keys]
+    totals = [sum(values) for values in zip(*counts)]
+    maximum = max(1, max(totals))
+    minimum_label = maximum * 0.05
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, ax = plt.subplots(figsize=(max(10, 3.15 * len(results)), 7.2), layout="constrained")
+        sns.histplot(
+            data={
+                "bar": identifiers * len(categories),
+                "category": [category for category in categories for _ in bars],
+                "count": [value for layer in counts for value in layer],
+            },
+            x="bar", hue="category", weights="count", stat="count", discrete=True,
+            multiple="stack", hue_order=categories[::-1],
+            palette=dict(zip(categories, MatchTreeSitter.GRAPH_PALETTE)),
+            shrink=0.74, alpha=1, linewidth=0, legend=False, ax=ax,
+        )
+        for key, container, values in zip(status_keys, ax.containers, counts):
+            ax.bar_label(container, labels=[f"{n:,}" if n >= minimum_label else "" for n in values],
+                         label_type="center", color=highlight_colors.get(key, "#243645"),
+                         fontsize=8, fontweight="bold")
+        for position, total in enumerate(totals):
+            details = [(key, f"{values[position]:,} {label}")
+                       for key, label, values in zip(status_keys, short_labels, counts)
+                       if 0 < values[position] < minimum_label]
+            for offset, (key, detail) in enumerate(reversed(details)):
+                ax.annotate(detail, (position, total), xytext=(0, 4 + 9 * offset),
+                            textcoords="offset points", ha="center", va="bottom",
+                            fontsize=7, fontweight="bold" if key in highlight_colors else "normal",
+                            color=highlight_colors.get(key, "#49535C"),
+                            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
+            # Keep the total prominent, with separate smaller text for short segments.
+            ax.annotate(f"{total:,}", (position, total),
+                        xytext=(0, 5 + 9 * len(details)), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8, fontweight="bold")
+
+        ax.set_title("Test files by exclusion mode", fontsize=15, fontweight="bold", pad=42)
+        ax.set_ylabel("Files")
+        ax.set_xlabel("")
+        ax.set_ylim(0, maximum * 1.25)
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        labels = {"included": "No excl.", "automatic": "Auto", "manual": "Manual"}
+        ax.set_xticks(range(len(bars)), [
+            "Manual\n(unset)" if scope == "manual" and (manual_configured or {}).get(name) is False
+            else labels[scope] for name, scope, _ in bars])
+        ax.tick_params(axis="x", labelsize=8, rotation=0, length=0, pad=6)
+        groups = ax.secondary_xaxis("bottom")
+        groups.spines["bottom"].set_position(("outward", 34 if manual_configured and
+                                              not all(manual_configured.values()) else 24))
+        groups.spines["bottom"].set_visible(False)
+        groups.set_xticks([3 * index + 1 for index in range(len(results))], list(results))
+        groups.tick_params(axis="x", labelrotation=0, length=0, pad=4, labelsize=9)
+        for index in range(1, len(results)):
+            ax.axvline(3 * index - 0.5, color="#D8D8D8", linewidth=0.9, zorder=0)
+        ax.grid(axis="x", visible=False)
+        ax.set_axisbelow(True)
+        ax.legend(ax.containers, categories, loc="lower center", bbox_to_anchor=(0.5, 1.015),
+                  ncol=4, frameon=False, fontsize=10)
+        sns.despine(ax=ax, left=True)
+
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    print("[RepositoryAnalysis] Test-file exclusion chart generated.", flush=True)
+    return figure
+
+
+_RQ1_MODES = {"included": "No excl.", "automatic": "Auto", "manual": "Manual"}
+_MEASURED = {"compared", "no_tests_retained", "no_python_tests_in_cohort"}
+
+
+def _rq1_bar_layout(results):
+    bars = [(name, mode) for name in results for mode in _RQ1_MODES]
+    return bars, [i + 0.28 * (i // 3) for i in range(len(bars))]
+
+
+def _rq1_target_basis(rq1):
+    bases = {row.get("rq1_target_basis") or "snapshot" for modes in rq1.values() for row in modes.values()
+             if row.get("rq1_status")}
+    if len(bases) > 1:
+        raise ValueError("A figure must use one RQ1 target basis across repositories and modes.")
+    return next(iter(bases), "snapshot")
+
+
+def _label_rq1_modes(ax, bars, centers, manual_configured):
+    ax.set_xticks(centers, [
+        "Manual\n(unset)" if mode == "manual" and (manual_configured or {}).get(name) is False
+        else _RQ1_MODES[mode] for name, mode in bars])
+    ax.tick_params(axis="x", length=0, pad=5, labelsize=8)
+    if centers:
+        ax.set_xlim(centers[0] - 0.52, centers[-1] + 0.52)
+    groups = ax.secondary_xaxis("bottom")
+    groups.spines["bottom"].set_position(("outward", 32))
+    groups.spines["bottom"].set_visible(False)
+    groups.set_xticks(centers[1::3], [name for name, mode in bars if mode == "automatic"])
+    groups.tick_params(axis="x", length=0, pad=3, labelsize=9)
+
+
+def _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured):
+    """Render older summaries that only contain timing totals per mode."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+
+    bars, centers = _rq1_bar_layout(results)
+    timings = ("After", "Same", "Before", "Unclear")
+    palette = ("#F2B5A5", "#B5D98A", "#A8CFE8", "#D9CBE9")
+    # Summaries from earlier runs only contain timings for single-module pairs.
+    file_level = any("rq1_file_mixed" in row for modes in rq1.values() for row in modes.values())
+    if file_level:
+        timings += ("Mixed",)
+        palette += ("#E9CC91",)
+    prefix = "rq1_file_" if file_level else "rq1_"
+    timing_keys = [prefix + name.lower() for name in timings]
+    before_style = {"fontsize": 12, "fontweight": "bold", "color": "#1565C0"}
+    measured, timing_positions, unavailable = [], [], []
+    for center, (name, mode) in zip(centers, bars):
+        row = rq1.get(name, {}).get(mode, {})
+        if row.get("rq1_status") in _MEASURED and all(row.get(k) not in (None, "") for k in timing_keys):
+            measured.append(row)
+            timing_positions.append(center)
+        else:
+            unavailable.append(center)
+
+    totals = [sum(int(row[key]) for key in timing_keys) for row in measured]
+    maximum = max(1, max(totals, default=0))
+    bottoms = [0] * len(measured)
+    small_segments = [[] for _ in measured]
+    minimum_label = maximum * 0.05
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, ax = plt.subplots(figsize=(max(10, 3.6 * len(results)), 7.2), layout="constrained")
+        # Seaborn measures native-scale widths in units of the closest two x positions.
+        spacing = min((b - a for a, b in zip(timing_positions, timing_positions[1:])), default=1)
+        for key, label, color in zip(timing_keys, timings, palette):
+            values = [int(row[key]) for row in measured]
+            if not values:
+                ax.bar([], [], color=color, label=label)
+                continue
+            sns.barplot(x=timing_positions, y=values, bottom=bottoms, width=0.68 / spacing,
+                        native_scale=True, errorbar=None, saturation=1, color=color,
+                        linewidth=0, label=label, ax=ax)
+            text_style = before_style if label == "Before" else {
+                "fontsize": 9, "fontweight": "bold", "color": "#243645"}
+            ax.bar_label(ax.containers[-1], labels=[f"{v:,}" if v >= minimum_label else "" for v in values],
+                         label_type="center", **text_style)
+            for i, value in enumerate(values):
+                if 0 < value < minimum_label:
+                    small_segments[i].append((label, value))
+                bottoms[i] += value
+        for x, total, details, row in zip(timing_positions, totals, small_segments, measured):
+            offset = 4
+            for label, value in details:
+                text_style = before_style if label == "Before" else {"fontsize": 7, "color": "#243645"}
+                detail = f"{value:,}\n{label}" if label == "Before" else f"{value:,} {label}"
+                ax.annotate(detail, (x, total), xytext=(0, offset), textcoords="offset points",
+                            ha="center", va="bottom", **text_style)
+                offset += 1.2 * text_style["fontsize"] * (detail.count("\n") + 1) + 4
+            if file_level and row.get("rq1_selected") not in (None, ""):
+                ax.annotate(f"of {int(row['rq1_selected']):,}", (x, total), xytext=(0, offset),
+                            textcoords="offset points", ha="center", va="bottom", fontsize=8, color="#515B66")
+                offset += 11
+            ax.annotate(f"{total:,}", (x, total), xytext=(0, offset + 1),
+                        textcoords="offset points", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        for x in unavailable:
+            ax.annotate("N/A", (x, 0), xytext=(0, 5), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=9, color="#515B66")
+        ax.set_title(f"Git timing by exclusion mode ({_rq1_target_basis(rq1)} targets, aggregate)",
+                     fontsize=15, fontweight="bold", pad=42)
+        ax.set_ylabel("Test files with a Git timing outcome" if file_level else "Single-module pairs with timing evidence")
+        ax.set_xlabel("")
+        ax.set_ylim(0, maximum * 1.25)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        legend = ax.legend(ax.containers, timings, loc="lower center", bbox_to_anchor=(0.5, 1.015),
+                           ncol=len(timings), frameon=False, fontsize=10)
+        legend.get_texts()[timings.index("Before")].update(before_style)
+        if file_level:
+            note = "Totals show files with a timing outcome out of all RQ1-selected files. Mixed = two or more observed orders."
+            if unavailable:
+                note += "   N/A = analysis unavailable."
+            figure.supxlabel(note, fontsize=9, color="#515B66")
+        elif unavailable:
+            figure.supxlabel("N/A = timing unavailable     ·     0 = no Single pairs with timing evidence",
+                             fontsize=9, color="#515B66")
+        _label_rq1_modes(ax, bars, centers, manual_configured)
+        for index in range(3, len(centers), 3):
+            ax.axvline((centers[index] + centers[index - 1]) / 2, color="#D8D8D8", lw=0.9, zorder=0)
+        ax.grid(axis="x", visible=False)
+        ax.set_axisbelow(True)
+        sns.despine(ax=ax, left=True, right=True)
+
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    print("[RepositoryAnalysis] RQ1 timing chart generated.", flush=True)
+    return figure
+
+
+def _timing_counts(row, repo, mode):
+    """Validate the joint counts against both published margins before plotting."""
+    matrix = row.get("rq1_timing_by_match")
+    if matrix in (None, "") or row.get("rq1_status") not in _MEASURED:
+        return None
+    if isinstance(matrix, str):
+        matrix = json.loads(matrix)
+    statuses = RepoTestAnalysis.MATCH_LABELS
+    timings = RepoTestAnalysis.FILE_TIMINGS
+    error = f"Inconsistent RQ1 timing counts for {repo} ({mode})."
+    if not isinstance(matrix, dict) or set(matrix) != set(statuses.values()):
+        raise ValueError(error)
+    column_totals = Counter()
+    for status, label in statuses.items():
+        counts = matrix[label]
+        if (not isinstance(counts, dict) or set(counts) != set(timings)
+                or any(type(count) is not int or count < 0 for count in counts.values())):
+            raise ValueError(error)
+        field = "rq1_" + status.lower().replace(" ", "_")
+        if sum(counts.values()) != int(row[field]):
+            raise ValueError(error)
+        column_totals.update(counts)
+    if (sum(column_totals.values()) != int(row["rq1_selected"]) or
+            any(column_totals[t] != int(row["rq1_file_" + t.lower()]) for t in timings)):
+        raise ValueError(error)
+    return matrix
+
+
+def _timing_readout(x, y, bars):
+    """Expose small stack segments through Matplotlib's coordinate readout."""
+    for center, mode, label, counts in bars:
+        if abs(center - y) <= 0.35:
+            values = "   ".join(f"{t} {counts[t]:,}" for t in RepoTestAnalysis.FILE_TIMINGS)
+            return f"{mode} · {label}     {values}"
+    return f"{x:,.0f} files"
+
+
+def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured=None):
+    """Stack repository panels vertically, with one horizontal timing bar per status and mode."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+    from matplotlib.transforms import blended_transform_factory
+    from functools import partial
+    from textwrap import fill
+
+    rows = [row for modes in rq1.values() for row in modes.values()]
+    if (not any("rq1_timing_by_match" in row for row in rows)
+            and any("rq1_file_after" in row or "rq1_after" in row for row in rows)):
+        return _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured)
+
+    timings = RepoTestAnalysis.FILE_TIMINGS
+    labels = tuple(RepoTestAnalysis.MATCH_LABELS.values())
+    # Pair each pastel bar fill with a darker text color for white backgrounds.
+    palette = {
+        "After": ("#F2B5A5", "#A74430"),
+        "Same": ("#B5D98A", "#497322"),
+        "Before": ("#A8CFE8", "#1565C0"),
+        "Unclear": ("#D9CBE9", "#765098"),
+        "Mixed": ("#E9CC91", "#895F14"),
+        "Unresolved": ("#E6E9EC", "#59636C"),
+    }
+    unresolved_style = {"hatch": "//", "edgecolor": "#BDC4CA", "linewidth": 0.35}
+    # Keep all seven columns aligned down the page, allowing extra space for "Unresolved".
+    columns = dict(zip((*timings, "Total"), (0.577, 0.631, 0.686, 0.745, 0.806, 0.875, 0.960), strict=True))
+    nrows = max(1, len(results))
+    width = 9.5
+    scope_notes = []
+    matrices = {}
+    for name, modes in results.items():
+        for mode in _RQ1_MODES:
+            row = rq1.get(name, {}).get(mode, {})
+            matrix = _timing_counts(row, name, mode)
+            matrices[name, mode] = matrix
+            if matrix is None:
+                continue
+            selected = int(row["rq1_selected"])
+            candidates = modes[mode].statistics["files"]["test_candidates"]
+            if selected > candidates:
+                raise ValueError(f"More RQ1-selected files than test candidates for {name} ({mode}).")
+            if selected < candidates:
+                scope_notes.append(f"{name} ({_RQ1_MODES[mode]})  {selected:,} selected + "
+                                   f"{candidates - selected:,} outside RQ1 = {candidates:,} candidates.")
+    basis = _rq1_target_basis(rq1)
+    footnote = "Hatching shows files with unresolved timing."
+    if len(results) > 1:
+        footnote += " Each repository has its own file-count scale."
+    if any(matrix is None for matrix in matrices.values()):
+        footnote += " N/A = timing breakdown unavailable."
+    if scope_notes:
+        footnote += "\n" + "   ".join(scope_notes)
+    footnote = "\n".join(fill(line, width=108) for line in footnote.splitlines())
+    footer_height = 0.8 + 0.16 * footnote.count("\n")
+    panel_height, panel_gap = 4.65, 0.78
+    height = 1.15 + nrows * panel_height + (nrows - 1) * panel_gap + footer_height
+    group_stride = 6.5
+    centers = [group * group_stride + category for group in range(3) for category in range(5)]
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, axes = plt.subplots(nrows, 1, squeeze=False, figsize=(width, height))
+        figure.subplots_adjust(left=0.28, right=0.54, top=1 - 1.15 / height,
+                               bottom=footer_height / height, hspace=panel_gap / panel_height)
+        figure.suptitle(f"Git timing by exclusion mode ({basis} targets)",
+                        fontsize=16, fontweight="bold", y=1 - 0.10 / height)
+        handles = [Patch(facecolor=palette[t][0], label=t, **(unresolved_style if t == "Unresolved" else {}))
+                   for t in timings]
+        legend = figure.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 1 - 0.40 / height),
+                               ncol=6, frameon=False, fontsize=9, columnspacing=1.5)
+        for entry in legend.get_texts():
+            entry.set_color(palette[entry.get_text()][1])
+            if entry.get_text() == "Before":
+                entry.set(fontweight="bold", fontsize=10)
+        figure.text(0.5, 0.06 / height, footnote, fontsize=8, color="#515B66", ha="center", va="bottom")
+
+        for ax, name in zip(axes.flat, results):
+            positions, stacks, readout = [], [], []
+            for index, (mode, group) in enumerate(_RQ1_MODES.items()):
+                matrix = matrices[name, mode]
+                start = index * group_stride
+                if mode == "manual" and (manual_configured or {}).get(name) is False:
+                    group = "Manual (unset)"
+                if matrix is None:
+                    group += " · N/A"
+                else:
+                    group_centers = centers[index * 5:(index + 1) * 5]
+                    positions.extend(group_centers)
+                    stacks.extend(matrix[label] for label in labels)
+                    readout.extend((y, group, label, matrix[label]) for y, label in zip(group_centers, labels))
+                    group += f" · {sum(sum(values.values()) for values in matrix.values()):,}"
+                ax.text(0, start - 0.98, group, transform=ax.get_yaxis_transform(), va="center",
+                        fontsize=9, fontweight="bold", color="#364452", bbox={"facecolor": "white", "edgecolor": "none", "pad": 1})
+
+            totals = [sum(stack.values()) for stack in stacks]
+            maximum = max(1, max(totals, default=0))
+            axis_max = maximum * 1.05
+            lefts = [0] * len(stacks)
+            for timing in timings:
+                if not stacks:
+                    break
+                values = [stack[timing] for stack in stacks]
+                style = unresolved_style if timing == "Unresolved" else {"linewidth": 0}
+                sns.barplot(x=values, y=positions, left=lefts, orient="y", width=0.70, color=palette[timing][0],
+                            saturation=1, native_scale=True, errorbar=None, ax=ax, **style)
+                lefts = [left + value for left, value in zip(lefts, values)]
+            table_coords = blended_transform_factory(figure.transFigure, ax.transData)
+            for label, x in columns.items():
+                color = "#273440" if label == "Total" else palette[label][1]
+                size = 10 if label == "Before" else 8.5
+                ax.text(x, -0.98, label, transform=table_coords, ha="center", va="center",
+                        fontsize=size, fontweight="bold", color=color)
+                values = totals if label == "Total" else [stack[label] for stack in stacks]
+                for y, value in zip(positions, values):
+                    ax.text(x, y, f"{value:,}", transform=table_coords, ha="center", va="center",
+                            fontsize=size, fontweight="bold" if label in ("Before", "Total") else "normal",
+                            color=color)
+            ax.format_coord = partial(_timing_readout, bars=readout)
+            ax.set(xlabel="Test files", xlim=(0, axis_max), ylim=(centers[-1] + 0.68, -1.55))
+            # The first mode heading sits above its rows. Center the name on the bars themselves.
+            bottom, top = ax.get_ylim()
+            group_midpoint = (centers[0] + centers[-1]) / 2
+            ax.set_ylabel(fill(name, width=15), y=(group_midpoint - bottom) / (top - bottom),
+                          rotation=0, ha="right", va="center", labelpad=10, fontsize=10, fontweight="bold")
+            ax.xaxis.label.set_size(9)
+            ax.xaxis.set_major_locator(MaxNLocator(nbins=5, integer=True))
+            ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+            ax.set_yticks(centers, list(labels) * 3)
+            ax.tick_params(axis="both", labelsize=9, length=0)
+            ax.grid(axis="y", visible=False)
+            ax.grid(axis="x", color="#E3E6E8", lw=0.65)
+            ax.set_axisbelow(True)
+            sns.despine(ax=ax, left=True)
+        for ax in list(axes.flat)[len(results):]:
+            ax.remove()
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    return figure
+
+
+def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configured=None):
+    """Draw five mutually exclusive file statuses for every repository and exclusion mode."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+
+    layers = (
+        ("Single", "rq1_matched", "#B5D98A"),
+        ("Multiple", "rq1_multiple_modules", "#A8CFE8"),
+        ("Ambiguous", "rq1_ambiguous", "#E9CC91"),
+        ("Unmatched", "rq1_unmatched", "#F2B5A5"),
+        ("Review required", "rq1_review_required", "#D9CBE9"),
+    )
+    bars, centers = _rq1_bar_layout(results)
+    measured = {}
+    scope_notes = []
+    for x, (repo, mode) in zip(centers, bars):
+        row = rq1.get(repo, {}).get(mode, {})
+        if (row.get("rq1_status") not in _MEASURED | {"matched_only"}
+                or row.get("rq1_selected") in (None, "")
+                or any(row.get(key) in (None, "") for _, key, _ in layers)):
+            continue
+        counts = [int(row[key]) for _, key, _ in layers]
+        selected = int(row["rq1_selected"])
+        candidates = results[repo][mode].statistics["files"]["test_candidates"]
+        if min(counts) < 0 or sum(counts) != selected or selected > candidates:
+            raise ValueError(f"Inconsistent RQ1 file counts for {repo} ({mode}).")
+        measured[x] = counts
+        if candidates > selected:
+            scope_notes.append(f"{repo} ({_RQ1_MODES[mode]}): {selected:,} of {candidates:,} candidates selected, "
+                               f"{candidates - selected:,} outside RQ1 scope.")
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, (ax, counts_ax) = plt.subplots(
+            2, sharex=True, height_ratios=(5, 1.2), figsize=(max(10, 3.6 * len(results)), 8.2),
+            layout="constrained")
+        positions = list(measured)
+        bottoms = [0] * len(positions)
+        spacing = min((b - a for a, b in zip(positions, positions[1:])), default=1)
+        for index, (label, _, color) in enumerate(layers):
+            values = [counts[index] for counts in measured.values()]
+            if values:
+                sns.barplot(x=positions, y=values, bottom=bottoms, width=0.68 / spacing, native_scale=True,
+                            errorbar=None, saturation=1, color=color, linewidth=0, label=label, ax=ax)
+                bottoms = [base + value for base, value in zip(bottoms, values)]
+            else:
+                ax.bar([], [], color=color, label=label)
+            # Aligned counts keep small segments (including zero) legible on a shared scale.
+            for x, value in zip(positions, values):
+                counts_ax.text(x, index, f"{value:,}", ha="center", va="center", fontsize=8,
+                               color="#283744" if value else "#6D7881")
+
+        for x in centers:
+            total = sum(measured.get(x, ()))
+            ax.annotate(f"{total:,}" if x in measured else "N/A", (x, total),
+                        xytext=(0, 4), textcoords="offset points", ha="center", va="bottom",
+                        fontsize=9, fontweight="bold")
+        ax.set(ylabel="RQ1-selected test files", xlabel="")
+        basis = _rq1_target_basis(rq1)
+        title = ("Original test targets by exclusion mode" if basis == "origin"
+                 else "Test-to-module matching by exclusion mode")
+        ax.set_title(title, fontsize=15, fontweight="bold", pad=42)
+        ax.set_ylim(0, max(1, max(bottoms, default=0)) * 1.12)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.015), ncol=5, frameon=False, fontsize=10)
+        ax.tick_params(axis="x", bottom=False, labelbottom=False)
+        ax.grid(axis="x", visible=False)
+        counts_ax.set_yticks(range(len(layers)), [label for label, _, _ in layers])
+        counts_ax.set_ylim(len(layers) - 0.5, -0.5)
+        counts_ax.tick_params(axis="y", length=0, labelsize=8)
+        counts_ax.grid(visible=False)
+        _label_rq1_modes(counts_ax, bars, centers, manual_configured)
+        for axis in (ax, counts_ax):
+            sns.despine(ax=axis, left=True, bottom=True)
+            for i in range(3, len(centers), 3):
+                axis.axvline((centers[i] + centers[i - 1]) / 2, color="#D8D8D8", lw=0.8, zorder=0)
+        from textwrap import fill
+        basis_note = ("Targets checked at test creation." if basis == "origin"
+                      else "Targets at the analysed repository snapshot.")
+        if scope_notes:
+            basis_note += "\n" + fill("   ".join(scope_notes), width=max(72, 30 * len(results)))
+        figure.supxlabel(basis_note, fontsize=9, color="#515B66")
+
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    return figure

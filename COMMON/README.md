@@ -1,11 +1,323 @@
 # Shared analysis modules
 
-| File / Folder | Contents |
+| Module/folder | Contents |
 | --- | --- |
+| [`tools_repo.py`](tools_repo.py) | `RepoControl` reads Git snapshots and applies scope rules. `RepoTestAnalysis` pairs retained test candidates with production modules and compares their file histories. |
+| [`tools_match.py`](tools_match.py) | Shared `MatchTreeSitter` class for multi-language source analysis, test discovery, summaries and plotting. |
+| [`tools_pattern.py`](tools_pattern.py) | `MatchPattern` discovers candidate test files at the pinned revision using repository-specific folders and basename globs. |
+| [`tools_history.py`](tools_history.py) | Git file introduction and rename-history tracing. |
 | [`wilson/`](wilson/README.md) | Wilson's RQ1 analysis for Airflow and Beam, organized in the `RQ1Analysis` class in `rq1_pilot.py`. |
 | [`repo_scope.py`](repo_scope.py) | Declarative per-repository scoping (`RepoScope`), Python package-root mapping, and test-stem normalization (`test_*`, `*_test`, `*_tests`). |
 | [`ast_linker.py`](ast_linker.py) | Batch `git archive` source loader, static Python `ast` import & `__init__.py` re-export resolver (`ASTLinker`), 1-to-many disambiguation, and filename-vs-AST cross-validation. |
 
-Existing commands:
+Run `uv run --locked python -m Wilson.scripts.main` from the repository root to generate the selected charts. Enable `csv_summary=True` for the summary CSV.
+
+Additional entry points
+
 - `uv run --locked python COMMON/rq1_pilot.py` opens Wilson's analysis.
 - `uv run --locked python -m RZ.scripts.rq1_ast --repo apache-superset --repo apache-spark` runs the scoped + AST-augmented RQ1 pipeline using `COMMON/repo_scope.py` and `COMMON/ast_linker.py`.
+
+## RepoControl
+
+Configure a local repository by name or path, and select a Git revision. No source parser is required. The revision is resolved to a commit SHA on the first repository read and reused until the configuration changes or `clear_cache()` is called.
+
+`RepoControl.available_repositories()` discovers the local repositories stored at `data/<name>/upstream.git` and returns their names in sorted order. It does not download repositories. `RepoControl` itself accesses one repository at a time; use `RepositoryAnalysis` for selecting and analyzing all available repositories together.
+
+```python
+from COMMON.tools_repo import RepoControl
+
+repo = RepoControl(repo="apache-airflow", revision="HEAD", batch=True)
+files = repo.get_files()
+groups = repo.files_group_path()
+history = repo.trace_files(["README.md"])
+
+# Supply a custom extension set or path filter for source reading.
+repo = RepoControl(repo_path="path/to/repository", extensions={".py", ".java"}, batch=True)
+for path, content in repo.files_iter_contents():
+    print(path)
+```
+
+`get_files()` lists all repository paths at the pinned revision, without applying folder exclusions. `files_group_path()` groups selected paths by extension; set `code_only=False` to bypass its configured filters, including folder exclusions. `files_iter_contents()` reads the selected files, using batched Git blob reads when `batch=True`. `trace_files()` delegates to the cached `GitFileHistory` tracer. For a single repository, `RepositoryAnalysis` exposes its controller as `analysis.repo_control` and the configured scanner as `analysis.matcher`. Use these shared tools directly for repository-specific operations, such as `analysis.repo_control.snapshot_sha`. Use `analysis.repository_results` after `run()` to access previously scanned records instead of calling the scanner again.
+
+### Filename pattern discovery
+
+`MatchPattern` accepts the same `repo`, `repo_path`, `revision`, `remote`, `batch` and `exclude_folders` arguments. For example, Vic's PyIceberg settings can be used directly.
+
+```python
+from COMMON.tools_pattern import MatchPattern
+
+tests = MatchPattern(
+    repo="apache-iceberg-python", revision="HEAD",
+    patterns=["test_*.py", "*_test.py"], test_folders=["tests"],
+    exclude_folders=["tests/integration", "tests/benchmark", "tests/notebooks"],
+).get_test_files()
+```
+
+In [main.py](../Wilson/scripts/main.py), `RepositoryAnalysis` accepts either shared lists or lists keyed by repository name. Each worker applies its patterns to basenames anywhere beneath its test folders. Use `["."]` for the entire repository. A repository without configured patterns uses Tree-sitter alone. The report records the discovery source separately from RQ1's evidence for a production module.
+
+### Folder exclusions
+
+Both ordinary and batch source reading apply the same folder exclusions before passing files to Tree-sitter. Configure exclusions with `exclude_folders`:
+
+| Value | Behaviour |
+| --- | --- |
+| `None` (default) | Inspect the pinned repository's test configuration for explicit folder exclusions. |
+| `[]` | Disable folder exclusions; retain the original scan of all supported files. |
+| `["tests/integration", "tests/benchmark"]` | Use only these manually specified repository-relative folders; do not infer additional exclusions. |
+
+Manual exclusions match entire folders and their descendants, not substrings of path names. For example, `tests/integration` does not exclude `tests/integration_helpers`.
+
+```python
+# Automatic exclusions from test configuration.
+repo = RepoControl(repo="apache-iceberg-python", batch=True)
+groups = repo.files_group_path()
+print(repo.exclusion_report)
+
+# Manually specified folders, or use [] to obtain an unfiltered source scan.
+repo = RepoControl(
+    repo="apache-iceberg-python", batch=True,
+    exclude_folders=["tests/integration", "tests/benchmark", "tests/notebooks"],
+)
+```
+
+Automatic exclusions are conservative, static evidence from supported configuration syntax:
+
+| Configuration | Recognized evidence |
+| --- | --- |
+| Makefile | Explicit, literal pytest `--ignore` paths in a unit-test/default test target, within a clearly test-specific selected directory. |
+| pytest configuration | Literal `norecursedirs` in test roots, and test-directory `--ignore` or supported folder-wide `--ignore-glob` patterns in `addopts`. |
+| GitHub Actions | Explicit pytest unit and integration targets in run steps and directly invoked shell scripts, resolved in their working directory. A conflicting unit target keeps the affected path. |
+| Maven `pom.xml` | Folder-wide Surefire excludes and dedicated test roots of explicitly declared integration modules in opt-in profiles. |
+| Gradle settings, builds and convention plugins | Independent non-unit source sets, bound integration tasks and class filters in the projects that apply them. Java class rules require matching declarations in the actual source file. |
+
+Configuration is read at the same pinned revision as the source code. Build/test commands are never executed. Unrecognized, dynamic or ambiguous rules are not applied. Broad or mixed production roots such as `src/` are not treated as test-only roots. A folder name containing `integration`, `benchmark` or `notebook` is not by itself sufficient evidence for automatic exclusion. Custom runners and more complex build rules may require manual exclusions.
+
+For PyIceberg, `pytest tests/ -m unit --ignore=tests/integration` establishes a folder exclusion. The positive unit selector and the project’s collection hook also supply evidence about individual pytest definitions in retained files. The scanner records `unit`, `non_unit` and `unknown` when it recognizes the hook and the marker declarations. A mixed file stays in the analysis. The chart still counts the Tree-sitter candidates among all retained source paths.
+
+After source selection, `exclusion_report` records the exclusion mode, folders with configuration source and reason, skipped file counts and any detection notes. The selection is also reported in the terminal. The skipped-file total counts files eligible for source reading before folder filtering; other extension/path filters still apply. Use `exclude_folders=[]` for a baseline comparison without folder filtering.
+
+## MatchTreeSitter
+
+Run from the repository root after `uv sync --locked`. The shared matcher analyses source code without executing it and provides reusable summary and plotting methods. Git access and repository orchestration remain separate.
+
+Configure the source once when creating `MatchTreeSitter`. Provide either `path` (with optional `content`) or `contents`.
+
+```python
+from COMMON.tools_match import MatchTreeSitter
+
+# Read a single local file.
+matcher = MatchTreeSitter(path="path/to/test.py")
+info = matcher.scan_file()
+
+# Analyse supplied source without reading a local file (e.g. a Git blob).
+matcher = MatchTreeSitter(path="tests/test_x.py", content="def test_x():\n    assert True\n")
+info = matcher.scan_file()
+
+# Recursively scan a normal working copy; paths are relative to this directory.
+matcher = MatchTreeSitter(path="path/to/working-copy")
+for info in matcher.scan_directory():
+    print(info)
+
+# Scan an iterable of (path, source content) pairs, including Git blobs.
+matcher = MatchTreeSitter(contents=[("tests/test_x.py", "def test_x():\n    assert True\n")])
+for info in matcher.scan_files():
+    print(info)
+```
+
+All three scan methods accept the optional keyword `include_imports=True`. Set `include_imports=False` to skip import extraction while retaining test-function discovery and file classification (for example, `matcher.scan_files(include_imports=False)`). `scan_file()` returns a single information dictionary. `scan_directory()` and `scan_files()` yield dictionaries. The latter automatically handles a configured single file, directory, or iterable source. Use a callable that supplies a fresh iterable for repeated scans when the source is a generator (for example, `MatchTreeSitter(contents=analysis.repo_control.files_iter_contents)`).
+
+Each scan record is a dictionary containing `path`, `language`, `imports`, `test_functions`, and `parse_error`. Import records identify the module, imported symbol, alias, local name, relative import level, and line number; `imports` is an empty list when extraction is disabled. Check file support with `MatchTreeSitter.supports_path(path)`. `scan_file()` raises `ValueError` for unsupported files, which bulk scans skip. This includes `Dockerfile.*` variants because they contain deployment configuration. `scan_directory()` also skips `.git`, `.venv`, `node_modules`, `__pycache__`, and symbolic links.
+
+### Parser recovery
+
+The scanner first uses the bundled grammar from `tree-sitter-language-pack==0.13.0`. When parsing fails for Go, Scala, Kotlin, TypeScript, or TSX, it retries the original source unchanged using these pinned fallback grammars.
+
+- Go — `tree-sitter-golang==1.27.1`
+- Scala — official `tree-sitter/tree-sitter-scala` at `5bcbc364dd22214a2b7266da7fb9f8150846845a` (0.26.15)
+- Kotlin — `fwcd/tree-sitter-kotlin` at `d6af96d2e23ef0a8ff5ab512864378cf08fba311`
+- TypeScript/TSX — the `inth3shadows/tree-sitter-typescript` fork at `efefd6db2125863d6ba36450ac7071ab0ac864e9`
+
+Two narrow parser-input recoveries are also available: literal NUL-only quoted strings in JavaScript/TypeScript are represented by equivalent Unicode escapes, and Scala soft-keyword identifiers are backquoted only in confirmed annotation argument, function call, or bound-variable reference contexts. A recovery is accepted only if the entire source parses successfully. The original repository bytes, extracted identifier text and source line numbers are retained; custom Scala interpolators are not rewritten.
+
+When recovery succeeds, the record includes an optional `recovered_with` field identifying the fallback parser or parser-input adjustment. For unresolved syntax errors, `parse_error` reports up to three source locations. The record may retain partial import and test evidence extracted from intact syntax. Source dependency versions are fixed in `uv.lock`. A fresh installation may require a native C compiler and build toolchain to compile the pinned grammar bindings.
+
+### Incomplete fixtures and templates
+
+An unresolved parse failure with positive artifact evidence is marked with `non_runnable_reason` rather than treated as an ordinary compatibility error in repository statistics. Rules currently recognize IDE completion fixtures with caret markers inside error nodes, unexpanded Maven archetype package placeholders, and editor display examples with explicit editable/read-only section markers. Ordinary valid source files in fixture or example directories remain eligible. The parser diagnostic is retained and these artifacts are not used as test-to-production evidence.
+
+Test functions and imports provide candidate evidence. Callers supply source snapshots, resolve test-to-production-file relationships, and perform Git history analysis to establish when tests were created.
+
+### Detailed CSV export
+
+Call `matcher.export_csv(records, repo="apache-airflow", revision="<commit SHA>")` directly to write one row per analyzed file. If existing records are supplied, the matcher does not scan the source again. The default destination is `<repo>_scan.csv` beside the calling script (or `scan_results.csv` if no repository name was supplied). Set `output_path` to override the destination; relative paths are also resolved from the caller directory. This remains a shared matcher feature; the main repository-analysis workflow offers an aggregate summary CSV and an optional RQ1 pairs CSV.
+
+The CSV retains repository/revision, file path, language, the four mutually exclusive file statuses, test function and import counts, complete JSON arrays of test names and import records, parser recovery information, and diagnostic reasons. Set `include_imports=False` to omit the `import_count` and `imports` columns (and skip import extraction if scanning internally). Unresolved files may retain partial evidence; restrict test function totals to rows with `file_status=test_candidates`. `test_path` is populated only for candidate test files. Pass an optional `test_history` mapping from test paths to `FileHistoryInfo` dictionaries to populate `test_sha`, `test_author_date`, `test_commit_files`, and `test_history_note`. The matcher itself does not read Git history. Test-to-production pair paths are not inferred by this export.
+
+### Git file history
+
+`COMMON.tools_history.GitFileHistory(repo_path, revision)` works with a local Git repository, including bare repositories, and pins the supplied revision. `trace_files(paths)` returns a dictionary mapping repository-relative paths to their introduction commit information; `trace_file(path)` returns the information for one file. The author date uses Git's `%as` calendar date format. The `commit_files` count uses changed path entries, with uniquely paired identical-content renames counted once; edited renames count as two path entries. The history records describe introduction of the *file lineage*, not necessarily the first appearance of a test function. Exact renames and bounded similarity-based rename checks are used to trace earlier paths. Ambiguous origins are left blank rather than assigned an arbitrary commit, with an explanation in `test_history_note`.
+
+Use `RepoControl.trace_files()` or `GitFileHistory.trace_files()` directly when detailed Git history is required, and pass its result into the shared matcher's detailed CSV export. The main repository-analysis workflow mines file history when an RQ1 output is requested. Custom source contents have no verified Git history.
+
+## Main repository analysis
+
+Run the main script from the repository root with `uv run --locked python -m Wilson.scripts.main`. The short `Wilson/scripts/main.py` entry point imports `RepositoryAnalysis` from `repository_analysis.py`; `analysis_outputs.py` contains the CSV and comparison chart rendering. `RepositoryAnalysis` coordinates the shared tools and scans repositories in parallel (up to `max_workers`). The main process stores the active-mode scan results in `analysis.repository_results`, keyed by repository name, with the pinned commit SHA, repository path, file scan records, summary statistics, and exclusion report. By default, `include_imports=False` skips import extraction in this workflow; set `include_imports=True` to collect import evidence in the cached records without changing the file or test counts.
+
+Omitting `repo`, or specifying `repo=None`, `repo=[]`, or `repo=""`, automatically selects all locally available repositories from `data/<name>/upstream.git`. A supplied `repo_path` overrides this empty selection and analyzes just that custom repository. Pass a name or list of names to limit the analysis to particular repositories.
+
+For repositories stored elsewhere, pass a dictionary of report names and local Git paths. Those names also select per-repository settings. Each repository uses its local `HEAD` by default. A partial clone can retrieve missing Git objects by their IDs. Set `remote` to a configured Git remote name for all repositories, or use a dictionary for individual overrides. Repositories omitted from that dictionary use their own Git configuration.
+
+```python
+analysis = RepositoryAnalysis(
+    repo={"library": "/projects/library", "service": "/mirrors/service.git"},
+    remote={"service": "upstream"},
+    batch=True,
+)
+```
+
+`RepositoryAnalysis` accepts the same exclusion settings as `RepoControl`: `None` enables automatic exclusions by default, `[]` disables them, and a list applies manual exclusions to every selected repository. A mapping provides repository-specific settings; omitted repositories use automatic detection and an empty list disables exclusions for that repository. For custom source contents, no Git configuration is discovered; manual folder exclusions can still filter the supplied repository-relative paths.
+
+The separate `production_include_folders` constructor argument controls which source files RQ1 can consider as targets for those tests. The default is empty. For example, `production_include_folders={"library": ["src/listeners/spec"]}` makes ordinary source files under that exact directory eligible in all three modes for `library`. A new excluded directory below it, such as `src/listeners/spec/fixtures/`, still requires its own exception. Adding an eligible file requires assertion or historical evidence before RQ1 can count a verified pair. Record any supplied prefixes alongside the snapshot SHA when reporting a comparison.
+
+Set `auto_detect_production_modules=True` on `RepositoryAnalysis` to check directory-filtered Python files for explicit Hatch wheel membership and a resolved use by a production caller in the same wheel. It defaults to `False`. With `csv_summary=True` and `csv_RQ1=True`, the summary includes the recovered paths and their evidence in `rq1_recovered_modules`. [Implemented rules and measured effects](../MATCH.md#automatic-recovery-of-directory-filtered-python-modules)
+
+```python
+from Wilson.scripts.main import RepositoryAnalysis
+
+if __name__ == "__main__":
+    analysis = RepositoryAnalysis(
+        repo=None, batch=True, max_workers=2,
+        exclude_folders=None,  # Active scan mode: automatic exclusions.
+        include_imports=False,
+    )
+    analysis.run(
+        csv_summary=True,
+        draw_files=True,
+        draw_exclusions=True,
+        draw_test_exclusions=True,
+        draw_rq1_matching=True,
+        draw_rq1_timing=True,
+        csv_RQ1=True,
+        manual_exclude_folders={
+            "apache-airflow": ["airflow-core/tests/integration"],
+            "apache-iceberg-python": ["tests/integration", "tests/benchmark", "tests/notebooks"],
+        },
+        output_dir="Wilson/results",
+    )
+```
+
+`run()` returns the summary mapping for the active mode. Set `csv_summary=True` to write one `summary.csv` for all repositories. Each of the five chart switches defaults to `False` and independently enables its figure when set to `True`. If an `output_dir` is supplied, the CSV and PNG files are saved in that directory; without one, the CSV defaults to `Wilson/results` and charts remain in memory. The active scan and comparison scans reuse cached data at the pinned commit SHA; a new revision or `clear_cache()` discards the collected data. One repository or `max_workers=1` runs sequentially.
+
+### Summary CSV
+
+`summary.csv` contains one row per repository and each of the three comparison modes (`included`, `automatic`, `manual`). The `active` column is `True` for rows representing the active scan policy and `False` otherwise; identical comparison policies may share an active result. When that policy differs from all three comparison policies, an additional row with `mode=active` represents it.
+
+The original counts cover retained source files in the supported languages. Four file status counts sum to `total`. The additional fields describe how the selection was made.
+
+| Fields | Interpretation |
+| --- | --- |
+| `scope_status` | `baseline` for the unfiltered scan. `not_configured` and `configured_empty` distinguish missing manual input from an explicit empty list. `applied`, `partial_match` and `no_eligible_match` describe rule hits. `unresolved_rule` marks a selector that could not establish an exclusion. `no_supported_rule` and `incomplete_evidence` flag missing rules and incomplete configuration evidence. |
+| `scope_rules`, `scope_notes` | JSON containing rule sources, reasons, targets, eligible path counts, positive suite evidence and unresolved cases. Overlapping targets count once in `excluded_files`. |
+| `excluded_in_both`, `excluded_only_in_mode` | Exact path-set overlap and unique removals for the automatic and manual modes. Blank when manual settings were omitted. |
+| `pytest_*_items`, `pytest_mixed_files` | Static counts of named Python test definitions classified by the recognized marker policy and files containing both unit and non-unit definitions. Blank if no definitions were classified. Parameterized invocations and upstream test runs are outside these counts. |
+| `rq1_*` | With `run(csv_summary=True, csv_RQ1=True)`, the same CSV includes selected tests, matching outcomes (including multiple modules and review cases), known and unresolved file origins, and timing counts for every selected repository. `rq1_unsupported_language` is the subset of review-required files whose language has no assertion matcher. |
+
+The fourth and fifth figures both request RQ1 analysis. Set `csv_RQ1=True` with `csv_summary=True` for an aggregate RQ1 export, or `csv_pairs=True` to inspect individual test files. All requested outputs share one RQ1 comparison per repository, using each exclusion mode’s retained test-path dictionary and the pinned production snapshot. See the [RQ1 guide](../TRACE.md) for matching evidence, timing and CSV field definitions.
+
+Set `csv_pairs=True` to write `pairs.csv` to the output directory, and set `csv_summary=True` to also write the summary. The detailed CSV identifies the repository, snapshot, mode and test path. Each row records the available module evidence, introduction commits and timing status. The summary, timing chart and optional CSV use the same analysis. File order describes the earliest identifiable Git additions. A code move, a split or a same-commit introduction may require separate historical interpretation.
+
+To reproduce a multi-repository scan, pass the CSV’s repo-to-SHA mapping as `RepositoryAnalysis(revision=pins, ...)` and use the same manual settings. An explicit mapping must cover every selected repository.
+
+The graph CLI (`uv run --locked python -m Wilson.scripts.graph_test_files`) also selects all locally available repositories by default; pass `--repo <name>` one or more times to choose a subset. Folder exclusions default to automatic detection. Use `--no-exclusions` for the original unfiltered baseline, or repeat `--exclude-folder <path>` for manual exclusions applied to every selected repository (these options are mutually exclusive).
+
+```sh
+uv run --locked python -m Wilson.scripts.graph_test_files --repo apache-iceberg-python --no-exclusions
+uv run --locked python -m Wilson.scripts.graph_test_files --repo apache-iceberg-python --exclude-folder tests/integration --exclude-folder tests/benchmark
+```
+
+### Shared matcher summaries and charts
+
+The shared matcher retains its individual chart and category switches. Summarize scan records once and reuse the resulting dictionary for any number of charts:
+
+```python
+summary = MatchTreeSitter.summarize_records(matcher.scan_files())
+# {"files": {"test_candidates": ..., "other_parsed": ...,
+#            "parse_errors": ..., "incomplete_artifacts": ...},
+#  "test_functions": ...}
+
+figures = MatchTreeSitter.graph_results(
+    {"repo": summary},
+    draw_files=True,
+    draw_functions=True,
+    draw_test_candidates=True,
+    draw_other_parsed=False,
+    draw_parse_errors=True,
+    draw_incomplete_artifacts=False,
+    output_dir="results",
+)
+```
+
+`draw_files` and `draw_functions` independently enable file and test-function charts and default to `True` and `False`, respectively. Each file category has its own boolean switch, which defaults to `True`. Set `draw_test_candidates`, `draw_other_parsed`, `draw_parse_errors`, or `draw_incomplete_artifacts` to `False` to omit that category. Setting all four category switches to `False` skips the file chart. Test-function counts include candidate functions only from fully parsed files, excluding unresolved parse failures and incomplete artifacts. Repository labels on the X-axis are vertical. Counts describe the selected source files after folder exclusions, not the complete repository inventory or a verified unit-test count.
+
+The charts use Seaborn: `sns.histplot()` with weighted categorical counts for the stacked file chart, and `sns.barplot()` for the test-function chart. `MatchTreeSitter.graph_results()` returns their underlying Matplotlib `Figure` objects in a dictionary keyed by `files` and/or `functions`. If `output_dir` is supplied, the selected figures are also saved as `test_file_counts.png` and `test_function_counts.png`. Plotting uses the supplied summaries without rescanning repository files.
+
+### Main exclusion comparison charts
+
+`RepositoryAnalysis` can also compare three independent folder-selection modes at the same pinned commit SHA. Its grouped Seaborn bar chart shows the **retained** source file count for each mode:
+
+| Bar | Count |
+| --- | --- |
+| No exclusions | All supported source files, without folder exclusion (`exclude_folders=[]`). |
+| Automatic exclusions | Source files retained after static test-configuration-based exclusions (`exclude_folders=None`). |
+| Manual exclusions | Source files retained after applying the specified manual folders. |
+
+Each count is the sum of the four file classification counts for that mode, not the number of excluded files, the number of tests, or the full inventory of every tracked file. Pass a list of manual folders to compare the same manual policy across repositories, or a mapping for repository-specific manual folders. A repository omitted from an explicit comparison mapping uses no manual exclusions. If `manual_exclude_folders` is omitted altogether, the comparison uses the manually selected folders from the active analysis configuration; when no manual policy is available, the charts mark the baseline-height manual bar as unset.
+
+```python
+analysis = RepositoryAnalysis(repo="apache-iceberg-python", batch=True)
+analysis.run()
+manual_folders = ["tests/integration", "tests/benchmark", "tests/notebooks"]
+# Draw the three file-count charts.
+figures = analysis.graph_results(
+    draw_files=True, draw_exclusions=True,
+    draw_test_exclusions=True,
+    manual_exclude_folders=manual_folders,
+    output_dir="results",
+)
+```
+
+For example, at PyIceberg commit `9abf5b1919f5767b8bd70a8fc9135183a7026257`, the expected retained counts for the above three policies are **233**, **212**, and **204** files respectively.
+
+`RepositoryAnalysis.graph_results(draw_exclusions=True)` includes the source comparison figure under the `exclusions` key and saves it as `folder_exclusion_counts.png` when `output_dir` is set.
+
+Call `analysis.compare_exclusions(manual_exclude_folders=...)` directly to collect the comparison results. Full results are cached in `analysis.exclusion_comparison_results[repo]`, keyed by `included`, `automatic`, and `manual`. Each entry is a `RepositoryResult` for that mode, pinned to the active analysis's commit. The comparison reuses matching active results and identical policies (such as a manual empty list and the no-exclusions baseline), scans only missing policies, and reuses the resulting cache when redrawing or exporting the summary. It does not change the active `analysis.repository_results` or the ordinary file chart.
+
+#### Test file classification by exclusion mode
+
+`RepositoryAnalysis.graph_results(draw_test_exclusions=True)` draws **Test files by exclusion mode** as a grouped, stacked bar chart with three bars per repository (no exclusions, automatic exclusions, and manual exclusions). The Y-axis is **Files**. Each bar uses the original file classification status palette to show the four stacked categories: Others, Test files, Parse errors, and Incomplete files. The total stack height is the number of retained source files for that mode; the Test files segment counts only `test_candidates`, not test functions or verified unit tests. It uses the same three folder-selection policies and the same cached comparison results; drawing both figures does not require another scan.
+
+The PyIceberg commit and policies in the preceding example yield these stack heights and Test files segments:
+
+| Mode | Total files | Test files segment |
+| --- | ---: | ---: |
+| No exclusions | 233 | 119 |
+| Automatic exclusions | 212 | 99 |
+| Manual exclusions | 204 | 92 |
+
+To request this figure alongside the other charts, set `graph_results(draw_test_exclusions=True, ...)`. The returned figure uses the `test_exclusions` key and is saved as `test_file_exclusion_counts.png` if an `output_dir` is supplied.
+
+#### Module matching and Git timing by exclusion mode
+
+The fourth figure shows the five matching statuses for each exclusion mode. The fifth figure places repositories in a single column. Within each repository, the three mode groups run down the page, with five horizontal bars per group. Each bar breaks one matching status down by file-level Git timing. The `Unresolved` segment retains files with insufficient evidence. The five bars for a mode sum to `rq1_selected`. Add `rq1_scope_excluded_files` to reconcile this number with the third figure. For PyIceberg in automatic mode, 92 selected files plus 7 files outside RQ1 scope account for all 99 test candidates.
+
+The main workflow enables all five chart switches. Set `csv_summary=True` to also export the summary. Both `RepositoryAnalysis.run()` and `RepositoryAnalysis.graph_results()` accept the following switches.
+
+| Switch | `run()` default | `graph_results()` default | Returned figure key | Output PNG |
+| --- | --- | --- | --- | --- |
+| `draw_files` | `False` | `True` | `files` | `test_file_counts.png` |
+| `draw_exclusions` | `False` | `True` | `exclusions` | `folder_exclusion_counts.png` |
+| `draw_test_exclusions` | `False` | `True` | `test_exclusions` | `test_file_exclusion_counts.png` |
+| `draw_rq1_matching` | `False` | `False` | `rq1_matching` | `rq1_matching_by_exclusion_mode.png` |
+| `draw_rq1_timing` | `False` | `False` | `rq1_timing` | `rq1_timing_by_exclusion_mode.png` |
+
+The shared `MatchTreeSitter.graph_results()` and the standalone graph CLI still support the separate test-function chart and detailed file-category switches.
