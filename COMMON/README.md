@@ -6,9 +6,16 @@
 | [`tools_match.py`](tools_match.py) | Shared `MatchTreeSitter` class for multi-language source analysis, test discovery, summaries and plotting. |
 | [`tools_pattern.py`](tools_pattern.py) | `MatchPattern` discovers candidate test files at the pinned revision using repository-specific folders and basename globs. |
 | [`tools_history.py`](tools_history.py) | Git file introduction and rename-history tracing. |
-| [`wilson/`](wilson/README.md) | Usage and interpretation of Wilson's RQ1 analysis. |
+| [`wilson/`](wilson/README.md) | Wilson's RQ1 analysis for Airflow and Beam, organized in the `RQ1Analysis` class in `rq1_pilot.py`. |
+| [`repo_scope.py`](repo_scope.py) | Declarative per-repository scoping (`RepoScope`), Python package-root mapping, and test-stem normalization (`test_*`, `*_test`, `*_tests`). |
+| [`ast_linker.py`](ast_linker.py) | Batch `git archive` source loader, static Python `ast` import & `__init__.py` re-export resolver (`ASTLinker`), 1-to-many disambiguation, and filename-vs-AST cross-validation. |
 
 Run `uv run --locked python -m Wilson.scripts.main` from the repository root to generate the selected charts. Enable `csv_summary=True` for the summary CSV.
+
+Additional entry points
+
+- `uv run --locked python COMMON/rq1_pilot.py` opens Wilson's analysis.
+- `uv run --locked python -m RZ.scripts.rq1_ast --repo apache-superset --repo apache-spark` runs the scoped + AST-augmented RQ1 pipeline using `COMMON/repo_scope.py` and `COMMON/ast_linker.py`.
 
 ## RepoControl
 
