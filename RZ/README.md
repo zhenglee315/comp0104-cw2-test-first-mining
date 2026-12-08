@@ -6,7 +6,8 @@ Supporting deliverables:
 
 - [`REPORT_MATERIAL.md`](REPORT_MATERIAL.md) — facts, tables and output mappings for the group report (no conclusions).
 - [`AI_USAGE.md`](AI_USAGE.md) — RZ's own AI-use disclosure for this contribution; input for the group's separate final appendix.
-- [`1208meeting.md`](1208meeting.md) — meeting notes and Wilson/Vic cross-check summary.
+- [`1208meeting.md`](1208meeting.md) — meeting notes and Wilson/Vic cross-check summary (Chinese).
+- [`1208meeting.en.md`](1208meeting.en.md) — English version of the meeting notes.
 - [`RUN_LOG.md`](results/rq1-ast-full/apache-superset-and-apache-spark/RUN_LOG.md) — raw recorded output of the full run and unit tests.
 
 ```text
@@ -15,6 +16,7 @@ RZ/
 ├── REPORT_MATERIAL.md                  facts-only inputs for the group report
 ├── AI_USAGE.md                         RZ's own AI-use disclosure
 ├── 1208meeting.md                      meeting notes and cross-check summary
+├── 1208meeting.en.md                   English meeting notes
 ├── scripts/
 │   └── rq1_ast.py                      CLI runner extending COMMON.wilson.rq1_pilot.RQ1Analysis
 ├── tests/
