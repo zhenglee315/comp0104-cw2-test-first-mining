@@ -57,19 +57,17 @@ git -C data/apache-beam/upstream.git rev-list --count dfa76d747fa258ed4b343b3630
 
 ## Run the RQ1 test-to-module analysis
 
-After synchronizing the uv environment and acquiring an upstream clone, open the repository picker from the team repository root.
+Run the analysis from the team repository root after synchronizing the environment and acquiring the Git clones.
 
 ```bash
-uv run --locked python -m COMMON.wilson.rq1_pilot
+uv run --locked python -m Wilson.scripts.main
 ```
 
-The picker lists each folder under `data/` and identifies folders that still need a Git clone. The default pairs all eligible Python tests at the pinned snapshot before tracing matched histories. To run the Airflow and Beam comparison directly, use the following command.
+The main workflow compares all locally available repositories under three exclusion settings. It selects test files at the pinned revision and identifies the modules checked in their first committed versions. Reports and figures go to `Wilson/results/origin/`. The summary includes the current-snapshot comparison for each mode in `rq1_snapshot_baseline`. Static assertion matching supports Python, Java, Scala, JavaScript and TypeScript. Unsupported or unresolved cases remain visible in the summary. Figure 4 shows the counts for Single, Multiple, Ambiguous, Unmatched and Review required in each exclusion mode. Figure 5 breaks each of these counts down by file-level Git timing, with 15 bars per repository. To inspect original and current test-to-module links side by side, enable `csv_pairs=True` in the call to `RepositoryAnalysis.run()`.
 
-```bash
-uv run --locked python -m COMMON.wilson.rq1_pilot --repo apache-airflow --repo apache-beam
-```
+See [test-file detection](MATCH.md) for how tests enter RQ1 and [module matching and Git timing](TRACE.md) for how the analysis identifies targets, compares their introductions and records uncertainty. [Wilson’s RQ1 instructions](COMMON/README.md#main-repository-analysis) cover the run options. The [earlier full Airflow and Beam report](results/rq1-full/apache-airflow-and-apache-beam/SUMMARY.md) and [Top 20 pilot validation](results/rq1-pilot/apache-airflow-and-apache-beam/VALIDATION.md) document the earlier naming-based study.
 
-See [Wilson's analysis instructions](COMMON/wilson/README.md) for the three pairing rules and the `--top N` option. The [full Airflow and Beam summary](results/rq1-full/apache-airflow-and-apache-beam/SUMMARY.md) links to the pairing and timing reports. The [initial Top 20 pilot](results/rq1-pilot/apache-airflow-and-apache-beam/SUMMARY.md) and its [validation notes](results/rq1-pilot/apache-airflow-and-apache-beam/VALIDATION.md) record the earlier sample and manual checks.
+For open research questions and the planned validation, see the [RQ1 research notes](RQ1_RESEARCH_NOTES.md).
 
 ## Work together
 
