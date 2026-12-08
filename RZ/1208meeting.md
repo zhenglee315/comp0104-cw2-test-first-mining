@@ -1,6 +1,6 @@
 # 1208 小组会议 · RZ 工作进度
 
-> 本文档位于 `RZ/`。文件路径相对 `RZ/`；命令仍从 repo 根目录运行。
+> 本文档位于 `RZ/`。以 `RZ/`、`COMMON/`、`Vic/`、`data/` 开头的路径相对 repo 根目录；其余路径相对 `RZ/`。命令仍从 repo 根目录运行。
 
 ## 30 秒版
 
@@ -157,4 +157,46 @@ uv run --locked python Vic/scripts/mine.py \
 ```
 
 结论：**Wilson 和 Vic 的主结果都可以在当前环境复现，数据结果没有差异**。Airflow/Beam/Iceberg 的 upstream clone 只用于复跑，已被 `.gitignore` 排除，不会进入提交。
+
+---
+
+## 9. 如何排除 scope 外的测试（Superset / Spark）
+
+不是跑完再过滤，而是在建索引时就用 `COMMON/repo_scope.py` 的 `RepoScope` 做路径级筛选；`RZ/scripts/rq1_ast.py` 的 `_index_python_files()` 调用 `scope.test_stem()` / `scope.is_production_module()`，把每个路径分到测试或生产模块，分不进去的直接不进入配对。
+
+### 9.1 三层筛选
+
+1. **只扫描指定根目录**
+   - Superset：`test_roots=("tests/unit_tests/",)`，`module_roots=("superset/",)`
+   - Spark：`test_roots=("python/pyspark/",)`，`module_roots=("python/pyspark/",)`，并要求路径里出现 `tests` 目录（`require_test_dir_marker=True`、`test_dir_markers=frozenset({"tests"})`）
+   - 因此 `tests/integration_tests/`、`tests/testcontainers/`、`dev/prmerge/tests/`、`examples/` 等根本不在根里
+
+2. **前缀排除 + 目录名排除**
+   - `RepoScope.is_excluded()` 同时检查 `excluded_prefixes` 和 `DEFAULT_EXCLUDED_DIRS`，只看目录段，不看文件名
+   - Superset：排除 `superset/migrations/`、`tests/unit_tests/migrations/`
+   - Spark：排除 `python/pyspark/testing/`（含 `testing/tests/`）
+   - `DEFAULT_EXCLUDED_DIRS` 包括 docs、example(s)、fixture(s)、integration(_tests)、test_data/testdata、testcontainers、example_data、e2e_extensions、mypy_fixtures 等
+
+3. **命名规则 + test/production 分离**
+   - Superset：`test_*.py`、`*_test.py`、`*_tests.py`
+   - Spark：只认 `test_*.py`
+   - `test_stem()` 对 `__init__.py`、`conftest.py` 和非测试命名返回 `None`
+   - `is_production_module()` 排除测试目录里的文件；因此 `superset/cli/test_db.py` 等生产文件不会被误当成测试
+
+### 9.2 为什么还要排除 examples
+
+- Superset：`tests/unit_tests/examples/` 的 3 个测试 + `superset/examples/` 的 8 个模块 → 候选 1,068/1,093 变成最终 **1,065/1,085**
+- Spark：`python/pyspark/testing/tests/` 的 8 个测试 → 843 个 `test_*.py` 变成最终 **835**
+- 这不是数字矛盾，而是 `ANALYSIS.md` 的“候选数”和 `RZ/README.md` 的“最终 scope”区别
+
+### 9.3 AST 阶段也只看 scope 内源码
+
+`archive_roots`：
+
+- Superset：`("superset", "tests/unit_tests")`
+- Spark：`("python/pyspark",)`
+
+所以被排除的目录连 AST 都不会解析，避免 test-helper 污染。
+
+一句话：**根目录先圈死，前缀/目录名兜底，命名规则分类，生产模块池单独维护**。这是纯路径规则，不依赖运行测试；代价是如果测试被放到非约定目录就会漏掉，这一点已作为 limitation 写在 `ANALYSIS.md` / `VALIDATION.md`。
 
