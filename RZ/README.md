@@ -5,14 +5,16 @@ This folder contains the scoping configuration tests, AST-augmented RQ1 runner, 
 Supporting deliverables:
 
 - [`REPORT_MATERIAL.md`](REPORT_MATERIAL.md) — facts, tables and output mappings for the group report (no conclusions).
-- [`AI_USAGE.md`](AI_USAGE.md) — factual AI-use and handover record for the AI Usage appendix.
+- [`AI_USAGE.md`](AI_USAGE.md) — RZ's own AI-use disclosure for this contribution; input for the group's separate final appendix.
+- [`1208meeting.md`](1208meeting.md) — meeting notes and Wilson/Vic cross-check summary.
 - [`RUN_LOG.md`](results/rq1-ast-full/apache-superset-and-apache-spark/RUN_LOG.md) — raw recorded output of the full run and unit tests.
 
 ```text
 RZ/
 ├── README.md
 ├── REPORT_MATERIAL.md                  facts-only inputs for the group report
-├── AI_USAGE.md                         AI-use and handover record
+├── AI_USAGE.md                         RZ's own AI-use disclosure
+├── 1208meeting.md                      meeting notes and cross-check summary
 ├── scripts/
 │   └── rq1_ast.py                      CLI runner extending COMMON.wilson.rq1_pilot.RQ1Analysis
 ├── tests/

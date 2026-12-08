@@ -1,13 +1,27 @@
-# AI use and handover record
+# RZ · AI usage disclosure (RZ's contribution)
 
-This is a factual, internal record for the group's AI Usage appendix. It lists tools, dates, what the AI produced, and how the output was checked. It is **not** final report prose: the group must write the appendix and draw the conclusions.
+This file is **RZ's own AI-use disclosure** for the Superset/Spark mining contribution. It records the tools, dates, prompts and checks for that part only.
+
+It is **not** the group's submission-facing AI Usage appendix. The group's designated writer will produce that appendix separately; this file is one input for that writer. It also does not contain the group's conclusions or final report prose.
+
+## Scope of this disclosure
+
+In scope:
+
+- RZ's Superset/Spark scope rules, AST linker, runner, unit tests, full mining run and RZ documentation.
+
+Out of scope:
+
+- Other members' repositories (Airflow, Beam, PyIceberg) and their AI use.
+- The group's final AI Usage appendix, Declarations section, report prose and conclusions.
+- Group-level ethics or declaration wording.
 
 ## Tools and roles
 
 | Tool / model | Period (UTC) | Role |
 | --- | --- | --- |
 | Google Antigravity CLI, Gemini 4 Hydrogen High | 2026-12-07 | Scoping reconnaissance, implementation of the AST/scoping modules and runner, unit tests, Top-20 pilot, full mining run, first draft of the README/VALIDATION documents. |
-| OpenCode, DeepSeek-V4.1-Flash-1017 | 2026-12-08 | Handover verification after the Antigravity quota was exhausted: re-ran unit tests, checked CSV/SUMMARY consistency, scanned for PII, and wrote the factual report material and run log. |
+| OpenCode, DeepSeek-V4.1-Flash-1017 | 2026-12-08 | Handover verification after the Antigravity quota was exhausted: re-ran unit tests, checked CSV/SUMMARY consistency, scanned for PII, and wrote the RZ report material and run log. |
 
 Both tools were used for code generation, shell commands, result inspection and language editing. They were not used to choose the research question or to write the final report's conclusions.
 
@@ -63,15 +77,16 @@ These are paraphrased from the working session; they omit local paths and identi
 | "Implement per-repository scope rules and a static Python AST test-to-module linker, with 1-to-many handling and filename-vs-AST cross-validation." | Created `COMMON/repo_scope.py`, `COMMON/ast_linker.py` and the runner; added unit tests. | Unit tests; inspection of source; scope counts matched the pinned tree. |
 | "Run the unit tests and a Top-20 pilot on Superset and Spark." | Tests passed; pilot produced 40 records. Manual review exposed a false `ast_name_aligned` link. | Inspection of `pairs.csv`; the false positive was reproduced and then fixed with a regression test. |
 | "Run the full RQ1 AST mining on Superset and Spark." | Full run exited 0; Superset `834/1,065` matched, Spark `347/835`; 1,900 records. | Recomputed counts from CSVs; checked the recorded run log. |
-| "Take over after the quota stop; confirm the full run finished and put the results into the deliverables." | Confirmed the recorded exit-0 run, re-ran unit tests, checked CSV/SUMMARY consistency and PII, and added the factual report material and run log. | Commands and outputs recorded in `RUN_LOG.md` and `VALIDATION.md`. |
+| "Take over after the quota stop; confirm the full run finished and put the results into the RZ deliverables." | Confirmed the recorded exit-0 run, re-ran unit tests, checked CSV/SUMMARY consistency and PII, and added the RZ report material and run log. | Commands and outputs recorded in `RUN_LOG.md` and `VALIDATION.md`. |
 
 ## Handover note
 
 The Antigravity session ended at about 23:36 UTC on 2026-12-07, after the full run and the first documentation draft, because the model quota was exhausted. No Git commit had been made at that point. The next session used an open-source model through OpenCode to verify the existing outputs and finish the documentation. No result file was regenerated during the handover; only checks and documentation were added.
 
-## Boundaries and disclosure facts
+## RZ disclosure boundaries
 
+- This file covers **RZ's part only**. It is not the group's submission-facing AI Usage appendix.
+- The group's designated writer can reuse the facts in this file for the submission-facing appendix; the appendix and Declarations section are written separately.
 - Every reported count comes from the scripts and CSV outputs; no count, SHA or result was invented.
-- The AI proposed code and tables; the group remains responsible for the research question, interpretation, conclusions and final report prose.
-- The AI Usage appendix and Declarations section should be written by the group, using this record as evidence.
-- Facts that may be useful in the appendix: the two tools/models and dates; the 8 passing unit tests; the Top-20 false-positive fix; the exit-0 full run with 1,900 records; the `Before` spot checks; the absence of contributor identifiers in the outputs.
+- The AI proposed code and tables; RZ and the group remain responsible for the research question, interpretation, conclusions and final report prose.
+- Facts from RZ's part that the writer may reuse: the two tools/models and dates; the 8 passing unit tests; the Top-20 false-positive fix; the exit-0 full run with 1,900 records; the `Before` spot checks; the absence of contributor identifiers in the outputs.

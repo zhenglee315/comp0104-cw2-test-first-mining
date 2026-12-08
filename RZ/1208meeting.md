@@ -1,8 +1,10 @@
 # 1208 小组会议 · RZ 工作进度
 
+> 本文档位于 `RZ/`。文件路径相对 `RZ/`；命令仍从 repo 根目录运行。
+
 ## 30 秒版
 
-> 我们负责 Superset 和 Spark 的 RQ1：看 Python 测试文件和它测的模块，在 Git 历史里谁先出现。agy 停工前已经把代码和全量运行做完了；我接手后确认全量运行成功（1,900 个测试文件，所有配对都追溯完）、8 个单元测试全过，并把结果表、复现说明和 AI 使用记录整理进了 `RZ/`。现在代码在 `RZ-mined` 分支，已 commit，未 push；`main` 保留给后面开 PR。
+> 我们负责 Superset 和 Spark 的 RQ1：看 Python 测试文件和它测的模块，在 Git 历史里谁先出现。agy 停工前已经把代码和全量运行做完了；我接手后确认全量运行成功（1,900 个测试文件，所有配对都追溯完）、8 个单元测试全过，并把结果表、复现说明和 AI 使用记录整理进了 `RZ/`。现在代码在 `RZ-mined` 分支，已 commit；`main` 保留给后面开 PR。
 
 ---
 
@@ -58,11 +60,11 @@
 - 三个 CSV 各 **1,900 行**，按仓库/状态/规则/timing 重算，和 `SUMMARY.md` 一致
 - PII 扫描：没有贡献者姓名、邮箱或 handle
 - 补了交付物：
-  - `RZ/REPORT_MATERIAL.md`：只含事实和表格，给你们写报告用
-  - `RZ/AI_USAGE.md`：AI 使用记录，包括 agy 额度耗尽后迁移到开源模型的经过
+  - `REPORT_MATERIAL.md`：只含事实和表格，给你们写报告用
+  - `AI_USAGE.md`：RZ 自己的 AI Usage 披露，包括 agy 额度耗尽后迁移到开源模型的经过
   - `RUN_LOG.md`：全量运行和单测的原始输出
-  - 更新 `RZ/README.md` 和 `VALIDATION.md`，补复现命令、版本、验证结果
-- 提交在 `RZ-mined`，commit `5b0f2ce`，**未 push**
+  - 更新 `README.md` 和 `VALIDATION.md`，补复现命令、版本、验证结果
+- 提交在 `RZ-mined`（核心提交 `5b0f2ce`）；`main` 保留给后面开 PR。
 
 ---
 
@@ -103,13 +105,13 @@
 
 ## 5. 交付物在哪
 
-- 报告素材：`RZ/REPORT_MATERIAL.md`
-- 结果目录：`RZ/results/rq1-ast-full/apache-superset-and-apache-spark/`
+- 报告素材：`REPORT_MATERIAL.md`
+- 结果目录：`results/rq1-ast-full/apache-superset-and-apache-spark/`
   - `SUMMARY.md`、`VALIDATION.md`、`RUN_LOG.md`
   - `links.csv`、`pairs.csv`、`cross_validation.csv`
   - `pairing.png`、`timing.png`
-- AI 使用记录：`RZ/AI_USAGE.md`
-- 复现说明：`RZ/README.md`
+- AI 使用记录：`AI_USAGE.md`（RZ 自己的部分）
+- 复现说明：`README.md`
 
 ---
 
