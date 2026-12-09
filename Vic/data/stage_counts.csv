@@ -1,0 +1,52 @@
+step,stage,flag,PyIceberg,Airflow
+1,files in the test folders,,138,4312
+1,left out,,43,1292
+1,  not a Python file (test data),not_python,14,235
+1,  Python file in a folder the unit tests skip,skipped_folder,29,1057
+1,    folder: integration,skipped_folder,21,109
+1,    folder: benchmark,skipped_folder,6,0
+1,    folder: notebooks,skipped_folder,2,0
+1,    folder: system,skipped_folder,0,876
+1,    folder: test DAGs,skipped_folder,0,72
+1,Python files kept,,95,3020
+2,left out: not named like a test,,5,1033
+2,  __init__.py,init_file,0,841
+2,  conftest.py,conftest,1,143
+2,"  other Python file (helpers, mocks, test DAGs ...)",not_test_name,4,49
+2,test files,,90,1987
+3.1,linked by a name rule,,75,1804
+3.1,  rule same_name,link_rule=same_name,65,1710
+3.1,  rule test_init,link_rule=test_init,1,1
+3.1,  rule name_as_path,link_rule=name_as_path,3,6
+3.1,  rule drop_last_word,link_rule=drop_last_word,6,87
+3.1,passed on to step 3.2,,15,183
+3.1,  no name rule fits,no_name_rule,14,90
+3.1,  several modules fit the name,several_fit,0,75
+3.1,  drop_last_word found a module the test does not import,not_imported,1,18
+3.2,linked by reading the code,,2,60
+3.2,  rule pytest_coverage,link_rule=pytest_coverage,0,0
+3.2,  rule similar_name,link_rule=similar_name,2,60
+3.2,  rule most_called,link_rule=most_called,0,0
+3.2,left out: not linked,,13,123
+3.2,  imports only helper modules,only_helpers,2,16
+3.2,  imports no module it can link to,imports_none,0,33
+3.2,  no module name similar enough (ratio < 0.6),no_similar_name,11,74
+3.2,  of these labelled unmatched,link_status=unmatched,13,83
+3.2,  of these labelled ambiguous,link_status=ambiguous,0,40
+3,test-module pairs (1 test -> 1 module),,77,1864
+3,  the test does not import its module (hand check),imports_module=False,2,122
+4-5,  before,order=before,1,269
+4-5,  same,order=same,51,1214
+4-5,  after,order=after,25,381
+4-5,  unclear,order=unclear,0,0
+4-5,  'before' with a moved-code hint,module_keyword_hint or module_lines_hint=True,1,190
+4-5,pairs in history copied from another repository,transplant=True,50,0
+5,"  same commit, inside the PR: before",pr_order=before,0,9
+5,"  same commit, inside the PR: same",pr_order=same,16,969
+5,"  same commit, inside the PR: after",pr_order=after,3,204
+5,"  same commit, inside the PR: no_pr",pr_order=no_pr,0,17
+5,"  same commit, inside the PR: no_ref",pr_order=no_ref,0,0
+5,"  same commit, inside the PR: not_found",pr_order=not_found,0,15
+5,"  same commit, inside the PR: unclear",pr_order=unclear,0,0
+5,"  same commit, inside the PR: not_checked",pr_order=not_checked,0,0
+5,"  same commit, in copied history: no PR",transplant=True,32,0

@@ -1,0 +1,100 @@
+test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
+task-sdk/tests/task_sdk/api/test_client.py,task-sdk/src/airflow/sdk/api/client.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_branch.py,task-sdk/src/airflow/sdk/bases/branch.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_decorator.py,task-sdk/src/airflow/sdk/bases/decorator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_hook.py,task-sdk/src/airflow/sdk/bases/hook.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/bases/test_notifier.py,task-sdk/src/airflow/sdk/bases/notifier.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_operator.py,task-sdk/src/airflow/sdk/bases/operator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_resumablejobmixin.py,task-sdk/src/airflow/sdk/bases/resumablejobmixin.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_sensor.py,task-sdk/src/airflow/sdk/bases/sensor.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_skipmixin.py,task-sdk/src/airflow/sdk/bases/skipmixin.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/bases/test_xcom.py,task-sdk/src/airflow/sdk/bases/xcom.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/coordinators/executable/test_bundle_reader.py,task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py (calls 26, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py (calls 1, name 0.17)",no name rule fits
+task-sdk/tests/task_sdk/coordinators/executable/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/coordinators/executable/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 6, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py (calls 1, name 0.31); task-sdk/src/airflow/sdk/coordinators/executable/_dag_importer.py (calls 1, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py (calls 1, name 0.35)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
+task-sdk/tests/task_sdk/coordinators/java/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/java/coordinator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/coordinators/java/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 2, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/_dag_importer.py (calls 2, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/__init__.py (calls 0, name 0.12)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
+task-sdk/tests/task_sdk/coordinators/java/test_jar_manifest.py,task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py (calls 10, name 0.96)",no name rule fits
+task-sdk/tests/task_sdk/coordinators/node/test_bundle_reader.py,task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py (calls 63, name 0.96)",no name rule fits
+task-sdk/tests/task_sdk/coordinators/node/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/node/coordinator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/coordinators/node/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 3, name 0.96); task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py (calls 1, name 0.31); task-sdk/src/airflow/sdk/coordinators/node/_dag_importer.py (calls 1, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/_dag_importer.py (calls 0, name 0.96); task-sdk/src/airflow/sdk/coordinators/node/__init__.py (calls 0, name 0.25)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
+task-sdk/tests/task_sdk/coordinators/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 6, name 0.96)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
+task-sdk/tests/task_sdk/coordinators/test_subprocess.py,task-sdk/src/airflow/sdk/coordinators/_subprocess.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_subprocess.py (calls 63, name 0.95); task-sdk/src/airflow/sdk/coordinators/_xcom_backend.py (calls 7, name 0.26); task-sdk/src/airflow/sdk/serde/__init__.py (calls 6, name 0.4); task-sdk/src/airflow/sdk/api/client.py (calls 0, name 0.25); task-sdk/src/airflow/sdk/bases/xcom.py (calls 0, name 0.14); task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 0, name 0.26); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.5)",no name rule fits
+task-sdk/tests/task_sdk/coordinators/test_xcom_backend.py,task-sdk/src/airflow/sdk/coordinators/_xcom_backend.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_xcom_backend.py (calls 43, name 0.96); task-sdk/src/airflow/sdk/bases/xcom.py (calls 3, name 0.5); task-sdk/src/airflow/sdk/api/client.py (calls 0, name 0.33); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.09)",drop_last_word: several modules fit 'xcom'
+task-sdk/tests/task_sdk/definitions/_internal/test_decorators.py,task-sdk/src/airflow/sdk/definitions/_internal/decorators.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/_internal/test_loop.py,task-sdk/src/airflow/sdk/definitions/_internal/loop.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/_internal/test_templater.py,task-sdk/src/airflow/sdk/definitions/_internal/templater.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/decorators/test_condition.py,task-sdk/src/airflow/sdk/definitions/decorators/condition.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/decorators/test_mapped.py,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
+task-sdk/tests/task_sdk/definitions/decorators/test_result.py,,unmatched,,,,"task-sdk/src/airflow/sdk/definitions/_internal/loop.py (calls 2, name 0.2)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/definitions/_internal/loop.py 0.2); most called task-sdk/src/airflow/sdk/definitions/_internal/loop.py (2 calls)
+task-sdk/tests/task_sdk/definitions/decorators/test_setup_teardown.py,task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/decorators/test_task_group.py,task-sdk/src/airflow/sdk/definitions/decorators/task_group.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/task_handlers/test_loader.py,task-sdk/src/airflow/sdk/definitions/task_handlers/loader.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/task_handlers/test_task_handlers.py,task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py,linked,same_name,package,True,,
+task-sdk/tests/task_sdk/definitions/test_asset.py,task-sdk/src/airflow/sdk/definitions/asset/__init__.py,linked,same_name,package,True,,
+task-sdk/tests/task_sdk/definitions/test_asset_access_control.py,task-sdk/src/airflow/sdk/definitions/asset/access_control.py,linked,name_as_path,file,True,,
+task-sdk/tests/task_sdk/definitions/test_asset_decorators.py,task-sdk/src/airflow/sdk/definitions/asset/decorators.py,linked,name_as_path,file,True,,
+task-sdk/tests/task_sdk/definitions/test_callback.py,task-sdk/src/airflow/sdk/definitions/callback.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_connection.py,task-sdk/src/airflow/sdk/definitions/connection.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/test_context.py,task-sdk/src/airflow/sdk/definitions/context.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_dag.py,task-sdk/src/airflow/sdk/definitions/dag.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/test_deadline.py,task-sdk/src/airflow/sdk/definitions/deadline.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_macros.py,task-sdk/src/airflow/sdk/execution_time/macros.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_mappedoperator.py,task-sdk/src/airflow/sdk/definitions/mappedoperator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_mixins.py,task-sdk/src/airflow/sdk/definitions/_internal/mixins.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/test_module_loading.py,task-sdk/src/airflow/sdk/module_loading.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/definitions/test_operator_resources.py,task-sdk/src/airflow/sdk/definitions/operator_resources.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_param.py,task-sdk/src/airflow/sdk/definitions/param.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_partition_mappers.py,task-sdk/src/airflow/sdk/definitions/partition_mappers/__init__.py,linked,same_name,package,False,,
+task-sdk/tests/task_sdk/definitions/test_retry_policy.py,task-sdk/src/airflow/sdk/definitions/retry_policy.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_taskgroup.py,task-sdk/src/airflow/sdk/definitions/taskgroup.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_template.py,task-sdk/src/airflow/sdk/definitions/template.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_variables.py,,unmatched,,,,"task-sdk/src/airflow/sdk/configuration.py (calls 1, name 0.18); task-sdk/src/airflow/sdk/execution_time/context.py (calls 0, name 0.12); task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py (calls 0, name 0.38)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py 0.38); most called task-sdk/src/airflow/sdk/configuration.py (1 calls)
+task-sdk/tests/task_sdk/definitions/test_wait_policy.py,task-sdk/src/airflow/sdk/definitions/partition_mappers/wait_policy.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/test_xcom_arg.py,task-sdk/src/airflow/sdk/definitions/xcom_arg.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/timetables/test__cron.py,task-sdk/src/airflow/sdk/definitions/timetables/_cron.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/definitions/timetables/test_assets.py,task-sdk/src/airflow/sdk/definitions/timetables/assets.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/docs/test_docs_inventory.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+task-sdk/tests/task_sdk/docs/test_public_api.py,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
+task-sdk/tests/task_sdk/execution_time/schema/test_integration.py,,unmatched,,,,"task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (calls 1, name 0.24); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.19)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/schema/__init__.py 0.24); most called task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (1 calls)
+task-sdk/tests/task_sdk/execution_time/schema/test_migrator.py,task-sdk/src/airflow/sdk/execution_time/schema/migrator.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/execution_time/test_bundles.py,task-sdk/src/airflow/sdk/execution_time/bundles.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_cache.py,task-sdk/src/airflow/sdk/execution_time/cache.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/execution_time/test_callback_supervisor.py,task-sdk/src/airflow/sdk/execution_time/callback_supervisor.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_comms.py,task-sdk/src/airflow/sdk/execution_time/comms.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_connection_test_supervisor.py,task-sdk/src/airflow/sdk/execution_time/connection_test_supervisor.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_context.py,task-sdk/src/airflow/sdk/execution_time/context.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_context_cache.py,task-sdk/src/airflow/sdk/execution_time/context.py,linked,drop_last_word,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_coordinator.py,task-sdk/src/airflow/sdk/execution_time/coordinator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_email_backend.py,task-sdk/src/airflow/sdk/execution_time/email_backend.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_hitl.py,task-sdk/src/airflow/sdk/execution_time/hitl.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_lazy_sequence.py,task-sdk/src/airflow/sdk/execution_time/lazy_sequence.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_loop.py,task-sdk/src/airflow/sdk/execution_time/loop.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_python_coordinator.py,task-sdk/src/airflow/sdk/coordinators/python.py,linked,drop_last_word,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_request_handlers.py,task-sdk/src/airflow/sdk/execution_time/request_handlers.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_run_task_handler.py,,unmatched,,,,"task-sdk/src/airflow/sdk/execution_time/task_runner.py (calls 1, name 0.59); task-sdk/src/airflow/sdk/coordinators/python.py (calls 0, name 0.09)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/task_runner.py 0.59); most called task-sdk/src/airflow/sdk/execution_time/task_runner.py (1 calls)
+task-sdk/tests/task_sdk/execution_time/test_secrets.py,task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py,linked,same_name,package,True,,
+task-sdk/tests/task_sdk/execution_time/test_sentry.py,task-sdk/src/airflow/sdk/execution_time/sentry/__init__.py,linked,same_name,package,True,,
+task-sdk/tests/task_sdk/execution_time/test_supervisor.py,task-sdk/src/airflow/sdk/execution_time/supervisor.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_supervisor_schemas_name_type_sync.py,,unmatched,,,,,"drop_last_word: found task-sdk/src/airflow/sdk/execution_time/supervisor.py, but the test does not import it; no candidate: the 1 imported modules are all helpers"
+task-sdk/tests/task_sdk/execution_time/test_task_mapping.py,task-sdk/src/airflow/sdk/execution_time/task_mapping.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_task_runner.py,task-sdk/src/airflow/sdk/execution_time/task_runner.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_timeout.py,task-sdk/src/airflow/sdk/execution_time/timeout.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/execution_time/test_tracing.py,task-sdk/src/airflow/sdk/execution_time/tracing.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/importers/test_python_importer.py,task-sdk/src/airflow/sdk/importers/python_importer.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/importers/test_registry.py,task-sdk/src/airflow/sdk/definitions/task_handlers/registry.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/importers/test_zip_importer.py,task-sdk/src/airflow/sdk/importers/zip_importer.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/importers/yaml_importer/test_builder_validation.py,,unmatched,,,,"task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py (calls 7, name 0.55); task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py (calls 5, name 0.19); task-sdk/src/airflow/sdk/importers/base.py (calls 1, name 0.18); task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py (calls 1, name 0.23)","drop_last_word: found task-sdk/src/airflow/sdk/importers/yaml_importer/builder.py, but the test does not import it; no similar name (best task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py 0.55); most called task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py (7 calls)"
+task-sdk/tests/task_sdk/importers/yaml_importer/test_importer.py,task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/importers/yaml_importer/test_migrator.py,task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/importers/yaml_importer/test_parser.py,task-sdk/src/airflow/sdk/importers/yaml_importer/parser.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/io/test_path.py,task-sdk/src/airflow/sdk/io/path.py,linked,same_name,file,False,,
+task-sdk/tests/task_sdk/serde/test_serde.py,task-sdk/src/airflow/sdk/serde/__init__.py,linked,same_name,package,True,,
+task-sdk/tests/task_sdk/serde/test_serializers.py,task-sdk/src/airflow/sdk/serde/serializers/__init__.py,linked,same_name,package,False,,
+task-sdk/tests/task_sdk/test_configuration.py,task-sdk/src/airflow/sdk/configuration.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_crypto.py,task-sdk/src/airflow/sdk/crypto.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_exceptions.py,task-sdk/src/airflow/sdk/exceptions.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_lineage.py,task-sdk/src/airflow/sdk/lineage.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_log.py,task-sdk/src/airflow/sdk/log.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_plugins_manager.py,task-sdk/src/airflow/sdk/plugins_manager.py,linked,same_name,file,True,,
+task-sdk/tests/task_sdk/test_providers_manager_runtime.py,task-sdk/src/airflow/sdk/providers_manager_runtime.py,linked,same_name,file,True,,

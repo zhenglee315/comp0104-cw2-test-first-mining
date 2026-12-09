@@ -1,0 +1,82 @@
+sha,author_date,commit_date,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,message,tests_born,modules_born
+b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03T17:17:40+00:00,2023-09-30T19:32:22+00:00,17,10,733,0,False,1,Python: Setup new python library module structure (#3184),1,4
+6b7c56f8d782f5d75a8cfce65c3a4a828884497f,2021-10-21T22:38:11+00:00,2023-09-30T19:32:22+00:00,2,2,229,0,False,1,Python: Add all Iceberg types (#3234),1,1
+66fbb8bf5aa7871ac0ad8f8394538f4cd3dd60d4,2021-11-10T16:31:59+00:00,2023-09-30T19:32:22+00:00,2,2,138,0,False,1,Python: Add Operations for expressions (#3399),1,1
+39bd61507779ac8c773cff0d969da6fb2e20e918,2022-01-24T00:37:31+00:00,2023-09-30T19:32:22+00:00,2,2,416,0,False,1,"Python: Add FileIO, InputFile, and OutputFile abstract base classes (#3691)",1,0
+4cbf3c2d3322dec24a489ea566d6b99afa18dfd1,2022-02-23T20:27:23+00:00,2023-09-30T19:32:22+00:00,5,4,657,48,False,1,Python: Add PyArrowFileIO Implementation (#4081),1,1
+12b56e757260d382eed7d156308eed4e263025f6,2022-03-30T20:32:39+00:00,2023-09-30T19:32:22+00:00,7,5,1202,2,False,1,Python: Add literals (#4262),1,2
+7e17567cd1b9af1875e8e50d73d5d1afa0b1eac1,2022-03-31T02:05:51+00:00,2023-09-30T19:32:22+00:00,2,2,823,0,False,1,Python: Implement single-value serialization (#4263),1,1
+c2caf8fea6e2d410ac89d38bd25cacc1d52d91cb,2022-04-03T17:42:56+00:00,2023-09-30T19:32:22+00:00,3,2,374,0,False,1,Python: Add bucket transform (#4416),1,1
+88d049c665c4e5b0857a3950bc0a56a39cf06650,2022-04-04T20:39:20+00:00,2023-09-30T19:32:22+00:00,7,7,210,102,False,1,Python: Refactor to use common decimal and datetime util (#4480),0,2
+262f7fa94af69f8e7a91daaf9413481c6ac151c3,2022-04-04T21:27:42+00:00,2023-09-30T19:32:22+00:00,3,3,862,0,False,1,Python: Add Schema class (#4318),1,1
+6557de9d8bf5977e9e104a96ccafe5ddf880ac94,2022-04-25T15:14:36+00:00,2023-09-30T19:32:22+00:00,3,3,118,0,False,1,Python: Add PartitionField (#4590),1,1
+fae3a753a5a2c5576bc937c9df6d43d0ace0360d,2022-05-27T19:23:07+00:00,2023-09-30T19:32:22+00:00,7,6,738,0,False,1,Python: Add Catalog abstract base class (#3245) (#4706),0,1
+5bdffaf42a1dd6ca87f32b0e79472b21d5c2c85b,2022-05-29T21:39:05+00:00,2023-09-30T19:32:22+00:00,6,5,896,7,False,1,Python: Convert Avro to Iceberg schema (#4742),1,1
+d07c655f0615ad00a70e58066e867993973f1ae1,2022-06-12T19:58:40+00:00,2023-09-30T19:32:22+00:00,6,6,65,102,False,1,Python: Extend the use of the Singleton (#5008),0,1
+148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20T15:47:41+00:00,2023-09-30T19:32:22+00:00,31,26,2905,230,False,1,Python: Add Avro read path (#4920),4,3
+132fe129d3e717ed3b0463d277772c476ebc1700,2022-06-27T23:42:50+00:00,2023-09-30T19:32:22+00:00,16,14,1961,245,False,1,Python: Use Pydantic for serialization and deserialization (#5011),1,3
+f017e279f7c9b0951e431c1baa72521ad2d9acb0,2022-06-29T14:51:58+00:00,2023-09-30T19:32:22+00:00,8,8,621,35,False,1,Python: Resolve write/read schemas (#5116),1,1
+e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-07-11T23:21:31+00:00,2023-09-30T19:32:22+00:00,10,10,453,359,False,1,Python: Add sort order fields (#5124),1,2
+5097ba38325c6b8f293b208ce782068fd258caed,2022-07-12T17:54:22+00:00,2023-09-30T19:32:22+00:00,4,4,212,12,False,1,Python: Move Snapshot to Pydantic (#5201),1,1
+b2fbf0b86e09b8e2566643456768660110fd23c5,2022-07-22T17:28:33+00:00,2023-09-30T19:32:22+00:00,2,2,463,0,False,1,Python: Map Manifest onto Pydantic class (#5298),1,1
+43e5b6c3ea65ab9f632b2fd30f6379f4ed98de39,2022-07-30T19:40:53+00:00,2023-09-30T19:32:22+00:00,17,14,1322,216,False,1,Python: Add REST catalog implementation (#5287),1,1
+69e37c732c6336a8de37f6e64ccccad114d84dbf,2022-08-02T23:50:17+00:00,2023-09-30T19:32:22+00:00,19,13,119125,194,False,1,Python: Add Hive Catalog (#5391),1,1
+00b91f67844a8ada00d00fbefa05cbc1be91d0e2,2022-08-07T20:24:29+00:00,2023-09-30T19:32:22+00:00,9,9,285,273,False,1,Python: Move catalog package base.py classes to __init__.py (#5457),0,1
+31fa9c61cf512ffef21bc9c1c5292c48da81d708,2022-08-08T22:43:36+00:00,2023-09-30T19:32:22+00:00,8,8,71,25,False,1,Python: Initialize the properties with an empty dict (#5465),1,0
+5cb7a8af4cdcdb916ba8bfd1d411795700835372,2022-08-15T22:25:40+00:00,2023-09-30T19:32:22+00:00,17,15,1693,416,False,1,Python: Add a CLI to interact with catalogs (#5417),2,2
+00589ada5ff8d35c12d967b8972e6eb2def0429c,2022-08-18T16:42:25+00:00,2023-09-30T19:32:22+00:00,2,2,37,0,False,1,Python: Implement __repr__ for SnapshotRefType (#5564),1,0
+5229eb43936a0f2dd24613c5c0c7edfa8b9c8e86,2022-08-19T16:51:04+00:00,2023-09-30T19:32:22+00:00,11,11,315,43,False,1,Python: Add Table API methods (#5562),1,0
+cbca224c0975b6ca0660cf7459cb6d5174b9ed90,2022-08-19T22:44:27+00:00,2023-09-30T19:32:22+00:00,13,13,536,230,False,1,Python: Add configuration (#5488),1,1
+3dc04c7f4796fbdb31dbed340a3cc62eaae2cd6e,2022-09-01T09:34:12+00:00,2023-09-30T19:32:22+00:00,6,3,742,41,False,1,[Python] FsspecFileIO that wraps any fsspec filesystem (#5332),1,1
+0c9b262c924e86c0ffe36fe02249f37b134554a5,2022-09-30T13:03:45+00:00,2023-09-30T19:32:22+00:00,2,1,78,0,False,1,Python: Add code conventions for Python (#5879),0,1
+4d5e017962e604eca193d293085596195e6f8763,2022-10-21T00:10:36+00:00,2023-09-30T19:32:22+00:00,5,5,1633,1452,False,1,Python: Split expressions base (#5987),1,0
+e1645abc82ded10488b51e4b8fc792fbd0d61118,2022-11-21T14:35:30+00:00,2023-09-30T19:32:22+00:00,10,6,1831,5,False,1,Python: Add support for GlueCatalog (#6034),1,1
+1d09f6c4ac0481943812bcd0bf0b67606016fd01,2022-11-28T21:05:09+00:00,2023-09-30T19:32:22+00:00,5,4,428,4,False,1,Python: Add boolean expression parser (#6259),1,1
+a99c72ba5e94ca7a621893974d5470316cc4f3b1,2022-12-30T18:49:06+00:00,2023-09-30T19:32:22+00:00,4,4,70,8,False,1,Python: Add more tests (#6504),1,0
+fd37e83cdf5a9243d88416202dfdd28fd7bb850f,2023-02-15T09:32:10+00:00,2023-09-30T19:32:22+00:00,15,12,1809,303,False,1,Python: Support for DynamoDB Catalog (#6646),1,1
+004b488231e690b8d711d128ec5b44a624410f78,2023-05-02T00:06:16+00:00,2023-09-30T19:32:22+00:00,4,4,584,34,False,1,Python: Infer Iceberg schema from the Parquet file (#6997),1,0
+fcdd52199b99761d90e6aa28d65f4b24e59fe12b,2023-07-06T08:09:01+00:00,2023-09-30T19:32:22+00:00,15,15,1281,28,False,1,Python: Avro write (#7873),2,2
+3cd33e2010bf7ed1e79ae324efe0f380bc0afa07,2023-07-10T13:40:24+00:00,2023-09-30T19:32:22+00:00,3,3,82,2,False,1,Python: Let produce last-updated-ms field in metadata at microsecond level (#8026),1,0
+368e0c45bfecdddc8b9c262a96fd891269ec6e03,2023-07-17T14:13:00+00:00,2023-09-30T19:32:22+00:00,3,3,85,19,False,1,Python: Concurrency using `ThreadPoolExecutor` (#8061),0,1
+be510c677a8e9ea99b2d7b10eb69260cf6f74a0c,2023-07-20T13:48:40+00:00,2023-09-30T19:32:22+00:00,7,3,1198,5,False,1,Python: SqlCatalog (#7921),1,1
+bf99999f633bdcb259b895bbc2fe53b6baf5945b,2023-08-07T19:27:19+00:00,2023-09-30T19:32:22+00:00,19,19,405,369,False,1,Python: Add more tests for the Avro writer (#8067),1,0
+edd7ae1ea7bce90a752d542f4d2c5e1210a85a0a,2023-08-14T07:50:54+00:00,2023-09-30T19:32:22+00:00,14,9,997,445,False,1,Python: Implement Cython based decoding for Avro (#8134),1,1
+757bdf821b1721fdbc87d062a8b1664383d9eda1,2023-08-16T13:17:00+00:00,2023-09-30T19:32:22+00:00,5,4,161,114,False,1,Python: Optimize concurrency for limited queries (#8104),1,0
+811a9ed6398a8e3ab079566766dbb389de4b5758,2023-09-20T10:59:17+00:00,2023-09-30T19:32:22+00:00,5,5,1318,0,False,1,Python: Compute parquet stats (#7831),2,1
+dcc3d9f877d0516597298a32f173733ca1440f7d,2023-12-19T00:53:20+00:00,2023-12-19T00:53:20+00:00,2,2,424,0,False,1,Add name-mapping (#212),1,1
+14c021be0c7ad7570352c9f17077d67010d40e01,2024-03-06T01:41:36+00:00,2024-03-06T01:41:36+00:00,7,6,102,12,False,1,[Bug Fix] cast None `current-snapshot-id` as -1 for Backwards Compatibility (#473),1,0
+6c0d307032608967ccd00cfe72d8815e6e7e01cc,2024-08-02T04:43:31+00:00,2024-08-02T04:43:31+00:00,12,12,242,98,False,1,Use 'strtobool' instead of comparing with a string. (#988),1,1
+d587e6724685744918ecf192724437182ad01abf,2024-09-08T14:53:33+00:00,2024-09-08T14:53:33+00:00,17,17,3400,3126,False,1,Refactoring: Break down very large `table/__init__.py` module (#1144),0,2
+c68b9b1eb0530c5df2a8b114f6df54b63a8374d8,2025-01-10T22:33:48+00:00,2025-01-10T22:33:48+00:00,6,6,355,8,False,1,Support Location Providers (#1452),1,1
+0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16T14:09:30+00:00,2025-01-16T14:09:30+00:00,10,9,488,2,False,1,Add table statistics (#1285),0,2
+6351066cd6ff525fd25bad2505da71943c8a500c,2025-02-13T20:51:07+00:00,2025-02-13T20:51:07+00:00,5,3,539,7,False,1,Add table upsert support (#1660),1,1
+62191eef00f8becf0f6a1c75b486b3d3998db11b,2025-03-26T21:38:33+00:00,2025-03-26T21:38:33+00:00,12,6,1165,860,False,1,Deletion Vectors read support (#1516),1,1
+0e3e80da5dd51fceec12ba6873d2338290879806,2025-04-15T03:18:22+00:00,2025-04-15T03:18:22+00:00,3,3,147,0,False,1,Introduce AuthManager (#1908),1,1
+e6f6018a3fcfbd95962cac03f952109e8300ae42,2025-05-01T12:18:34+00:00,2025-05-01T12:18:34+00:00,6,6,293,40,False,1,feat: `validation_history` and `ancestors_between` (#1935),1,1
+62ad2cac890224b7d65015d88aff27a0fb80c6d0,2025-05-16T11:25:40+00:00,2025-05-16T11:25:40+00:00,4,4,275,144,False,1,Replace Deprecated (Current) OAuth2 Handling with AuthManager Implementation `LegacyOAuth2AuthManager` (#1981),0,1
+1bdc24e12a2570ccba0dee4c195dba95d68631e2,2025-06-19T19:49:57+00:00,2025-06-19T19:49:57+00:00,3,3,331,5,False,1,Add `ExpireSnapshots` (#1880),1,0
+3fb92aa08f47ef402dd743f01bc2c0d5c8cee18f,2025-07-08T22:07:08+00:00,2025-07-08T22:07:08+00:00,4,4,75,4,False,1,Partition statistics metadata reading (#2146),1,0
+835dbe1fe90a2d6dcc5bc3a545468c1a880742a0,2025-08-26T16:33:35+00:00,2025-08-26T16:33:35+00:00,8,5,2248,1268,False,1,Add BigQuery Metastore Catalog (#2068),1,1
+fa03e0814d8ed0a54be39e023f61e8163e37cdf3,2025-12-29T19:33:03+00:00,2025-12-29T19:33:03+00:00,2,2,659,0,False,1,feat: Add models for rest scan planning (#2861),1,1
+b3a8027f037c41dd3bd68f15756feeee3b9b4a3c,2026-01-13T21:59:29+00:00,2026-01-13T21:59:29+00:00,5,5,1360,2096,False,1,Consolidating InMemoryCatalog and SqlCatalog tests (#2906),1,0
+2d6a1b97bd0facc8000377b98373eff6433c47dc,2026-01-22T22:32:02+00:00,2026-01-22T22:32:02+00:00,4,4,339,152,False,1,feat: Add DeleteFileIndex to improve position delete lookup (#2918),1,1
+382a15be769a8b51aac347a56668fd12653b3ac2,2026-01-27T17:01:12+00:00,2026-01-27T17:01:12+00:00,6,5,192,4,False,1,AWS profile support to glue and fsspec s3 fileio (#2948),2,0
+c5c0993b365587a8fc2d5740f0b03bd02a86dbe1,2026-03-07T21:27:02+00:00,2026-03-07T21:27:02+00:00,15,15,493,13,False,1,Add ViewMetadata read support and `create_view` to REST Catalog (#2154),0,1
+401c297eec334b1c8ee0fc4e9418cb0d5e815308,2026-03-11T05:29:02+00:00,2026-03-11T05:29:02+00:00,2,2,162,0,False,1,fix: handle empty HEAD response (#3041),1,0
+6e68c9c93f29ec7d45f02f074c7863d6251edc61,2026-05-04T12:02:30+00:00,2026-05-04T12:02:30+00:00,3,3,265,74,False,1,Initial work for file format writer API (#3119),1,1
+1d31eff86154540129f40fe9146c8f27d5e54d41,2026-05-23T22:14:50+00:00,2026-05-23T22:14:50+00:00,3,3,204,4,False,1,feat(view): View object API (#3338),1,0
+720708a00f8a259d2f2ad86c1c55d5b88ad6c373,2026-05-25T19:57:38+00:00,2026-05-25T19:57:38+00:00,6,6,252,35,False,1,Fix walrus truthiness on metrics bounds and identity-partition projection (#3412),1,0
+01a86f987d1924ca3246a2b985b78890ec0c0fbd,2026-06-25T13:32:06+00:00,2026-06-25T13:32:06+00:00,4,4,103,54,False,1,Extract DeletionVector logic from PuffinFile (#3491),0,1
+41276a3998e28a2d5832563585beaccab22a3c59,2026-06-30T04:02:00+00:00,2026-06-30T04:02:00+00:00,5,3,69,6,False,1,Fix strip spec-mandated DV blob framing before deserializing (#3576),1,0
+1652c1a0fb745df6498b2ea33a737eb5b689213f,2026-09-10T18:08:46+00:00,2026-09-10T18:08:46+00:00,8,5,700,53,False,1,feat: add ManageSnapshots.fast_forward_branch (#3649),1,0
+5202ea5964f67d3b2532bc5eb624f609c09fbc47,2026-09-11T21:14:59+00:00,2026-09-11T21:14:59+00:00,3,3,196,0,False,1,feat(encryption): [2/N] Add standard key metadata (#3948),1,1
+0e4ac51c6d17c18d2ab0ddfb31a037eb6b924447,2026-09-13T22:51:15+00:00,2026-09-13T22:51:15+00:00,6,5,131,0,False,1,Add support for environment context (#3441),1,1
+a2cbb8252df913318b217bcf906c56898b9f4b55,2026-09-14T15:35:44+00:00,2026-09-14T15:35:44+00:00,3,3,87,23,False,1,refactor(encryption): [3/N] Move lazy import to utils/ (#3961),1,1
+400d324082232f842c5bb533b20f3b60f22ed96f,2026-09-14T23:03:44+00:00,2026-09-14T23:03:44+00:00,5,2,313,1,False,1,feat(encryption) [4/N] AES-GCM encryption implementation (#3963),1,1
+570392ba65aeb163cbfbb450442ca6379a5a917d,2026-09-18T19:36:59+00:00,2026-09-18T19:36:59+00:00,1,1,42,0,False,1,test: Add unit tests for ParseNumberFromBrackets (#3878),1,0
+f403a326b9ac1909f8b34175accbf453bfd62271,2026-10-24T04:50:05+00:00,2026-10-24T04:50:05+00:00,3,3,292,0,False,1,feat(encryption) [5/N] KMS (#3968),1,1
+aa0a9115a67c7f0ddafa93f6373240067adf00e9,2026-10-24T05:43:40+00:00,2026-10-24T05:43:40+00:00,2,2,323,0,False,1,feat(encryption) [6/N] streaming block encryption (#3969),1,1
+19abbcf1b01d60d9bd6b70a265b07e45811514b3,2026-10-25T17:57:08+00:00,2026-10-25T17:57:08+00:00,4,4,551,0,False,1,feat(encryption): [8/N] encryption manager (#4149),1,1
+9f6c171035ecd35e4f5d7890767450d324f71898,2026-11-10T19:49:28+00:00,2026-11-10T19:49:28+00:00,4,4,145,0,False,1,Parse catalog labels in REST load table and load view responses (#4320),1,1
+e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25T19:16:59+00:00,2026-11-25T19:16:59+00:00,4,4,341,3,False,1,Core: Cache manifest and manifest-list bytes per FileIO (#4335),1,1
+d86ec6fe124218520073babdb4ff7ebe83761eac,2026-11-30T21:50:12+00:00,2026-11-30T21:50:12+00:00,2,2,111,1,False,1,Fix UpdateStatistics.remove_statistics overwriting prior queued updates (#4488),1,0
