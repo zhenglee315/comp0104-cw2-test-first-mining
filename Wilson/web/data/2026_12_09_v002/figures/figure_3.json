@@ -1,0 +1,64 @@
+{
+  "categories": [
+    "other_parsed",
+    "both_detectors",
+    "tree_sitter_only",
+    "pattern_only",
+    "parse_errors",
+    "incomplete_artifacts"
+  ],
+  "id": "test_exclusions",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 232,
+      "values": {
+        "both_detectors": 116,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 211,
+      "values": {
+        "both_detectors": 96,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 203,
+      "values": {
+        "both_detectors": 89,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 3
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

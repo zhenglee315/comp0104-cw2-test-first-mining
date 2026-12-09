@@ -4,6 +4,7 @@ import csv
 import json
 from collections import Counter
 from contextlib import contextmanager
+from numbers import Integral
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -13,6 +14,55 @@ from COMMON.tools_repo import RepoTestAnalysis
 
 SCOPE_FIELDS = ("scope_status", "scope_rules", "scope_notes", "excluded_in_both", "excluded_only_in_mode",
                 "pytest_unit_items", "pytest_non_unit_items", "pytest_unknown_items", "pytest_mixed_files")
+
+
+FIGURE_OUTPUTS = {
+    "languages": ("figure_0", "repository_language_composition.png"),
+    "files": ("figure_1", "test_file_counts.png"),
+    "exclusions": ("figure_2", "folder_exclusion_counts.png"),
+    "test_exclusions": ("figure_3", "test_file_exclusion_counts.png"),
+    "rq1_matching": ("figure_4", "rq1_matching_by_exclusion_mode.png"),
+    "rq1_timing": ("figure_5", "rq1_timing_by_exclusion_mode.png"),
+}
+
+
+def _chart_row(repo, categories, values, **metadata):
+    """Keep measured zeroes distinct from missing measurements."""
+    available = values is not None
+    if available and any(isinstance(values[key], bool) or not isinstance(values[key], Integral)
+                         or values[key] < 0 for key in categories):
+        raise ValueError(f"Expected nonnegative integer counts for {repo}.")
+    counts = {key: int(values[key]) if available else None for key in categories}
+    return {"repo": repo, **metadata, "values": counts,
+            "total": sum(counts.values()) if available else None, "available": available}
+
+
+def _chart_data(figure_id, kind, categories, rows, **metadata):
+    return {
+        "schemaVersion": 1, "id": figure_id, "kind": kind, "unit": "files",
+        "categories": list(categories), "rows": rows, **metadata,
+    }
+
+
+def _capture_chart(charts, figure_id, kind, categories, rows, **metadata):
+    if charts is not None:
+        charts[figure_id] = _chart_data(figure_id, kind, categories, rows, **metadata)
+
+
+def capture_test_file_chart(charts, statistics, discovery_counts):
+    """Normalize the exact statistics supplied to MatchTreeSitter.graph_test_files."""
+    if charts is None:
+        return
+    categories = ["other_parsed", "test_candidates", "parse_errors", "incomplete_artifacts"]
+    if discovery_counts is not None:
+        categories[1:2] = [key for key, *_ in MatchTreeSitter.GRAPH_DISCOVERY_CATEGORIES]
+    rows = []
+    for repo, values in statistics.items():
+        counts = dict(values)
+        if discovery_counts is not None:
+            counts.update(discovery_counts[repo])
+        rows.append(_chart_row(repo, categories, counts, candidates=values["test_candidates"]))
+    _capture_chart(charts, "files", "stacked", categories, rows)
 
 
 def discovery_source(record):
@@ -98,6 +148,8 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
         fields += (*RepoTestAnalysis.SUMMARY_FIELDS, "rq1_scope_excluded_files")
         if any("rq1_recovered_modules" in row for modes in rq1.values() for row in modes.values()):
             fields += ("rq1_recovered_modules",)
+        if any("rq1_name_baseline" in row for modes in rq1.values() for row in modes.values()):
+            fields += ("rq1_name_baseline",)
     with _csv_writer(path, fields) as writer:
         for name, modes in comparison.items():
             baseline = sum(modes["included"].statistics["files"].values())
@@ -135,13 +187,48 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
 def write_pairs_csv(rows, output_path, *, include_discovery=False):
     """Write one row per repository, selection mode and eligible test file."""
     path = Path(output_path)
+    if not isinstance(rows, (list, tuple)):
+        rows = tuple(rows)
     fields = RepoTestAnalysis.PAIR_FIELDS
     if include_discovery:
         fields += ("discovery_source",)
+    if any("name_baseline" in row for row in rows):
+        fields += ("name_baseline",)
     with _csv_writer(path, fields) as writer:
         writer.writerows(rows)
     print(f"[RepositoryAnalysis] RQ1 pairs CSV exported: {path}", flush=True)
     return path
+
+
+def read_pairs_json_rows(path):
+    """Normalize the saved pair evidence without flattening nested JSON fields."""
+    nested = {
+        "module_paths", "candidate_paths", "evidence", "module_results",
+        "snapshot_module_paths", "snapshot_module_results", "subsequent_target_evidence",
+        "name_baseline",
+    }
+    rows = []
+    with Path(path).open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError("Missing or duplicate pair CSV fields.")
+        for source in reader:
+            if None in source or any(value is None for value in source.values()):
+                raise ValueError("Truncated or malformed pair CSV row.")
+            row = {}
+            for key, value in source.items():
+                if value == "":
+                    row[key] = None
+                elif key in nested:
+                    row[key] = json.loads(value)
+                elif key == "target_evidence_complete":
+                    if value.lower() not in {"true", "false"}:
+                        raise ValueError(f"Invalid pair evidence flag: {value!r}")
+                    row[key] = value.lower() == "true"
+                else:
+                    row[key] = value
+            rows.append(row)
+    return rows
 
 
 # Keep the same colors regardless of which languages or repositories are represented.
@@ -162,13 +249,8 @@ _LANGUAGE_COLORS = {
 }
 
 
-def plot_language_composition(results, output_path=None, *, languages=None):
-    """Show full pinned-tree file counts by language, independently of test discovery scope."""
-    import seaborn as sns
-    from matplotlib import pyplot as plt
-    from matplotlib.colors import to_rgb
-    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
-
+def build_language_chart_data(results, languages=None):
+    """Normalize full pinned repository counts independently of discovery scope."""
     def language_key(language):
         key = language.lower()
         return {"tsx": "typescript", "jsx": "javascript", "c++": "cpp"}.get(key, key)
@@ -183,11 +265,29 @@ def plot_language_composition(results, output_path=None, *, languages=None):
                 raise ValueError(f"Negative language file count for {name} ({language}).")
             row[key if key in _LANGUAGE_COLORS else "other"] += count
         counts[name] = row
-    names = list(counts)
     categories = [key for key in _LANGUAGE_COLORS
                   if key in chosen or any(row[key] for row in counts.values()) or key == "other"]
-    totals = [sum(row.values()) for row in counts.values()]
+    return _chart_data("languages", "stacked", categories,
+                       [_chart_row(name, categories, row) for name, row in counts.items()],
+                       selectedLanguages=sorted(chosen) or None)
+
+
+def plot_language_composition(results, output_path=None, *, languages=None, charts=None):
+    """Show full pinned-tree file counts by language, independently of test discovery scope."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.colors import to_rgb
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+
+    chart = build_language_chart_data(results, languages)
+    counts = {row["repo"]: row["values"] for row in chart["rows"]}
+    names = list(counts)
+    chosen = set(chart["selectedLanguages"] or ())
+    categories = chart["categories"]
+    totals = [row["total"] for row in chart["rows"]]
     maximum = max(1, max(totals, default=0))
+    if charts is not None:
+        charts["languages"] = chart
 
     def foreground(color):
         # WCAG relative luminance for legible labels on both dark and light segments.
@@ -277,7 +377,7 @@ def plot_language_composition(results, output_path=None, *, languages=None):
     return figure
 
 
-def plot_exclusion_comparison(results, output_path=None, manual_configured=None):
+def plot_exclusion_comparison(results, output_path=None, manual_configured=None, *, charts=None):
     """Render retained source file counts from the collected mode results."""
     import seaborn as sns
     from matplotlib import pyplot as plt
@@ -285,10 +385,17 @@ def plot_exclusion_comparison(results, output_path=None, manual_configured=None)
 
     categories = ("No exclusions", "Automatic exclusions", "Manual exclusions")
     rows = [
-        {"repo": name, "scope": category, "files": sum(modes[mode].statistics["files"].values())}
+        {"repo": name, "mode": mode, "scope": category, "files": sum(modes[mode].statistics["files"].values())}
         for name, modes in results.items()
         for mode, category in zip(("included", "automatic", "manual"), categories)
     ]
+    if charts is not None:
+        _capture_chart(charts, "exclusions", "grouped", ("retained",), [
+            _chart_row(row["repo"], ("retained",), {"retained": row["files"]},
+                       mode=row["mode"],
+                       manualConfigured=(manual_configured or {}).get(row["repo"]))
+            for row in rows
+        ])
 
     with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
         palette = dict(zip(categories, MatchTreeSitter.GRAPH_PALETTE[1:]))
@@ -326,7 +433,7 @@ def plot_exclusion_comparison(results, output_path=None, manual_configured=None)
     return figure
 
 
-def plot_stacked_exclusion_comparison(results, output_path=None, manual_configured=None):
+def plot_stacked_exclusion_comparison(results, output_path=None, manual_configured=None, *, charts=None):
     """Draw file classifications and detector overlap in the three exclusion modes."""
     import seaborn as sns
     from matplotlib import pyplot as plt
@@ -363,6 +470,14 @@ def plot_stacked_exclusion_comparison(results, output_path=None, manual_configur
         files.append(values)
     counts = [[values[key] for values in files] for key, _, _, _, _ in categories]
     totals = [sum(values) for values in zip(*counts)]
+    if charts is not None:
+        keys = [key for key, *_ in categories]
+        _capture_chart(charts, "test_exclusions", "stacked", keys, [
+            _chart_row(name, keys, values, mode=mode,
+                       candidates=values["test_candidates"],
+                       manualConfigured=(manual_configured or {}).get(name))
+            for (name, mode, _), values in zip(bars, files)
+        ])
     maximum = max(1, max(totals))
     minimum_label = maximum * 0.05
 
@@ -469,7 +584,7 @@ def _label_rq1_modes(ax, bars, centers, manual_configured):
     groups.tick_params(axis="x", length=0, pad=3, labelsize=9)
 
 
-def _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured):
+def _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured, *, charts=None):
     """Render older summaries that only contain timing totals per mode."""
     import seaborn as sns
     from matplotlib import pyplot as plt
@@ -496,6 +611,19 @@ def _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured):
             unavailable.append(center)
 
     totals = [sum(int(row[key]) for key in timing_keys) for row in measured]
+    if charts is not None:
+        by_position = dict(zip(timing_positions, measured))
+        archive_rows = []
+        for center, (repo, mode) in zip(centers, bars):
+            row = by_position.get(center)
+            values = dict(zip(timings, (int(row[key]) for key in timing_keys))) if row is not None else None
+            archive_rows.append(_chart_row(
+                repo, timings, values, mode=mode,
+                manualConfigured=(manual_configured or {}).get(repo),
+                selected=row.get("rq1_selected") if row is not None else None,
+            ))
+        _capture_chart(charts, "rq1_timing", "aggregate", timings, archive_rows,
+                       timingScope="file" if file_level else "single")
     maximum = max(1, max(totals, default=0))
     bottoms = [0] * len(measured)
     small_segments = [[] for _ in measured]
@@ -608,7 +736,7 @@ def _timing_readout(x, y, bars):
     return f"{x:,.0f} files"
 
 
-def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured=None):
+def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured=None, *, charts=None):
     """Stack repository panels vertically, with one horizontal timing bar per status and mode."""
     import seaborn as sns
     from matplotlib import pyplot as plt
@@ -621,7 +749,7 @@ def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured
     rows = [row for modes in rq1.values() for row in modes.values()]
     if (not any("rq1_timing_by_match" in row for row in rows)
             and any("rq1_file_after" in row or "rq1_after" in row for row in rows)):
-        return _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured)
+        return _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured, charts=charts)
 
     timings = RepoTestAnalysis.FILE_TIMINGS
     labels = tuple(RepoTestAnalysis.MATCH_LABELS.values())
@@ -656,6 +784,13 @@ def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured
                 scope_notes.append(f"{name} ({_RQ1_MODES[mode]})  {selected:,} selected + "
                                    f"{candidates - selected:,} outside RQ1 = {candidates:,} candidates.")
     basis = _rq1_target_basis(rq1)
+    if charts is not None:
+        _capture_chart(charts, "rq1_timing", "matrix", timings, [
+            _chart_row(name, timings, matrix[label] if matrix is not None else None,
+                       mode=mode, matchStatus=label, manualConfigured=(manual_configured or {}).get(name))
+            for (name, mode), matrix in matrices.items()
+            for label in labels
+        ], timingScope="file", targetBasis=basis)
     footnote = "Hatching shows files with unresolved timing."
     if len(results) > 1:
         footnote += " Each repository has its own file-count scale."
@@ -752,7 +887,7 @@ def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured
     return figure
 
 
-def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configured=None):
+def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configured=None, *, charts=None):
     """Draw five mutually exclusive file statuses for every repository and exclusion mode."""
     import seaborn as sns
     from matplotlib import pyplot as plt
@@ -783,6 +918,14 @@ def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configur
         if candidates > selected:
             scope_notes.append(f"{repo} ({_RQ1_MODES[mode]}): {selected:,} of {candidates:,} candidates selected, "
                                f"{candidates - selected:,} outside RQ1 scope.")
+    if charts is not None:
+        categories = [label for label, _, _ in layers]
+        _capture_chart(charts, "rq1_matching", "stacked", categories, [
+            _chart_row(repo, categories, dict(zip(categories, measured[x])) if x in measured else None,
+                       mode=mode, candidates=results[repo][mode].statistics["files"]["test_candidates"],
+                       manualConfigured=(manual_configured or {}).get(repo))
+            for x, (repo, mode) in zip(centers, bars)
+        ], targetBasis=_rq1_target_basis(rq1))
 
     with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
         figure, (ax, counts_ax) = plt.subplots(

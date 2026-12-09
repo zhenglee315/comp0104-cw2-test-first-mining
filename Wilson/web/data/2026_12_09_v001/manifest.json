@@ -1,0 +1,79 @@
+{
+  "artifacts": [
+    {
+      "path": "figures/figure_0.json",
+      "sha256": "cad3f6b2b0d216d7c695d1f9d630bb6fdff3dc0289091970d0d80e3277eb5424",
+      "size": 2415
+    },
+    {
+      "path": "figures/figure_0.png",
+      "sha256": "e145adf16ba99911e70ce2231e94a20cd0def95af6977147302cf8c29b479ee6",
+      "size": 274692
+    },
+    {
+      "path": "run.json",
+      "sha256": "4aa79db03a69a606f692e7134fef45af63159d3833f42db67b051011affb089c",
+      "size": 4264
+    }
+  ],
+  "catalog": {
+    "languages": [
+      "python"
+    ],
+    "rq1Complete": false,
+    "targetBasis": "origin"
+  },
+  "completedAt": "2026-12-09T15:12:00.214369+00:00",
+  "createdAt": "2026-12-09T15:11:57.912753+00:00",
+  "metadata": {
+    "executionKind": "pinned-tree-census-only",
+    "languages": [
+      "python"
+    ],
+    "note": "Fresh census of full regular-file trees at the exact validated Origin report pins; selected languages highlight the configured research scope only. No test discovery, matching or timing was measured in this census. The old PNG was not read or modified.",
+    "outputs": {
+      "csv_RQ1": false,
+      "csv_pairs": false,
+      "csv_summary": false,
+      "draw_exclusions": false,
+      "draw_files": false,
+      "draw_languages": true,
+      "draw_rq1_matching": false,
+      "draw_rq1_timing": false,
+      "draw_test_exclusions": false
+    },
+    "pinSource": "results/origin/summary.csv",
+    "pinSourceSha256": "19977247b93e2002fa23f24568e2ee5aed48fdcf1bf3909518d75fd5489d6a60",
+    "repositories": [
+      {
+        "repo": "apache-airflow",
+        "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2"
+      },
+      {
+        "repo": "apache-beam",
+        "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0"
+      },
+      {
+        "repo": "apache-iceberg",
+        "sha": "bdeb3627537e2f4418553c7af4b7ee64774a0318"
+      },
+      {
+        "repo": "apache-iceberg-python",
+        "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257"
+      },
+      {
+        "repo": "apache-spark",
+        "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d"
+      },
+      {
+        "repo": "apache-superset",
+        "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b"
+      }
+    ],
+    "rq1Complete": false,
+    "targetBasis": "origin"
+  },
+  "run": "run.json",
+  "runId": "2026_12_09_v001",
+  "schemaVersion": 1
+}

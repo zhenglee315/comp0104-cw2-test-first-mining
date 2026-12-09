@@ -1,0 +1,656 @@
+[
+  {
+    "active": false,
+    "both_detectors": 116,
+    "excluded_files": 0,
+    "excluded_in_both": null,
+    "excluded_only_in_mode": null,
+    "incomplete_artifacts": 0,
+    "languages": [
+      "python"
+    ],
+    "mode": "included",
+    "other_parsed": 111,
+    "parse_errors": 0,
+    "pattern_only": 2,
+    "patterns": [
+      "test_*.py",
+      "*_test.py"
+    ],
+    "pytest_mixed_files": null,
+    "pytest_non_unit_items": null,
+    "pytest_unit_items": null,
+    "pytest_unknown_items": null,
+    "repo": "apache-iceberg-python",
+    "rq1_after": 4,
+    "rq1_ambiguous": 0,
+    "rq1_before": 0,
+    "rq1_cohort": "retained_test_paths",
+    "rq1_file_after": 4,
+    "rq1_file_before": 0,
+    "rq1_file_mixed": 3,
+    "rq1_file_same": 5,
+    "rq1_file_unclear": 0,
+    "rq1_file_unresolved": 109,
+    "rq1_git_evidence_files": 67,
+    "rq1_git_incomplete_files": 0,
+    "rq1_history_unresolved": 0,
+    "rq1_known_origins": 9,
+    "rq1_matched": 9,
+    "rq1_multiple_modules": 9,
+    "rq1_name_baseline": {
+      "after": 29,
+      "ambiguous": 0,
+      "before": 1,
+      "history_unresolved": 2,
+      "linked": 81,
+      "pr": {
+        "after": 0,
+        "before": 0,
+        "same": 0,
+        "unavailable": 49,
+        "unclear": 0
+      },
+      "rule_counts": {
+        "drop_last_word": 11,
+        "name_as_path": 3,
+        "same_name": 66,
+        "test_init": 1
+      },
+      "same": 49,
+      "schemaVersion": 1,
+      "selected": 121,
+      "unclear": 0,
+      "unmatched": 40,
+      "unsupported": 0
+    },
+    "rq1_pair_after": 35,
+    "rq1_pair_before": 0,
+    "rq1_pair_history_unresolved": 0,
+    "rq1_pair_same": 43,
+    "rq1_pair_unclear": 0,
+    "rq1_review_required": 67,
+    "rq1_same": 5,
+    "rq1_scope_excluded_files": 0,
+    "rq1_selected": 121,
+    "rq1_snapshot_baseline": {
+      "rq1_after": 2,
+      "rq1_ambiguous": 0,
+      "rq1_before": 0,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": 2,
+      "rq1_file_before": 0,
+      "rq1_file_mixed": 15,
+      "rq1_file_same": 2,
+      "rq1_file_unclear": 0,
+      "rq1_file_unresolved": 102,
+      "rq1_git_evidence_files": 2,
+      "rq1_git_incomplete_files": 0,
+      "rq1_history_unresolved": 0,
+      "rq1_known_origins": 4,
+      "rq1_matched": 4,
+      "rq1_multiple_modules": 23,
+      "rq1_pair_after": 48,
+      "rq1_pair_before": 19,
+      "rq1_pair_history_unresolved": 2,
+      "rq1_pair_same": 46,
+      "rq1_pair_unclear": 0,
+      "rq1_review_required": 65,
+      "rq1_same": 2,
+      "rq1_selected": 121,
+      "rq1_status": "compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": {
+        "Ambiguous": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Multiple": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 15,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 8
+        },
+        "Review required": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 65
+        },
+        "Single": {
+          "After": 2,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 2,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Unmatched": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 29
+        }
+      },
+      "rq1_unclear": 0,
+      "rq1_unmatched": 29,
+      "rq1_unsupported_language": 0
+    },
+    "rq1_status": "compared",
+    "rq1_target_basis": "origin",
+    "rq1_timing_by_match": {
+      "Ambiguous": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Multiple": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 6
+      },
+      "Review required": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 67
+      },
+      "Single": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Unmatched": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 36
+      }
+    },
+    "rq1_unclear": 0,
+    "rq1_unmatched": 36,
+    "rq1_unsupported_language": 0,
+    "scope_notes": [],
+    "scope_rules": [],
+    "scope_status": "baseline",
+    "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+    "test_candidates": 121,
+    "test_folders": [
+      "tests"
+    ],
+    "test_functions": 3337,
+    "total": 232,
+    "tree_sitter_only": 3
+  },
+  {
+    "active": true,
+    "both_detectors": 96,
+    "excluded_files": 21,
+    "excluded_in_both": 21,
+    "excluded_only_in_mode": 0,
+    "incomplete_artifacts": 0,
+    "languages": [
+      "python"
+    ],
+    "mode": "automatic",
+    "other_parsed": 110,
+    "parse_errors": 0,
+    "pattern_only": 2,
+    "patterns": [
+      "test_*.py",
+      "*_test.py"
+    ],
+    "pytest_mixed_files": 3,
+    "pytest_non_unit_items": 83,
+    "pytest_unit_items": 2653,
+    "pytest_unknown_items": 187,
+    "repo": "apache-iceberg-python",
+    "rq1_after": 4,
+    "rq1_ambiguous": 0,
+    "rq1_before": 0,
+    "rq1_cohort": "retained_test_paths",
+    "rq1_file_after": 4,
+    "rq1_file_before": 0,
+    "rq1_file_mixed": 3,
+    "rq1_file_same": 5,
+    "rq1_file_unclear": 0,
+    "rq1_file_unresolved": 81,
+    "rq1_git_evidence_files": 64,
+    "rq1_git_incomplete_files": 0,
+    "rq1_history_unresolved": 0,
+    "rq1_known_origins": 9,
+    "rq1_matched": 9,
+    "rq1_multiple_modules": 8,
+    "rq1_name_baseline": {
+      "after": 23,
+      "ambiguous": 0,
+      "before": 1,
+      "history_unresolved": 2,
+      "linked": 74,
+      "pr": {
+        "after": 0,
+        "before": 0,
+        "same": 0,
+        "unavailable": 48,
+        "unclear": 0
+      },
+      "rule_counts": {
+        "drop_last_word": 6,
+        "name_as_path": 3,
+        "same_name": 64,
+        "test_init": 1
+      },
+      "same": 48,
+      "schemaVersion": 1,
+      "selected": 93,
+      "unclear": 0,
+      "unmatched": 19,
+      "unsupported": 0
+    },
+    "rq1_pair_after": 31,
+    "rq1_pair_before": 0,
+    "rq1_pair_history_unresolved": 0,
+    "rq1_pair_same": 43,
+    "rq1_pair_unclear": 0,
+    "rq1_review_required": 61,
+    "rq1_same": 5,
+    "rq1_scope_excluded_files": 8,
+    "rq1_selected": 93,
+    "rq1_snapshot_baseline": {
+      "rq1_after": 2,
+      "rq1_ambiguous": 0,
+      "rq1_before": 0,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": 2,
+      "rq1_file_before": 0,
+      "rq1_file_mixed": 14,
+      "rq1_file_same": 2,
+      "rq1_file_unclear": 0,
+      "rq1_file_unresolved": 75,
+      "rq1_git_evidence_files": 2,
+      "rq1_git_incomplete_files": 0,
+      "rq1_history_unresolved": 0,
+      "rq1_known_origins": 4,
+      "rq1_matched": 4,
+      "rq1_multiple_modules": 21,
+      "rq1_pair_after": 44,
+      "rq1_pair_before": 16,
+      "rq1_pair_history_unresolved": 2,
+      "rq1_pair_same": 46,
+      "rq1_pair_unclear": 0,
+      "rq1_review_required": 58,
+      "rq1_same": 2,
+      "rq1_selected": 93,
+      "rq1_status": "compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": {
+        "Ambiguous": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Multiple": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 14,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 7
+        },
+        "Review required": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 58
+        },
+        "Single": {
+          "After": 2,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 2,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Unmatched": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 10
+        }
+      },
+      "rq1_unclear": 0,
+      "rq1_unmatched": 10,
+      "rq1_unsupported_language": 0
+    },
+    "rq1_status": "compared",
+    "rq1_target_basis": "origin",
+    "rq1_timing_by_match": {
+      "Ambiguous": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Multiple": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      },
+      "Review required": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      },
+      "Single": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Unmatched": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    "rq1_unclear": 0,
+    "rq1_unmatched": 15,
+    "rq1_unsupported_language": 0,
+    "scope_notes": [
+      ".github/workflows/python-ci.yml [windows-unit-test, step 5]: pytest target could not be resolved; retained uncertain paths.",
+      "Unit pytest target . in .github/workflows/python-ci.yml [windows-unit-test, step 5].",
+      "Only evidenced exclusions applied; retained uncertain paths."
+    ],
+    "scope_rules": [
+      {
+        "kind": "folder",
+        "reason": "Explicit pytest --ignore in test target",
+        "source": "Makefile:111",
+        "targets": [
+          {
+            "eligible": 21,
+            "path": "tests/integration"
+          }
+        ]
+      }
+    ],
+    "scope_status": "applied",
+    "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+    "test_candidates": 101,
+    "test_folders": [
+      "tests"
+    ],
+    "test_functions": 2914,
+    "total": 211,
+    "tree_sitter_only": 3
+  },
+  {
+    "active": false,
+    "both_detectors": 89,
+    "excluded_files": 29,
+    "excluded_in_both": 21,
+    "excluded_only_in_mode": 8,
+    "incomplete_artifacts": 0,
+    "languages": [
+      "python"
+    ],
+    "mode": "manual",
+    "other_parsed": 110,
+    "parse_errors": 0,
+    "pattern_only": 1,
+    "patterns": [
+      "test_*.py",
+      "*_test.py"
+    ],
+    "pytest_mixed_files": null,
+    "pytest_non_unit_items": null,
+    "pytest_unit_items": null,
+    "pytest_unknown_items": null,
+    "repo": "apache-iceberg-python",
+    "rq1_after": 4,
+    "rq1_ambiguous": 0,
+    "rq1_before": 0,
+    "rq1_cohort": "retained_test_paths",
+    "rq1_file_after": 4,
+    "rq1_file_before": 0,
+    "rq1_file_mixed": 3,
+    "rq1_file_same": 5,
+    "rq1_file_unclear": 0,
+    "rq1_file_unresolved": 81,
+    "rq1_git_evidence_files": 64,
+    "rq1_git_incomplete_files": 0,
+    "rq1_history_unresolved": 0,
+    "rq1_known_origins": 9,
+    "rq1_matched": 9,
+    "rq1_multiple_modules": 8,
+    "rq1_name_baseline": {
+      "after": 23,
+      "ambiguous": 0,
+      "before": 1,
+      "history_unresolved": 2,
+      "linked": 74,
+      "pr": {
+        "after": 0,
+        "before": 0,
+        "same": 0,
+        "unavailable": 48,
+        "unclear": 0
+      },
+      "rule_counts": {
+        "drop_last_word": 6,
+        "name_as_path": 3,
+        "same_name": 64,
+        "test_init": 1
+      },
+      "same": 48,
+      "schemaVersion": 1,
+      "selected": 93,
+      "unclear": 0,
+      "unmatched": 19,
+      "unsupported": 0
+    },
+    "rq1_pair_after": 31,
+    "rq1_pair_before": 0,
+    "rq1_pair_history_unresolved": 0,
+    "rq1_pair_same": 43,
+    "rq1_pair_unclear": 0,
+    "rq1_review_required": 61,
+    "rq1_same": 5,
+    "rq1_scope_excluded_files": 0,
+    "rq1_selected": 93,
+    "rq1_snapshot_baseline": {
+      "rq1_after": 2,
+      "rq1_ambiguous": 0,
+      "rq1_before": 0,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": 2,
+      "rq1_file_before": 0,
+      "rq1_file_mixed": 14,
+      "rq1_file_same": 2,
+      "rq1_file_unclear": 0,
+      "rq1_file_unresolved": 75,
+      "rq1_git_evidence_files": 2,
+      "rq1_git_incomplete_files": 0,
+      "rq1_history_unresolved": 0,
+      "rq1_known_origins": 4,
+      "rq1_matched": 4,
+      "rq1_multiple_modules": 21,
+      "rq1_pair_after": 44,
+      "rq1_pair_before": 16,
+      "rq1_pair_history_unresolved": 2,
+      "rq1_pair_same": 46,
+      "rq1_pair_unclear": 0,
+      "rq1_review_required": 58,
+      "rq1_same": 2,
+      "rq1_selected": 93,
+      "rq1_status": "compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": {
+        "Ambiguous": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Multiple": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 14,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 7
+        },
+        "Review required": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 58
+        },
+        "Single": {
+          "After": 2,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 2,
+          "Unclear": 0,
+          "Unresolved": 0
+        },
+        "Unmatched": {
+          "After": 0,
+          "Before": 0,
+          "Mixed": 0,
+          "Same": 0,
+          "Unclear": 0,
+          "Unresolved": 10
+        }
+      },
+      "rq1_unclear": 0,
+      "rq1_unmatched": 10,
+      "rq1_unsupported_language": 0
+    },
+    "rq1_status": "compared",
+    "rq1_target_basis": "origin",
+    "rq1_timing_by_match": {
+      "Ambiguous": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Multiple": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      },
+      "Review required": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      },
+      "Single": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      },
+      "Unmatched": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    "rq1_unclear": 0,
+    "rq1_unmatched": 15,
+    "rq1_unsupported_language": 0,
+    "scope_notes": [],
+    "scope_rules": [
+      {
+        "kind": "folder",
+        "reason": "Manual folder exclusion",
+        "source": "exclude_folders",
+        "targets": [
+          {
+            "eligible": 21,
+            "path": "tests/integration"
+          },
+          {
+            "eligible": 6,
+            "path": "tests/benchmark"
+          },
+          {
+            "eligible": 2,
+            "path": "tests/notebooks"
+          }
+        ]
+      }
+    ],
+    "scope_status": "applied",
+    "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+    "test_candidates": 93,
+    "test_folders": [
+      "tests"
+    ],
+    "test_functions": 2886,
+    "total": 203,
+    "tree_sitter_only": 3
+  }
+]

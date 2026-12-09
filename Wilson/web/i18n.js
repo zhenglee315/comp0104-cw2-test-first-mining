@@ -285,14 +285,14 @@
     "每个测试文件只计一次。已验证的测试—模块配对单独统计，不把多个目标模块算成多个测试文件。"
   ],
   "originSnapshot": [
-    "Origin + snapshot",
-    "Origin + Snapshot",
-    "Origin + Snapshot"
+    "Origin + Baseline",
+    "Origin + Baseline",
+    "Origin + Baseline"
   ],
   "comparisonDescription": [
-    "Primary results use the first committed test source; snapshot matching of the same cohort provides a sensitivity baseline.",
-    "ผลหลักใช้ซอร์สทดสอบจาก commit แรก ส่วนการจับคู่ ณ snapshot ของกลุ่มข้อมูลเดียวกันใช้เป็นค่าฐานสำหรับการวิเคราะห์ความไว",
-    "主要结果使用测试的首次提交源代码；相同样本的快照匹配作为敏感性分析基线。"
+    "Origin verifies the first committed test source. Snapshot is its observation-point comparator; Baseline (Vic) separately proposes one name-based module at the pin for each selected test.",
+    "Origin ตรวจสอบซอร์สทดสอบจาก commit แรก ส่วน Snapshot เปรียบเทียบจุดสังเกต และ Baseline (Vic) เสนอโมดูลหนึ่งไฟล์จากชื่อ ณ pin แยกต่างหากสำหรับเทสต์แต่ละไฟล์ที่คัดเลือก",
+    "Origin 验证首次提交的测试源代码。Snapshot 用于对照观察时点；Baseline（Vic）则独立地按固定版本的文件名为每个入选测试推断一个模块。"
   ],
   "evidenceTitle": [
     "What counts as evidence?",
@@ -310,9 +310,9 @@
     "研究总体"
   ],
   "populationDescription": [
-    "Six Apache repositories, each pinned to a commit SHA. Compare results under No exclusions, Automatic and Manual scope policies.",
-    "คลังโค้ด Apache หกแห่ง กำหนดขอบเขตด้วย commit SHA ของแต่ละแห่ง เปรียบเทียบผลภายใต้นโยบาย No exclusions, Automatic และ Manual",
-    "六个 Apache 仓库，分别固定到指定的提交 SHA。对比 No exclusions、Automatic 和 Manual 三种范围策略的结果。"
+    "Five explicitly configured Apache repositories (Airflow, Beam, Iceberg Python, Spark and Superset), each pinned to a commit SHA; older saved runs may differ. Compare No exclusions, Automatic and Manual scope policies.",
+    "คลังโค้ด Apache ห้าแห่งที่กำหนดชัดเจน (Airflow, Beam, Iceberg Python, Spark และ Superset) ตรึง commit SHA แยกกัน ผลที่บันทึกไว้ก่อนหน้าอาจมีขอบเขตต่างกัน เปรียบเทียบ No exclusions, Automatic และ Manual",
+    "当前明确配置五个 Apache 仓库（Airflow、Beam、Iceberg Python、Spark 和 Superset），各自固定到提交 SHA；历史保存结果可能采用不同范围。对比 No exclusions、Automatic 和 Manual 三种范围策略。"
   ],
   "discoveryMatching": [
     "Discovery ≠ matching",
@@ -360,9 +360,9 @@
     "架构与执行流程"
   ],
   "architectureDescription": [
-    "Three research stages and six logical layers, including the actual program execution order and data handoff.",
-    "สามขั้นตอนวิจัยและหกชั้นตรรกะ พร้อมลำดับการทำงานจริงของโปรแกรมและการส่งต่อข้อมูล",
-    "三个研究阶段、六个逻辑层，并说明实际程序执行顺序与数据传递。"
+    "Three research stages and six logical layers for assertion-verified matching, with a separate name-based Baseline branch sharing discovery and Git timing.",
+    "สามขั้นตอนวิจัยและหกชั้นตรรกะสำหรับการจับคู่ที่ยืนยันด้วย assertion โดยมีเส้นทาง Baseline ตามชื่อแยกต่างหากที่ใช้การตรวจหาเทสต์และลำดับ Git ร่วมกัน",
+    "断言验证方法包含三个研究阶段、六个逻辑层；独立的命名 Baseline 分支共享测试发现与 Git 先后判定。"
   ],
   "architectureChip": [
     "STRUCTURE",
@@ -440,9 +440,9 @@
     "图表与解读"
   ],
   "figuresDescription": [
-    "Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Each figure is linked to its CSV source so charts from another run are not mistaken for these results.",
-    "Figure 0 แสดงคลังโค้ดทั้งหมด ส่วน Figures 1–5 แสดงกลุ่มข้อมูลวิจัย แต่ละภาพเชื่อมโยงกับ CSV ต้นทาง เพื่อไม่สับสนกับผลจากการรันครั้งอื่น",
-    "Figure 0 展示完整仓库；Figures 1–5 描述本次研究样本。每张图关联其 CSV 来源，避免误用其他运行的图表。"
+    "Explore interactive charts rendered from saved JSON data. Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Missing data is reported explicitly; original PNGs are optional evidence downloads only.",
+    "สำรวจกราฟแบบโต้ตอบที่สร้างจากข้อมูล JSON ที่บันทึกไว้ รูปที่ 0 แสดงคลังโค้ดทั้งหมด ส่วนรูปที่ 1–5 แสดงกลุ่มข้อมูลวิจัย หากขาดข้อมูลจะแจ้งอย่างชัดเจน ส่วน PNG ต้นฉบับมีไว้ดาวน์โหลดเป็นหลักฐานเท่านั้น",
+    "使用已保存的 JSON 数据绘制交互图表。图 0 展示完整仓库；图 1–5 描述研究样本。缺失数据会明确标记，原始 PNG 仅供下载作为证据。"
   ],
   "figuresChip": [
     "EVIDENCE",
@@ -520,9 +520,9 @@
     "数据与维护"
   ],
   "maintenanceDescription": [
-    "The data page and analysis logic are maintained separately. A completed analysis automatically refreshes the website data.",
-    "แยกการดูแลหน้าข้อมูลออกจากตรรกะของโปรแกรม เมื่อการวิเคราะห์เสร็จสมบูรณ์ ข้อมูลเว็บไซต์จะอัปเดตอัตโนมัติ",
-    "数据页面与分析逻辑分开维护；每次完整分析结束后自动更新网站数据。"
+    "Each successful execution creates a date/version archive. The charts, CSV copies and report data remain available for future comparison without repeating mining.",
+    "การรันที่สำเร็จแต่ละครั้งสร้างคลังตามวันที่และรุ่น เก็บกราฟ สำเนา CSV และข้อมูลรายงานสำหรับเปรียบเทียบในอนาคตโดยไม่ต้องทำเหมืองข้อมูลซ้ำ",
+    "每次成功运行都创建日期与版本归档，保留图表、CSV 副本和报告数据供未来比较，无需重复挖掘。"
   ],
   "maintenanceChip": [
     "AUTO-REFRESH",
@@ -585,9 +585,9 @@
     "讨论"
   ],
   "roadmap4Description": [
-    "Compare sensitivity to exclusions and the snapshot baseline. Retain Unresolved cases and avoid generalising from low coverage.",
-    "เปรียบเทียบความไวต่อนโยบายตัดออกและ snapshot baseline คงกรณี Unresolved ไว้ และไม่สรุปภาพรวมจากความครอบคลุมต่ำ",
-    "比较排除策略和快照基线的敏感性，保留 Unresolved，避免从低覆盖率推断整体行为。"
+    "Compare exclusions, Origin versus Snapshot and the independent Vic-derived name Baseline on the same selected files. Retain Unresolved cases and avoid generalising from low coverage.",
+    "เปรียบเทียบนโยบายตัดออก Origin กับ Snapshot และ Baseline ตามชื่อที่ดัดแปลงจาก Vic บนไฟล์ที่คัดเลือกชุดเดียวกัน คงกรณี Unresolved ไว้ และไม่สรุปภาพรวมจากความครอบคลุมต่ำ",
+    "比较排除策略、Origin 与 Snapshot，并在同一组入选测试上比较源自 Vic 的独立命名 Baseline。保留 Unresolved，避免从低覆盖率推断整体行为。"
   ],
   "roadmap4Link": [
     "Threats to validity →",
@@ -645,9 +645,9 @@
     "敏感性："
   ],
   "check_sensitivityDescription": [
-    " Compare all three exclusion modes and Origin versus Snapshot at the same pins; do not sum the same tests across modes.",
-    " เปรียบเทียบโหมดการตัดออกทั้งสาม และ Origin กับ Snapshot ที่ pin เดียวกัน ไม่รวมเทสต์เดิมซ้ำข้ามโหมด",
-    " 在相同固定版本下比较三种排除模式以及 Origin 与 Snapshot，不跨模式重复累加同一测试。"
+    " Compare all three exclusion modes and Origin versus Snapshot at the same pins. Compare Baseline only within the same run, repository and mode, and do not sum the same tests across modes.",
+    " เปรียบเทียบโหมดการตัดออกทั้งสามและ Origin กับ Snapshot ที่ pin เดียวกัน เปรียบเทียบ Baseline เฉพาะการรัน คลังโค้ด และโหมดเดียวกัน และไม่รวมเทสต์เดิมซ้ำข้ามโหมด",
+    " 在相同固定版本下比较三种排除模式以及 Origin 与 Snapshot。只在同一次运行、相同仓库及模式下比较 Baseline，不跨模式重复累加同一测试。"
   ],
   "check_interpretation": [
     "Interpretation:",
@@ -695,20 +695,22 @@
     "从仓库根目录运行主分析，等待所有 CSV 与图表生成完成。"
   ],
   "autoData": [
-    "Website data is regenerated after the run. Reopen this page or select Refresh data.",
-    "ข้อมูลเว็บไซต์จะสร้างใหม่หลังรันเสร็จ เปิดหน้านี้อีกครั้งหรือกดรีเฟรชข้อมูล",
-    "运行结束后会重新生成网站数据。重新打开本页，或点击刷新数据。"
+    "After the run, a new folder in web/data contains normalized JSON plus exact saved PNG/CSV copies. Reopen this page or select Refresh data.",
+    "เมื่อรันเสร็จ โฟลเดอร์ใหม่ใน web/data จะมี JSON ที่จัดรูปแบบและสำเนา PNG/CSV ตรงกับต้นฉบับ เปิดหน้านี้ใหม่หรือกดรีเฟรชข้อมูล",
+    "运行结束后，web/data 新版本文件夹保存正则化 JSON 及原始 PNG/CSV 副本。重新打开本页或点击刷新数据。"
   ],
   "manualRefresh": [
-    "If only existing CSVs changed or you need to select a different completed folder, refresh the data manually:",
-    "หากแก้เฉพาะ CSV ที่มีอยู่ หรือต้องการเลือกโฟลเดอร์ผลลัพธ์ที่เสร็จแล้วอีกแห่ง ให้รีเฟรชข้อมูลด้วยตนเอง:",
-    "如果只修改已输出的 CSV，或要选择另一已完成的结果文件夹，可手动刷新数据："
+    "Rebuild the offline website adapter after copying or committing existing run archives. This does not repeat analysis or modify archived evidence:",
+    "สร้างตัวเชื่อมข้อมูลเว็บไซต์ออฟไลน์ใหม่หลังคัดลอกหรือคอมมิตคลังการรันเดิม โดยไม่วิเคราะห์ซ้ำหรือเปลี่ยนหลักฐานในคลัง:",
+    "复制或提交已有运行归档后，可以重新生成离线网站数据适配器；不会重复分析或修改归档证据："
   ],
   "offlineData": [
-    "Data loads from a local JavaScript snapshot. No server or network connection is needed.",
-    "โหลดข้อมูลจาก JavaScript snapshot ภายในเครื่อง ไม่จำเป็นต้องติดตั้งเซิร์ฟเวอร์หรือเชื่อมต่อเครือข่าย",
-    "数据从本地 JavaScript 快照载入，无需部署服务器或联网。"
+    "Canonical data lives in JSON; a generated JavaScript adapter supports opening index.html directly without a server or network.",
+    "ข้อมูลหลักอยู่ใน JSON และตัวเชื่อม JavaScript ที่สร้างขึ้นช่วยเปิด index.html โดยตรงโดยไม่ต้องใช้เซิร์ฟเวอร์หรือเครือข่าย",
+    "标准数据保存在 JSON 中，生成的 JavaScript 适配器支持直接离线打开 index.html，无需服务器与联网。"
   ],
+  "archiveUploadTitle": ["Share saved versions", "แชร์รุ่นที่บันทึก", "共享已保存版本"],
+  "archiveUploadDesc": ["Commit the new archive directory and the generated website adapter together. The GitHub Actions build validates the archive and packages approved website assets; Pages publication still requires an eligible, enabled repository.", "คอมมิตโฟลเดอร์คลังรุ่นใหม่พร้อมตัวเชื่อมเว็บไซต์ที่สร้างขึ้น GitHub Actions ตรวจสอบคลังและบรรจุไฟล์เว็บไซต์ที่อนุมัติ การเผยแพร่ Pages ยังต้องใช้ที่เก็บที่รองรับและเปิดใช้งาน", "将新版本归档目录与生成的网站适配器一起提交。GitHub Actions 验证归档并打包批准的网站素材；发布 Pages 仍需符合条件并已启用。"],
   "maintenanceRules": [
     "Maintenance guidelines",
     "แนวทางการดูแลรักษา",
@@ -775,19 +777,19 @@
     "关闭预览"
   ],
   "figurePreviewArea": [
-    "Figure image",
-    "ภาพกราฟ",
-    "图表图片"
+    "Figure visualization",
+    "การแสดงกราฟ",
+    "图表可视化"
   ],
   "figurePreviewHint": [
-    "Use Actual size to inspect image details. Press Esc or click outside to close.",
-    "เลือกขนาดจริงเพื่อดูรายละเอียดภาพ กด Esc หรือคลิกด้านนอกเพื่อปิด",
-    "选择实际大小查看图表细节。按 Esc 或点击外侧关闭。"
+    "Explore the chart, legend and precise values. Press Esc or click outside to close.",
+    "สำรวจกราฟ คำอธิบายสี และค่าที่แน่นอน กด Esc หรือคลิกด้านนอกเพื่อปิด",
+    "查看图表、图例与精确数值。按 Esc 或点击外部关闭。"
   ],
   "figurePreviewError": [
-    "Unable to load this figure. It may have been replaced or removed.",
-    "ไม่สามารถโหลดรูปนี้ได้ รูปอาจถูกแทนที่หรือลบไปแล้ว",
-    "无法加载此图表。图片可能已被替换或移除。"
+    "Verified chart data is unavailable. No image is substituted.",
+    "ไม่มีข้อมูลกราฟที่ตรวจสอบได้ และจะไม่ใช้รูปภาพแทนข้อมูล",
+    "缺少已验证的图表数据，不使用图片替代。"
   ],
   "noscript": [
     "Enable JavaScript to load local analysis data and display the research architecture.",

@@ -1378,7 +1378,9 @@ class RepoTestAnalysis:
     def compare_modes(cls, repo_name, repo_path, revision, retained_paths, include_pairs=False,
                       include_timing=True, remote: str | None = None, production_include_folders: Iterable[str] = (),
                       auto_detect_production_modules: bool = False, target_basis: str = "snapshot",
-                      allow_fetch: bool = True):
+                      allow_fetch: bool = True, name_baseline: bool = False,
+                      name_baseline_test_folders: Iterable[str] = (),
+                      name_baseline_source_folders: Iterable[str] = ()):
         """Analyze the supplied test-path dictionaries for every exclusion mode."""
         selections = {
             mode: paths if isinstance(paths, Mapping) else
@@ -1389,10 +1391,13 @@ class RepoTestAnalysis:
         return cls(repo_name, repo_path, revision, test_paths=candidates, remote=remote, allow_fetch=allow_fetch,
                    production_include_folders=production_include_folders,
                    auto_detect_production_modules=auto_detect_production_modules).compare(
-            selections, include_pairs=include_pairs, include_timing=include_timing, target_basis=target_basis)
+            selections, include_pairs=include_pairs, include_timing=include_timing, target_basis=target_basis,
+            name_baseline=name_baseline, name_baseline_test_folders=name_baseline_test_folders,
+            name_baseline_source_folders=name_baseline_source_folders)
 
     def compare(self, retained_paths: Mapping, *, include_pairs: bool = False, include_timing: bool = True,
-                target_basis: str = "snapshot"):
+                target_basis: str = "snapshot", name_baseline: bool = False,
+                name_baseline_test_folders: Iterable[str] = (), name_baseline_source_folders: Iterable[str] = ()):
         """
             Compare test files against the full production index at the pinned revision.
 
@@ -1402,6 +1407,11 @@ class RepoTestAnalysis:
             :param include_timing: Report file/edge timing. Detailed audit rows always include timing.
             :param target_basis: "origin" replays tests at creation and includes the pinned baseline.
                                  "snapshot" uses the verified targets of the pinned snapshot.
+            :param name_baseline: Also compare a Vic-derived pinned filename Baseline on exactly the
+                                  selected cohort. Its heuristic links never modify assertion targets
+                                  and it is reported only when Git timing is enabled.
+            :param name_baseline_test_folders: Optional relative test roots for Baseline layout ties.
+            :param name_baseline_source_folders: Optional relative source roots for Baseline layout ties.
         """
         from .rq1_git_detail import GitDetailEvidence
 
@@ -1436,6 +1446,10 @@ class RepoTestAnalysis:
         snapshot_summary, snapshot_rows = self._summarize_matches(
             selections, matches, history, include_pairs, include_timing, snapshot_edges)
         if target_basis == "snapshot":
+            if name_baseline and include_timing:
+                from .rq1_baseline import attach_name_baseline
+                attach_name_baseline(self, selections, snapshot_summary, snapshot_rows,
+                                     test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders)
             return snapshot_summary, snapshot_rows
 
         from .rq1_origin import collect_origin_results
@@ -1458,6 +1472,10 @@ class RepoTestAnalysis:
                        snapshot_module_paths=baseline["module_paths"],
                        snapshot_file_timing=baseline["file_timing"],
                        snapshot_module_results=baseline["module_results"])
+        if name_baseline and include_timing:
+            from .rq1_baseline import attach_name_baseline
+            attach_name_baseline(self, selections, summaries, rows,
+                                 test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders)
         return summaries, rows
 
     def _summarize_matches(self, selections, matches, history, include_pairs, include_timing, snapshot_edges,

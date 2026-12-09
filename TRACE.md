@@ -14,14 +14,14 @@ RQ1 asks whether a test file was introduced before, in the same commit as, or af
 | Basis | Evidence and result | Count |
 |---|---|---|
 | Origin (primary) | The original check for A precedes A’s introduction. | 1 test file, `Single / Before` |
-| Snapshot (baseline) | The final T checks A and B, and the test file predates both module files. | 1 test file, `Multiple / Before`, with 2 verified pairs |
+| Snapshot (assertion comparator) | The final T checks A and B, and the test file predates both module files. | 1 test file, `Multiple / Before`, with 2 verified pairs |
 | Later observation | The November 3 check for B follows B’s November 2 introduction. | Supplementary evidence on the same file |
 
 The A/B history is covered by a [Git-backed regression test](Wilson/tests/test_rq1_origin_targets.py).
 
-## Snapshot baseline methods
+## Snapshot assertion comparator methods
 
-The following execution table describes matching at the pinned snapshot. The archived study counts used Tree-sitter discovery alone. Each new origin run computes a snapshot baseline for the cohort selected with its configured detectors.
+The following execution table describes assertion matching at the pinned snapshot. The archived study counts used Tree-sitter discovery alone. Each new origin run computes a Snapshot comparator for the cohort selected with its configured detectors. This is distinct from the [Vic-derived name Baseline](#name-baseline-timing).
 
 | Method in execution order | Evidence examined | Contribution to RQ1 | Development evidence (UTC) |
 |---|---|---|---|
@@ -317,6 +317,20 @@ The Beam example above illustrates why the totals can differ. One of its pairs i
 **RQ1 alignment.** Preserves a file-level denominator and makes multi-module outcomes interpretable. A file with one Before pair can still be Mixed or Unresolved overall.
 
 **Suggested report wording.** “Each selected test contributed once per exclusion mode. We reported Mixed when verified targets had conflicting definite orders and retained files with incomplete evidence in the reported denominator.”
+
+## Name Baseline timing
+
+The [independent Vic-derived naming Baseline](MATCH.md#name-baseline-vic) proposes at most one Python production module for each selected test at the pinned revision. It shares the main assertion method's file selection and Git lineage/timing engine (the same pin, repository and mode; candidate modules come from the assertion Snapshot production population); it does not replace the assertion method's Origin result or its Snapshot observation-point comparator. The naming rule and linked target are heuristics, never evidence of checked behaviour during first creation.
+
+Each linked test–module pair is classified by the shared Git timing rules into Before, Same, After, Unclear or History unresolved. For a file-level method comparison, the denominator is every selected file; combine no-link, unsupported and missing-history cases into unresolved timing, while preserving the individual counters. Baseline cannot produce Mixed because it proposes at most one target. Do not calculate a test-first proportion by silently removing unmatched or unresolved files from one method's denominator. Higher heuristic link coverage is not evidence of higher accuracy.
+
+### Separate local PR comparison
+
+For Baseline Git-level Same pairs, a supplemental comparison checks locally available PR commit history when available. A single-parent squash commit with a PR-number marker, a unique matching local PR ref, a PR head tree identical to the squash result, base ancestry and verified introductions of both files within the PR ancestry are necessary. Missing refs, failed checks or unavailable commit evidence leave PR timing unavailable. No PR refs are fetched automatically, and no PR outcome replaces the Git-level Same label. A verified PR-level order concerns commit history before squashing, not edit order within one commit, test execution or TDD intent.
+
+### Summary and website
+
+`rq1_name_baseline` holds its own matching, timing, rule-use and supplemental PR counts for the selected repository/mode. Its selected count matches `rq1_selected`; Linked plus Ambiguous, Unmatched and Unsupported sums to selected. Timing and rule-use counts sum to Linked; PR categories sum to Git-level Same. Older runs without this field cannot be compared using the naming method. Use the [Method comparison](Wilson/index.html#method-comparison) section to choose saved run, mode, repositories and method(s), and compare same-run counts or selected-file shares. Choose Origin as the primary assertion method or Snapshot for a same-observation-point comparison; the latter helps distinguish matching-rule effects from the origin-versus-current-source effect without conflating either with accuracy. Baseline always uses the pin's names. Download a selected comparison JSON as a derived view carrying the underlying run and selection, not a separately mined archive.
 
 ## Observed results and their denominators
 

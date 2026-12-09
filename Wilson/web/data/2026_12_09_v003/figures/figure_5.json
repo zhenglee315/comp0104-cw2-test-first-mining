@@ -1,0 +1,1218 @@
+{
+  "categories": [
+    "After",
+    "Same",
+    "Before",
+    "Unclear",
+    "Mixed",
+    "Unresolved"
+  ],
+  "id": "rq1_timing",
+  "kind": "matrix",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 127,
+      "values": {
+        "After": 52,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 75,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 52,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 22,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 30
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 522,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 522
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 278,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 278
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 1467,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 1467
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 127,
+      "values": {
+        "After": 52,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 75,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 52,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 22,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 30
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 522,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 522
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 278,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 278
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 1465,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 1465
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 127,
+      "values": {
+        "After": 52,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 75,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 52,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 22,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 30
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 522,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 522
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 248,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 248
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 1465,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 1465
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 18,
+      "values": {
+        "After": 14,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 4,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 7,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 4
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 26,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 26
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 186,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 186
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 355,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 355
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 18,
+      "values": {
+        "After": 14,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 4,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 7,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 4
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 26,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 26
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 186,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 186
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 355,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 355
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 18,
+      "values": {
+        "After": 14,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 4,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 7,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 4
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 26,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 26
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 186,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 186
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 355,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 355
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 6
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 36,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 36
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 67,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 67
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 8,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 15,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 61,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 8,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 15,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 61,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 1,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 3
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 18,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 18
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 206,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 206
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 619,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 619
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 1,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 3
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 18,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 18
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 206,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 206
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 619,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 619
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 4,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 1,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 3
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 18,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 18
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 206,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 206
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 619,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 619
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 72,
+      "values": {
+        "After": 58,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 14,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 135,
+      "values": {
+        "After": 5,
+        "Before": 0,
+        "Mixed": 58,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 72
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 101,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 101
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 393,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 393
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 641,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 641
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 64,
+      "values": {
+        "After": 51,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 13,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 123,
+      "values": {
+        "After": 5,
+        "Before": 0,
+        "Mixed": 53,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 65
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 100,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 100
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 306,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 306
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 558,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 558
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 64,
+      "values": {
+        "After": 51,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 13,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 123,
+      "values": {
+        "After": 5,
+        "Before": 0,
+        "Mixed": 53,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 65
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 97,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 97
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 305,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 305
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 538,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 538
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "origin",
+  "timingScope": "file",
+  "unit": "files"
+}

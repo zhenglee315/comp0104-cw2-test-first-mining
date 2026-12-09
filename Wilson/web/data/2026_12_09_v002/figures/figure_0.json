@@ -1,0 +1,26 @@
+{
+  "categories": [
+    "python",
+    "c",
+    "other"
+  ],
+  "id": "languages",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "repo": "apache-iceberg-python",
+      "total": 320,
+      "values": {
+        "c": 1,
+        "other": 87,
+        "python": 232
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "selectedLanguages": [
+    "python"
+  ],
+  "unit": "files"
+}

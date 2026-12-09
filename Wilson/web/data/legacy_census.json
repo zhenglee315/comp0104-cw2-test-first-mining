@@ -1,0 +1,321 @@
+{
+  "datasets": {
+    "legacy-root": {
+      "data": {
+        "categories": [
+          "python",
+          "java",
+          "scala",
+          "javascript",
+          "typescript",
+          "go",
+          "c",
+          "rust",
+          "dart",
+          "kotlin",
+          "other"
+        ],
+        "id": "languages",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "repo": "apache-airflow",
+            "total": 15817,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 139,
+              "java": 17,
+              "javascript": 50,
+              "kotlin": 87,
+              "other": 5179,
+              "python": 8842,
+              "rust": 0,
+              "scala": 1,
+              "typescript": 1502
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-beam",
+            "total": 16032,
+            "values": {
+              "c": 0,
+              "dart": 536,
+              "go": 1148,
+              "java": 7156,
+              "javascript": 45,
+              "kotlin": 106,
+              "other": 5132,
+              "python": 1701,
+              "rust": 32,
+              "scala": 1,
+              "typescript": 175
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-iceberg",
+            "total": 6771,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 0,
+              "java": 6145,
+              "javascript": 2,
+              "kotlin": 0,
+              "other": 409,
+              "python": 2,
+              "rust": 0,
+              "scala": 213,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-iceberg-python",
+            "total": 320,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 0,
+              "kotlin": 0,
+              "other": 87,
+              "python": 232,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-spark",
+            "total": 27796,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 1398,
+              "javascript": 52,
+              "kotlin": 0,
+              "other": 18117,
+              "python": 1530,
+              "rust": 18,
+              "scala": 6680,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-superset",
+            "total": 12304,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 74,
+              "kotlin": 0,
+              "other": 4139,
+              "python": 3464,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 4627
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedLanguages": null,
+        "unit": "files"
+      },
+      "repositories": [
+        {
+          "repo": "apache-airflow",
+          "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2"
+        },
+        {
+          "repo": "apache-beam",
+          "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0"
+        },
+        {
+          "repo": "apache-iceberg",
+          "sha": "bdeb3627537e2f4418553c7af4b7ee64774a0318"
+        },
+        {
+          "repo": "apache-iceberg-python",
+          "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257"
+        },
+        {
+          "repo": "apache-spark",
+          "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d"
+        },
+        {
+          "repo": "apache-superset",
+          "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b"
+        }
+      ]
+    },
+    "origin": {
+      "data": {
+        "categories": [
+          "python",
+          "java",
+          "scala",
+          "javascript",
+          "typescript",
+          "go",
+          "c",
+          "rust",
+          "dart",
+          "kotlin",
+          "other"
+        ],
+        "id": "languages",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "repo": "apache-airflow",
+            "total": 15817,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 139,
+              "java": 17,
+              "javascript": 50,
+              "kotlin": 87,
+              "other": 5179,
+              "python": 8842,
+              "rust": 0,
+              "scala": 1,
+              "typescript": 1502
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-beam",
+            "total": 16032,
+            "values": {
+              "c": 0,
+              "dart": 536,
+              "go": 1148,
+              "java": 7156,
+              "javascript": 45,
+              "kotlin": 106,
+              "other": 5132,
+              "python": 1701,
+              "rust": 32,
+              "scala": 1,
+              "typescript": 175
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-iceberg",
+            "total": 6771,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 0,
+              "java": 6145,
+              "javascript": 2,
+              "kotlin": 0,
+              "other": 409,
+              "python": 2,
+              "rust": 0,
+              "scala": 213,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-iceberg-python",
+            "total": 320,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 0,
+              "kotlin": 0,
+              "other": 87,
+              "python": 232,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-spark",
+            "total": 27796,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 1398,
+              "javascript": 52,
+              "kotlin": 0,
+              "other": 18117,
+              "python": 1530,
+              "rust": 18,
+              "scala": 6680,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-superset",
+            "total": 12304,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 74,
+              "kotlin": 0,
+              "other": 4139,
+              "python": 3464,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 4627
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedLanguages": null,
+        "unit": "files"
+      },
+      "repositories": [
+        {
+          "repo": "apache-airflow",
+          "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2"
+        },
+        {
+          "repo": "apache-beam",
+          "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0"
+        },
+        {
+          "repo": "apache-iceberg",
+          "sha": "bdeb3627537e2f4418553c7af4b7ee64774a0318"
+        },
+        {
+          "repo": "apache-iceberg-python",
+          "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257"
+        },
+        {
+          "repo": "apache-spark",
+          "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d"
+        },
+        {
+          "repo": "apache-superset",
+          "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b"
+        }
+      ]
+    }
+  },
+  "schemaVersion": 1
+}

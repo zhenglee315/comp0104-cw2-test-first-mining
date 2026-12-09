@@ -1,0 +1,2 @@
+# Research archive manifests hash exact file bytes. Never normalize line endings on checkout.
+/Wilson/web/data/** -text

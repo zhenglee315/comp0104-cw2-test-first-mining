@@ -3,19 +3,25 @@
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path, PurePosixPath
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from time import perf_counter
 import os
+import shutil
 
 # ◆—< Pack >—————————————————————————————————◆ Common
 from COMMON.tools_match import FileScanInfo, MatchTreeSitter, ScanStatistics, SourceContents
 from COMMON.tools_pattern import MatchPattern
 from COMMON.tools_repo import RepoControl, RepoTestAnalysis
+from COMMON.tools_json import JsonRunArchive
 from Wilson.scripts.analysis_outputs import (
-    discovery_source, plot_exclusion_comparison, plot_language_composition, plot_rq1_matching_comparison,
-    plot_rq1_timing_comparison, plot_stacked_exclusion_comparison, write_pairs_csv, write_summary_csv,
+    FIGURE_OUTPUTS, capture_test_file_chart, discovery_source, plot_exclusion_comparison,
+    plot_language_composition, plot_rq1_matching_comparison, plot_rq1_timing_comparison,
+    plot_stacked_exclusion_comparison, read_pairs_json_rows, write_pairs_csv, write_summary_csv,
 )
 
 
@@ -72,6 +78,15 @@ def _parallel_map(worker, jobs, max_workers):
     with ProcessPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(worker, *job) for job in jobs]
         return [future.result() for future in futures]
+
+
+def _compare_rq1_repository(args, test_roots, source_roots, *, target_basis, allow_fetch, name_baseline):
+    """Keep the optional naming comparator in the same worker and pinned cohort."""
+    options = {"target_basis": target_basis, "allow_fetch": allow_fetch}
+    if name_baseline:
+        options.update(name_baseline=True, name_baseline_test_folders=test_roots,
+                       name_baseline_source_folders=source_roots)
+    return RepoTestAnalysis.compare_modes(*args, **options)
 
 
 def _source_tools(repo, repo_path, revision, batch, contents=None, exclude_folders=None, remote=None,
@@ -171,6 +186,9 @@ class RepositoryAnalysis:
         auto_detect_production_modules: bool = False,
         target_basis: str = "snapshot",
         languages: Iterable[str] | None = None,
+        name_baseline: bool = False,
+        name_baseline_source_folders: Iterable[str] | Mapping[str, Iterable[str]] = (".",),
+        name_baseline_test_folders: Iterable[str] | Mapping[str, Iterable[str]] | None = None,
     ):
         if isinstance(repo, Mapping):
             if repo_path:
@@ -215,6 +233,12 @@ class RepositoryAnalysis:
         self._production_include = self._normalize_folders(production_include_folders)
         self.auto_detect_production_modules = auto_detect_production_modules
         self.target_basis = target_basis
+        self.name_baseline = bool(name_baseline)
+        self._name_baseline_source_folders = self._normalize_settings(
+            name_baseline_source_folders, MatchPattern.normalize_test_folders)
+        self._name_baseline_test_folders = (self._test_folders if name_baseline_test_folders is None
+            else self._normalize_settings(name_baseline_test_folders, MatchPattern.normalize_test_folders))
+        self.last_run_archive: Path | None = None
         self.repo_control = self.matcher = None
         if len(self.repo_names) <= 1:
             name = self.repo_names[0] if self.repo_names else None
@@ -398,37 +422,139 @@ class RepositoryAnalysis:
         draw_languages: bool = False,
         manual_exclude_folders: Iterable[str] | Mapping[str, Iterable[str] | None] | None = None,
         output_dir: str | Path | None = None,
+        json_output_dir: str | Path | None = None,
     ) -> dict[str, ScanStatistics]:
-        """Collect each repository once per policy and produce the selected outputs."""
-        draw_any = (draw_languages or draw_files or draw_exclusions or draw_test_exclusions
-                    or draw_rq1_timing or draw_rq1_matching)
+        """Collect each repository once per policy and optionally archive the same outputs."""
+        started = datetime.now(timezone.utc)
+        self.last_run_archive = None
+        drawing = {
+            "draw_languages": draw_languages, "draw_files": draw_files,
+            "draw_exclusions": draw_exclusions, "draw_test_exclusions": draw_test_exclusions,
+            "draw_rq1_matching": draw_rq1_matching, "draw_rq1_timing": draw_rq1_timing,
+        }
+        draw_any = any(drawing.values())
         needs_rq1 = (csv_summary and csv_RQ1) or csv_pairs or draw_rq1_timing or draw_rq1_matching
         if needs_rq1 and self._custom_source:
             raise ValueError("RQ1 comparisons require pinned Git sources.")
         results = self._collect_results()
         rq1 = None
-        if csv_summary or csv_pairs or draw_any:
+        reports_directory = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parents[1] / "results"
+        if csv_summary or csv_pairs or draw_any or json_output_dir is not None:
             manual_exclude_folders = self._normalize_folders(manual_exclude_folders)
-        if csv_summary or csv_pairs:
-            comparison = self.compare_exclusions(manual_exclude_folders=manual_exclude_folders)
-            directory = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parents[1] / "results"
-            if needs_rq1:
-                rq1, pairs = self._compare_rq1(results, comparison, csv_pairs)
-            if csv_summary:
-                write_summary_csv(results, comparison, directory / "summary.csv",
-                                  manual_configured=self.manual_configured, rq1=rq1)
-            if csv_pairs:
-                write_pairs_csv(pairs, directory / "pairs.csv",
-                                include_discovery=any(result.patterns for result in results.values()))
-        if draw_any:
-            self.graph_results(draw_files=draw_files, draw_exclusions=draw_exclusions,
-                               draw_test_exclusions=draw_test_exclusions, draw_rq1_matching=draw_rq1_matching,
-                               draw_rq1_timing=draw_rq1_timing, draw_languages=draw_languages, rq1=rq1,
-                               manual_exclude_folders=manual_exclude_folders, output_dir=output_dir)
+        # An archive gets its own working directory. Concurrent calls targeting
+        # the same latest-results paths cannot accidentally archive each other's files.
+        working = TemporaryDirectory(prefix="wilson-run-") if json_output_dir is not None else nullcontext(None)
+        with working as scratch_path:
+            scratch = Path(scratch_path) if scratch_path is not None else None
+            csv_directory = scratch if scratch is not None else reports_directory
+            charts = {} if scratch is not None else None
+            if csv_summary or csv_pairs:
+                comparison = self.compare_exclusions(manual_exclude_folders=manual_exclude_folders)
+                if needs_rq1:
+                    rq1, pairs = self._compare_rq1(results, comparison, csv_pairs)
+                if csv_summary:
+                    write_summary_csv(results, comparison, csv_directory / "summary.csv",
+                                      manual_configured=self.manual_configured, rq1=rq1)
+                if csv_pairs:
+                    write_pairs_csv(pairs, csv_directory / "pairs.csv",
+                                    include_discovery=any(result.patterns for result in results.values()))
+            if draw_any:
+                self.graph_results(**drawing, rq1=rq1, manual_exclude_folders=manual_exclude_folders,
+                                   output_dir=scratch if scratch is not None else output_dir,
+                                   charts=charts)
+            if scratch is not None:
+                self.last_run_archive = self._archive_run(
+                    json_output_dir, scratch, results, charts, started,
+                    csv_summary=csv_summary, csv_RQ1=csv_RQ1, csv_pairs=csv_pairs,
+                    rq1_complete=csv_summary and needs_rq1, drawing=drawing,
+                    manual_exclude_folders=manual_exclude_folders,
+                    reports_directory=reports_directory, publish_figures=output_dir is not None,
+                )
         return {
             name: {"files": result.statistics["files"].copy(), "test_functions": result.statistics["test_functions"]}
             for name, result in results.items()
         }
+
+    def _archive_run(self, json_output_dir, scratch, results, charts, started, *, csv_summary, csv_RQ1,
+                     csv_pairs, rq1_complete, drawing, manual_exclude_folders, reports_directory,
+                     publish_figures):
+        """Archive the typed CSV and chart inputs captured during this execution."""
+        from Wilson.web.update_data import _read_summary_rows, _validate_summary_rows
+
+        languages = sorted(self.languages) if self.languages else None
+        repositories = [{"repo": name, "sha": result.revision} for name, result in results.items()]
+        catalog = {"targetBasis": self.target_basis, "languages": languages, "rq1Complete": rq1_complete}
+        payload = {**catalog, "repositories": repositories, "rows": [], "source": None, "figures": []}
+        compared = csv_summary or csv_pairs or any(drawing[key] for key in (
+            "draw_exclusions", "draw_test_exclusions", "draw_rq1_matching", "draw_rq1_timing"))
+        metadata = {**catalog, "repositories": [
+            {**repository, "patterns": results[repository["repo"]].patterns,
+             "testFolders": results[repository["repo"]].test_folders}
+            for repository in repositories
+        ], "manualConfigured": dict(self.manual_configured) if compared else {},
+            "manualExcludeFolders": manual_exclude_folders,
+            "activeExcludeFolders": self._exclude_folders,
+            "outputs": {**drawing, "csv_summary": csv_summary, "csv_RQ1": csv_RQ1, "csv_pairs": csv_pairs}}
+        if self.name_baseline:
+            metadata["nameBaseline"] = {
+                "schemaVersion": 1, "enabled": True,
+                "method": "vic-naming-adapted",
+                "cohort": "same-selected-test-files-and-pinned-production-index",
+                "sourceFolders": self._name_baseline_source_folders,
+                "testFolders": self._name_baseline_test_folders,
+                "prPolicy": "local-refs-only; supplementary; never changes Git timing",
+            }
+        files, documents = {}, {}
+        latest_files = []
+        if csv_summary:
+            rows = _read_summary_rows(scratch / "summary.csv")
+            if rq1_complete:
+                _, basis, scope = _validate_summary_rows(rows)
+                if basis != self.target_basis or scope != languages:
+                    raise ValueError("Archived RQ1 summary disagrees with the configured research scope.")
+                if self.name_baseline and any(row.get("rq1_name_baseline") is None for row in rows):
+                    raise ValueError("The configured naming comparator was not measured for every repo/mode.")
+            payload.update(rows=rows, source="summary.csv")
+            files["summary.csv"] = scratch / "summary.csv"
+            documents["summary.json"] = rows
+            latest_files.append("summary.csv")
+        if csv_pairs:
+            files["pairs.csv"] = scratch / "pairs.csv"
+            documents["pairs.json"] = read_pairs_json_rows(scratch / "pairs.csv")
+            payload["pairsSource"] = "pairs.csv"
+            latest_files.append("pairs.csv")
+        expected = {key for key in FIGURE_OUTPUTS if drawing[f"draw_{key}"]}
+        if set(charts) != expected:
+            raise ValueError("The archived chart data does not match the selected figures.")
+        for figure_id, chart in charts.items():
+            archive_name, original_name = FIGURE_OUTPUTS[figure_id]
+            image = f"figures/{archive_name}.png"
+            data = f"figures/{archive_name}.json"
+            files[image] = scratch / original_name
+            documents[data] = chart
+            payload["figures"].append({"id": figure_id, "src": image, "dataSource": data, "data": chart})
+            if publish_figures:
+                latest_files.append(original_name)
+
+        # Keep the established results directory populated with the exact files
+        # produced by this run, without introducing partially written files.
+        for filename in latest_files:
+            destination = reports_directory / filename
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=destination.parent, prefix=f".{filename}.", delete=False) as stream:
+                temporary = Path(stream.name)
+            try:
+                shutil.copy2(scratch / filename, temporary)
+                temporary.replace(destination)
+            finally:
+                temporary.unlink(missing_ok=True)
+
+        archived = JsonRunArchive(json_output_dir).publish(
+            payload=payload, documents=documents, files=files, metadata=metadata, catalog=catalog,
+            created_at=started,
+        )
+        print(f"[RepositoryAnalysis] Versioned JSON archive exported: {archived}", flush=True)
+        return archived
 
     def _compare_rq1(self, results, comparison, include_pairs, include_timing=True):
         """Collect mode summaries and optional per-file evidence from the same workers."""
@@ -440,16 +566,21 @@ class RepositoryAnalysis:
                 retained["active"] = _rq1_paths(selected)
             configured_name = self.repo_names[index] if self.repo_names else name
             includes = self._repo_setting(self._production_include, configured_name, selected.repo_path) or ()
-            jobs.append((name, selected.repo_path, selected.revision, retained, include_pairs, include_timing,
-                         selected.remote, includes, self.auto_detect_production_modules))
-        worker = partial(RepoTestAnalysis.compare_modes, target_basis=self.target_basis, allow_fetch=self._allow_fetch)
+            test_roots = self._repo_setting(self._name_baseline_test_folders, configured_name, selected.repo_path) or ()
+            source_roots = self._repo_setting(self._name_baseline_source_folders, configured_name, selected.repo_path) or ()
+            args = (name, selected.repo_path, selected.revision, retained, include_pairs, include_timing,
+                    selected.remote, includes, self.auto_detect_production_modules)
+            jobs.append((args, test_roots, source_roots))
+        worker = partial(_compare_rq1_repository, target_basis=self.target_basis,
+                         allow_fetch=self._allow_fetch, name_baseline=self.name_baseline)
         responses = _parallel_map(worker, jobs, self.max_workers)
         for job, (counts, details) in zip(jobs, responses):
-            summaries[job[0]] = counts
+            name = job[0][0]
+            summaries[name] = counts
             if details and any(result.patterns for result in results.values()):
                 # Each mode selects from this same discovery snapshot, including origin-based RQ1.
                 sources = {record["path"]: discovery_source(record)
-                           for record in comparison[job[0]]["included"].records}
+                           for record in comparison[name]["included"].records}
                 for row in details:
                     row["discovery_source"] = sources[row["test_path"]]
             pairs.extend(details)
@@ -506,6 +637,7 @@ class RepositoryAnalysis:
         draw_languages: bool = False,
         manual_exclude_folders: Iterable[str] | Mapping[str, Iterable[str] | None] | None = None,
         output_dir: str | Path | None = None,
+        charts: dict | None = None,
     ):
         """Draw the selected charts, optionally reusing RQ1 counts from the same modes and snapshot."""
         needs_rq1 = draw_rq1_timing or draw_rq1_matching
@@ -523,7 +655,7 @@ class RepositoryAnalysis:
                 self._collect_results()
             figures["languages"] = plot_language_composition(
                 self.language_composition(), output_path=path("repository_language_composition.png"),
-                languages=self.languages,
+                languages=self.languages, charts=charts,
             )
         if draw_files:
             results = self._collect_results()
@@ -532,24 +664,25 @@ class RepositoryAnalysis:
                          if any(result.patterns for result in results.values()) else None)
             figures["files"] = MatchTreeSitter.graph_test_files(
                 statistics, path("test_file_counts.png"), discovery_counts=discovery)
+            capture_test_file_chart(charts, statistics, discovery)
         if draw_exclusions or draw_test_exclusions or needs_rq1:
             comparison = self.compare_exclusions(manual_exclude_folders=manual_exclude_folders)
             if draw_exclusions:
                 figures["exclusions"] = plot_exclusion_comparison(
-                    comparison, path("folder_exclusion_counts.png"), self.manual_configured)
+                    comparison, path("folder_exclusion_counts.png"), self.manual_configured, charts=charts)
             if draw_test_exclusions:
                 figures["test_exclusions"] = plot_stacked_exclusion_comparison(
-                    comparison, path("test_file_exclusion_counts.png"), self.manual_configured
+                    comparison, path("test_file_exclusion_counts.png"), self.manual_configured, charts=charts
                 )
             if needs_rq1 and rq1 is None:
                 rq1, _ = self._compare_rq1(self._collect_results(), comparison, include_pairs=False,
                                            include_timing=draw_rq1_timing)
             if draw_rq1_matching:
                 figures["rq1_matching"] = plot_rq1_matching_comparison(
-                    comparison, rq1, path("rq1_matching_by_exclusion_mode.png"), self.manual_configured
+                    comparison, rq1, path("rq1_matching_by_exclusion_mode.png"), self.manual_configured, charts=charts
                 )
             if draw_rq1_timing:
                 figures["rq1_timing"] = plot_rq1_timing_comparison(
-                    comparison, rq1, path("rq1_timing_by_exclusion_mode.png"), self.manual_configured
+                    comparison, rq1, path("rq1_timing_by_exclusion_mode.png"), self.manual_configured, charts=charts
                 )
         return figures

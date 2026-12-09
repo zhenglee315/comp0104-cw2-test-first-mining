@@ -193,7 +193,7 @@
   }
 
   function matchingStage() {
-    return `<p>${te("matchingDesc")}</p>${note("sampleEvidenceBoundary")}<div class="flow-lab"><h3>${te("matchingLab")}</h3><p>${te("matchingLabDesc")}</p><div id="matching-decision-lab"></div></div>${implementation("matchCode", "matchDecision", true)}`;
+    return `<p>${te("matchingDesc")}</p>${note("sampleEvidenceBoundary")}<p>${te("nameMethodBoundary")} <a href="#method-comparison">${te("methodComparisonLink")}</a></p><div class="flow-lab"><h3>${te("matchingLab")}</h3><p>${te("matchingLabDesc")}</p><div id="matching-decision-lab"></div></div>${implementation("matchCode", "matchDecision", true)}`;
   }
 
   function timingStage() {
@@ -207,11 +207,11 @@
 
   function datasetLabel(dataset) {
     const title = `${dataset.targetBasis ? t(dataset.targetBasis) : ""} · ${languagesLabel(dataset.languages)}`;
-    return /legacy/.test(String(dataset.id)) ? `${title} · ${t("legacy")}` : title;
+    return dataset.runId ? `${title} · ${dataset.runId}` : `${title} · ${t("legacy")}`;
   }
 
   function safePath(path) {
-    if (typeof path !== "string" || !path.startsWith("results/") || path.includes("\\")) return null;
+    if (typeof path !== "string" || !(path.startsWith("results/") || /^web\/data\/\d{4}_\d{2}_\d{2}_v\d+\//.test(path)) || path.includes("\\")) return null;
     const parts = path.split("/");
     if (parts.some((part) => part === ".." || part === "." || part === "" || /[\x00-\x1f]/.test(part))) return null;
     return parts.map(encodeURIComponent).join("/");
@@ -241,7 +241,7 @@
     const matchingCohort = sameLanguages(dataset.languages, flow.configuredLanguages);
     const source = safePath(dataset.source);
     const summary = `<div class="flow-stat-grid"><article class="flow-stat"><span>${te("candidates")}</span><strong>${esc(fmt(row.test_candidates))}</strong></article><article class="flow-stat"><span>${te("selected")}</span><strong>${esc(fmt(row.rq1_selected))}</strong></article><article class="flow-stat"><span>${te("strict")}</span><strong>${esc(fmt(row.rq1_matched))}</strong></article></div>`;
-    return `<p>${te("aggregationDesc")}</p>${selector}<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path"><code>${esc(repo.pin)}</code></p>${matchingCohort ? note("aggregateSameCohort") : note("differentCohort", { languages: languagesLabel(dataset.languages), configured: languagesLabel(flow.configuredLanguages) })}${summary}${source ? `<p class="source-links"><a href="${esc(source)}" target="_blank" rel="noopener">${te("sourceCsv")}</a></p>` : ""}</article><div class="flow-detail-grid">${aggregateTable("matched", MATCH_COUNTS, row, "rq1_selected")}${aggregateTable("fileTiming", FILE_TIMINGS, row, "rq1_selected")}${aggregateTable("strict", STRICT_TIMINGS, row, "rq1_matched")}</div>${implementation("aggregateCode", "aggregate", true)}`;
+    return `<p>${te("aggregationDesc")}</p>${selector}<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path"><strong>${esc(datasetLabel(dataset))}</strong> · <code>${esc(repo.pin)}</code></p>${note("archivedSampleBoundary")}${matchingCohort ? note("aggregateSameCohort") : note("differentCohort", { languages: languagesLabel(dataset.languages), configured: languagesLabel(flow.configuredLanguages) })}${summary}${source ? `<p class="source-links"><a href="${esc(source)}" target="_blank" rel="noopener">${te("sourceCsv")}</a></p>` : ""}</article><div class="flow-detail-grid">${aggregateTable("matched", MATCH_COUNTS, row, "rq1_selected")}${aggregateTable("fileTiming", FILE_TIMINGS, row, "rq1_selected")}${aggregateTable("strict", STRICT_TIMINGS, row, "rq1_matched")}</div>${implementation("aggregateCode", "aggregate", true)}`;
   }
 
   const STAGE_RENDERERS = [scopeStage, patternStage, syntaxStage, unionStage, assertionStage, matchingStage, timingStage, aggregateStage];
