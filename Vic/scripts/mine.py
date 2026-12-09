@@ -1,10 +1,23 @@
 """
 mine.py - find when each Python test file was created compared with the module it tests (RQ1).
 
+Group design -> mine.py:
+  1 find the test folders (build files, own test tool, pytest settings, CI, scripts)  -> by hand: --src --tests --exclude
+                                                                                         (and --pattern from pytest settings)
+  2 list the test files                                     -> step 1
+  3 match each test to ONE module (3.1 by name, 3.2 by code) -> step 2 (2a by name, 2b by code)
+  4 first commit of each file                               -> steps 3-4
+  5 compare the two first commits; 'same' -> inside the PR  -> steps 5-7
+
 Built one step at a time. Steps done so far:
   Step 1  LIST   test files and module files that exist at HEAD (git ls-tree; works in normal and bare clones)
-  Step 2  LINK   each test file -> module, by file names (rules: same_name, test_init, name_as_path, drop_last_word)
-                 saved to --links-out (one row per test: test_path, module_path, link_status, link_rule, module_kind)
+                 tests = files in the test folders named like --pattern (default = pytest's: test_*.py, *_test.py)
+                 modules = all other .py files in the source folders
+  Step 2  LINK   each test file -> ONE module, saved to --links-out (one row per test)
+                 2a by name: same_name, test_init, name_as_path, drop_last_word (only if the test imports the module)
+                 2b by code, for the tests 2a cannot link: Tree-sitter lists imports and calls -> remove helpers ->
+                    candidates -> pytest coverage (optional) -> most similar name -> most called (optional) or unmatched
+                 --same-package: a test links only to modules of its own package (monorepos: one Airflow provider)
   Step 3  BORN   commit where each linked file was first added, following renames (one git log -M pass)
                  saved to --history-out (one row per file: birth commit, dates, first name, rename chain)
   Step 4  DETAILS  each birth commit read with PyDriller (size, Python files, merge, first message line)
@@ -20,16 +33,20 @@ Built one step at a time. Steps done so far:
 
 Example (PyIceberg):
   python3 scripts/mine.py --repo repo/iceberg-python --src pyiceberg --tests tests \
-      --pattern 'test_*.py' --exclude tests/integration tests/benchmark tests/notebooks
+      --exclude tests/integration tests/benchmark tests/notebooks
 
-Reads only the repo's history and file paths. Collects no author names or emails.
+Needs: Tree-sitter for step 2 (python3 -m pip install tree-sitter tree-sitter-python), PyDriller for step 4.
+Reads only the repo's history and file contents. Collects no author names or emails.
 """
 
 import argparse
 import csv
+import difflib
 import fnmatch
+import json
 import re
 import subprocess
+from collections import Counter
 
 
 # ---------------------------------------------------------------------------
@@ -61,8 +78,9 @@ def list_files(repo, src_dirs, test_dirs, patterns, exclude_dirs):
     Return (tests, modules): two sorted lists of paths that exist at HEAD.
       tests   = .py files under the test folders whose name matches a test pattern,
                 minus excluded folders
-      modules = .py files under the source folders that are NOT test files
-                (needed for Beam, where tests sit next to the code)
+      modules = the other .py files under the source folders, minus excluded folders
+                (a test that sits next to the code, as in Beam, is a test, not a module;
+                 a source file that only LOOKS like a test, e.g. Airflow's models/connection_test.py, stays a module)
     """
     # git ls-tree -r --name-only HEAD = every file in the HEAD commit's snapshot.
     # (Not git ls-files: that reads the checked-out folder's index, which a bare clone such as
@@ -72,29 +90,38 @@ def list_files(repo, src_dirs, test_dirs, patterns, exclude_dirs):
         if path.endswith(".py") and is_test_name(path, patterns) and not is_excluded(path, exclude_dirs):
             tests.append(path)
 
+    test_set = set(tests)
     modules = []
     for path in git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", *src_dirs).splitlines():
-        if path.endswith(".py") and not is_test_name(path, patterns) and not is_excluded(path, exclude_dirs):
+        if path.endswith(".py") and path not in test_set and not is_excluded(path, exclude_dirs):
             modules.append(path)
 
     return sorted(tests), sorted(modules)
 
 
 # ---------------------------------------------------------------------------
-# Step 2: link each test file to the module it tests (by file NAMES only)
+# Step 2: link each test file to ONE module (several tests may share a module; a test never gets two)
 #
-#   Rules, tried in this order (the first that finds something wins):
+#   2a  by file NAMES. Rules, tried in this order (the first that finds something wins):
 #   same_name       test_X.py / X_test.py -> X.py (a file) or X/__init__.py (a package = folder X)
 #                   several found -> keep the one in the same sub-folder (tests/table <-> pyiceberg/table)
 #   test_init       test_init.py -> __init__.py of the sub-folder the test sits in
 #   name_as_path    read "_" as a folder step: test_rest_auth -> rest/auth.py
 #                   (split test files named after folder + file)
 #   drop_last_word  nothing found -> drop the last "_word" and do the same_name lookup again
-#                   test_catalog_behaviors -> catalog_behaviors? no -> catalog? yes (catalog/__init__.py)
+#                   test_glue_profile -> glue_profile? no -> glue? yes (catalog/glue.py)
+#                   kept ONLY IF the test imports that module (a shorter name is a weaker hint)
+#   A rule that finds several modules and cannot choose stops 2a for that test (no later rule is tried).
 #
-#   Result per test: link_status = linked / unmatched / ambiguous
-#                    link_rule   = same_name / test_init / name_as_path / drop_last_word
-#                    module_kind = file (X.py) / package (X/__init__.py)
+#   2b  by reading the CODE, only for the tests 2a could not link (see "Step 2b" below)
+#
+#   Result per test: link_status    = linked / unmatched / ambiguous (several modules fit, 2b could not choose)
+#                    link_rule      = same_name / test_init / name_as_path / drop_last_word   (2a)
+#                                     pytest_coverage / similar_name / most_called             (2b)
+#                    module_kind    = file (X.py) / package (X/__init__.py)
+#                    imports_module = does the test import its linked module? (for the manual check)
+#                    candidates     = 2b only: the modules it chose from (calls, name similarity, lines run)
+#                    link_note      = why 2a could not link the test (and why 2b could not either)
 # ---------------------------------------------------------------------------
 def strip_test_name(path, patterns):
     """'tests/table/test_inspect.py' -> 'inspect'  (works for 'test_*.py' and '*_test.py' patterns)."""
@@ -175,50 +202,356 @@ def find_as_path(name, test_place, modules, src_dirs):
     return "unmatched", None
 
 
-def link_test(test, patterns, test_dirs, src_dirs, modules, index):
-    """Apply same_name -> test_init -> name_as_path -> drop_last_word to one test. Returns a dict for the CSV row."""
+def link_by_name(test, patterns, test_dirs, src_dirs, modules, index, imported):
+    """Step 2a for one test: same_name -> test_init -> name_as_path -> drop_last_word.
+    imported = the module files the test imports (from step 2b's reading), used by drop_last_word.
+    Returns a dict for the CSV row; when not linked, link_note says why."""
     name = strip_test_name(test, patterns)
     place = relative_folder(test, test_dirs)
 
+    def linked(module, rule):
+        return {"module_path": module, "link_status": "linked", "link_rule": rule}
+
+    def several(rule, what):
+        return {"module_path": None, "link_status": "ambiguous", "link_rule": None,
+                "link_note": f"{rule}: several modules fit '{what}'"}
+
     # rule same_name
     status, module = find_by_name(name, place, index)
-    if status != "unmatched":
-        return {"module_path": module, "link_status": status, "link_rule": "same_name"}
+    if status == "linked":
+        return linked(module, "same_name")
+    if status == "ambiguous":
+        return several("same_name", name)
 
     # rule test_init: test_init.py -> __init__.py of the same sub-folder
     if name == "init":
         for src in src_dirs:
             candidate = "/".join(p for p in [src.rstrip("/"), place, "__init__.py"] if p)
             if candidate in modules:
-                return {"module_path": candidate, "link_status": "linked", "link_rule": "test_init"}
+                return linked(candidate, "test_init")
 
     # rule name_as_path: 'rest_auth' -> rest/auth.py
     if "_" in name:
         status, module = find_as_path(name, place, modules, src_dirs)
-        if status != "unmatched":
-            return {"module_path": module, "link_status": status, "link_rule": "name_as_path"}
+        if status == "linked":
+            return linked(module, "name_as_path")
+        if status == "ambiguous":
+            return several("name_as_path", name)
 
-    # rule drop_last_word: drop the last "_word" until something matches
+    # rule drop_last_word: drop the last "_word" until a module name matches,
+    # then keep the link only if the test imports that module
     shorter = name
     while "_" in shorter:
-        shorter = shorter.rsplit("_", 1)[0]                    # 'rest_auth' -> 'rest'
+        shorter = shorter.rsplit("_", 1)[0]                    # 'glue_profile' -> 'glue'
         status, module = find_by_name(shorter, place, index)
-        if status != "unmatched":
-            return {"module_path": module, "link_status": status, "link_rule": "drop_last_word"}
+        if status == "linked" and module in imported:
+            return linked(module, "drop_last_word")
+        if status == "linked":
+            return {"module_path": None, "link_status": "unmatched", "link_rule": None,
+                    "link_note": f"drop_last_word: found {module}, but the test does not import it"}
+        if status == "ambiguous":
+            return several("drop_last_word", shorter)
 
-    return {"module_path": None, "link_status": "unmatched", "link_rule": None}
+    return {"module_path": None, "link_status": "unmatched", "link_rule": None, "link_note": "no name rule fits"}
 
 
-def link_all(tests, modules, patterns, test_dirs, src_dirs):
-    """Step 2 for every test. Returns a list of rows (one dict per test)."""
-    index = index_modules(modules, src_dirs)
-    module_set = set(modules)
+# ---------------------------------------------------------------------------
+# Step 2b: link by reading the CODE (only for the tests step 2a could not link)
+#
+#   1. Tree-sitter reads the test file: which of OUR module files it imports, and how often it calls into each
+#   2. remove helpers = modules imported by more than --helper-share of ALL test files (e.g. types.py):
+#      they are imported almost everywhere, so they do not tell which module this test is for
+#   3. the modules left are the candidates. Choose one, in this order:
+#        pytest_coverage  (only with --coverage) the candidate whose lines this test file runs most
+#        similar_name     the candidate whose name is most like the test's name, if alike enough
+#                         (difflib ratio >= --name-cutoff; 'upsert' vs 'upsert_util' = 0.71)
+#        most_called      (only with --fallback most_called) the candidate the test calls most
+#      none -> not linked; the candidates are still saved for the manual check
+# ---------------------------------------------------------------------------
+PARSER = None
+
+
+def parse_python(source):
+    """Tree-sitter syntax tree of one Python file (source as bytes)."""
+    global PARSER
+    if PARSER is None:                                    # set up once
+        try:
+            import tree_sitter_python
+            from tree_sitter import Language, Parser
+        except ImportError:
+            raise SystemExit("Step 2 needs Tree-sitter: python3 -m pip install tree-sitter tree-sitter-python")
+        PARSER = Parser(Language(tree_sitter_python.language()))
+    return PARSER.parse(source)
+
+
+def read_code(source):
+    """
+    Walk the syntax tree of one Python file. Returns (imports, calls, has_error).
+      imports: one (module, name, local, dots) per imported name
+                 import a.b.c            -> ('a.b.c', None, 'a.b.c', 0)    later used as a.b.c.f()
+                 import a.b.c as x       -> ('a.b.c', None, 'x', 0)
+                 from a.b import c as d  -> ('a.b', 'c', 'd', 0)
+                 from a.b import *       -> ('a.b', '*', None, 0)
+                 from ..m import c       -> ('m', 'c', 'c', 2)             relative import, 2 dots
+      calls:   what each call calls, as a dotted name: 'Schema', 'upsert_util.get_rows_to_update'
+      has_error: Tree-sitter met code it could not read (it still reads the rest)
+    """
+    tree = parse_python(source)
+
+    def text(node):                                       # the source code of one tree node, without spaces
+        return "".join(source[node.start_byte:node.end_byte].decode("utf-8", "replace").split())
+
+    def called(node):                                     # 'a.b.f' for a.b.f(...); None for e.g. x[0].f(...)
+        parts = []
+        while node.type == "attribute":
+            parts.append(text(node.child_by_field_name("attribute")))
+            node = node.child_by_field_name("object")
+        return ".".join([text(node)] + parts[::-1]) if node.type == "identifier" else None
+
+    imports, calls = [], []
+    stack = [tree.root_node]
+    while stack:
+        node = stack.pop()
+        if node.type == "import_statement":                         # import a.b.c [as x], d
+            for item in node.children_by_field_name("name"):
+                if item.type == "aliased_import":
+                    imports.append((text(item.child_by_field_name("name")), None,
+                                    text(item.child_by_field_name("alias")), 0))
+                else:
+                    imports.append((text(item), None, text(item), 0))
+            continue
+        if node.type == "import_from_statement":                    # from a.b import c [as d], e
+            module = text(node.child_by_field_name("module_name"))  # 'a.b', or '..m' for a relative import
+            dots = len(module) - len(module.lstrip("."))
+            module = module.lstrip(".")
+            for item in node.children_by_field_name("name"):
+                if item.type == "aliased_import":
+                    imports.append((module, text(item.child_by_field_name("name")),
+                                    text(item.child_by_field_name("alias")), dots))
+                else:
+                    imports.append((module, text(item), text(item), dots))
+            if any(child.type == "wildcard_import" for child in node.children):
+                imports.append((module, "*", None, dots))
+            continue
+        if node.type == "call":
+            name = called(node.child_by_field_name("function"))
+            if name:
+                calls.append(name)
+        stack.extend(node.children)
+    return imports, calls, tree.root_node.has_error
+
+
+def import_name(path, init_files):
+    """
+    The name Python imports a file by (Python finds modules by folder):
+      pyiceberg/table/upsert_util.py           -> pyiceberg.table.upsert_util
+      pyiceberg/table/__init__.py              -> pyiceberg.table   (a package)
+      airflow-core/src/airflow/models/dag.py   -> airflow.models.dag   (src layout: the name starts after 'src/')
+    Without a 'src' folder the name starts at the highest folder that still has an __init__.py.
+    """
+    folders = path.split("/")[:-1]
+    parts = path[:-3].split("/")                                    # drop '.py'
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    if "src" in folders:
+        start = folders.index("src") + 1
+    else:
+        start = len(folders)
+        while start > 0 and "/".join(folders[:start]) + "/__init__.py" in init_files:
+            start -= 1
+    return ".".join(parts[start:])
+
+
+def resolve_imports(test, imports, by_name, init_files):
+    """
+    Turn one test's import statements into our module files.
+    Returns (imported, names): imported = set of module files;
+                               names = {name as used in the test's code: module file}, for counting calls.
+    Imports of anything that is not one of our modules (pytest, pyarrow, test helpers) are skipped.
+    """
+    package = import_name(test, init_files).split(".")[:-1]       # the test's own package, for relative imports
+    imported, names = set(), {}
+    for module, name, local, dots in imports:
+        if dots:                                                    # from ..m import c: go up (dots - 1) packages
+            if dots - 1 > len(package):
+                continue
+            module = ".".join(package[:len(package) - dots + 1] + ([module] if module else []))
+        if name is None or name == "*":                             # import a.b [as x] / from a.b import *
+            path = by_name.get(module)
+        else:                                                       # from a.b import c: c is a module, or a name in a.b
+            path = by_name.get(f"{module}.{name}" if module else name) or by_name.get(module)
+        if path:
+            imported.add(path)
+            if local:
+                names[local] = path
+    return imported, names
+
+
+def count_calls(calls, names):
+    """Calls per module file: 'upsert_util.get_rows_to_update' counts for the file 'upsert_util' was imported from.
+    Longest known name first: 'a.b.c.f' -> 'a.b.c.f', 'a.b.c', 'a.b', 'a'."""
+    counts = Counter()
+    for call in calls:
+        parts = call.split(".")
+        for i in range(len(parts), 0, -1):
+            path = names.get(".".join(parts[:i]))
+            if path:
+                counts[path] += 1
+                break
+    return counts
+
+
+def read_tests(repo, tests, modules):
+    """
+    Read every test file at HEAD with Tree-sitter.
+    Returns (facts, errors): facts[test] = {"imports": set of our module files, "calls": Counter per module file};
+                             errors = test files with code Tree-sitter could not read.
+    """
+    init_files = {p for p in git(repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
+                  if p.split("/")[-1] == "__init__.py"}
+    by_name = {}                                                    # 'pyiceberg.table' -> 'pyiceberg/table/__init__.py'
+    for m in modules:
+        by_name.setdefault(import_name(m, init_files), m)
+    facts, errors = {}, []
+    for t in tests:
+        source = subprocess.run(["git", "-C", repo, "show", f"HEAD:{t}"], capture_output=True, check=True).stdout
+        imports, calls, has_error = read_code(source)
+        imported, names = resolve_imports(t, imports, by_name, init_files)
+        facts[t] = {"imports": imported, "calls": count_calls(calls, names)}
+        if has_error:
+            errors.append(t)
+    return facts, errors
+
+
+def find_helpers(facts, share):
+    """Modules imported by more than `share` of all test files. Returns {module file: number of test files}."""
+    imported_by = Counter(m for f in facts.values() for m in f["imports"])
+    return {m: n for m, n in imported_by.most_common() if n > share * len(facts)}
+
+
+# Step 2b, optional (--coverage): which module files each test file RUNS, measured with pytest + coverage.
+#   Made by running the project's own unit tests ONCE, with one coverage "context" per test
+#   (needs the project's test environment, run inside the repo folder):
+#     COVERAGE_FILE=<tmp>/.coverage python3 -m pytest <test folders> -p no:cacheprovider --cov=<src> --cov-context=test
+#     COVERAGE_FILE=<tmp>/.coverage python3 -m coverage json --show-contexts -o <file.json>
+#   The JSON lists, for every line of every source file, the tests that ran it: 'tests/x/test_y.py::test_z|run'.
+def match_path(path, known):
+    """Our path for a path written by another tool (absolute, or relative to a sub-folder). None if not 1 match."""
+    path = path.replace("\\", "/")
+    hits = [k for k in known if k == path or path.endswith("/" + k) or k.endswith("/" + path)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def read_coverage(path, tests, modules):
+    """{test file: {module file: number of its lines run by that test file}} from a coverage JSON report."""
+    with open(path) as f:
+        report = json.load(f)
+    if not any("contexts" in info for info in report["files"].values()):
+        raise SystemExit(f"{path} has no per-test contexts: use pytest --cov-context=test and coverage json --show-contexts")
+    test_of, module_of, lines = {}, {}, {}
+    for file, info in report["files"].items():
+        if file not in module_of:
+            module_of[file] = match_path(file, modules)
+        module = module_of[file]
+        if not module:
+            continue
+        for line, contexts in info.get("contexts", {}).items():
+            for context in contexts:
+                node_id, _, phase = context.rpartition("|")         # 'tests/x/test_y.py::test_z', 'run'
+                if phase != "run":                                  # skip setup / teardown (fixtures)
+                    continue
+                test_file = node_id.split("::")[0]
+                if test_file not in test_of:
+                    test_of[test_file] = match_path(test_file, tests)
+                test = test_of[test_file]
+                if test:
+                    lines.setdefault(test, {}).setdefault(module, set()).add(line)
+    return {t: {m: len(ls) for m, ls in per_module.items()} for t, per_module in lines.items()}
+
+
+def name_similarity(test_name, module_path):
+    """How alike two names are, 0..1 (difflib ratio): test 'upsert' vs module 'upsert_util' -> 0.71.
+    The module's name is the file name, or the folder name for a package (__init__.py)."""
+    parts = module_path.split("/")
+    module_name = parts[-2] if parts[-1] == "__init__.py" else parts[-1][:-3]
+    return round(difflib.SequenceMatcher(None, test_name, module_name).ratio(), 2)
+
+
+def link_by_code(test, name, facts, helpers, coverage, name_cutoff, fallback):
+    """Step 2b for one test. Returns {module_path, link_rule, candidates, note}; module_path None = not linked."""
+    calls = facts["calls"]
+    candidates = sorted(m for m in facts["imports"] if m not in helpers)
+    if not candidates:
+        n = len(facts["imports"])
+        note = (f"no candidate: the {n} imported modules are all helpers" if n
+                else "no candidate: imports none of the modules it can link to")
+        return {"module_path": None, "link_rule": None, "candidates": "", "note": note}
+
+    run = (coverage or {}).get(test, {})                            # lines run per module, from pytest
+    similar = {m: name_similarity(name, m) for m in candidates}
+    shown = "; ".join(f"{m} (calls {calls[m]}, name {similar[m]}"
+                      + (f", lines run {run.get(m, 0)})" if coverage is not None else ")")
+                      for m in sorted(candidates, key=lambda m: -calls[m]))
+
+    def linked(module, rule):
+        return {"module_path": module, "link_rule": rule, "candidates": shown, "note": ""}
+
+    if run and max(run.get(m, 0) for m in candidates) > 0:          # 1. pytest: the candidate it runs most
+        return linked(max(candidates, key=lambda m: run.get(m, 0)), "pytest_coverage")
+    best = max(candidates, key=lambda m: (similar[m], calls[m]))    # 2. most similar name (tie: more calls)
+    if similar[best] >= name_cutoff:
+        return linked(best, "similar_name")
+    most = max(candidates, key=lambda m: calls[m])                  # 3. most called (ties: first by path)
+    if fallback == "most_called" and calls[most] > 0:
+        return linked(most, "most_called")
+    return {"module_path": None, "link_rule": None, "candidates": shown,
+            "note": f"no similar name (best {best} {similar[best]}); most called {most} ({calls[most]} calls)"}
+
+
+def package_of(path):
+    """
+    The package a file belongs to in a monorepo = the folders above its first 'src' or 'tests' folder:
+      providers/amazon/src/airflow/providers/amazon/aws/hooks/s3.py  -> providers/amazon
+      providers/amazon/tests/unit/amazon/aws/hooks/test_s3.py        -> providers/amazon
+    '' when there is no such folder (one-package repos such as PyIceberg: pyiceberg/..., tests/...).
+    """
+    parts = path.split("/")
+    for i, part in enumerate(parts[:-1]):
+        if part in ("src", "tests"):
+            return "/".join(parts[:i])
+    return ""
+
+
+def link_all(tests, modules, patterns, test_dirs, src_dirs, facts, helpers, coverage, name_cutoff, fallback,
+             same_package=False):
+    """Step 2 for every test: 2a by name, then 2b by code for the tests 2a could not link. One dict per test.
+    same_package: a test may only link to modules of its own package (e.g. one Airflow provider)."""
+    scopes = {}                                                     # package -> (name index, module set)
+
+    def scope(test):
+        key = package_of(test) if same_package else None
+        if key not in scopes:
+            allowed = [m for m in modules if not same_package or package_of(m) == key]
+            scopes[key] = (index_modules(allowed, src_dirs), set(allowed))
+        return scopes[key]
+
     rows = []
     for t in tests:
+        index, module_set = scope(t)
+        imported = facts[t]["imports"]
         row = {"test_path": t}
-        row.update(link_test(t, patterns, test_dirs, src_dirs, module_set, index))
+        row.update(link_by_name(t, patterns, test_dirs, src_dirs, module_set, index, imported))
+        if row["link_status"] != "linked":
+            own = {"imports": imported & module_set, "calls": facts[t]["calls"]}
+            found = link_by_code(t, strip_test_name(t, patterns), own, helpers, coverage, name_cutoff, fallback)
+            row["candidates"] = found["candidates"]
+            if found["module_path"]:
+                row.update(module_path=found["module_path"], link_status="linked", link_rule=found["link_rule"])
+            else:
+                row["link_note"] += "; " + found["note"]            # status stays unmatched / ambiguous
         m = row["module_path"]
         row["module_kind"] = None if m is None else ("package" if m.endswith("/__init__.py") else "file")
+        row["imports_module"] = None if m is None else (m in imported)
         rows.append(row)
     return rows
 
@@ -568,9 +901,23 @@ def main():
     ap.add_argument("--repo", required=True, help="path to the cloned repo")
     ap.add_argument("--src", nargs="+", required=True, help="source folder(s), e.g. pyiceberg")
     ap.add_argument("--tests", nargs="+", required=True, help="test folder(s), e.g. tests")
-    ap.add_argument("--pattern", nargs="+", default=["test_*.py"],
-                    help="test file name pattern(s), e.g. 'test_*.py' '*_test.py'")
+    ap.add_argument("--pattern", nargs="+", default=["test_*.py", "*_test.py"],
+                    help="test file name pattern(s), default = pytest's default 'test_*.py' '*_test.py'; "
+                         "use the project's own python_files setting if it has one (Airflow: 'test_*.py')")
     ap.add_argument("--exclude", nargs="*", default=[], help="folders to leave out")
+    ap.add_argument("--helper-share", type=float, default=0.10,
+                    help="step 2b: a module imported by more than this share of all test files is a helper, default 0.10")
+    ap.add_argument("--name-cutoff", type=float, default=0.6,
+                    help="step 2b: how alike (0-1, difflib ratio) a candidate's name must be to the test's name, "
+                         "default 0.6 (difflib's own default)")
+    ap.add_argument("--fallback", choices=["unmatched", "most_called"], default="unmatched",
+                    help="step 2b, last choice: leave the test unmatched (default) or link the most-called candidate")
+    ap.add_argument("--coverage",
+                    help="step 2b, optional: coverage JSON report with per-test contexts "
+                         "(pytest --cov-context=test, then coverage json --show-contexts)")
+    ap.add_argument("--same-package", action="store_true",
+                    help="step 2: link a test only to modules of its own package (the folder above its src/ and "
+                         "tests/ folders), e.g. one Airflow provider; for runs over several packages")
     ap.add_argument("--links-out", help="CSV file to save the step-2 links, e.g. data/pyiceberg_links.csv")
     ap.add_argument("--rename-threshold", type=int, default=50,
                     help="min %% of content kept to count as a rename (git -M), default 50")
@@ -594,28 +941,44 @@ def main():
     print("  first 3 modules:", modules[:3])
 
     # Step 2
-    rows = link_all(tests, modules, args.pattern, args.tests, args.src)
-    print("\nStep 2: links")
+    facts, parse_errors = read_tests(args.repo, tests, modules)
+    helpers = find_helpers(facts, args.helper_share)
+    coverage = read_coverage(args.coverage, tests, modules) if args.coverage else None
+    rows = link_all(tests, modules, args.pattern, args.tests, args.src, facts, helpers, coverage,
+                    args.name_cutoff, args.fallback, args.same_package)
+    print("\nStep 2: links (2a by name, 2b by code)")
+    if args.same_package:
+        print(f"  same package only: {len({package_of(t) for t in tests})} packages with tests; "
+              "a test links only to modules of its own package")
+    print(f"  Tree-sitter read {len(tests)} test files ({len(parse_errors)} with code it could not read)")
+    print(f"  helpers = imported by more than {args.helper_share:.0%} of the {len(tests)} test files: {len(helpers)}")
+    for m, n in helpers.items():
+        print(f"    {n:4} tests  {m}")
+    if coverage is not None:
+        print(f"  pytest coverage: {len(coverage)} of {len(tests)} test files found in {args.coverage}")
     counts = {}
     for r in rows:
         key = (r["link_status"], r["link_rule"], r["module_kind"])
         counts[key] = counts.get(key, 0) + 1
-    print(f"  {'status':9} {'link_rule':14} {'module_kind':11} tests")
+    print(f"\n  {'status':9} {'link_rule':15} {'module_kind':11} tests")
     for (status, rule, kind), n in sorted(counts.items(), key=lambda kv: -kv[1]):
-        print(f"  {status:9} {rule or '-':14} {kind or '-':11} {n}")
+        print(f"  {status:9} {rule or '-':15} {kind or '-':11} {n}")
 
-    print("\n  Links made by test_init, name_as_path and drop_last_word -> check each by hand:")
+    print("\n  Links made by a rule other than same_name -> check each by hand:")
     for r in rows:
-        if r["link_rule"] in ("test_init", "name_as_path", "drop_last_word"):
+        if r["link_rule"] not in (None, "same_name"):
             print(f"    [{r['link_rule']}, {r['module_kind']}] {r['test_path']}  ->  {r['module_path']}")
 
-    print("\n  Ambiguous / unmatched:")
+    print("\n  Not linked (unmatched / ambiguous):")
     for r in rows:
         if r["link_status"] != "linked":
-            print(f"    [{r['link_status']}] {r['test_path']}")
+            print(f"    [{r['link_status']}] {r['test_path']}: {r['link_note']}")
+    print(f"\n  Linked tests that do not import their module: {sum(1 for r in rows if r['imports_module'] is False)}"
+          " (column imports_module)")
 
     if args.links_out:
-        save_csv(rows, args.links_out, ["test_path", "module_path", "link_status", "link_rule", "module_kind"])
+        save_csv(rows, args.links_out, ["test_path", "module_path", "link_status", "link_rule", "module_kind",
+                                        "imports_module", "candidates", "link_note"])
         print(f"\n  Saved {len(rows)} rows to {args.links_out}")
 
     # Step 3

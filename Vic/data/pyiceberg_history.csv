@@ -1,0 +1,151 @@
+path,role,first_add_sha,first_add_author_date,first_add_commit_date,first_path,renames,rename_chain,readded
+tests/avro/test_decoder.py,test,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,tests/avro/test_decoder.py,0,tests/avro/test_decoder.py,False
+pyiceberg/avro/decoder.py,module,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,src/iceberg/avro/decoder.py,1,src/iceberg/avro/decoder.py -> pyiceberg/avro/decoder.py,False
+tests/avro/test_encoder.py,test,fcdd52199b99761d90e6aa28d65f4b24e59fe12b,2023-07-06,2023-09-30,tests/avro/test_encoder.py,0,tests/avro/test_encoder.py,False
+pyiceberg/avro/encoder.py,module,fcdd52199b99761d90e6aa28d65f4b24e59fe12b,2023-07-06,2023-09-30,pyiceberg/avro/encoder.py,0,pyiceberg/avro/encoder.py,False
+tests/avro/test_file.py,test,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,tests/avro/test_file.py,0,tests/avro/test_file.py,False
+pyiceberg/avro/file.py,module,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,src/iceberg/avro/file.py,1,src/iceberg/avro/file.py -> pyiceberg/avro/file.py,False
+tests/avro/test_reader.py,test,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,tests/avro/test_reader.py,0,tests/avro/test_reader.py,False
+pyiceberg/avro/reader.py,module,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,src/iceberg/avro/reader.py,1,src/iceberg/avro/reader.py -> pyiceberg/avro/reader.py,False
+tests/avro/test_resolver.py,test,f017e279f7c9b0951e431c1baa72521ad2d9acb0,2022-06-29,2023-09-30,tests/avro/test_resolver.py,0,tests/avro/test_resolver.py,False
+pyiceberg/avro/resolver.py,module,f017e279f7c9b0951e431c1baa72521ad2d9acb0,2022-06-29,2023-09-30,src/iceberg/avro/resolver.py,1,src/iceberg/avro/resolver.py -> pyiceberg/avro/resolver.py,False
+tests/avro/test_writer.py,test,fcdd52199b99761d90e6aa28d65f4b24e59fe12b,2023-07-06,2023-09-30,tests/avro/test_writer.py,0,tests/avro/test_writer.py,False
+pyiceberg/avro/writer.py,module,fcdd52199b99761d90e6aa28d65f4b24e59fe12b,2023-07-06,2023-09-30,pyiceberg/avro/writer.py,0,pyiceberg/avro/writer.py,False
+tests/catalog/test_bigquery_metastore.py,test,835dbe1fe90a2d6dcc5bc3a545468c1a880742a0,2025-08-26,2025-08-26,tests/catalog/test_bigquery_metastore.py,0,tests/catalog/test_bigquery_metastore.py,False
+pyiceberg/catalog/bigquery_metastore.py,module,835dbe1fe90a2d6dcc5bc3a545468c1a880742a0,2025-08-26,2025-08-26,pyiceberg/catalog/bigquery_metastore.py,0,pyiceberg/catalog/bigquery_metastore.py,False
+tests/catalog/test_catalog_behaviors.py,test,b3a8027f037c41dd3bd68f15756feeee3b9b4a3c,2026-01-13,2026-01-13,tests/catalog/test_catalog_behaviors.py,0,tests/catalog/test_catalog_behaviors.py,False
+pyiceberg/catalog/__init__.py,module,b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03,2023-09-30,src/iceberg/catalog/__init__.py,1,src/iceberg/catalog/__init__.py -> pyiceberg/catalog/__init__.py,False
+tests/catalog/test_dynamodb.py,test,fd37e83cdf5a9243d88416202dfdd28fd7bb850f,2023-02-15,2023-09-30,tests/catalog/test_dynamodb.py,0,tests/catalog/test_dynamodb.py,False
+pyiceberg/catalog/dynamodb.py,module,fd37e83cdf5a9243d88416202dfdd28fd7bb850f,2023-02-15,2023-09-30,pyiceberg/catalog/dynamodb.py,0,pyiceberg/catalog/dynamodb.py,False
+tests/catalog/test_glue.py,test,e1645abc82ded10488b51e4b8fc792fbd0d61118,2022-11-21,2023-09-30,tests/catalog/test_glue.py,0,tests/catalog/test_glue.py,False
+pyiceberg/catalog/glue.py,module,e1645abc82ded10488b51e4b8fc792fbd0d61118,2022-11-21,2023-09-30,pyiceberg/catalog/glue.py,0,pyiceberg/catalog/glue.py,False
+tests/catalog/test_glue_profile.py,test,382a15be769a8b51aac347a56668fd12653b3ac2,2026-01-28,2026-01-27,tests/catalog/test_glue_profile.py,0,tests/catalog/test_glue_profile.py,False
+tests/catalog/test_hive.py,test,69e37c732c6336a8de37f6e64ccccad114d84dbf,2022-08-03,2023-09-30,tests/catalog/test_hive.py,0,tests/catalog/test_hive.py,False
+pyiceberg/catalog/hive.py,module,69e37c732c6336a8de37f6e64ccccad114d84dbf,2022-08-03,2023-09-30,pyiceberg/catalog/hive.py,0,pyiceberg/catalog/hive.py,False
+tests/catalog/test_rest.py,test,43e5b6c3ea65ab9f632b2fd30f6379f4ed98de39,2022-07-30,2023-09-30,tests/catalog/test_rest.py,0,tests/catalog/test_rest.py,False
+pyiceberg/catalog/rest/__init__.py,module,43e5b6c3ea65ab9f632b2fd30f6379f4ed98de39,2022-07-30,2023-09-30,pyiceberg/catalog/rest.py,1,pyiceberg/catalog/rest.py -> pyiceberg/catalog/rest/__init__.py,False
+tests/catalog/test_rest_auth.py,test,0e3e80da5dd51fceec12ba6873d2338290879806,2025-04-14,2025-04-14,tests/catalog/test_rest_auth.py,0,tests/catalog/test_rest_auth.py,False
+pyiceberg/catalog/rest/auth.py,module,0e3e80da5dd51fceec12ba6873d2338290879806,2025-04-14,2025-04-14,pyiceberg/catalog/rest/auth.py,0,pyiceberg/catalog/rest/auth.py,False
+tests/catalog/test_rest_response.py,test,401c297eec334b1c8ee0fc4e9418cb0d5e815308,2026-03-11,2026-03-10,tests/catalog/test_rest_response.py,0,tests/catalog/test_rest_response.py,False
+pyiceberg/catalog/rest/response.py,module,62ad2cac890224b7d65015d88aff27a0fb80c6d0,2025-05-16,2025-05-16,pyiceberg/catalog/rest/response.py,0,pyiceberg/catalog/rest/response.py,False
+tests/catalog/test_scan_planning_models.py,test,fa03e0814d8ed0a54be39e023f61e8163e37cdf3,2025-12-29,2025-12-29,tests/catalog/test_scan_planning_models.py,0,tests/catalog/test_scan_planning_models.py,False
+pyiceberg/catalog/rest/scan_planning.py,module,fa03e0814d8ed0a54be39e023f61e8163e37cdf3,2025-12-29,2025-12-29,pyiceberg/catalog/rest/scan_planning.py,0,pyiceberg/catalog/rest/scan_planning.py,False
+tests/catalog/test_sql.py,test,be510c677a8e9ea99b2d7b10eb69260cf6f74a0c,2023-07-20,2023-09-30,tests/catalog/test_sql.py,0,tests/catalog/test_sql.py,False
+pyiceberg/catalog/sql.py,module,be510c677a8e9ea99b2d7b10eb69260cf6f74a0c,2023-07-20,2023-09-30,pyiceberg/catalog/sql.py,0,pyiceberg/catalog/sql.py,False
+tests/cli/test_console.py,test,5cb7a8af4cdcdb916ba8bfd1d411795700835372,2022-08-16,2023-09-30,tests/cli/test_console.py,0,tests/cli/test_console.py,False
+pyiceberg/cli/console.py,module,5cb7a8af4cdcdb916ba8bfd1d411795700835372,2022-08-16,2023-09-30,pyiceberg/cli/console.py,0,pyiceberg/cli/console.py,False
+tests/cli/test_output.py,test,5cb7a8af4cdcdb916ba8bfd1d411795700835372,2022-08-16,2023-09-30,tests/cli/test_output.py,0,tests/cli/test_output.py,False
+pyiceberg/cli/output.py,module,5cb7a8af4cdcdb916ba8bfd1d411795700835372,2022-08-16,2023-09-30,pyiceberg/cli/output.py,0,pyiceberg/cli/output.py,False
+tests/encryption/test_ciphers.py,test,400d324082232f842c5bb533b20f3b60f22ed96f,2026-09-14,2026-09-14,tests/encryption/test_ciphers.py,0,tests/encryption/test_ciphers.py,False
+pyiceberg/encryption/ciphers.py,module,400d324082232f842c5bb533b20f3b60f22ed96f,2026-09-14,2026-09-14,pyiceberg/encryption/ciphers.py,0,pyiceberg/encryption/ciphers.py,False
+tests/encryption/test_key_metadata.py,test,5202ea5964f67d3b2532bc5eb624f609c09fbc47,2026-09-11,2026-09-11,tests/encryption/test_key_metadata.py,0,tests/encryption/test_key_metadata.py,False
+pyiceberg/encryption/key_metadata.py,module,5202ea5964f67d3b2532bc5eb624f609c09fbc47,2026-09-11,2026-09-11,pyiceberg/encryption/key_metadata.py,0,pyiceberg/encryption/key_metadata.py,False
+tests/encryption/test_kms.py,test,f403a326b9ac1909f8b34175accbf453bfd62271,2026-10-24,2026-10-24,tests/encryption/test_kms.py,0,tests/encryption/test_kms.py,False
+pyiceberg/encryption/kms.py,module,f403a326b9ac1909f8b34175accbf453bfd62271,2026-10-24,2026-10-24,pyiceberg/encryption/kms.py,0,pyiceberg/encryption/kms.py,False
+tests/encryption/test_manager.py,test,19abbcf1b01d60d9bd6b70a265b07e45811514b3,2026-10-25,2026-10-25,tests/encryption/test_manager.py,0,tests/encryption/test_manager.py,False
+pyiceberg/encryption/manager.py,module,19abbcf1b01d60d9bd6b70a265b07e45811514b3,2026-10-25,2026-10-25,pyiceberg/encryption/manager.py,0,pyiceberg/encryption/manager.py,False
+tests/encryption/test_stream.py,test,aa0a9115a67c7f0ddafa93f6373240067adf00e9,2026-10-24,2026-10-24,tests/encryption/test_stream.py,0,tests/encryption/test_stream.py,False
+pyiceberg/encryption/stream.py,module,aa0a9115a67c7f0ddafa93f6373240067adf00e9,2026-10-24,2026-10-24,pyiceberg/encryption/stream.py,0,pyiceberg/encryption/stream.py,False
+tests/expressions/test_expressions.py,test,4d5e017962e604eca193d293085596195e6f8763,2022-10-21,2023-09-30,tests/expressions/test_expressions.py,0,tests/expressions/test_expressions.py,False
+pyiceberg/expressions/__init__.py,module,12b56e757260d382eed7d156308eed4e263025f6,2022-03-30,2023-09-30,src/iceberg/expression/__init__.py,2,src/iceberg/expression/__init__.py -> src/iceberg/expressions/__init__.py -> pyiceberg/expressions/__init__.py,False
+tests/expressions/test_literals.py,test,12b56e757260d382eed7d156308eed4e263025f6,2022-03-30,2023-09-30,tests/expression/test_literals.py,1,tests/expression/test_literals.py -> tests/expressions/test_literals.py,False
+pyiceberg/expressions/literals.py,module,12b56e757260d382eed7d156308eed4e263025f6,2022-03-30,2023-09-30,src/iceberg/expression/literals.py,2,src/iceberg/expression/literals.py -> src/iceberg/expressions/literals.py -> pyiceberg/expressions/literals.py,False
+tests/expressions/test_parser.py,test,1d09f6c4ac0481943812bcd0bf0b67606016fd01,2022-11-28,2023-09-30,tests/expressions/test_parser.py,0,tests/expressions/test_parser.py,False
+pyiceberg/expressions/parser.py,module,1d09f6c4ac0481943812bcd0bf0b67606016fd01,2022-11-28,2023-09-30,pyiceberg/expressions/parser.py,0,pyiceberg/expressions/parser.py,False
+tests/expressions/test_visitors.py,test,66fbb8bf5aa7871ac0ad8f8394538f4cd3dd60d4,2021-11-10,2023-09-30,tests/test_expressions.py,2,tests/test_expressions.py -> tests/expressions/test_expressions_base.py -> tests/expressions/test_visitors.py,False
+pyiceberg/expressions/visitors.py,module,66fbb8bf5aa7871ac0ad8f8394538f4cd3dd60d4,2021-11-10,2023-09-30,src/iceberg/expressions.py,3,src/iceberg/expressions.py -> src/iceberg/expressions/base.py -> pyiceberg/expressions/base.py -> pyiceberg/expressions/visitors.py,False
+tests/io/test_content_cache.py,test,e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25,2026-11-25,tests/io/test_content_cache.py,0,tests/io/test_content_cache.py,False
+pyiceberg/io/content_cache.py,module,e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25,2026-11-25,pyiceberg/io/content_cache.py,0,pyiceberg/io/content_cache.py,False
+tests/io/test_fileformat.py,test,6e68c9c93f29ec7d45f02f074c7863d6251edc61,2026-05-04,2026-05-04,tests/io/test_fileformat.py,0,tests/io/test_fileformat.py,False
+pyiceberg/io/fileformat.py,module,6e68c9c93f29ec7d45f02f074c7863d6251edc61,2026-05-04,2026-05-04,pyiceberg/io/fileformat.py,0,pyiceberg/io/fileformat.py,False
+tests/io/test_fsspec.py,test,3dc04c7f4796fbdb31dbed340a3cc62eaae2cd6e,2022-09-01,2023-09-30,tests/io/test_fsspec.py,0,tests/io/test_fsspec.py,False
+pyiceberg/io/fsspec.py,module,3dc04c7f4796fbdb31dbed340a3cc62eaae2cd6e,2022-09-01,2023-09-30,pyiceberg/io/fsspec.py,0,pyiceberg/io/fsspec.py,False
+tests/io/test_fsspec_profile.py,test,382a15be769a8b51aac347a56668fd12653b3ac2,2026-01-28,2026-01-27,tests/io/test_fsspec_profile.py,0,tests/io/test_fsspec_profile.py,False
+tests/io/test_io.py,test,39bd61507779ac8c773cff0d969da6fb2e20e918,2022-01-23,2023-09-30,tests/io/test_base.py,2,tests/io/test_base.py -> tests/io/test_io_base.py -> tests/io/test_io.py,False
+pyiceberg/io/__init__.py,module,b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03,2023-09-30,src/iceberg/io/__init__.py,1,src/iceberg/io/__init__.py -> pyiceberg/io/__init__.py,False
+tests/io/test_pyarrow.py,test,4cbf3c2d3322dec24a489ea566d6b99afa18dfd1,2022-02-23,2023-09-30,tests/io/test_pyarrow.py,0,tests/io/test_pyarrow.py,False
+pyiceberg/io/pyarrow.py,module,4cbf3c2d3322dec24a489ea566d6b99afa18dfd1,2022-02-23,2023-09-30,src/iceberg/io/pyarrow.py,1,src/iceberg/io/pyarrow.py -> pyiceberg/io/pyarrow.py,False
+tests/io/test_pyarrow_stats.py,test,811a9ed6398a8e3ab079566766dbb389de4b5758,2023-09-20,2023-09-30,tests/io/test_pyarrow_stats.py,0,tests/io/test_pyarrow_stats.py,False
+tests/io/test_pyarrow_visitor.py,test,004b488231e690b8d711d128ec5b44a624410f78,2023-05-01,2023-09-30,tests/io/test_pyarrow_visitor.py,0,tests/io/test_pyarrow_visitor.py,False
+tests/table/test_delete_file_index.py,test,2d6a1b97bd0facc8000377b98373eff6433c47dc,2026-01-22,2026-01-22,tests/table/test_delete_file_index.py,0,tests/table/test_delete_file_index.py,False
+pyiceberg/table/delete_file_index.py,module,2d6a1b97bd0facc8000377b98373eff6433c47dc,2026-01-22,2026-01-22,pyiceberg/table/delete_file_index.py,0,pyiceberg/table/delete_file_index.py,False
+tests/table/test_deletion_vector.py,test,62191eef00f8becf0f6a1c75b486b3d3998db11b,2025-03-26,2025-03-26,tests/table/test_puffin.py,1,tests/table/test_puffin.py -> tests/table/test_deletion_vector.py,False
+pyiceberg/table/deletion_vector.py,module,01a86f987d1924ca3246a2b985b78890ec0c0fbd,2026-06-25,2026-06-25,pyiceberg/table/deletion_vector.py,0,pyiceberg/table/deletion_vector.py,False
+tests/table/test_expire_snapshots.py,test,1bdc24e12a2570ccba0dee4c195dba95d68631e2,2025-06-19,2025-06-19,tests/table/test_expire_snapshots.py,0,tests/table/test_expire_snapshots.py,False
+pyiceberg/table/update/snapshot.py,module,d587e6724685744918ecf192724437182ad01abf,2024-09-08,2024-09-08,pyiceberg/table/update/snapshot.py,0,pyiceberg/table/update/snapshot.py,False
+tests/table/test_init.py,test,5229eb43936a0f2dd24613c5c0c7edfa8b9c8e86,2022-08-19,2023-09-30,tests/table/test_init.py,0,tests/table/test_init.py,False
+pyiceberg/table/__init__.py,module,b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03,2023-09-30,src/iceberg/table/__init__.py,1,src/iceberg/table/__init__.py -> pyiceberg/table/__init__.py,False
+tests/table/test_inspect.py,test,720708a00f8a259d2f2ad86c1c55d5b88ad6c373,2026-05-25,2026-05-25,tests/table/test_inspect.py,0,tests/table/test_inspect.py,False
+pyiceberg/table/inspect.py,module,d587e6724685744918ecf192724437182ad01abf,2024-09-08,2024-09-08,pyiceberg/table/inspect.py,0,pyiceberg/table/inspect.py,False
+tests/table/test_labels.py,test,9f6c171035ecd35e4f5d7890767450d324f71898,2026-11-10,2026-11-10,tests/table/test_labels.py,0,tests/table/test_labels.py,False
+pyiceberg/table/labels.py,module,9f6c171035ecd35e4f5d7890767450d324f71898,2026-11-10,2026-11-10,pyiceberg/table/labels.py,0,pyiceberg/table/labels.py,False
+tests/table/test_locations.py,test,c68b9b1eb0530c5df2a8b114f6df54b63a8374d8,2025-01-10,2025-01-10,tests/table/test_locations.py,0,tests/table/test_locations.py,False
+pyiceberg/table/locations.py,module,c68b9b1eb0530c5df2a8b114f6df54b63a8374d8,2025-01-10,2025-01-10,pyiceberg/table/locations.py,0,pyiceberg/table/locations.py,False
+tests/table/test_metadata.py,test,132fe129d3e717ed3b0463d277772c476ebc1700,2022-06-28,2023-09-30,tests/table/test_metadata.py,0,tests/table/test_metadata.py,False
+pyiceberg/table/metadata.py,module,132fe129d3e717ed3b0463d277772c476ebc1700,2022-06-28,2023-09-30,src/iceberg/table/metadata.py,1,src/iceberg/table/metadata.py -> pyiceberg/table/metadata.py,False
+tests/table/test_name_mapping.py,test,dcc3d9f877d0516597298a32f173733ca1440f7d,2023-12-19,2023-12-18,tests/table/test_name_mapping.py,0,tests/table/test_name_mapping.py,False
+pyiceberg/table/name_mapping.py,module,dcc3d9f877d0516597298a32f173733ca1440f7d,2023-12-19,2023-12-18,pyiceberg/table/name_mapping.py,0,pyiceberg/table/name_mapping.py,False
+tests/table/test_partitioning.py,test,6557de9d8bf5977e9e104a96ccafe5ddf880ac94,2022-04-25,2023-09-30,tests/table/test_partitioning.py,0,tests/table/test_partitioning.py,False
+pyiceberg/partitioning.py,module,6557de9d8bf5977e9e104a96ccafe5ddf880ac94,2022-04-25,2023-09-30,src/iceberg/table/partitioning.py,2,src/iceberg/table/partitioning.py -> pyiceberg/table/partitioning.py -> pyiceberg/partitioning.py,False
+tests/table/test_puffin.py,test,41276a3998e28a2d5832563585beaccab22a3c59,2026-06-30,2026-06-30,tests/table/test_puffin.py,0,tests/table/test_puffin.py,False
+pyiceberg/table/puffin.py,module,62191eef00f8becf0f6a1c75b486b3d3998db11b,2025-03-26,2025-03-26,pyiceberg/table/puffin.py,0,pyiceberg/table/puffin.py,False
+tests/table/test_refs.py,test,00589ada5ff8d35c12d967b8972e6eb2def0429c,2022-08-18,2023-09-30,tests/table/test_refs.py,0,tests/table/test_refs.py,False
+pyiceberg/table/refs.py,module,132fe129d3e717ed3b0463d277772c476ebc1700,2022-06-28,2023-09-30,src/iceberg/table/refs.py,1,src/iceberg/table/refs.py -> pyiceberg/table/refs.py,False
+tests/table/test_snapshots.py,test,5097ba38325c6b8f293b208ce782068fd258caed,2022-07-12,2023-09-30,tests/table/test_snapshots.py,0,tests/table/test_snapshots.py,False
+pyiceberg/table/snapshots.py,module,5097ba38325c6b8f293b208ce782068fd258caed,2022-07-12,2023-09-30,pyiceberg/table/snapshots.py,0,pyiceberg/table/snapshots.py,False
+tests/table/test_sorting.py,test,e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-07-12,2023-09-30,tests/table/test_sorting.py,0,tests/table/test_sorting.py,False
+pyiceberg/table/sorting.py,module,e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-07-12,2023-09-30,pyiceberg/table/sorting.py,0,pyiceberg/table/sorting.py,False
+tests/table/test_statistics.py,test,3fb92aa08f47ef402dd743f01bc2c0d5c8cee18f,2025-07-09,2025-07-08,tests/table/test_statistics.py,0,tests/table/test_statistics.py,False
+pyiceberg/table/statistics.py,module,0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16,2025-01-16,pyiceberg/table/statistics.py,0,pyiceberg/table/statistics.py,False
+tests/table/test_update_statistics.py,test,d86ec6fe124218520073babdb4ff7ebe83761eac,2026-11-30,2026-11-30,tests/table/test_update_statistics.py,0,tests/table/test_update_statistics.py,False
+pyiceberg/table/update/statistics.py,module,0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16,2025-01-16,pyiceberg/table/update/statistics.py,0,pyiceberg/table/update/statistics.py,False
+tests/table/test_upsert.py,test,6351066cd6ff525fd25bad2505da71943c8a500c,2025-02-13,2025-02-13,tests/table/test_upsert.py,0,tests/table/test_upsert.py,False
+pyiceberg/table/upsert_util.py,module,6351066cd6ff525fd25bad2505da71943c8a500c,2025-02-13,2025-02-13,pyiceberg/table/upsert_util.py,0,pyiceberg/table/upsert_util.py,False
+tests/table/test_validate.py,test,e6f6018a3fcfbd95962cac03f952109e8300ae42,2025-05-01,2025-05-01,tests/table/test_validate.py,0,tests/table/test_validate.py,False
+pyiceberg/table/update/validate.py,module,e6f6018a3fcfbd95962cac03f952109e8300ae42,2025-05-01,2025-05-01,pyiceberg/table/update/validate.py,0,pyiceberg/table/update/validate.py,False
+tests/test_conversions.py,test,7e17567cd1b9af1875e8e50d73d5d1afa0b1eac1,2022-03-30,2023-09-30,tests/test_conversions.py,0,tests/test_conversions.py,False
+pyiceberg/conversions.py,module,7e17567cd1b9af1875e8e50d73d5d1afa0b1eac1,2022-03-30,2023-09-30,src/iceberg/conversions.py,1,src/iceberg/conversions.py -> pyiceberg/conversions.py,False
+tests/test_environment_context.py,test,0e4ac51c6d17c18d2ab0ddfb31a037eb6b924447,2026-09-13,2026-09-13,tests/test_environment_context.py,0,tests/test_environment_context.py,False
+pyiceberg/environment_context.py,module,0e4ac51c6d17c18d2ab0ddfb31a037eb6b924447,2026-09-13,2026-09-13,pyiceberg/environment_context.py,0,pyiceberg/environment_context.py,False
+tests/test_exceptions.py,test,1652c1a0fb745df6498b2ea33a737eb5b689213f,2026-09-10,2026-09-10,tests/test_exceptions.py,0,tests/test_exceptions.py,False
+pyiceberg/exceptions.py,module,fae3a753a5a2c5576bc937c9df6d43d0ace0360d,2022-05-27,2023-09-30,src/iceberg/exceptions.py,1,src/iceberg/exceptions.py -> pyiceberg/exceptions.py,False
+tests/test_schema.py,test,262f7fa94af69f8e7a91daaf9413481c6ac151c3,2022-04-04,2023-09-30,tests/test_schema.py,0,tests/test_schema.py,False
+pyiceberg/schema.py,module,262f7fa94af69f8e7a91daaf9413481c6ac151c3,2022-04-04,2023-09-30,src/iceberg/schema.py,1,src/iceberg/schema.py -> pyiceberg/schema.py,False
+tests/test_serializers.py,test,14c021be0c7ad7570352c9f17077d67010d40e01,2024-03-05,2024-03-05,tests/test_serializers.py,0,tests/test_serializers.py,False
+pyiceberg/serializers.py,module,132fe129d3e717ed3b0463d277772c476ebc1700,2022-06-28,2023-09-30,src/iceberg/serializers.py,1,src/iceberg/serializers.py -> pyiceberg/serializers.py,False
+tests/test_transforms.py,test,c2caf8fea6e2d410ac89d38bd25cacc1d52d91cb,2022-04-03,2023-09-30,tests/test_transforms.py,0,tests/test_transforms.py,False
+pyiceberg/transforms.py,module,c2caf8fea6e2d410ac89d38bd25cacc1d52d91cb,2022-04-03,2023-09-30,src/iceberg/transforms.py,1,src/iceberg/transforms.py -> pyiceberg/transforms.py,False
+tests/test_typedef.py,test,31fa9c61cf512ffef21bc9c1c5292c48da81d708,2022-08-09,2023-09-30,tests/test_typedef.py,0,tests/test_typedef.py,False
+pyiceberg/typedef.py,module,00b91f67844a8ada00d00fbefa05cbc1be91d0e2,2022-08-07,2023-09-30,pyiceberg/typedef.py,0,pyiceberg/typedef.py,False
+tests/test_types.py,test,6b7c56f8d782f5d75a8cfce65c3a4a828884497f,2021-10-21,2023-09-30,tests/test_types.py,0,tests/test_types.py,False
+pyiceberg/types.py,module,6b7c56f8d782f5d75a8cfce65c3a4a828884497f,2021-10-21,2023-09-30,src/iceberg/types.py,1,src/iceberg/types.py -> pyiceberg/types.py,False
+tests/test_view.py,test,1d31eff86154540129f40fe9146c8f27d5e54d41,2026-05-24,2026-05-23,tests/test_view.py,0,tests/test_view.py,False
+pyiceberg/view/__init__.py,module,c5c0993b365587a8fc2d5740f0b03bd02a86dbe1,2026-03-07,2026-03-07,pyiceberg/view/__init__.py,0,pyiceberg/view/__init__.py,False
+tests/utils/test_bin_packing.py,test,b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03,2023-09-30,tests/utils/test_bin_packing.py,0,tests/utils/test_bin_packing.py,False
+pyiceberg/utils/bin_packing.py,module,b8c50222b48044f24dca864282da4bfc44f100b8,2021-10-03,2023-09-30,src/iceberg/utils/bin_packing.py,1,src/iceberg/utils/bin_packing.py -> pyiceberg/utils/bin_packing.py,False
+tests/utils/test_concurrent.py,test,757bdf821b1721fdbc87d062a8b1664383d9eda1,2023-08-16,2023-09-30,tests/utils/test_concurrent.py,0,tests/utils/test_concurrent.py,False
+pyiceberg/utils/concurrent.py,module,368e0c45bfecdddc8b9c262a96fd891269ec6e03,2023-07-17,2023-09-30,pyiceberg/utils/concurrent.py,0,pyiceberg/utils/concurrent.py,False
+tests/utils/test_config.py,test,cbca224c0975b6ca0660cf7459cb6d5174b9ed90,2022-08-20,2023-09-30,tests/utils/test_config.py,0,tests/utils/test_config.py,False
+pyiceberg/utils/config.py,module,cbca224c0975b6ca0660cf7459cb6d5174b9ed90,2022-08-20,2023-09-30,pyiceberg/utils/config.py,0,pyiceberg/utils/config.py,False
+tests/utils/test_datetime.py,test,3cd33e2010bf7ed1e79ae324efe0f380bc0afa07,2023-07-10,2023-09-30,tests/utils/test_datetime.py,0,tests/utils/test_datetime.py,False
+pyiceberg/utils/datetime.py,module,88d049c665c4e5b0857a3950bc0a56a39cf06650,2022-04-04,2023-09-30,src/iceberg/utils/datetime.py,1,src/iceberg/utils/datetime.py -> pyiceberg/utils/datetime.py,False
+tests/utils/test_decimal.py,test,bf99999f633bdcb259b895bbc2fe53b6baf5945b,2023-08-07,2023-09-30,tests/utils/test_decimal.py,0,tests/utils/test_decimal.py,False
+pyiceberg/utils/decimal.py,module,88d049c665c4e5b0857a3950bc0a56a39cf06650,2022-04-04,2023-09-30,src/iceberg/utils/decimal.py,1,src/iceberg/utils/decimal.py -> pyiceberg/utils/decimal.py,False
+tests/utils/test_deprecated.py,test,a99c72ba5e94ca7a621893974d5470316cc4f3b1,2022-12-30,2023-09-30,tests/utils/test_deprecated.py,0,tests/utils/test_deprecated.py,False
+pyiceberg/utils/deprecated.py,module,0c9b262c924e86c0ffe36fe02249f37b134554a5,2022-09-30,2023-09-30,pyiceberg/utils/deprecated.py,0,pyiceberg/utils/deprecated.py,False
+tests/utils/test_lazy_import.py,test,a2cbb8252df913318b217bcf906c56898b9f4b55,2026-09-14,2026-09-14,tests/utils/test_lazy_import.py,0,tests/utils/test_lazy_import.py,False
+pyiceberg/utils/lazy_import.py,module,a2cbb8252df913318b217bcf906c56898b9f4b55,2026-09-14,2026-09-14,pyiceberg/utils/lazy_import.py,0,pyiceberg/utils/lazy_import.py,False
+tests/utils/test_lazydict.py,test,edd7ae1ea7bce90a752d542f4d2c5e1210a85a0a,2023-08-14,2023-09-30,tests/utils/test_lazydict.py,0,tests/utils/test_lazydict.py,False
+pyiceberg/utils/lazydict.py,module,edd7ae1ea7bce90a752d542f4d2c5e1210a85a0a,2023-08-14,2023-09-30,pyiceberg/utils/lazydict.py,0,pyiceberg/utils/lazydict.py,False
+tests/utils/test_manifest.py,test,b2fbf0b86e09b8e2566643456768660110fd23c5,2022-07-22,2023-09-30,tests/utils/test_manifest.py,0,tests/utils/test_manifest.py,False
+pyiceberg/manifest.py,module,b2fbf0b86e09b8e2566643456768660110fd23c5,2022-07-22,2023-09-30,pyiceberg/manifest.py,0,pyiceberg/manifest.py,False
+tests/utils/test_parsing.py,test,570392ba65aeb163cbfbb450442ca6379a5a917d,2026-09-18,2026-09-18,tests/utils/test_parsing.py,0,tests/utils/test_parsing.py,False
+pyiceberg/utils/parsing.py,module,e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-07-12,2023-09-30,pyiceberg/utils/parsing.py,0,pyiceberg/utils/parsing.py,False
+tests/utils/test_properties.py,test,6c0d307032608967ccd00cfe72d8815e6e7e01cc,2024-08-02,2024-08-02,tests/utils/test_properties.py,0,tests/utils/test_properties.py,False
+pyiceberg/utils/properties.py,module,6c0d307032608967ccd00cfe72d8815e6e7e01cc,2024-08-02,2024-08-02,pyiceberg/utils/properties.py,0,pyiceberg/utils/properties.py,False
+tests/utils/test_schema_conversion.py,test,5bdffaf42a1dd6ca87f32b0e79472b21d5c2c85b,2022-05-29,2023-09-30,tests/utils/test_schema_conversion.py,0,tests/utils/test_schema_conversion.py,False
+pyiceberg/utils/schema_conversion.py,module,5bdffaf42a1dd6ca87f32b0e79472b21d5c2c85b,2022-05-29,2023-09-30,src/iceberg/utils/schema_conversion.py,1,src/iceberg/utils/schema_conversion.py -> pyiceberg/utils/schema_conversion.py,False
+tests/utils/test_singleton.py,test,148ccfdb2d1f0b7bad3f99df8dfac77ce8eb44e2,2022-06-20,2023-09-30,tests/utils/test_singleton.py,0,tests/utils/test_singleton.py,False
+pyiceberg/utils/singleton.py,module,d07c655f0615ad00a70e58066e867993973f1ae1,2022-06-12,2023-09-30,src/iceberg/utils/singleton.py,1,src/iceberg/utils/singleton.py -> pyiceberg/utils/singleton.py,False
+tests/utils/test_truncate.py,test,811a9ed6398a8e3ab079566766dbb389de4b5758,2023-09-20,2023-09-30,tests/utils/test_truncate.py,0,tests/utils/test_truncate.py,False
+pyiceberg/utils/truncate.py,module,811a9ed6398a8e3ab079566766dbb389de4b5758,2023-09-20,2023-09-30,pyiceberg/utils/truncate.py,0,pyiceberg/utils/truncate.py,False

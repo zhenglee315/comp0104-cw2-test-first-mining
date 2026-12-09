@@ -17,3 +17,6 @@ __pycache__/
 /Wilson/web/data/.archive.lock
 /Wilson/web/data/.run-*
 /Wilson/web/data/.index.json.*
+
+# Clones made by the Vic/README.md commands (full history; never commit them)
+/repos/

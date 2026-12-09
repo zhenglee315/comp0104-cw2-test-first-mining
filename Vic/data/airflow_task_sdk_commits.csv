@@ -1,0 +1,89 @@
+sha,author_date,commit_date,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,message,tests_born,modules_born
+348f25f08af2c02627cec04453564edd2fb69fa3,2016-07-19T23:39:30+00:00,2016-07-19T23:39:34+00:00,4,4,171,1,False,1,[AIRFLOW-341][operators] Add resource requirement attributes to operators,0,1
+4e49adc02c3c55f54172c2e09095205a2cdd35c1,2021-03-12T21:43:32+00:00,2021-03-12T21:43:32+00:00,9,8,890,589,False,1,Refactor Taskflow decorator for extensibility (#14709),0,1
+da897c926112c2bfdc8418e7235c9c7170649ae4,2021-04-01T16:45:58+00:00,2021-04-01T16:45:58+00:00,7,5,550,4,False,1,Taskgroup decorator (#15034),0,1
+6b308446eae2f83bf379f976c7d7801aa53370a3,2022-02-10T12:40:51+00:00,2022-02-10T12:40:51+00:00,2,2,39,0,False,1,Fix Resources __eq__ check (#21442),1,0
+55928b9da60cab415adba90831e14c5b77b52714,2022-09-06T14:27:43+00:00,2022-09-06T14:27:43+00:00,19,14,1110,187,False,1,Implement ExternalPythonOperator (#25780),1,0
+aefa482051ec249f42095286a0fe4cf0eec1f6f4,2022-12-08T23:00:51+00:00,2022-12-08T23:00:51+00:00,22,17,1293,390,False,1,Refactor serialization (#28067),2,1
+a7e1cb2fbfc684508f4b832527ae2371f99ad37d,2023-01-04T20:42:49+00:00,2023-01-04T20:42:49+00:00,18,14,790,132,False,1,"Add general-purpose ""notifier"" concept to DAGs (#28569)",2,2
+d0fba865aed1fc21d82f0a61cddb1fa0bd4b7d0a,2023-02-27T17:14:34+00:00,2023-02-27T17:14:34+00:00,11,9,392,12,False,1,Add setup/teardown tasks to parsing (#29753),1,1
+016ce9948625a556093b0182439aa50314c651da,2023-06-26T17:32:25+00:00,2023-06-26T17:32:25+00:00,14,14,534,120,False,1,Change `as_setup` and `as_teardown` to instance methods (#32053),1,0
+dc8ad0caf4da663daf39305070813d0801ebc147,2023-08-10T13:05:11+00:00,2023-08-10T13:05:11+00:00,9,7,391,11,False,1,Add a cache to `Variable` and `Connection` when called at dag parsing time (#30259),1,0
+2bcd450e84426fd678b3fa2e4a15757af234e98a,2023-11-03T17:55:32+00:00,2023-11-03T17:55:32+00:00,11,8,233,13,False,1,Add task parameter to set custom logger name (#34964),1,0
+cd68840691bafd9d71dd6f20ad1d03576d451120,2024-07-15T23:04:39+00:00,2024-07-15T23:04:39+00:00,7,5,395,4,False,1,AIP-62: Add HookLineageCollector (#40335),1,1
+b2effc62787bb2a8e3a36aa52ab726d3a80ba83d,2024-08-05T09:27:37+00:00,2024-08-05T09:27:37+00:00,6,3,318,2,False,1,feat: `run_if` & `skip_if` decorators (#41116),1,1
+ede7cb27fd39e233889d127490a2255df8c5d27d,2024-09-30T05:30:24+00:00,2024-09-30T05:30:24+00:00,199,146,5061,4127,False,1,Rename dataset related python variable names to asset (#41348),1,0
+d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30T18:20:55+00:00,2024-10-30T18:20:55+00:00,106,93,5850,4501,False,1,Start porting DAG definition code to the Task SDK (#43076),2,6
+b3362f841f31b5629f09f619cfa2d69e7199493a,2024-11-14T09:14:45+00:00,2024-11-14T09:14:45+00:00,13,12,451,27,False,1,"Add ""@asset"" to decorate a function as a DAG and an asset (#41325)",1,1
+75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14T14:31:50+00:00,2024-11-14T14:31:50+00:00,28,24,2251,8,False,1,Start building the replacement task runner for Task Execution SDK (#43893),3,5
+a0f3353c471e4d9a2cd4b23f0c358d0ae908580a,2024-11-20T09:09:41+00:00,2024-11-20T09:09:41+00:00,78,75,902,733,False,1,Move Asset user facing components to task_sdk (#43773),0,1
+4de24a18d0b917685e523bf20f997e8a2ea25135,2024-12-19T09:51:13+00:00,2024-12-19T09:51:13+00:00,11,11,373,9,False,1,AIP-72: Allow retrieving Connection from Task Context (#45043),1,2
+b2a244bb1353ca072f15371fa317396486466071,2025-01-07T09:38:18+00:00,2025-01-07T09:38:18+00:00,38,37,949,746,False,1,AIP-72: Add Taskflow API support & template rendering in Task SDK (#45444),1,1
+04806231e4411f37faa3d97f7b9e9fe2c0409303,2025-01-09T07:15:53+00:00,2025-01-09T07:15:53+00:00,11,11,338,78,False,1,AIP-72: Add support for `get_current_context` in Task SDK (#45486),1,0
+521410f03cbe776a0fa1f96a5b572a17908cc327,2025-01-09T16:03:50+00:00,2025-01-09T16:03:50+00:00,41,40,240,119,False,1,AIP-72: Move non-user facing code to `_internal` (#45515),1,2
+d1b2a4465387e9414e6c15f8df85591136a7784b,2025-01-21T11:05:19+00:00,2025-01-21T11:05:19+00:00,70,70,2911,2484,False,1,Start porting mapped task to SDK (#45627),1,2
+03c4966df412272d1769e25379b221faf86ac2f7,2025-01-31T06:32:41+00:00,2025-01-31T06:32:41+00:00,48,46,867,667,False,1,AIP-72: Move DAG Params to Task SDK (#46176),1,1
+aaaea355d3adf430204d01f8fdb3bfafbd7c2bd9,2025-02-06T17:58:13+00:00,2025-02-06T17:58:13+00:00,63,62,2406,2336,False,1,Add dynamic task mapping into TaskSDK runtime (#46032),1,1
+387126a15246e8f90712297b633a54890a01e04f,2025-03-06T17:25:34+00:00,2025-03-06T17:25:34+00:00,2,2,96,1,False,1,implement get hook in task sdk connections (#47401),1,0
+347c98cd8c285b7b8ca3a8a626be89d16a572bbf,2025-03-28T07:58:48+00:00,2025-03-28T07:58:48+00:00,39,38,1284,2291,False,1,Move `BaseSensorOperator` to TaskSDK definitions (#48244),1,1
+fde5051eaca10b81364cca43307c30f49bc7e529,2025-03-28T13:24:51+00:00,2025-03-28T13:24:51+00:00,54,53,420,362,False,1,Move bases classes to `airflow.sdk.bases` (#48487),0,1
+88cef4f5986cd7798c463cd4444bfbf4257b1470,2025-04-01T10:56:52+00:00,2025-04-01T10:56:52+00:00,6,6,107,7,False,1,Validate dag_id and group_id in sdk (#48613),1,0
+86d5b27f92207571ebe0c29a42c42abbf6f8cb8c,2025-04-08T01:12:59+00:00,2025-04-08T01:12:59+00:00,116,102,1023,694,False,1,Make `@task` import from airflow.sdk (#48896),1,0
+e84c177f747f728ae52eeaa2c665ef6a4627c5af,2025-04-09T09:59:42+00:00,2025-04-09T09:59:42+00:00,26,22,891,882,False,1,Move ObjectStoragePath and attach to Task SDK (#48906),1,1
+58c736a197b15949210faea705132f74a65b8eec,2025-04-30T18:48:06+00:00,2025-04-30T18:48:06+00:00,10,10,386,60,False,1,Implement offset to get the xcom for a given task by offset. (#50011),1,0
+ccde83cc599586a8723058303f98b7a6219a70c8,2025-05-05T07:59:02+00:00,2025-05-05T07:59:02+00:00,10,9,160,117,False,1,Port cache classes: `SecretCache` to Task SDK (#49779),0,1
+a3295a88eb5dca89c6194b36481447a08af42bfd,2025-06-02T18:17:44+00:00,2025-06-02T18:17:44+00:00,4,4,385,23,False,1,AIP-86 - Add Deadline References (#50677),1,1
+492518edfae38bfdb00fc0f088a3524e102ec8f1,2025-06-17T14:21:09+00:00,2025-06-17T14:21:09+00:00,48,47,1249,1218,False,1,Switch the Supervisor/task process from line-based to length-prefixed (#51699),1,0
+ea5d5c3ea3c94ff01dcdd2a80a69eacf56d4ab4f,2025-07-02T04:49:31+00:00,2025-07-02T04:49:31+00:00,185,182,1307,451,False,1,Move `BaseHook` implementation to task SDK (#51873),0,1
+d3dbc28effaee0e02f0d419b150c11d708d53377,2025-07-11T02:10:53+00:00,2025-07-11T02:10:53+00:00,42,29,4260,387,False,1,"Add Human-in-the-loop logic to core Airflow and implement `HITLOperator`, `ApprovalOperator`, `HITLEntryOperator` in standard provider (#52868)",1,1
+b22b1a6492433ff67d7d4bf8d5ef98f7d2d4a81f,2025-08-06T13:47:06+00:00,2025-08-06T13:47:06+00:00,2,2,62,6,False,1,Handle task timeouts within task SDK (#54089),0,1
+871dc8aadcc1dc2b3615f5ad6b1ad950a617641c,2025-08-18T14:20:22+00:00,2025-08-18T14:20:22+00:00,13,13,132,47,False,1,Remove references of `airflow.utils.module_loading` in task SDK (#54388),1,1
+c44bff4d45da96989ada6f340c2370aa14040fc7,2025-08-26T21:55:47+00:00,2025-08-26T21:55:47+00:00,4,4,139,0,False,1,Fix XCom deletion failure for mapped task instances (#54954),1,0
+049123e8c730ea471dc5e93b69a21d6b1fddba91,2025-09-23T03:38:23+00:00,2025-09-23T03:38:23+00:00,7,7,612,19,False,1,Use ``SecretCache`` for connection and variable access in task sdk (#55972),1,0
+ae0a330f01dd57d40232a21a59b078d8c94f4bd9,2025-10-14T20:18:24+00:00,2025-10-14T20:18:24+00:00,16,14,620,82,False,1,Fix Connection or Variable access in Server context (#56602),1,1
+101f1accecc9c259d477f647f1312e2b03e81df2,2025-11-04T12:41:15+00:00,2025-11-04T12:41:15+00:00,23,19,714,420,False,1,Reimplement Sentry integration in Task SDK (#57032),1,1
+5f62e838e2fd4f3c0c592271d68b2cd598d81c62,2025-11-18T23:12:58+00:00,2025-11-18T23:12:58+00:00,10,10,410,363,False,1,Move SDK callback definitions to a separate callback module (#58177),1,1
+bb732ebcf4aee7ee1fcd708c4528723c9ae7df18,2025-11-20T09:23:18+00:00,2025-11-20T09:23:18+00:00,40,34,3139,1681,False,1,Move Airflow Config Parser to shared library (#57744),0,1
+bca0183ad93af13281e60c79956c82f72a43b4dc,2025-12-01T01:25:40+00:00,2025-12-01T01:25:40+00:00,2,2,67,1,False,1,sdk: Refactor `get_python_source` to strip comments (#50327) (#57782),1,0
+f3af770842dd810ac8b4b6c0ea88ec2b5d5c902e,2025-12-03T10:00:25+00:00,2025-12-03T10:00:25+00:00,46,43,1414,518,False,1,Implement timetables in SDK (#58669),0,2
+3af4d289cd21b90442af92add71513434c07e6a2,2025-12-17T10:28:18+00:00,2025-12-17T10:28:18+00:00,26,24,1332,57,False,1,Move Serialization/Deserialization (serde) to task SDK (#58992),0,1
+ee81f933d6dc2e6482ae4e2463d558425dc93cd9,2026-01-06T07:19:42+00:00,2026-01-06T07:19:42+00:00,27,18,747,317,False,1,Move over plugins_manager to a shared library (#59956),0,1
+c93cb32db735eb7c16c2ebce044a5795ff9c5ed7,2026-01-19T11:49:21+00:00,2026-01-19T11:49:21+00:00,23,16,1486,353,False,1,Rework ProvidersManager to separate runtime and infrastructure focus (#60218),1,1
+c441e4bf12f78c8846330fd6a37d02641f64e163,2026-01-20T13:24:11+00:00,2026-01-20T13:24:11+00:00,15,14,521,250,False,1,Reduce API server memory usage by eliminating `SerializedDAG` loads on task start (#60803),1,1
+a7120d28383ec9a3dee0c78b0237982a9c4ee49e,2026-01-20T13:50:06+00:00,2026-01-20T13:50:06+00:00,6,6,273,4,False,1,Move fernet utils in serde to remove core dependency (#60771),1,1
+8064eb91d02deaa8e5d4cb8c9cf21e537fa78acf,2026-02-17T08:13:32+00:00,2026-02-17T08:13:32+00:00,24,22,529,33,False,1,Add temporal for partition_mappers (#61522),0,1
+c7cbced12678ca1c6b2b1dcbcdf83eec2b1897d7,2026-03-03T08:06:44+00:00,2026-03-03T08:06:44+00:00,23,21,661,46,False,1,Move SkipMixin and BranchMixIn to Task SDK (#62749),2,2
+4c63306945f71477b46483ac36ab435dfded2db5,2026-03-30T10:29:29+00:00,2026-03-30T10:29:29+00:00,14,13,774,240,False,1,Fix conf.has_option not respects default provider metadata (#64209),1,0
+ec6700db07791a8aef0fa184c8ee16a28b0da4c7,2026-04-14T16:37:56+00:00,2026-04-14T16:37:56+00:00,22,20,905,312,False,1,Move ExecutorCallback execution into a supervised process (#62645),1,1
+6dcfb1a7c704180f2a6ed18e1cc7f783d8c40536,2026-04-23T18:29:56+00:00,2026-04-23T18:29:56+00:00,9,8,384,139,False,1,Implement comm handlers for callback supervisor (#65269),0,1
+d4d83acd60db59aa75ecab2292721dd40dfaa42a,2026-04-28T07:35:36+00:00,2026-04-28T07:35:36+00:00,9,9,204,8,False,1,Allow accessing a Dag's members via `[]` (#65586),1,0
+f83f645ba8a35bd8c12e0d96a105e420b9ca62f5,2026-05-02T03:19:20+00:00,2026-05-02T03:19:20+00:00,30,25,1451,15,False,1,Add pluggable retry policies for Airflow tasks (AIP-105) (#65474),1,1
+ef87426904c6bde23139b773b802fbafe3f858d2,2026-05-19T11:20:05+00:00,2026-05-19T11:20:05+00:00,2,2,144,2,False,1,Surface remote-log upload failures via structured warnings (#66571),1,0
+678d1dd0ce9c566a8ada8f2d299bdbfd91142bd2,2026-05-20T16:19:24+00:00,2026-05-20T16:19:24+00:00,14,12,228,79,False,1,Replace `allow_producer_teams` with `access_control` on Asset (#66954),1,1
+0920c770c8e13e844b53fce93b7de4daf4390c0f,2026-05-22T19:53:19+00:00,2026-05-22T19:53:19+00:00,15,11,7921,9,False,1,Add schema migration to supervisor-child comm (#67235),1,1
+f08e118476e7e042deed52d9faaea8e7fc1601b9,2026-05-27T17:12:41+00:00,2026-05-27T17:12:41+00:00,24,19,2300,182,False,1,Add Coordinator Layer and Java Coordinator (#65958),2,2
+fd9241cdf0bb64d5b3c4619be83619db62671824,2026-05-28T04:35:26+00:00,2026-05-28T04:35:26+00:00,15,8,870,27,False,1,Add `ResumableJobMixin` with `SparkSubmitOperator` as a case study for surviving worker failures (standalone) (#67118),1,1
+23a3c33c18958eff7d626595afc6d3a21db40bd6,2026-06-03T02:38:09+00:00,2026-06-03T02:38:09+00:00,4,4,923,669,False,1,Add SubprocessCoordinator (#67635),1,1
+0cb0cb98a9f7b692aa9348dbf9f0d3c411d61505,2026-06-03T05:43:17+00:00,2026-06-03T05:43:17+00:00,8,4,1321,0,False,1,Add ExecutableCoordinator for native self-contained Dag bundles (#67161),1,1
+8e1667e00416732ad4cc021e4a5a7dfa972aa8a4,2026-06-03T19:21:58+00:00,2026-06-03T19:21:58+00:00,61,43,4204,110,False,1,Add async connection testing via workers for security isolation (#62343),2,1
+365ea553add6b94cec1510d435f1bc0d5561911b,2026-06-05T01:23:31+00:00,2026-06-05T01:23:31+00:00,63,41,5804,256,False,1,AIP-76: Hold Dag run until all upstream partitions arrive (#64571),1,0
+4b407142e59fae4f14b0ddcf7b4c8c4b2e634575,2026-06-07T18:09:26+00:00,2026-06-07T18:09:26+00:00,4,4,100,0,False,1,Fix CronMixin in task-sdk not resolving cron presets before validation (#66102),1,0
+15173321dea456541386fbf488a0fe453621d6f8,2026-06-12T07:45:56+00:00,2026-06-12T07:45:56+00:00,15,12,1186,29,False,1,Let partitioned Dag runs fire on a partial upstream window with wait_policy (#66848),1,1
+feea09d6107bc877c675e00c91b3d42d234502d5,2026-06-25T07:35:16+00:00,2026-06-25T07:35:16+00:00,7,6,587,23,False,1,AIP-103: Allow for `get`/`set`/`delete`/`clear` to run for `AssetStateStoreAccessor` on Triggerer (#68900),1,0
+9b6f6d30b1b6bb4a1f64518a2f3f91dbbc1610ad,2026-06-29T02:19:51+00:00,2026-06-29T02:19:51+00:00,6,4,447,5,False,1,Add NodeCoordinator (#68548),1,1
+f7dec02b2a9d88e886d0d3b2fd1919edbf2ff8af,2026-07-20T13:14:08+00:00,2026-07-20T13:14:08+00:00,6,5,394,14,False,1,Restore pluggable email backend for task failure and retry alerts (#69877),1,1
+49789f2846e06c25fe7b78505e0f6ea1a4fa874b,2026-08-29T16:12:33+00:00,2026-08-29T16:12:33+00:00,2,2,117,1,False,1,Fix plugin registration returning early on duplicate names in Task SDK (#72253),1,0
+1f5d7691663016c898718768991a2dae522b4475,2026-09-14T01:45:40+00:00,2026-09-14T01:45:40+00:00,17,17,2178,62,False,1,[AIP-85] Add Dag importers to Task SDK in preparation for rewiring (#72369),3,2
+b4d012936c5abe5f6b9b68eff085f98f30018370,2026-09-14T09:00:00+00:00,2026-09-14T09:00:00+00:00,14,5,1658,330,False,1,Add integrity metadata to TypeScript bundles (#72046),1,1
+1a67bf46b5560bbe9ad30cbbb40ac96f0a8ce9f0,2026-09-30T08:10:25+00:00,2026-09-30T08:10:25+00:00,25,20,1251,347,False,1,Support DagBundle based deployment for Coordinator (#70805),2,2
+e0202f40c783413c2b63b64e649c33f28f9d98f3,2026-10-05T09:12:04+00:00,2026-10-05T09:12:04+00:00,10,8,1270,123,False,1,Let a Dag importer find the coordinator that parses its files (#74042),1,1
+5aa12d3765faf75f930fabd067d56af3432a7458,2026-10-06T15:13:32+00:00,2026-10-06T15:13:32+00:00,14,13,2115,58,False,1,Parse native Java Dags and show their source (#74036),2,1
+74698a57c68a3d2a5c77e2d6110a0e9c42c58fad,2026-10-06T15:13:32+00:00,2026-10-06T15:13:32+00:00,25,24,686,62,False,1,Parse native TypeScript Dags with the Node coordinator (#74037),1,0
+46d3c59dfeccf7b57626c6f88678fa9694d99599,2026-10-08T04:02:58+00:00,2026-10-08T04:02:58+00:00,12,9,1321,64,False,1,Parse native Go Dags and show each Dag's own source (#74341),2,1
+9bc8cad3f8439d847ae7bdd5d2e8fb62afe9e812,2026-10-10T22:49:03+00:00,2026-10-10T22:49:03+00:00,76,65,4007,284,False,1,Pin loop definitions and carry region coordinates through task execution (#74345),1,1
+551d54bdaeefeb992839a39ff5ee7fc185f2686b,2026-10-10T22:49:04+00:00,2026-10-10T22:49:04+00:00,56,50,4370,243,False,1,Run loop gates and advance iterations atomically (#74348),1,1
+3ac1e4f7f2e72deaf152b524908ad16a9d320813,2026-10-12T03:49:29+00:00,2026-10-12T03:49:29+00:00,39,23,1263,145,False,1,Make asset event batching opt-in (#68517),1,0
+337642574a653e54f111ff675adce0adc49ed918,2026-10-12T10:54:20+00:00,2026-10-12T10:54:20+00:00,14,10,2231,0,False,1,YAML Dag file parser (#74084),2,2
+72568207e57d76847eff22b09308648c3e7102c5,2026-10-13T05:59:39+00:00,2026-10-13T05:59:39+00:00,11,9,1425,21,False,1,Implement AIP-85 YAML importer based on the parser (#74586),1,1
+76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04T09:51:50+00:00,2026-11-04T09:51:50+00:00,31,26,1828,183,False,1,Implement Python task handler and support it in YAML Dags (#75405),3,4
+30f51ff2d4bb33a736de58c5119a6abd9450744d,2026-11-12T09:16:19+00:00,2026-11-12T09:16:19+00:00,51,25,2854,195,False,1,Apply the configured XCom backend to language SDK task XComs (#75184),1,1

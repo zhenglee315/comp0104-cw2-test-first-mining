@@ -1,0 +1,3 @@
+repo,tests,linked_by_name,linked_by_code,not_linked,pairs,before,same,after,unclear,before_pct,same_pct,after_pct,pairs_in_copied_history,before_without_copied,same_without_copied,after_without_copied,before_with_moved_code_hint,same_inside_pr_before,same_inside_pr_same,same_inside_pr_after,same_inside_pr_unknown,dates_disagree,after_gap_median_days
+PyIceberg,90,75,2,13,77,1,51,25,0,1.3,66.2,32.5,50,1,19,7,1,0,16,3,0,0,432
+Airflow,1987,1804,60,123,1864,269,1214,381,0,14.4,65.1,20.4,0,269,1214,381,190,9,969,204,32,0,527
