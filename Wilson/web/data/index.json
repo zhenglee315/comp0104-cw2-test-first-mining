@@ -1,5 +1,5 @@
 {
-  "latestId": "2026_12_09_v004",
+  "latestId": "2026_12_09_v0041",
   "runs": [
     {
       "completedAt": "2026-12-09T23:03:15.645078+00:00",
@@ -7,10 +7,10 @@
       "languages": [
         "python"
       ],
-      "manifest": "2026_12_09_v004/manifest.json",
+      "manifest": "2026_12_09_v0041/manifest.json",
       "rq1Complete": true,
-      "runId": "2026_12_09_v004",
-      "source": "2026_12_09_v004/run.json",
+      "runId": "2026_12_09_v0041",
+      "source": "2026_12_09_v0041/run.json",
       "targetBasis": "origin"
     },
     {
