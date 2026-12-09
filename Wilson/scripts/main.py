@@ -55,7 +55,14 @@ if __name__ == "__main__":
             "apache-airflow", "apache-burr", "apache-iceberg-python",
             "apache-libcloud", "apache-superset",
         ],  # Final Python study cohort; exclude the separate Java Iceberg repository.
-        revision="HEAD",
+        # Frozen pins from Wilson/results/frozen/manifest.csv (2026-12-09T21:54:00Z).
+        revision={
+            "apache-airflow": "a81680fb209240cf1882f96a9e41042b79e4d506",
+            "apache-burr": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+            "apache-iceberg-python": "b12638480d1c3b32f0c9366047e524e53c568ab2",
+            "apache-libcloud": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+            "apache-superset": "99ae807405d82c2e2d5719cd51b57129c8fec7b3",
+        },
         languages=["python"],  # Research cohort. None, [] or blank entries select all languages.
         remote=None,  # Use each repository's Git configuration.
         allow_fetch=True,  # Analyze local Git objects; fetch missing blobs from partial clones when needed.
