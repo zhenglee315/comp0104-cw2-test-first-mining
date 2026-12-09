@@ -1,0 +1,86 @@
+{
+  "categories": [
+    "other_parsed",
+    "both_detectors",
+    "tree_sitter_only",
+    "pattern_only",
+    "parse_errors",
+    "incomplete_artifacts"
+  ],
+  "id": "files",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2457,
+      "repo": "apache-airflow",
+      "total": 7984,
+      "values": {
+        "both_detectors": 2331,
+        "incomplete_artifacts": 0,
+        "other_parsed": 5527,
+        "parse_errors": 0,
+        "pattern_only": 83,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "repo": "apache-burr",
+      "total": 124,
+      "values": {
+        "both_detectors": 41,
+        "incomplete_artifacts": 0,
+        "other_parsed": 82,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "repo": "apache-iceberg-python",
+      "total": 212,
+      "values": {
+        "both_detectors": 96,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 139,
+      "repo": "apache-libcloud",
+      "total": 371,
+      "values": {
+        "both_detectors": 128,
+        "incomplete_artifacts": 0,
+        "other_parsed": 232,
+        "parse_errors": 0,
+        "pattern_only": 8,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1170,
+      "repo": "apache-superset",
+      "total": 3218,
+      "values": {
+        "both_detectors": 1156,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2048,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}
