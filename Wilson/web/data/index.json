@@ -1,0 +1,42 @@
+{
+  "latestId": "2026_12_09_v003",
+  "runs": [
+    {
+      "completedAt": "2026-12-09T17:12:05.145979+00:00",
+      "createdAt": "2026-12-09T15:57:50.468209+00:00",
+      "languages": [
+        "python"
+      ],
+      "manifest": "2026_12_09_v003/manifest.json",
+      "rq1Complete": true,
+      "runId": "2026_12_09_v003",
+      "source": "2026_12_09_v003/run.json",
+      "targetBasis": "origin"
+    },
+    {
+      "completedAt": "2026-12-09T16:04:15.855068+00:00",
+      "createdAt": "2026-12-09T16:03:15.118968+00:00",
+      "languages": [
+        "python"
+      ],
+      "manifest": "2026_12_09_v002/manifest.json",
+      "rq1Complete": true,
+      "runId": "2026_12_09_v002",
+      "source": "2026_12_09_v002/run.json",
+      "targetBasis": "origin"
+    },
+    {
+      "completedAt": "2026-12-09T15:12:00.214369+00:00",
+      "createdAt": "2026-12-09T15:11:57.912753+00:00",
+      "languages": [
+        "python"
+      ],
+      "manifest": "2026_12_09_v001/manifest.json",
+      "rq1Complete": false,
+      "runId": "2026_12_09_v001",
+      "source": "2026_12_09_v001/run.json",
+      "targetBasis": "origin"
+    }
+  ],
+  "schemaVersion": 1
+}

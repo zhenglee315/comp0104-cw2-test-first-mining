@@ -1,4 +1,4 @@
-/* Render the research dashboard from the replaceable CSV summary manifest. */
+/* Render the research dashboard from the immutable run archive adapter. */
 (() => {
   "use strict";
 
@@ -9,18 +9,18 @@
     active: "Active custom scope",
   };
   const MATCHING = [
-    { key: "rq1_matched", label: "Single", color: "#a3c8bd" },
-    { key: "rq1_multiple_modules", label: "Multiple", color: "#b1c8df" },
-    { key: "rq1_ambiguous", label: "Ambiguous", color: "#ead5ae" },
-    { key: "rq1_unmatched", label: "Unmatched", color: "#c2cbd3" },
-    { key: "rq1_review_required", label: "Review required", color: "#d7bacd" },
+    { key: "rq1_matched", label: "Single", color: "#9ac9b9" },
+    { key: "rq1_multiple_modules", label: "Multiple", color: "#adc5e7" },
+    { key: "rq1_ambiguous", label: "Ambiguous", color: "#f0d4a0" },
+    { key: "rq1_unmatched", label: "Unmatched", color: "#bacbd5" },
+    { key: "rq1_review_required", label: "Review required", color: "#dfbfd4" },
   ];
   const TIMING_LABELS = [
-    { slug: "before", label: "Before", short: "Before", color: "#9bc3b7" },
-    { slug: "same", label: "Same", short: "Same", color: "#abc5df" },
-    { slug: "after", label: "After", short: "After", color: "#e9cca3" },
-    { slug: "mixed", label: "Mixed", short: "Mixed", color: "#cbbce1" },
-    { slug: "unclear", label: "Unclear", short: "Unclear", color: "#bac6d0" },
+    { slug: "before", label: "Before", short: "Before", color: "#98c9b4" },
+    { slug: "same", label: "Same", short: "Same", color: "#aac8e8" },
+    { slug: "after", label: "After", short: "After", color: "#eed0a3" },
+    { slug: "mixed", label: "Mixed", short: "Mixed", color: "#cfc1ed" },
+    { slug: "unclear", label: "Unclear", short: "Unclear", color: "#bfcbd7" },
     { slug: "unresolved", label: "Unresolved", short: "Unresolved", color: "#e2e7ec" },
   ];
   const FILE_TIMING = TIMING_LABELS.map((item) => ({ ...item, key: `rq1_file_${item.slug}` }));
@@ -66,9 +66,10 @@
     ...PAIR_TIMING.map((item) => item.key),
   ])];
   const NUMBER_FORMAT = new Intl.NumberFormat("en-GB");
-  const state = { datasetId: null, mode: null, repo: "*", basis: "primary", pinned: false, defaultId: null };
+  const state = { datasetId: null, mode: null, repo: "*", basis: "primary", pinned: false, defaultId: null, partialId: null };
   let currentData = null;
   let locale = "en";
+  const previewCharts = new Map();
 
   function t(key, values = {}, language = locale) {
     const index = { en: 0, th: 1, "zh-CN": 2 }[language] ?? 0;
@@ -132,7 +133,8 @@
 
   function datasetTitle(dataset) {
     const title = `${basisLabel(dataset.targetBasis)} · ${languageLabel(dataset.languages)}`;
-    return /legacy/.test(dataset.id) ? `${title} · ${t("legacy")}` : title;
+    if (dataset.runId) return `${title} · ${dataset.runId}`;
+    return `${title} · ${t("legacy")}`;
   }
 
   function dateLabel(value) {
@@ -143,7 +145,7 @@
   }
 
   function artifactUrl(value) {
-    if (typeof value !== "string" || !value.startsWith("results/") || value.includes("\\")) return null;
+    if (typeof value !== "string" || !(value.startsWith("results/") || /^web\/data\/\d{4}_\d{2}_\d{2}_v\d+\//.test(value) || value === "web/data/legacy_census.json") || value.includes("\\")) return null;
     const parts = value.split("/");
     if (parts.some((part) => part === ".." || part === "." || part === "" || /[\x00-\x1f]/.test(part))) return null;
     return parts.map(encodeURIComponent).join("/");
@@ -152,6 +154,11 @@
   function link(path, label, className = "") {
     const url = artifactUrl(path);
     return url ? `<a class="${esc(className)}" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : esc(label);
+  }
+
+  function downloadLink(path, label) {
+    const url = artifactUrl(path);
+    return url ? `<a class="button button-secondary figure-download" href="${esc(url)}" download>${esc(label)}</a>` : "";
   }
 
   function rowsFor(dataset, mode, repo) {
@@ -215,7 +222,8 @@
     const segments = group.total > 0 ? categories.map((item, index) => {
       const value = group.values[index];
       const width = 100 * value / group.total;
-      return value > 0 ? `<span class="stacked-segment" title="${esc(descriptions[index])}" style="background-color:${item.color};flex:0 0 ${width.toFixed(8)}%;width:${width.toFixed(8)}%"></span>` : "";
+      const emphasis = item.key === "rq1_matched" || item.slug === "before";
+      return value > 0 ? `<span class="stacked-segment${emphasis ? " rq1-emphasis-stripes progress-bar-striped progress-bar-animated" : ""}" title="${esc(descriptions[index])}" style="background-color:${item.color};flex:0 0 ${width.toFixed(8)}%;width:${width.toFixed(8)}%"></span>` : "";
     }).join("") : "";
     return `<div class="chart-row"><span class="chart-row-label">${esc(label)}</span><div class="stacked-bar${group.total === 0 ? " empty-bar" : ""}" role="img" aria-label="${esc(group.total ? descriptions.join(" · ") : t("noObservations"))}">${segments}</div><span class="chart-row-value">${esc(fmt(group.total))}</span></div>`;
   }
@@ -270,11 +278,12 @@
     const source = selected ? `<div class="data-banner-run"><span class="badge">${te("showingResults")}</span><strong>${esc(datasetTitle(selected))}</strong><span>${esc(dateLabel(selected.modifiedAt))}</span>${link(selected.source, t("openCsv"))}</div>` : `<p class="muted">${te("noSummary")}</p>`;
     const status = !data ? te("awaitingData") : te(pending ? "pendingStatus" : "configuredStatus", { configuration: configuredText });
     const expected = data && pending && configured.expectedSummary ? `<br><code>${esc(configured.expectedSummary)}</code>` : "";
-    return `<div class="data-banner-config">${configBadge}<div><p>${status}${expected}</p>${refreshed}</div></div>${source}`;
+    const partial = data?.latestRunId && data.latestRunComplete === false ? `<p class="muted"><span class="badge badge-warning">${te("partialRun")}</span> ${te("latestPartialNotice", {runId:data.latestRunId})} <a href="#figures">${te("seeFigures")} →</a></p>` : "";
+    return `<div class="data-banner-config">${configBadge}<div><p>${status}${expected}</p>${refreshed}${partial}</div></div>${source}`;
   }
 
   function contextText(view) {
-    return `${basisLabel(view.basis)} · ${modeLabel(state.mode)} · ${state.repo === "*" ? t("repoCount", {count: view.rows.length}) : state.repo} · ${languageLabel(view.dataset.languages)}`;
+    return `${basisLabel(view.basis)} · ${modeLabel(state.mode)} · ${state.repo === "*" ? t("repoCount", {count: view.rows.length}) : state.repo} · ${languageLabel(view.dataset.languages)}${view.dataset.runId ? ` · ${view.dataset.runId}` : ""}`;
   }
 
   function renderToolbar(view) {
@@ -287,7 +296,9 @@
         ...(view.hasBaseline ? [{ value: "baseline", label: t("comparator") }] : []),
       ], state.basis),
     ];
-    return `<div class="toolbar" aria-label="${te("resultFilters")}">${fields.join("")}</div><p class="selection-context">${esc(contextText(view))}</p>`;
+    const archiveCount = view.datasets.filter(dataset => dataset.archive === true).length;
+    const archiveNotice = archiveCount ? te("versionedRunCount", {count: archiveCount}) : te("legacyRunNotice");
+    return `<div class="run-history-strip"><div><span class="badge">${te("runHistory")}</span><strong>${archiveNotice}</strong></div><div class="run-history-actions">${state.pinned ? `<button type="button" id="rq1-latest" class="button button-secondary">${te("returnLatest")}</button>` : `<span class="badge status-badge success">${te("followingLatest")}</span>`}${downloadLink(view.dataset.runSource || (view.dataset.runId ? `web/data/${view.dataset.runId}/run.json` : null), t("downloadRun"))}${downloadLink(view.dataset.manifestSource || (view.dataset.runId ? `web/data/${view.dataset.runId}/manifest.json` : null), t("downloadManifest"))}${downloadLink(view.dataset.source, t("downloadSummaryCsv"))}${downloadLink(view.dataset.runId && view.dataset.source ? `web/data/${view.dataset.runId}/summary.json` : null, t("downloadSummaryJson"))}</div></div><div class="toolbar" aria-label="${te("resultFilters")}">${fields.join("")}</div><p class="selection-context">${esc(contextText(view))}</p>`;
   }
 
   function renderMetrics(summary) {
@@ -371,7 +382,7 @@
 
   function renderPins(view) {
     const rows = view.rows.map((row) => [row.repo, row.sha || "N/A", row.scope_status ? t(row.scope_status) : "N/A"]);
-    return `<details class="chart-card reproducibility"><summary>${te("reproducibility")}</summary><p>${te("reproducibilityDesc")}</p>${renderSummaryTable(["repository", "pinnedSha", "scopeStatus"].map((key) => t(key)), rows, t("reproduceCohort"))}<div class="source-links">${link(view.dataset.source, t("sourceSummary"))} ${view.dataset.pairsSource ? link(view.dataset.pairsSource, t("detailPairs")) : `<span class="muted">${te("noPairs")}</span>`}</div></details>`;
+    return `<details class="chart-card reproducibility"><summary>${te("reproducibility")}</summary><p>${te("reproducibilityDesc")}</p>${renderSummaryTable(["repository", "pinnedSha", "scopeStatus"].map((key) => t(key)), rows, t("reproduceCohort"))}<div class="source-links">${link(view.dataset.source, t("sourceSummary"))} ${view.dataset.pairsSource ? link(view.dataset.pairsSource, t("detailPairs")) : `<span class="muted">${te(view.dataset.pairsLocalOnly ? "pairsPrivate" : "noPairs")}</span>`}</div></details>`;
   }
 
   function renderResults(view) {
@@ -488,25 +499,65 @@
     return `<p class="selection-context">${esc(contextText(view))}</p>${cohortNote}${reportBlock(t("reportMethod"), methodologyReport(view), "rq1-report-method")}${reportBlock(t("reportResults"), resultsReport(view), "rq1-report-results")}${scopeReport}${snapshots}${reportBlock(t("reportDiscussion"), discussionReport(view), "rq1-report-discussion")}<p class="muted">${te("reportNote")}</p>`;
   }
 
-  function figureCard(definition, figure, selected) {
-    const url = figure?.available ? artifactUrl(figure.src) : null;
-    const imageUrl = url && figure.mtimeNs ? `${url}?v=${encodeURIComponent(figure.mtimeNs)}` : url;
-    const context = t(selected ? "configuredObservation" : "publishedRun");
+  function figureCard(definition, figure, selected, chartOptions = {}) {
+    const context = t(chartOptions.dataset?.status === "partial" ? "partialRun" : selected ? "configuredObservation" : "publishedRun");
     const title = t(`${definition.id}.title`);
     const previewTitle = `${t("figure", {number: definition.number})} · ${title}`;
-    const previewAttrs = `data-figure-src="${esc(imageUrl)}" data-figure-title="${esc(previewTitle)}" aria-haspopup="dialog" aria-label="${te("previewFigure", {title: previewTitle})}"`;
-    const media = url ? `<button type="button" class="figure-media" ${previewAttrs}><img src="${esc(imageUrl)}" alt="${esc(title)}" loading="lazy" decoding="async"></button>` : `<div class="figure-placeholder"><span>${te("figureUnavailable")}</span><p>${te(figure?.stale ? "figureStale" : "figureNotSaved")}</p></div>`;
-    return `<article class="figure-card"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3>${media}<p>${te(`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.report)}</p></details>${url ? `<p class="source-links"><button type="button" class="figure-preview-link" ${previewAttrs}>${te("openPng")}</button></p>` : ""}</div></article>`;
+    const chart = figure && window.RQ1_CHARTS?.render(figure, {locale, ...chartOptions});
+    const previewKey = `figure-${previewCharts.size}`;
+    if (chart) previewCharts.set(previewKey, {figure, options: chartOptions, title: previewTitle});
+    const chartAttrs = `data-figure-preview-key="${esc(previewKey)}" aria-haspopup="dialog" aria-label="${te("previewFigure", {title: previewTitle})}"`;
+    const media = chart ? `<div class="figure-visualization" data-figure-interactive="${esc(previewKey)}">${chart}</div>` : `<div class="figure-placeholder"><strong>${te("figureUnavailable")}</strong><p>${te(figure?.available ? "figureJsonMissing" : figure?.stale ? "figureStale" : "figureNotSaved")}</p></div>`;
+    const provenance = chart ? (figure.sourceKind === "summary-derived" ? te("chartSummaryDerived") : figure.sourceKind === "pinned-tree-derived" ? te("chartPinnedTree") : te("chartArchived")) : te("chartDataUnavailable");
+    // Some browsers ignore local-file download attributes. The already
+    // validated offline adapter provides the same chart values as a Blob.
+    const directJson = figure?.sourceKind === "run-exported" && globalThis.location?.protocol !== "file:";
+    const jsonDownload = chart ? (directJson && downloadLink(figure.dataSource || figure.dataSrc, t("downloadChartData")) || `<button type="button" class="button button-secondary figure-download" data-figure-json-key="${esc(previewKey)}">${te("downloadChartData")}</button>`) : "";
+    return `<article class="figure-card" data-figure-id="${esc(definition.id)}"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3><div class="figure-provenance"><span class="badge ${chart ? "badge-success" : "badge-neutral"}">${provenance}</span>${chart ? `<button type="button" class="button button-secondary figure-expand" ${chartAttrs}>${te("openInteractive")} ↗</button>` : ""}</div>${media}<p>${te(`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.report)}</p></details><div class="figure-actions">${jsonDownload}${downloadLink(figure?.available ? figure.src : null, t("downloadPng"))}</div></div></article>`;
+  }
+
+  function downloadChartJson(key) {
+    // Legacy charts have verified, derived data embedded in the offline adapter
+    // rather than a separate archive member. Export that payload, not a claim
+    // of an original run artifact and not a conversion of PNG pixels.
+    const selection = previewCharts.get(key);
+    const figure = selection?.figure;
+    if (!figure?.data) return;
+    const archived = figure.sourceKind === "run-exported";
+    const payload = archived ? figure.data : {...figure.data, sourceKind: figure.sourceKind || figure.data.sourceKind};
+    const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], {type: "application/json"});
+    const href = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    const run = selection.options?.dataset?.id;
+    anchor.download = archived ? (figure.dataSource || figure.dataSrc || `${figure.id}.json`).split("/").at(-1) :
+      `${run ? run + "_" : ""}${figure.id}_${payload.sourceKind || "chart"}.json`;
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
+
+  function partialFigures(data) {
+    const hasEvidence = figure => figure.data || figure.available;
+    const runs = (data?.partialRuns || []).filter(run => run.figures?.some(hasEvidence));
+    if (!runs.length) return "";
+    const selected = runs.find(run => run.id === state.partialId) || runs[0];
+    state.partialId = selected.id;
+    const fig = selected.figures.filter(hasEvidence).map(f => FIGURES.find(def => def.id === f.id)).filter(Boolean);
+    const header = `<aside class="partial-run-card"><div><span class="badge badge-warning">${te("partialRun")}</span><h3>${te("partialRunsTitle")}</h3><p>${te("partialRunsDesc")}</p></div>${selectField("rq1-partial-run", t("reportRun"), runs.map(run => ({value:run.id,label:`${datasetTitle(run)} (${dateLabel(run.modifiedAt || run.completedAt)})`})), selected.id)}<div class="run-history-actions">${downloadLink(selected.runSource || (selected.runId ? `web/data/${selected.runId}/run.json` : null), t("downloadRun"))}${downloadLink(selected.source, t("openCsv"))}</div></aside>`;
+    return header + `<div class="figure-grid partial-figure-grid">${fig.map(definition => figureCard(definition, selected.figures.find(f => f.id === definition.id), true, {dataset:selected,repo:"*",mode:null,basis:"primary"})).join("")}</div>`;
   }
 
   function renderFigures(view) {
     const dataset = view.dataset;
     const explanation = t(state.basis === "baseline" ? "figuresComparator" : "figuresPrimary");
-    const cards = FIGURES.map((definition) => figureCard(definition, (dataset.figures || []).find((figure) => figure.id === definition.id), false));
+    const options = {dataset,repo:state.repo,mode:state.mode,basis:state.basis};
+    const cards = FIGURES.map((definition) => figureCard(definition, (dataset.figures || []).find((figure) => figure.id === definition.id), false, options));
     const configured = view.data.configured || {};
-    const pending = configured.ready === false ? (configured.figures || []).find((figure) => figure.id === "languages" && figure.available) : null;
+    const pending = configured.ready === false && !configured.partialRunId ? (configured.figures || []).find((figure) => figure.id === "languages" && (figure.data || figure.available)) : null;
     const pendingFigure = pending ? `<aside class="note"><strong>${te("pendingFigureTitle")}</strong><p>${te("pendingFigureDesc", {scope: `${basisLabel(configured.targetBasis)} · ${languageLabel(configured.languages)}`})}</p></aside><div class="figure-grid pending-figure">${figureCard(FIGURES[0], pending, true)}</div>` : "";
-    return `<p class="section-subtitle">${esc(explanation)}</p><div class="data-banner-run"><span class="badge">${te("publishedFigures")}</span><strong>${esc(datasetTitle(dataset))}</strong><span>${esc(dateLabel(dataset.modifiedAt))}</span></div><div class="figure-grid">${cards.join("")}</div>${pendingFigure}`;
+    return `<p class="section-subtitle">${esc(explanation)}</p><div class="data-banner-run"><span class="badge">${te("publishedFigures")}</span><strong>${esc(datasetTitle(dataset))}</strong><span>${esc(dateLabel(dataset.modifiedAt))}</span></div><div class="figure-grid interactive-figure-grid">${cards.join("")}</div>${pendingFigure}${partialFigures(view.data)}`;
   }
 
   function setContent(id, html) {
@@ -553,6 +604,7 @@
       "rq1-mode": (value) => { state.mode = value; },
       "rq1-repo": (value) => { state.repo = value; },
       "rq1-basis": (value) => { state.basis = value; },
+      "rq1-partial-run": (value) => { state.partialId = value; },
     };
     for (const [id, change] of Object.entries(handlers)) {
       const element = document.getElementById(id);
@@ -560,20 +612,30 @@
       element.addEventListener("change", (event) => {
         change(event.target.value);
         render(currentData);
+        window.enhanceRQ1Selects?.();
         document.getElementById(id)?.focus({ preventScroll: true });
       });
     }
     document.querySelectorAll("#report-content .copy-report").forEach((button) => button.addEventListener("click", () => copyText(button)));
+    document.getElementById("rq1-latest")?.addEventListener("click", () => {
+      state.pinned = false; state.datasetId = currentData?.selectedId; state.mode = null; state.repo = "*"; state.basis = "primary";
+      render(currentData); window.enhanceRQ1Selects?.();
+    });
+    window.RQ1_CHARTS?.bind(document.getElementById("figure-content"));
+    document.querySelectorAll("#figure-content [data-figure-json-key]").forEach(button => button.addEventListener("click", () => downloadChartJson(button.dataset.figureJsonKey)));
   }
 
   function render(data) {
+    previewCharts.clear();
     const view = prepareView(data);
     setContent("data-banner", renderBanner(view, data));
     if (!view) {
       const empty = `<div class="empty-state"><h3>${te("awaitingOutput")}</h3><p>${te("awaitingOutputDesc")}</p></div>`;
       for (const id of ["results-content", "conclusion-content", "report-content"]) setContent(id, empty);
-      const figure = (data?.configured?.figures || []).find((item) => item.id === "languages" && item.available);
-      setContent("figure-content", figure ? `<div class="figure-grid">${figureCard(FIGURES[0], figure, true)}</div>` : empty);
+      const figure = !data?.configured?.partialRunId && (data?.configured?.figures || []).find((item) => item.id === "languages" && (item.data || item.available));
+      const partial = partialFigures(data);
+      setContent("figure-content", (figure ? `<div class="figure-grid">${figureCard(FIGURES[0], figure, true)}</div>` : partial ? "" : empty) + partial);
+      bind(null);
       return;
     }
     setContent("results-content", renderResults(view));
@@ -596,4 +658,5 @@
     state.defaultId = nextDefault;
     render(currentData);
   };
+  window.getRQ1FigurePreview = (key) => previewCharts.get(key) || null;
 })();

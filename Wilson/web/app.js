@@ -8,11 +8,6 @@
     "zh-CN": { all: "全部语言", cohort: (language) => `${language} 发现队列`, reading: "正在读取已保存数据…", synced: "数据已同步", updated: "结果已更新", noData: "尚无已保存的分析数据", reloadFailed: "无法重新读取生成的数据，保留上次快照。", refreshing: "正在刷新…", copy: "复制英文", copied: "已复制", copyFailed: "请选择并复制", openNav: "打开导航", closeNav: "关闭导航", noTimestamp: "日期不可用" },
   };
   const languageNames = { python: "Python", java: "Java", scala: "Scala", javascript: "JavaScript", typescript: "TypeScript", go: "Go", c: "C", cpp: "C++", rust: "Rust", dart: "Dart", kotlin: "Kotlin", r: "R" };
-  const previewWords = {
-    en: { actual: "Actual size", fit: "Fit to window" },
-    th: { actual: "ขนาดจริง", fit: "พอดีหน้าต่าง" },
-    "zh-CN": { actual: "实际大小", fit: "适应窗口" },
-  };
   let locale = "en";
   try { const saved = localStorage.getItem("wilson-rq1-locale"); if (locales.has(saved)) locale = saved; } catch (_) { /* file:// storage may be unavailable. */ }
   let displayed = null;
@@ -21,7 +16,7 @@
   let flowRefreshInProgress = false;
   let showingFlow = false;
   let previewOpener = null;
-  let previewActualSize = false;
+  let previewSelection = null;
   const byId = (id) => document.getElementById(id);
 
   function languageLabel(languages) {
@@ -89,6 +84,7 @@
     const scope = byId("overview-config");
     if (scope) scope.textContent = words[locale].cohort(languageLabel(data?.configured?.languages));
     if (typeof window.renderRQ1Results === "function") window.renderRQ1Results(data, locale);
+    if (typeof window.renderRQ1Comparison === "function") window.renderRQ1Comparison(data, locale);
     renderFlow();
     syncNote(data, updated);
     enhanceReportBlocks();
@@ -150,62 +146,49 @@
     document.head.append(script);
   }
 
-  function setPreviewSize(actualSize) {
-    const viewport = byId("figure-preview-scroll");
-    const zoom = byId("figure-preview-zoom");
-    previewActualSize = actualSize;
-    if (viewport) {
-      viewport.classList.toggle("actual-size", actualSize);
-      viewport.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }
-    if (zoom) {
-      zoom.textContent = previewWords[locale][actualSize ? "fit" : "actual"];
-      zoom.setAttribute("aria-pressed", String(actualSize));
-    }
+  function displayPreview() {
+    if (!previewSelection) return;
+    const chart = byId("figure-preview-chart");
+    const {figure,options} = previewSelection;
+    const markup = window.RQ1_CHARTS?.render(figure, {locale, ...options, large:true});
+    chart.hidden = !markup;
+    chart.innerHTML = markup || "";
+    if (markup) window.RQ1_CHARTS?.bind(chart);
+    byId("figure-preview-error").hidden = !!markup;
+    byId("figure-preview-scroll").scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
 
   function openFigurePreview(trigger) {
     const dialog = byId("figure-preview");
-    const image = byId("figure-preview-image");
-    const src = trigger.dataset.figureSrc;
-    if (!dialog || !image || !src || !src.startsWith("results/")) return;
+    const selection = window.getRQ1FigurePreview?.(trigger.dataset.figurePreviewKey || trigger.dataset.figureInteractive);
+    if (!dialog || !selection?.figure) return;
     previewOpener = trigger;
-    const title = trigger.dataset.figureTitle || "";
-    byId("figure-preview-title").textContent = title;
-    byId("figure-preview-error").hidden = true;
-    image.hidden = false;
-    image.alt = title;
-    image.src = src;
-    setPreviewSize(false);
+    byId("figure-preview-title").textContent = selection.title;
+    previewSelection = selection;
     if (!dialog.open) dialog.showModal();
+    displayPreview();
     document.body.classList.add("figure-preview-open");
     byId("figure-preview-close").focus({ preventScroll: true });
   }
 
   function bindFigurePreview() {
     const dialog = byId("figure-preview");
-    const image = byId("figure-preview-image");
-    if (!dialog || !image) return;
+    if (!dialog) return;
     // Delegation also covers previews rebuilt after a run, filter or locale changes.
     document.addEventListener("click", (event) => {
-      const trigger = event.target.closest?.("[data-figure-src]");
+      const trigger = event.target.closest?.("[data-figure-preview-key]") ||
+        (!event.target.closest?.("button,a,input,select,summary,[role='button'],[tabindex]") && event.target.closest?.("[data-figure-interactive]"));
       if (trigger) { event.preventDefault(); openFigurePreview(trigger); }
     });
     byId("figure-preview-close").addEventListener("click", () => dialog.close());
-    byId("figure-preview-zoom").addEventListener("click", () => setPreviewSize(!previewActualSize));
     dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener("close", () => {
       document.body.classList.remove("figure-preview-open");
-      image.hidden = true;
-      image.removeAttribute("src");
-      image.alt = "";
+      byId("figure-preview-chart").hidden = true;
+      byId("figure-preview-chart").replaceChildren();
+      previewSelection = null;
       if (previewOpener?.isConnected) previewOpener.focus({ preventScroll: true });
       previewOpener = null;
-    });
-    image.addEventListener("error", () => {
-      if (!dialog.open) return;
-      image.hidden = true;
-      byId("figure-preview-error").hidden = false;
     });
   }
 
@@ -215,7 +198,7 @@
     document.documentElement.lang = locale;
     try { localStorage.setItem("wilson-rq1-locale", locale); } catch (_) { /* no storage */ }
     if (typeof window.renderRQ1Shell === "function") window.renderRQ1Shell(locale);
-    setPreviewSize(previewActualSize);
+    if (previewSelection && byId("figure-preview").open) displayPreview();
     const select = byId("language-select");
     if (select) select.value = locale;
     if (typeof window.renderRQ1Methodology === "function") window.renderRQ1Methodology(locale);

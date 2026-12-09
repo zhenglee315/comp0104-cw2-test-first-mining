@@ -6,15 +6,21 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="COMP0104 RQ1: file-level test-first evidence, matching methodology, reproducible results and report guidance." data-i18n-content="metaDescription">
   <title data-i18n="documentTitle">RQ1 Research Desk · Wilson</title>
+  <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
   <link rel="stylesheet" href="web/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="web/styles.css">
+  <link rel="stylesheet" href="web/charts.css">
+  <link rel="stylesheet" href="web/comparison.css">
   <script defer src="web/vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script defer src="web/data.js"></script>
   <script defer src="web/flow_data.js"></script>
   <script defer src="web/i18n.js"></script>
   <script defer src="web/methodology.js"></script>
   <script defer src="web/results_i18n.js"></script>
+  <script defer src="web/charts.js"></script>
   <script defer src="web/results.js"></script>
+  <script defer src="web/comparison_i18n.js"></script>
+  <script defer src="web/comparison.js"></script>
   <script defer src="web/flow_i18n.js"></script>
   <script defer src="web/matching_decision.js"></script>
   <script defer src="web/flow_explorer.js"></script>
@@ -38,6 +44,7 @@
       <a href="#flow-explorer" data-i18n-text="nav_flow_explorer"><span class="nav-index">EX</span>Flow Explorer</a>
       <div class="nav-group-label" data-i18n="navEvidence">EVIDENCE</div>
       <a href="#results" data-i18n-text="nav_results"><span class="nav-index">04</span>Results Explorer</a>
+      <a href="#method-comparison"><span class="nav-index">04B</span><span id="cmp-nav-title">Method comparison</span></a>
       <a href="#figures" data-i18n-text="nav_figures"><span class="nav-index">05</span>Figures</a>
       <a href="#conclusion" data-i18n-text="nav_conclusion"><span class="nav-index">06</span>Conclusion</a>
       <div class="nav-group-label" data-i18n="navWrite">WRITE THE REPORT</div>
@@ -82,7 +89,7 @@
         <article class="panel overview-panel">
           <div class="panel-heading"><div><div class="eyebrow" data-i18n="researchDesign">Research design</div><h2 data-i18n="evidenceTitle">What counts as evidence?</h2></div><span class="badge badge-neutral" data-i18n="staticAnalysis">Static analysis</span></div>
           <div class="definition-grid">
-            <div><h3 data-i18n="population">Population</h3><p data-i18n="populationDescription">Six Apache repositories, each pinned to a commit SHA. Compare results under No exclusions, Automatic and Manual scope policies.</p></div>
+            <div><h3 data-i18n="population">Population</h3><p data-i18n="populationDescription">Five explicitly configured Apache repositories, each pinned to a commit SHA. Older saved runs may differ. Compare results under No exclusions, Automatic and Manual scope policies.</p></div>
             <div><h3 data-i18n="discoveryMatching">Discovery ≠ matching</h3><p data-i18n="discoveryMatchingDescription">Path Pattern and Tree-sitter identify candidate tests. Step 2 re-parses the source and traces assertions to verify test-to-module relationships.</p></div>
             <div><h3 data-i18n="strictEvidence">Strict single-file evidence</h3><p data-i18n="strictEvidenceDescription">Single requires complete assertion evidence linking to exactly one production file. A shared name or import alone does not establish a verified match.</p></div>
             <div><h3 data-i18n="temporalEvidence">Temporal evidence</h3><p data-i18n="temporalEvidenceDescription">T and M are commit SHAs. Before / Same / After are determined from provable Git ancestry, not by forcing an order from timestamps.</p></div>
@@ -106,8 +113,12 @@
         <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="resultsKicker">04 · Results Explorer</div><h2 id="results-title" data-i18n="resultsTitle">Explore the latest completed analysis</h2><p data-i18n="resultsDescription">Every number comes from the selected summary.csv. Exclusion modes and language cohorts are never pooled together.</p></div><span class="section-chip live-chip" data-i18n-text="resultsChip"><span class="live-dot"></span>CSV-DRIVEN</span></div>
         <div id="results-content"><div class="empty-state" data-i18n="loadingResults">Loading analysis results…</div></div>
       </section>
+      <section id="method-comparison" class="page-section" aria-labelledby="comparison-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" id="cmp-kicker">04B · Paired comparison</div><h2 id="comparison-title">Compare matching methods</h2><p id="cmp-description">Choose repositories and matching methods from one saved run. Both methods use the same selected test files, pinned revisions and exclusion policy.</p></div><span class="section-chip" id="cmp-chip">JSON EVIDENCE</span></div>
+        <div id="cmp-content"></div>
+      </section>
       <section id="figures" class="page-section" aria-labelledby="figures-title">
-        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="figuresKicker">05 · Figures</div><h2 id="figures-title" data-i18n="figuresTitle">Figures &amp; interpretation</h2><p data-i18n="figuresDescription">Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Each figure is linked to its CSV source so charts from another run are not mistaken for these results.</p></div><span class="section-chip" data-i18n="figuresChip">EVIDENCE</span></div>
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="figuresKicker">05 · Figures</div><h2 id="figures-title" data-i18n="figuresTitle">Figures &amp; interpretation</h2><p data-i18n="figuresDescription">Explore interactive charts from saved JSON data. Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Missing data is reported explicitly, not replaced by a PNG image.</p></div><span class="section-chip" data-i18n="figuresChip">EVIDENCE</span></div>
         <div id="figure-content"></div>
       </section>
       <section id="conclusion" class="page-section" aria-labelledby="conclusion-title">
@@ -131,7 +142,7 @@
       </section>
       <section id="maintenance" class="page-section" aria-labelledby="maintenance-title">
         <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="maintenanceKicker">09 · Local workflow</div><h2 id="maintenance-title" data-i18n="maintenanceTitle">Data &amp; maintenance</h2><p data-i18n="maintenanceDescription">The data page and analysis logic are maintained separately. A completed analysis automatically refreshes the website data.</p></div><span class="section-chip" data-i18n="maintenanceChip">AUTO-REFRESH</span></div>
-        <div class="maintenance-grid"><article class="panel"><h3 data-i18n="normalWorkflow">Normal research workflow</h3><ol class="number-list"><li><span data-i18n="editPrefix">Edit </span><a href="scripts/main.py">Wilson/scripts/main.py</a><span data-i18n="editMiddle"> to change research settings, such as </span><code>languages</code><span data-i18n="editSuffix">.</span></li><li data-i18n="runMain">Run the main analysis from the repository root. Wait until all CSVs and figures are complete.</li><li data-i18n="autoData">Website data is regenerated after the run. Reopen this page or select Refresh data.</li></ol><pre class="command"><code>uv run --locked python -m Wilson.scripts.main</code></pre><p class="muted" data-i18n="manualRefresh">If only existing CSVs changed or you need to select a different completed folder, refresh the data manually:</p><pre class="command"><code>python3 Wilson/web/update_data.py</code></pre><p data-i18n="offlineData">Data loads from a local JavaScript snapshot. No server or network connection is needed.</p></article><article class="panel"><h3 data-i18n="maintenanceRules">Maintenance guidelines</h3><div class="note" data-i18n="maintenanceNote">When analysis code, matching rules, exclusion policy, CSV schema or chart semantics change, update the website explanation and data generator together. Do not refresh numbers while retaining outdated methodology.</div><div class="file-links"><a href=".agent" data-i18n="fileAgent">.agent · Maintenance log</a><a href="../MATCH.md" data-i18n="fileMatch">MATCH.md · Discovery</a><a href="../TRACE.md" data-i18n="fileTrace">TRACE.md · Matching &amp; history</a><a href="../COMMON/README.md" data-i18n="fileCommon">COMMON/README.md · Implementation</a><a href="../RQ1_RESEARCH_NOTES.md" data-i18n="fileNotes">RQ1 research notes</a></div></article></div>
+        <div class="maintenance-grid"><article class="panel"><h3 data-i18n="normalWorkflow">Normal research workflow</h3><ol class="number-list"><li><span data-i18n="editPrefix">Edit </span><a href="scripts/main.py">Wilson/scripts/main.py</a><span data-i18n="editMiddle"> to change research settings, such as </span><code>languages</code><span data-i18n="editSuffix">.</span></li><li data-i18n="runMain">Run the main analysis from the repository root. Wait until all CSVs and figures are complete.</li><li data-i18n="autoData">Website data is regenerated after the run. Reopen this page or select Refresh data.</li></ol><pre class="command"><code>uv run --locked python -m Wilson.scripts.main</code></pre><p class="muted" data-i18n="manualRefresh">If only existing CSVs changed or you need to select a different completed folder, refresh the data manually:</p><pre class="command"><code>python3 Wilson/web/update_data.py</code></pre><p data-i18n="offlineData">Canonical data lives in JSON; a generated JavaScript adapter supports opening index.html directly without a server or network.</p><div class="note archive-upload-note"><strong data-i18n="archiveUploadTitle">Share saved versions</strong><p data-i18n="archiveUploadDesc">Commit the new archive directory and generated website adapter together.</p><pre class="command"><code>git add Wilson/web/data Wilson/web/data.js Wilson/web/flow_data.js</code></pre></div></article><article class="panel"><h3 data-i18n="maintenanceRules">Maintenance guidelines</h3><div class="note" data-i18n="maintenanceNote">When analysis code, matching rules, exclusion policy, CSV schema or chart semantics change, update the website explanation and data generator together. Do not refresh numbers while retaining outdated methodology.</div><div class="file-links"><a href=".agent" data-i18n="fileAgent">.agent · Maintenance log</a><a href="../MATCH.md" data-i18n="fileMatch">MATCH.md · Discovery</a><a href="../TRACE.md" data-i18n="fileTrace">TRACE.md · Matching &amp; history</a><a href="../COMMON/README.md" data-i18n="fileCommon">COMMON/README.md · Implementation</a><a href="../RQ1_RESEARCH_NOTES.md" data-i18n="fileNotes">RQ1 research notes</a></div></article></div>
       </section>
       <footer class="site-footer"><div><strong data-i18n="footerBrand">RQ1 Research Desk</strong><p data-i18n="footerTag">COMP0104 · Group 002 · File-level test-first evidence</p></div><span data-i18n-text="localByDesign">Local by design · <a href="#overview" data-i18n="backTop">Back to top ↑</a></span></footer>
     </main>
@@ -144,15 +155,14 @@
     <div class="figure-preview-header">
       <div class="figure-preview-heading"><div class="eyebrow" data-i18n="figurePreviewKicker">Figure preview</div><h2 id="figure-preview-title"></h2></div>
       <div class="figure-preview-actions">
-        <button type="button" class="button button-secondary" id="figure-preview-zoom" aria-pressed="false">Actual size</button>
         <button type="button" class="icon-button figure-preview-close" id="figure-preview-close" aria-label="Close preview" data-i18n-aria="figurePreviewClose" data-i18n-title="figurePreviewClose" title="Close preview" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
-    <div id="figure-preview-scroll" class="figure-preview-scroll" tabindex="0" data-i18n-aria="figurePreviewArea" aria-label="Figure image">
-      <img id="figure-preview-image" alt="" hidden>
-      <p id="figure-preview-error" class="note warning" data-i18n="figurePreviewError" hidden>Unable to load this figure. It may have been replaced or removed.</p>
+    <div id="figure-preview-scroll" class="figure-preview-scroll" tabindex="0" data-i18n-aria="figurePreviewArea" aria-label="Figure visualization">
+      <div id="figure-preview-chart" class="figure-preview-chart" hidden></div>
+      <p id="figure-preview-error" class="note warning" data-i18n="figurePreviewError" hidden>Verified chart data is unavailable. No image is substituted.</p>
     </div>
-    <p class="figure-preview-hint" data-i18n="figurePreviewHint">Use Actual size to inspect image details. Press Esc or click outside to close.</p>
+    <p class="figure-preview-hint" id="figure-preview-hint" data-i18n="figurePreviewHint">Explore the chart, legend and precise values. Press Esc or click outside to close.</p>
   </dialog>
   <noscript><div class="noscript" data-i18n="noscript">Enable JavaScript to load local analysis data and display the research architecture.</div></noscript>
 </body>

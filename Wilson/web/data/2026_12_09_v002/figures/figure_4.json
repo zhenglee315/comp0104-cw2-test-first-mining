@@ -1,0 +1,61 @@
+{
+  "categories": [
+    "Single",
+    "Multiple",
+    "Ambiguous",
+    "Unmatched",
+    "Review required"
+  ],
+  "id": "rq1_matching",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 121,
+      "values": {
+        "Ambiguous": 0,
+        "Multiple": 9,
+        "Review required": 67,
+        "Single": 9,
+        "Unmatched": 36
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "Ambiguous": 0,
+        "Multiple": 8,
+        "Review required": 61,
+        "Single": 9,
+        "Unmatched": 15
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "Ambiguous": 0,
+        "Multiple": 8,
+        "Review required": 61,
+        "Single": 9,
+        "Unmatched": 15
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "origin",
+  "unit": "files"
+}

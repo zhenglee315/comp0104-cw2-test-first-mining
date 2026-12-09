@@ -6,7 +6,8 @@
 | [`tools_match.py`](tools_match.py) | Shared `MatchTreeSitter` class for multi-language source analysis, test discovery, summaries and plotting. |
 | [`tools_pattern.py`](tools_pattern.py) | `MatchPattern` discovers candidate test files at the pinned revision using repository-specific folders and basename globs. |
 | [`tools_history.py`](tools_history.py) | Git file introduction and rename-history tracing. |
-| [`wilson/`](wilson/README.md) | Wilson's RQ1 analysis for Airflow and Beam, organized in the `RQ1Analysis` class in `rq1_pilot.py`. |
+| [`rq1_baseline.py`](rq1_baseline.py) | `NameBaseline`, a separate Vic-derived Python naming comparator sharing Wilson's test cohort and Git introduction engine. |
+| [`rq1_pilot.py`](rq1_pilot.py) | Wilson's earlier pilot RQ1 analysis for Airflow and Beam. |
 | [`repo_scope.py`](repo_scope.py) | Declarative per-repository scoping (`RepoScope`), Python package-root mapping, and test-stem normalization (`test_*`, `*_test`, `*_tests`). |
 | [`ast_linker.py`](ast_linker.py) | Batch `git archive` source loader, static Python `ast` import & `__init__.py` re-export resolver (`ASTLinker`), 1-to-many disambiguation, and filename-vs-AST cross-validation. |
 
@@ -165,6 +166,8 @@ Run the main script from the repository root with `uv run --locked python -m Wil
 
 Omitting `repo`, or specifying `repo=None`, `repo=[]`, or `repo=""`, automatically selects all locally available repositories from `data/<name>/upstream.git`. A supplied `repo_path` overrides this empty selection and analyzes just that custom repository. Pass a name or list of names to limit the analysis to particular repositories.
 
+The current Wilson main entry point explicitly passes five names: `apache-airflow`, `apache-beam`, `apache-iceberg-python`, `apache-spark` and `apache-superset`. Java `apache-iceberg` remains available to other callers and older saved runs, but is not part of the configured Python study.
+
 For repositories stored elsewhere, pass a dictionary of report names and local Git paths. Those names also select per-repository settings. Each repository uses its local `HEAD` by default. A partial clone can retrieve missing Git objects by their IDs. Set `remote` to a configured Git remote name for all repositories, or use a dictionary for individual overrides. Repositories omitted from that dictionary use their own Git configuration.
 
 `main.py` sets `allow_fetch=False` to rerun the analysis using only Git objects already in each local repository. A missing source file required for the snapshot scan stops that scan. Missing historical evidence can leave RQ1 results unresolved. Set `allow_fetch=True` to let workers download missing objects on demand for the same pinned commit. This is the default for callers constructing `RepositoryAnalysis`. Both settings run the analysis again.
@@ -184,6 +187,8 @@ Use `languages=["python"]` or `languages=["python", "java"]` to restrict the sou
 The separate `production_include_folders` constructor argument controls which source files RQ1 can consider as targets for those tests. The default is empty. For example, `production_include_folders={"library": ["src/listeners/spec"]}` makes ordinary source files under that exact directory eligible in all three modes for `library`. A new excluded directory below it, such as `src/listeners/spec/fixtures/`, still requires its own exception. Adding an eligible file requires assertion or historical evidence before RQ1 can count a verified pair. Record any supplied prefixes alongside the snapshot SHA when reporting a comparison.
 
 Set `auto_detect_production_modules=True` on `RepositoryAnalysis` to check directory-filtered Python files for explicit Hatch wheel membership and a resolved use by a production caller in the same wheel. It defaults to `False`. With `csv_summary=True` and `csv_RQ1=True`, the summary includes the recovered paths and their evidence in `rq1_recovered_modules`. [Implemented rules and measured effects](../MATCH.md#automatic-recovery-of-directory-filtered-python-modules)
+
+Set `name_baseline=True` to enable the independent Vic-derived `NameBaseline` for a timing comparison (disabled by default for existing callers; enabled by `main.py`). The constructor's `name_baseline_source_folders` and `name_baseline_test_folders` accept per-repository roots for relative-layout hints; the latter defaults to the configured discovery test folders. These hints do not filter the shared eligible Python production index or the selected tests. The four ordered rules apply at the pinned snapshot, with a unique import guard for truncation and no fuzzy or runtime arbitration. Name links remain heuristic; the assertion method's Origin and Snapshot evidence is unchanged. PR timing is optional evidence from verified local refs only and never changes Git-level Same. [Naming rules](../MATCH.md#name-baseline-vic) · [Timing rules](../TRACE.md#name-baseline-timing).
 
 ```python
 from Wilson.scripts.main import RepositoryAnalysis
@@ -214,6 +219,8 @@ if __name__ == "__main__":
 
 `run()` returns the summary mapping for the active mode. Set `csv_summary=True` to write one `summary.csv` for all repositories. Each of the six chart switches defaults to `False` and independently enables its figure when set to `True`. Figure 0 (`draw_languages=True`) uses the full pinned regular-file inventory before language and folder exclusions. It counts recognized source-language suffixes, groups all other tracked files under Other, and hatches segments for explicitly selected research languages (no hatching when unrestricted). If an `output_dir` is supplied, the CSV and PNG files are saved in that directory; without one, the CSV defaults to `Wilson/results` and charts remain in memory. The active scan and comparison scans reuse cached data at the pinned commit SHA; a new revision or `clear_cache()` discards the collected data. One repository or `max_workers=1` runs sequentially.
 
+Optional `json_output_dir` enables a versioned archive of the exact outputs from the call, without changing the return value or rerunning the analysis. The reusable [`JsonRunArchive`](tools_json.py) normalizes typed data and publishes a date/version folder with `run.json`, manifest digests, chart JSON/PNG copies, and CSV/JSON pairs for enabled exports. Wilson's main workflow passes `Wilson/web/data`; other callers can choose their own root or leave the option unset. Results remain separated by language cohort, basis and exclusion mode.
+
 ### Summary CSV
 
 `summary.csv` contains one row per repository and each of the three comparison modes (`included`, `automatic`, `manual`). The `active` column is `True` for rows representing the active scan policy and `False` otherwise; identical comparison policies may share an active result. When that policy differs from all three comparison policies, an additional row with `mode=active` represents it.
@@ -227,6 +234,8 @@ The original counts cover retained source files in the selected language cohort 
 | `excluded_in_both`, `excluded_only_in_mode` | Exact path-set overlap and unique removals for the automatic and manual modes. Blank when manual settings were omitted. |
 | `pytest_*_items`, `pytest_mixed_files` | Static counts of named Python test definitions classified by the recognized marker policy and files containing both unit and non-unit definitions. Blank if no definitions were classified. Parameterized invocations and upstream test runs are outside these counts. |
 | `rq1_*` | With `run(csv_summary=True, csv_RQ1=True)`, the same CSV includes selected tests, matching outcomes (including multiple modules and review cases), known and unresolved file origins, and timing counts for every selected repository. `rq1_unsupported_language` is the subset of review-required files whose language has no assertion matcher. |
+| `rq1_snapshot_baseline` | Assertion observation-point comparator for the same cohort when the primary basis is Origin. This is not the Vic-derived naming method. |
+| `rq1_name_baseline` | Separate versioned JSON object when name Baseline timing is enabled: `selected` (equals `rq1_selected`); `linked`, `ambiguous`, `unmatched`, `unsupported` sum to selected; `before`, `same`, `after`, `unclear`, `history_unresolved` and the separate four `rule_counts` sum to linked. Supplemental `pr` order counts sum to same. Missing field means unavailable, never zero. |
 
 The fourth and fifth figures both request RQ1 analysis. Set `csv_RQ1=True` with `csv_summary=True` for an aggregate RQ1 export, or `csv_pairs=True` to inspect individual test files. All requested outputs share one RQ1 comparison per repository, using each exclusion mode’s retained test-path dictionary and the pinned production snapshot. See the [RQ1 guide](../TRACE.md) for matching evidence, timing and CSV field definitions.
 

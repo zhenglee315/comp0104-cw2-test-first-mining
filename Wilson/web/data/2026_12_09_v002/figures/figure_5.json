@@ -1,0 +1,258 @@
+{
+  "categories": [
+    "After",
+    "Same",
+    "Before",
+    "Unclear",
+    "Mixed",
+    "Unresolved"
+  ],
+  "id": "rq1_timing",
+  "kind": "matrix",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 6
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 36,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 36
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 67,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 67
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 8,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 15,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 61,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Single",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 9,
+      "values": {
+        "After": 4,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 5,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Multiple",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 8,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 3,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 5
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Ambiguous",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 0,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Unmatched",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 15,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 15
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "matchStatus": "Review required",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 61,
+      "values": {
+        "After": 0,
+        "Before": 0,
+        "Mixed": 0,
+        "Same": 0,
+        "Unclear": 0,
+        "Unresolved": 61
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "origin",
+  "timingScope": "file",
+  "unit": "files"
+}

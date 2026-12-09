@@ -1,0 +1,41 @@
+{
+  "categories": [
+    "retained"
+  ],
+  "id": "exclusions",
+  "kind": "grouped",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 232,
+      "values": {
+        "retained": 232
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 211,
+      "values": {
+        "retained": 211
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 203,
+      "values": {
+        "retained": 203
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

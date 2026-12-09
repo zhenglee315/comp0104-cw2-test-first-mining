@@ -12,3 +12,8 @@ __pycache__/
 # Upstream Git objects can contain contributor metadata.
 # Share source URLs, commit pins and necessary derived data through this repo.
 /data/*/upstream.git/
+
+# Transient archive locks/staging; actual versioned website datasets are tracked.
+/Wilson/web/data/.archive.lock
+/Wilson/web/data/.run-*
+/Wilson/web/data/.index.json.*

@@ -1,5 +1,6 @@
 """The Pages build publishes only the explicit static dependencies of a saved run."""
 import csv
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -89,6 +90,73 @@ class PackagePagesTests(unittest.TestCase):
         data.write_text(data.read_text(encoding="utf-8").replace(
             "results/origin/summary.csv", "results/../../private.csv"), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Unsafe or unexpected artifact path"):
+            self.package()
+
+    def test_archived_site_copy_includes_versioned_data_but_not_private_pair_details(self):
+        source = self.wilson / "results/origin/summary.csv"
+        archived = test_web_data.archive_fixture(self.wilson, "2026_12_09_v001", summary=source,
+                                                pairs=True)
+        partial = test_web_data.archive_fixture(self.wilson, "2026_12_09_v002", complete=False)
+        self.write("Wilson/web/data/unrelated.txt", "Never copied")
+        self.write("Wilson/web/data/2026_12_09_v001/internal.txt", "Never copied")
+        local = update_data.refresh_report(wilson_dir=self.wilson)
+        self.assertTrue(local["datasets"][0].get("pairsSource"))
+        files = set(self.package())
+        self.assertIn("web/data/index.json", files)
+        for directory in (archived, partial):
+            for name in ("manifest.json", "run.json", "figures/figure_0.json", "figures/figure_0.png"):
+                relative = (directory / name).relative_to(self.wilson).as_posix()
+                self.assertIn(relative, files)
+                self.assertEqual((self.output / relative).read_bytes(), (directory / name).read_bytes())
+        self.assertIn("web/data/2026_12_09_v001/summary.csv", files)
+        self.assertIn("web/data/2026_12_09_v001/summary.json", files)
+        self.assertFalse(any(path.endswith(("pairs.csv", "pairs.json", "internal.txt", "unrelated.txt")) for path in files))
+        self.assertNotIn("results/origin/summary.csv", files)  # Duplicate of the archived version.
+        hosted = package_pages._snapshot(self.output / "web/data.js", "RQ1_DATA")
+        self.assertNotIn("pairsSource", hosted["datasets"][0])
+        self.assertTrue(hosted["datasets"][0]["pairsLocalOnly"])
+        self.assertIn("pairsSource", local["datasets"][0])  # Private source is unchanged.
+        self.assertEqual(hosted["datasets"][0]["rows"], local["datasets"][0]["rows"])
+
+    def test_changed_archive_index_requires_a_new_adapter(self):
+        source = self.wilson / "results/origin/summary.csv"
+        test_web_data.archive_fixture(self.wilson, "2026_12_09_v001", summary=source)
+        update_data.refresh_report(wilson_dir=self.wilson)
+        test_web_data.archive_fixture(self.wilson, "2026_12_09_v002", summary=source)
+        with self.assertRaisesRegex(ValueError, "Archive index differs from data.js"):
+            self.package()
+
+    def test_uploaded_immutable_run_does_not_require_duplicate_conventional_copy(self):
+        source = self.wilson / "results/origin/summary.csv"
+        test_web_data.archive_fixture(self.wilson, "2026_12_09_v001", summary=source)
+        update_data.refresh_report(wilson_dir=self.wilson)
+        # Simulate a Git checkout containing only the immutable version and
+        # generated adapter; users need not upload the conventional duplicate.
+        source.unlink()
+        files = self.package()
+        self.assertIn("web/data/2026_12_09_v001/summary.csv", files)
+        self.assertNotIn("results/origin/summary.csv", files)
+
+    def test_uploaded_immutable_run_ignores_stale_conventional_checkout_copy(self):
+        source = self.wilson / "results/origin/summary.csv"
+        test_web_data.archive_fixture(self.wilson, "2026_12_09_v001", summary=source)
+        update_data.refresh_report(wilson_dir=self.wilson)
+        # The previous tracked convenience copy may remain unchanged remotely
+        # while the new immutable archive and browser adapter are uploaded.
+        source.write_text("old,unrelated,summary\n1,2,3\n", encoding="utf-8")
+        files = self.package()
+        self.assertIn("web/data/2026_12_09_v001/summary.csv", files)
+        self.assertNotIn("results/origin/summary.csv", files)
+
+    def test_corrupt_archive_manifest_rejected_even_when_adapter_is_stale(self):
+        source = self.wilson / "results/origin/summary.csv"
+        directory = test_web_data.archive_fixture(self.wilson, "2026_12_09_v001", summary=source)
+        update_data.refresh_report(wilson_dir=self.wilson)
+        manifest = directory / "manifest.json"
+        payload = json.loads(manifest.read_text())
+        payload["artifacts"][0]["path"] = "../../internal.json"
+        manifest.write_text(json.dumps(payload), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Unsafe or invalid archive artifact"):
             self.package()
 
 
