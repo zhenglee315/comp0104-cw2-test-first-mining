@@ -22,6 +22,7 @@ class MatchPattern(RepoControl):
         test_folders: Iterable[str] = (".",),
         exclude_folders: Iterable[str] | None = None,
         remote: str | None = None,
+        allow_fetch: bool = True,
     ):
         """
             Configure a name-based search at the same Git snapshot as RepoControl.
@@ -36,11 +37,12 @@ class MatchPattern(RepoControl):
             :param exclude_folders: Explicit directory exclusions, () for none, or None for
                                     exclusions inferred from the project's test configuration.
             :param remote: Configured Git remote for fetching missing configuration blobs.
+            :param allow_fetch: Allow Git to retrieve missing objects while reading the pinned revision.
         """
         if isinstance(extensions, (str, bytes)):
             raise ValueError("Pass extensions as an iterable of file suffixes.")
         super().__init__(repo=repo, repo_path=repo_path, revision=revision, batch=batch,
-                         extensions=extensions, exclude_folders=exclude_folders, remote=remote)
+                         extensions=extensions, exclude_folders=exclude_folders, remote=remote, allow_fetch=allow_fetch)
         self.patterns = self.normalize_patterns(patterns)
         self.test_folders = self.normalize_test_folders(test_folders)
 

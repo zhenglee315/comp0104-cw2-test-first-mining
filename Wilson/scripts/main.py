@@ -7,6 +7,8 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from Wilson.scripts.repository_analysis import RepositoryAnalysis
+from Wilson.web.update_data import refresh_report
+from Wilson.web.update_flow_data import refresh_flow_data
 
 
 if __name__ == "__main__":
@@ -15,7 +17,9 @@ if __name__ == "__main__":
     analysis = RepositoryAnalysis(
         repo=None,  # Analyze every repository under data/<repo>/upstream.git.
         revision="HEAD",
+        languages=["python"],  # Research cohort. None, [] or blank entries select all languages.
         remote=None,  # Use each repository's Git configuration.
+        allow_fetch=False,  # Analyze local Git objects. Set True to fetch missing objects as needed.
         batch=True,
         max_workers=None,
         include_imports=False,
@@ -60,10 +64,15 @@ if __name__ == "__main__":
         auto_detect_production_modules=False,  # Check wheel membership and production callers for skipped Python files.
         target_basis="origin",  # Match the first committed test source and retain snapshot matches for comparison.
     )
+    output_dir = Path(__file__).resolve().parents[1] / "results" / analysis.target_basis
+    if analysis.languages:
+        # Keep language-specific results separate from the unrestricted baseline.
+        output_dir /= "-".join(sorted(analysis.languages))
     analysis.run(
         csv_summary=True,
         csv_RQ1=True,
         csv_pairs=False,
+        draw_languages=True,  # Figure 0: full pinned repository; hatch the selected languages.
         draw_files=True,
         draw_exclusions=True,
         draw_test_exclusions=True,
@@ -95,6 +104,8 @@ if __name__ == "__main__":
                 "superset-frontend/playwright/tests",
             ],
         },
-        output_dir=Path(__file__).resolve().parents[1] / "results" / analysis.target_basis,
+        output_dir=output_dir,
     )
+    refresh_report(preferred_output_dir=output_dir, languages=analysis.languages, target_basis=analysis.target_basis)
+    refresh_flow_data(analysis=analysis)
     plt.show()

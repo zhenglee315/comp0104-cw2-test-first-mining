@@ -38,7 +38,8 @@ def _direct_edit_observations(analysis, requested):
     _, edits = _path_edits(history, targets, analysis._test_blobs, analysis._module_blobs)
     history._prefetch(oid for _, _, old, new, _ in edits for oid in (old, new))
     candidates = defaultdict(set)
-    with GitDetailEvidence(history.repo_path, analysis.revision)._blobs() as read:
+    evidence = GitDetailEvidence(history.repo_path, analysis.revision, allow_fetch=analysis._control.allow_fetch)
+    with evidence._blobs() as read:
         @lru_cache(maxsize=128)
         def checks(path, oid):
             source = read(oid)
@@ -66,6 +67,7 @@ def _direct_edit_observations(analysis, requested):
         try:
             snapshot = _OriginAnalysis(
                 analysis.repo_name, analysis._control.repo_path, sha, remote=analysis._control.remote,
+                allow_fetch=analysis._control.allow_fetch,
                 test_paths=paths, production_include_folders=analysis.production_include_folders,
                 auto_detect_production_modules=analysis.auto_detect_production_modules,
             )

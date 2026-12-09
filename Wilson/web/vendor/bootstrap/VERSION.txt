@@ -1,0 +1,1 @@
+Bootstrap 5.3.8 (MIT), locally vendored for offline use. Original distribution: https://www.npmjs.com/package/bootstrap

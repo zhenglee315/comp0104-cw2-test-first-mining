@@ -13,7 +13,7 @@ import sys
 
 from .rq1_python import index_python_modules, module_symbol_head, production_bindings
 from .tools_match import MatchTreeSitter
-from .tools_repo import RepoTestAnalysis, _TestModuleMatch
+from .tools_repo import RepoTestAnalysis, _MissingLocalBlobs, _TestModuleMatch
 
 
 @dataclass
@@ -39,9 +39,12 @@ class _OriginAnalysis(RepoTestAnalysis):
     def _read_sources(self, paths, blobs):
         requested = set(paths)
         remaining = requested.copy()
-        for path, source in super()._read_sources(requested, blobs):
-            remaining.discard(path)
-            yield path, source
+        try:
+            for path, source in super()._read_sources(requested, blobs):
+                remaining.discard(path)
+                yield path, source
+        except _MissingLocalBlobs as exc:
+            raise _MissingSource(f"Historical source unavailable: {exc}") from exc
         if remaining:
             raise _MissingSource("Historical source unavailable: " + min(remaining))
 
@@ -426,7 +429,8 @@ def _exclude_test_dependencies(assertions, origin, pin, scanner, trace, test_lin
 def _group(analysis, checks, trace, sha, group, include_timing, test_lineages):
     historical_paths = {old for old, _, _ in group}
     origin = _OriginAnalysis(analysis.repo_name, analysis._control.repo_path, sha, test_paths=historical_paths,
-                             remote=analysis._control.remote, production_include_folders=analysis.production_include_folders,
+                             remote=analysis._control.remote, allow_fetch=analysis._control.allow_fetch,
+                             production_include_folders=analysis.production_include_folders,
                              auto_detect_production_modules=analysis.auto_detect_production_modules)
     results = {}
     families = defaultdict(list)

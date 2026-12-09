@@ -1,9 +1,18 @@
 """Choose a configured Git remote and fetch individual objects without updating refs."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 import os
 from pathlib import Path
 import subprocess
+
+
+def git_object_env(allow_fetch: bool, env: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Suppress lazy fetches and, when offline, deny every Git transport in this child process."""
+    result = dict(os.environ if env is None else env)
+    result["GIT_NO_LAZY_FETCH"] = "1"
+    if not allow_fetch:
+        result["GIT_ALLOW_PROTOCOL"] = ""
+    return result
 
 
 def resolve_remote(repo_path: str | Path, remote: str | None = None, *, promisor_only: bool = False) -> str | None:
@@ -11,7 +20,7 @@ def resolve_remote(repo_path: str | Path, remote: str | None = None, *, promisor
     git = ["git", "-C", str(repo_path)]
 
     def read(*args: str) -> str:
-        result = subprocess.run([*git, *args], capture_output=True)
+        result = subprocess.run([*git, *args], capture_output=True, env=git_object_env(False))
         if result.returncode == 1:  # An unset config key or detached HEAD.
             return ""
         result.check_returncode()
@@ -52,4 +61,4 @@ def fetch_blob_batches(repo_path: str | Path, remote: str, oids: Sequence[str], 
     for start in range(0, len(oids), 2048):
         request = "\n".join(oids[start:start + 2048]) + "\n"
         subprocess.run(args, input=request.encode("ascii"), capture_output=True, check=check,
-                       env={**os.environ, "GIT_NO_LAZY_FETCH": "1"})
+                       env=git_object_env(True))

@@ -37,6 +37,8 @@ flowchart TD
 
 The main analysis takes the union of two forms of evidence at the same Git revision. Tree-sitter finds test declarations and calls across the repository. The optional filename detector matches a basename glob under one of that repository's configured test folders. Its folders restrict only the filename search. Each eligible path contributes one candidate file, including when both detectors find it. [Filename detector](COMMON/tools_pattern.py) · [Per-repository configuration](Wilson/scripts/main.py)
 
+The optional `languages` setting restricts the source/test discovery cohort before either detector and before the exclusion-mode counts; it does not restrict the production index, configuration evidence or Git history. Figure 0 independently counts all regular tracked files at the pinned revision by recognised language suffix (Other includes unrecognised files), without language or folder exclusions. Selected languages are hatched for observation only. Figures 1–5 describe the selected analysis cohort.
+
 | # | Method | Evidence used | Effect in the analysis |
 |---|---|---|---|
 | 1 | [Snapshot and source eligibility](COMMON/tools_repo.py#L110) | Repository, revision, tracked path and extension | Defines the source population. |
@@ -172,6 +174,8 @@ Other failures count as `parse_errors`, including invalid UTF-8. A raw record ma
 ## Reading the counts
 
 When filename rules are enabled, `summary.csv` records the effective `patterns` and `test_folders`. The three exclusive counts `tree_sitter_only`, `pattern_only` and `both_detectors` sum to `test_candidates` before pytest item filtering. The optional `pairs.csv` records `discovery_source` for each selected path. Project runner configuration and markers supply separate evidence about unit-test scope. [Report writer](Wilson/scripts/analysis_outputs.py)
+
+The file-count and stacked exclusion-mode charts split candidate test files into three colored segments when filename rules are configured: green for both detectors, teal for Tree-sitter only, and yellow for path pattern only. Each segment counts distinct files, and their sum is the candidate-test subtotal in the chart.
 
 At Vic's PyIceberg commit `c7f78348`, with `tests/integration`, `tests/benchmark` and `tests/notebooks` excluded, both detectors found 89 files. Tree-sitter alone found 3 and the filename rules alone found 1. This gives 93 distinct candidates for the manual scope. [Vic's revision and exclusions](Vic/results/apache-iceberg-python/SUMMARY.md)
 

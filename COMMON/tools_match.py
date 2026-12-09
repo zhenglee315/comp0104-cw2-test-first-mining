@@ -76,6 +76,12 @@ class MatchTreeSitter:
     GRAPH_TEST_COLOR = "#2E7D32"
     GRAPH_WARNING_COLOR = "#C62828"
     GRAPH_WARNING_STATUSES = {"parse_errors", "incomplete_artifacts"}
+    # Split the original test-candidate segment while preserving the common green.
+    GRAPH_DISCOVERY_CATEGORIES = (
+        ("both_detectors", "Both detectors", "#B5D98A", "#286C2C", "both"),
+        ("tree_sitter_only", "Tree-sitter only (TS)", "#77BFBB", "#19635E", "TS only"),
+        ("pattern_only", "Path pattern only (PP)", "#F3CE77", "#805810", "PP only"),
+    )
 
     # Only the grammar changes between languages; the scanner is shared.
     LANGUAGES = {
@@ -821,6 +827,26 @@ class MatchTreeSitter:
         return "test_candidates" if record["test_functions"] or record.get("pattern_match") else "other_parsed"
 
     @staticmethod
+    def discovery_source(record: FileScanInfo) -> Literal["both", "tree_sitter", "pattern"] | None:
+        """Identify how a file was admitted to the candidate count."""
+        if MatchTreeSitter._file_status(record) != "test_candidates":
+            return None
+        if record.get("pattern_match"):
+            return "both" if record["test_functions"] else "pattern"
+        return "tree_sitter"
+
+    @classmethod
+    def discovery_counts(cls, records: Iterable[FileScanInfo]) -> dict[str, int]:
+        """Count the three disjoint discovery sources among candidate files."""
+        keys = {"both": "both_detectors", "tree_sitter": "tree_sitter_only", "pattern": "pattern_only"}
+        counts = dict.fromkeys(keys.values(), 0)
+        for record in records:
+            source = cls.discovery_source(record)
+            if source is not None:
+                counts[keys[source]] += 1
+        return counts
+
+    @staticmethod
     def summarize_records(records: Iterable[FileScanInfo]) -> ScanStatistics:
         """
             Summarize an existing scan in a single pass. Each file belongs to
@@ -945,6 +971,7 @@ class MatchTreeSitter:
         statistics: Mapping[str, TestFileStatistics],
         output_path: str | Path | None = None,
         *,
+        discovery_counts: Mapping[str, Mapping[str, int]] | None = None,
         draw_test_candidates: bool = True,
         draw_other_parsed: bool = True,
         draw_parse_errors: bool = True,
@@ -956,18 +983,31 @@ class MatchTreeSitter:
 
             :param statistics: Repository names mapped to file counts.
             :param output_path: Optional path for saving the chart as PNG.
+            :param discovery_counts: Optional disjoint detector counts by repository.
+                                    Each repository's counts must sum to test_candidates.
             :param draw_test_candidates: Include candidate test files.
             :param draw_other_parsed: Include other successfully parsed files.
             :param draw_parse_errors: Include unresolved parse errors.
             :param draw_incomplete_artifacts: Include incomplete fixtures/templates.
             :return: Matplotlib Figure, or None when every metric is disabled.
         """
-        categories = tuple(category[1:] for category in (
-            (draw_other_parsed, "other_parsed", "Others", 0, "others"),
-            (draw_test_candidates, "test_candidates", "Test files", 1, "test files"),
-            (draw_parse_errors, "parse_errors", "Parse errors", 2, "parse errors"),
-            (draw_incomplete_artifacts, "incomplete_artifacts", "Incomplete files", 3, "incomplete files"),
-        ) if category[0])
+        split = draw_test_candidates and discovery_counts is not None
+        palette = MatchTreeSitter.GRAPH_PALETTE
+        test_color = MatchTreeSitter.GRAPH_TEST_COLOR
+        warning_color = MatchTreeSitter.GRAPH_WARNING_COLOR
+        normal_color = "#243645"
+        categories = []
+        if draw_other_parsed:
+            categories.append(("other_parsed", "Others", palette[0], normal_color, "others"))
+        if draw_test_candidates:
+            categories.extend(MatchTreeSitter.GRAPH_DISCOVERY_CATEGORIES if split else (
+                ("test_candidates", "Test files", palette[1], test_color, "test files"),
+            ))
+        if draw_parse_errors:
+            categories.append(("parse_errors", "Parse errors", palette[2], warning_color, "parse errors"))
+        if draw_incomplete_artifacts:
+            categories.append(("incomplete_artifacts", "Incomplete files", palette[3], warning_color,
+                               "incomplete files"))
         if not categories:
             return None
 
@@ -980,28 +1020,35 @@ class MatchTreeSitter:
             raise ValueError("At least one repository is required for the graph.")
 
         repositories = list(statistics)
-        counts = [[statistics[repo][key] for repo in repositories] for key, _, _, _ in categories]
+        values_by_repo = {repo: dict(statistics[repo]) for repo in repositories}
+        if split:
+            detector_keys = tuple(category[0] for category in MatchTreeSitter.GRAPH_DISCOVERY_CATEGORIES)
+            for repo, files in values_by_repo.items():
+                details = discovery_counts.get(repo, {})
+                if any(key not in details for key in detector_keys):
+                    raise ValueError(f"Missing detector counts for {repo}.")
+                values = {key: details[key] for key in detector_keys}
+                if sum(values.values()) != files["test_candidates"]:
+                    raise ValueError(f"Detector counts must sum to test_candidates for {repo}.")
+                files.update(values)
+        counts = [[values_by_repo[repo][key] for repo in repositories] for key, *_ in categories]
         if any(count < 0 for series in counts for count in series):
             raise ValueError("File counts must not be negative.")
 
         totals = [sum(series) for series in zip(*counts)]
         maximum = max(totals) or 1
         minimum_label = 0.055 * maximum
-        all_metrics = len(categories) == 4
-        highlight_colors = {
-            "test_candidates": MatchTreeSitter.GRAPH_TEST_COLOR,
-            **{key: MatchTreeSitter.GRAPH_WARNING_COLOR
-               for key in MatchTreeSitter.GRAPH_WARNING_STATUSES},
-        }
+        all_metrics = all((draw_other_parsed, draw_test_candidates, draw_parse_errors, draw_incomplete_artifacts))
+        candidate_subtotal = split and (draw_other_parsed or draw_parse_errors or draw_incomplete_artifacts)
+        height = 7.6 if split else 6.8
 
         with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
-            palette = sns.color_palette(MatchTreeSitter.GRAPH_PALETTE)
-            fig, ax = plt.subplots(figsize=(max(8, 1.7 * len(repositories)), 6.8),
+            fig, ax = plt.subplots(figsize=(max(13 if split else 8, 1.7 * len(repositories)), height),
                                    layout="constrained")
 
             # Use Seaborn's weighted categorical histogram to stack exact
             # precomputed counts (one observation per repository/category).
-            category_labels = [label for _, label, _, _ in categories]
+            category_labels = [label for _, label, _, _, _ in categories]
             sns.histplot(
                 data={
                     "repo": repositories * len(categories),
@@ -1010,33 +1057,42 @@ class MatchTreeSitter:
                 },
                 x="repo", hue="category", weights="count", stat="count",
                 discrete=True, multiple="stack", hue_order=category_labels[::-1],
-                palette={label: palette[color] for _, label, color, _ in categories},
+                palette={label: fill for _, label, fill, _, _ in categories},
                 shrink=0.72, alpha=1, linewidth=0, legend=False, ax=ax,
             )
 
-            for (key, _, _, _), bars, values in zip(categories, ax.containers, counts):
+            for (_, _, _, color, _), bars, values in zip(categories, ax.containers, counts):
                 # Label only segments tall enough to accommodate their counts.
                 labels = [f"{count:,}" if count >= minimum_label else "" for count in values]
                 ax.bar_label(bars, labels=labels, label_type="center",
-                             color=highlight_colors.get(key, "#243645"),
+                             color=color,
                              fontsize=9, fontweight="bold")
 
             for position, total in enumerate(totals):
-                label = f"{total:,}" if all_metrics else f"{total:,} selected"
+                if split and not candidate_subtotal:
+                    label = f"{total:,} tests"
+                else:
+                    label = f"{total:,}" if all_metrics else f"{total:,} selected"
                 details = []
                 if len(categories) > 1:
-                    for (key, _, _, short_label), values in zip(categories, counts):
+                    for (_, _, _, color, short_label), values in zip(categories, counts):
                         count = values[position]
                         if 0 < count < minimum_label:
-                            details.append((key, f"{count:,} {short_label}"))
-                for offset, (key, detail) in enumerate(reversed(details)):
+                            details.append((color if color != normal_color else "#262626",
+                                            f"{count:,} {short_label}"))
+                details.reverse()
+                if candidate_subtotal:
+                    repo = repositories[position]
+                    details.append(("#46535A", f"{statistics[repo]['test_candidates']:,} tests"))
+                for offset, (color, detail) in enumerate(details):
                     ax.annotate(detail, (position, total), xytext=(0, 5 + 11 * offset),
                                 textcoords="offset points", ha="center", va="bottom",
                                 fontsize=9, fontweight="bold",
-                                color=highlight_colors.get(key, "#262626"))
-                total_color = (highlight_colors.get(categories[0][0], "#262626")
-                               if len(categories) == 1 and total > 0
-                               else "#262626")
+                                color=color,
+                                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5} if split else None)
+                total_color = "#262626"
+                if len(categories) == 1 and total > 0 and categories[0][3] != normal_color:
+                    total_color = categories[0][3]
                 ax.annotate(label, (position, total), xytext=(0, 5 + 11 * len(details)),
                             textcoords="offset points", ha="center", va="bottom",
                             fontsize=9, fontweight="bold", color=total_color)
@@ -1044,7 +1100,7 @@ class MatchTreeSitter:
             ax.set_title("Test files", fontsize=15, fontweight="bold", pad=42)
             ax.set_ylabel("Files")
             ax.set_xlabel("")
-            ax.set_ylim(0, maximum * 1.20)
+            ax.set_ylim(0, maximum * (1.31 if split else 1.20))
             ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
             ax.tick_params(axis="x", rotation=90)
             for tick in ax.get_xticklabels():

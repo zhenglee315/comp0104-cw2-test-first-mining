@@ -17,11 +17,7 @@ SCOPE_FIELDS = ("scope_status", "scope_rules", "scope_notes", "excluded_in_both"
 
 def discovery_source(record):
     """Report the detectors that admitted this path to the candidate count."""
-    if MatchTreeSitter._file_status(record) != "test_candidates":
-        return None
-    if record.get("pattern_match"):
-        return "both" if record["test_functions"] else "pattern"
-    return "tree_sitter"
+    return MatchTreeSitter.discovery_source(record)
 
 
 def _scope_summary(result, mode, configured, include_discovery):
@@ -45,16 +41,11 @@ def _scope_summary(result, mode, configured, include_discovery):
             target["also_supported_by"] = row["also_supported_by"]
         group["targets"].append(target)
     item_counts = Counter()
-    detectors = Counter()
     mixed = 0
     for record in result.records:
         items = record.get("pytest_items", {})
         item_counts.update(value for name, value in items.items() if "<" not in name)
         mixed += {"unit", "non_unit"}.issubset(items.values())
-        if include_discovery:
-            source = discovery_source(record)
-            if source is not None:
-                detectors[source] += 1
     data = {"scope_status": status, "scope_rules": json.dumps(list(groups.values()), ensure_ascii=True),
             "scope_notes": json.dumps(report.get("notes", []), ensure_ascii=True)}
     if item_counts:
@@ -62,8 +53,7 @@ def _scope_summary(result, mode, configured, include_discovery):
         data["pytest_mixed_files"] = mixed
     if include_discovery:
         data.update(patterns=json.dumps(result.patterns), test_folders=json.dumps(result.test_folders),
-                    tree_sitter_only=detectors["tree_sitter"], pattern_only=detectors["pattern"],
-                    both_detectors=detectors["both"])
+                    **MatchTreeSitter.discovery_counts(result.records))
     return data
 
 
@@ -99,6 +89,9 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
     fields = ("repo", "sha", "mode", "active", "total", "test_candidates", "other_parsed",
               "parse_errors", "incomplete_artifacts", "test_functions", "excluded_files", *SCOPE_FIELDS)
     include_discovery = any(result.patterns for result in active.values())
+    include_languages = any(result.languages is not None for result in active.values())
+    if include_languages:
+        fields += ("languages",)
     if include_discovery:
         fields += ("patterns", "test_folders", "tree_sitter_only", "pattern_only", "both_detectors")
     if rq1:
@@ -122,6 +115,9 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
                 files = result.statistics["files"]
                 total = sum(files.values())
                 extra = _scope_summary(result, mode, configured, include_discovery)
+                if include_languages:
+                    # Record normalized language names, with null representing unrestricted discovery.
+                    extra["languages"] = json.dumps(result.languages)
                 if mode in excluded:
                     extra.update(excluded_in_both=both, excluded_only_in_mode=len(excluded[mode]) - both)
                 if rq1:
@@ -146,6 +142,139 @@ def write_pairs_csv(rows, output_path, *, include_discovery=False):
         writer.writerows(rows)
     print(f"[RepositoryAnalysis] RQ1 pairs CSV exported: {path}", flush=True)
     return path
+
+
+# Keep the same colors regardless of which languages or repositories are represented.
+_LANGUAGE_COLORS = {
+    "python": ("Python", "#376C9D"),
+    "java": ("Java", "#D9783D"),
+    "scala": ("Scala", "#AF4B5D"),
+    "javascript": ("JavaScript", "#E9C55E"),
+    "typescript": ("TypeScript", "#7862AF"),
+    "go": ("Go", "#44A5A8"),
+    "c": ("C", "#6D7784"),
+    "cpp": ("C++", "#526193"),
+    "rust": ("Rust", "#A86747"),
+    "dart": ("Dart", "#90BDD4"),
+    "kotlin": ("Kotlin", "#B98AC4"),
+    "r": ("R", "#87AC65"),
+    "other": ("Other", "#C9CED3"),
+}
+
+
+def plot_language_composition(results, output_path=None, *, languages=None):
+    """Show full pinned-tree file counts by language, independently of test discovery scope."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.colors import to_rgb
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+
+    def language_key(language):
+        key = language.lower()
+        return {"tsx": "typescript", "jsx": "javascript", "c++": "cpp"}.get(key, key)
+
+    chosen = {language_key(language) for language in languages or ()}
+    counts = {}
+    for name, values in results.items():
+        row = Counter()
+        for language, count in values.items():
+            key = language_key(language)
+            if count < 0:
+                raise ValueError(f"Negative language file count for {name} ({language}).")
+            row[key if key in _LANGUAGE_COLORS else "other"] += count
+        counts[name] = row
+    names = list(counts)
+    categories = [key for key in _LANGUAGE_COLORS
+                  if key in chosen or any(row[key] for row in counts.values()) or key == "other"]
+    totals = [sum(row.values()) for row in counts.values()]
+    maximum = max(1, max(totals, default=0))
+
+    def foreground(color):
+        # WCAG relative luminance for legible labels on both dark and light segments.
+        r, g, b = (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in to_rgb(color))
+        return "white" if .2126 * r + .7152 * g + .0722 * b < .179 else "#162631"
+
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, (ax, details) = plt.subplots(
+            2, figsize=(max(11, 2.8 + .86 * len(categories)), max(5.0, 3.7 + .68 * len(names))),
+            height_ratios=(max(1.8, .45 * len(names)), max(.65, .25 * (len(names) + 1))),
+            layout="constrained",
+        )
+        left = [0] * len(names)
+        positions = range(len(names))
+        for key in categories:
+            label, color = _LANGUAGE_COLORS[key]
+            values = [counts[name][key] for name in names]
+            selected = key in chosen
+            ink = foreground(color)
+            bars = ax.barh(positions, values, left=left, height=.62, color=color, label=label,
+                           edgecolor=ink if selected else "white", linewidth=.55,
+                           hatch="//" if selected else None)
+            ax.bar_label(bars, labels=[f"{n:,}" if n >= maximum * .065 else "" for n in values],
+                         label_type="center", fontsize=9, fontweight="bold", color=ink,
+                         bbox={"facecolor": color, "edgecolor": "none", "pad": 1.0} if selected else None)
+            left = [base + value for base, value in zip(left, values)]
+        for position, total in enumerate(totals):
+            ax.annotate(f"{total:,}", (total, position), xytext=(6, 0), textcoords="offset points",
+                        ha="left", va="center", fontsize=10, fontweight="bold", color="#243645")
+        ax.set_yticks(positions, names)
+        ax.invert_yaxis()
+        ax.set_xlim(0, maximum * 1.15)
+        ax.set_xlabel("Tracked regular files")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=8, integer=True))
+        ax.xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        ax.grid(axis="y", visible=False)
+        ax.set_axisbelow(True)
+        ax.tick_params(axis="y", length=0, labelsize=10)
+        ax.legend(loc="lower center", bbox_to_anchor=(.5, 1.02), ncol=min(7, len(categories)),
+                  frameon=False, fontsize=9, columnspacing=1.2, handlelength=1.4)
+        sns.despine(ax=ax, left=True)
+        figure.suptitle("Repository language composition", fontsize=16, fontweight="bold")
+        ax.set_title("Full pinned snapshot • before language, folder or test selection", fontsize=10,
+                     color="#515B66", pad=44 if len(categories) > 7 else 27)
+
+        # A detail matrix keeps all small language counts legible without squeezing text
+        # into narrow segments. Use the same colors in headers as in the stacked bars.
+        details.axis("off")
+        if names:
+            table = details.table(
+                cellText=[[name, *[f"{row[key]:,}" for key in categories], f"{sum(row.values()):,}"]
+                          for name, row in counts.items()],
+                colLabels=["Repository", *[_LANGUAGE_COLORS[key][0] for key in categories], "Total"],
+                cellLoc="right", colLoc="center", loc="center", bbox=(0, 0, 1, 1),
+                colWidths=[.19, *([.73 / len(categories)] * len(categories)), .08],
+            )
+            table.auto_set_font_size(False)
+            table.set_fontsize(8)
+            for (row, col), cell in table.get_celld().items():
+                cell.set_linewidth(.6)
+                cell.set_edgecolor("white")
+                if row == 0 and 1 <= col <= len(categories):
+                    color = _LANGUAGE_COLORS[categories[col - 1]][1]
+                    cell.set_facecolor(color)
+                    cell.set_text_props(color=foreground(color), fontweight="bold")
+                else:
+                    cell.set_facecolor("#E9EDF1" if row == 0 or col in (0, len(categories) + 1)
+                                       else "#F5F7F8" if row % 2 else "#E9EDF1")
+                    cell.set_text_props(color="#243645", fontweight="bold" if row == 0 or col == len(categories) + 1
+                                        else "normal")
+                    if col == 0:
+                        cell.set_text_props(ha="left")
+        else:
+            details.text(.5, .5, "No repositories available", ha="center", va="center", color="#515B66")
+        note = ("Language inferred from file extensions. Other = all remaining tracked regular files "
+                "(including non-code files and unsupported extensions).")
+        if chosen:
+            names_selected = [_LANGUAGE_COLORS[key][0] for key in _LANGUAGE_COLORS if key in chosen]
+            note += "\nHatched segments = selected discovery languages (" + ", ".join(names_selected) + ")."
+        figure.supxlabel(note, fontsize=9, color="#515B66")
+
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    print("[RepositoryAnalysis] Repository language composition chart generated.", flush=True)
+    return figure
 
 
 def plot_exclusion_comparison(results, output_path=None, manual_configured=None):
@@ -198,48 +327,66 @@ def plot_exclusion_comparison(results, output_path=None, manual_configured=None)
 
 
 def plot_stacked_exclusion_comparison(results, output_path=None, manual_configured=None):
-    """Draw a group of three file-classification stacks for each repository."""
+    """Draw file classifications and detector overlap in the three exclusion modes."""
     import seaborn as sns
     from matplotlib import pyplot as plt
     from matplotlib.ticker import StrMethodFormatter
 
     scopes = ("included", "automatic", "manual")
-    categories = ("Others", "Test files", "Parse errors", "Incomplete files")
-    status_keys = ("other_parsed", "test_candidates", "parse_errors", "incomplete_artifacts")
-    short_labels = ("others", "tests", "errors", "incomp.")
-    highlight_colors = {
-        "test_candidates": MatchTreeSitter.GRAPH_TEST_COLOR,
-        **{key: MatchTreeSitter.GRAPH_WARNING_COLOR
-           for key in MatchTreeSitter.GRAPH_WARNING_STATUSES},
-    }
-    bars = [(name, scope, modes[scope].statistics["files"])
+    bars = [(name, scope, modes[scope])
             for name, modes in results.items() for scope in scopes]
+    split = any(getattr(result, "patterns", ()) for _, _, result in bars)
+    categories = [
+        ("other_parsed", "Others", MatchTreeSitter.GRAPH_PALETTE[0], "#243645", "others"),
+        ("test_candidates", "Test files", MatchTreeSitter.GRAPH_PALETTE[1],
+         MatchTreeSitter.GRAPH_TEST_COLOR, "tests"),
+        ("parse_errors", "Parse errors", MatchTreeSitter.GRAPH_PALETTE[2],
+         MatchTreeSitter.GRAPH_WARNING_COLOR, "errors"),
+        ("incomplete_artifacts", "Incomplete files", MatchTreeSitter.GRAPH_PALETTE[3],
+         MatchTreeSitter.GRAPH_WARNING_COLOR, "incomp."),
+    ]
+    if split:
+        categories[1:2] = MatchTreeSitter.GRAPH_DISCOVERY_CATEGORIES
+    category_labels = [label for _, label, _, _, _ in categories]
+    highlight_colors = {key: color for key, _, _, color, _ in categories if key != "other_parsed"}
     identifiers = [f"{index}:{name}:{scope}" for index, (name, scope, _) in enumerate(bars)]
-    counts = [[files[key] for _, _, files in bars] for key in status_keys]
+    files = []
+    test_totals = []
+    for _, _, result in bars:
+        values = result.statistics["files"].copy()
+        test_totals.append(values["test_candidates"])
+        if split:
+            discovery = MatchTreeSitter.discovery_counts(result.records)
+            if sum(discovery.values()) != values["test_candidates"]:
+                raise ValueError("Detector counts must sum to the number of candidate test files.")
+            values.update(discovery)
+        files.append(values)
+    counts = [[values[key] for values in files] for key, _, _, _, _ in categories]
     totals = [sum(values) for values in zip(*counts)]
     maximum = max(1, max(totals))
     minimum_label = maximum * 0.05
 
     with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
-        figure, ax = plt.subplots(figsize=(max(10, 3.15 * len(results)), 7.2), layout="constrained")
+        figure, ax = plt.subplots(figsize=(max(10, 3.15 * len(results)), 8.5 if split else 7.2),
+                                  layout="constrained")
         sns.histplot(
             data={
                 "bar": identifiers * len(categories),
-                "category": [category for category in categories for _ in bars],
+                "category": [label for label in category_labels for _ in bars],
                 "count": [value for layer in counts for value in layer],
             },
             x="bar", hue="category", weights="count", stat="count", discrete=True,
-            multiple="stack", hue_order=categories[::-1],
-            palette=dict(zip(categories, MatchTreeSitter.GRAPH_PALETTE)),
+            multiple="stack", hue_order=category_labels[::-1],
+            palette={label: fill for _, label, fill, _, _ in categories},
             shrink=0.74, alpha=1, linewidth=0, legend=False, ax=ax,
         )
-        for key, container, values in zip(status_keys, ax.containers, counts):
+        for (key, _, _, _, _), container, values in zip(categories, ax.containers, counts):
             ax.bar_label(container, labels=[f"{n:,}" if n >= minimum_label else "" for n in values],
                          label_type="center", color=highlight_colors.get(key, "#243645"),
                          fontsize=8, fontweight="bold")
         for position, total in enumerate(totals):
             details = [(key, f"{values[position]:,} {label}")
-                       for key, label, values in zip(status_keys, short_labels, counts)
+                       for (key, _, _, _, label), values in zip(categories, counts)
                        if 0 < values[position] < minimum_label]
             for offset, (key, detail) in enumerate(reversed(details)):
                 ax.annotate(detail, (position, total), xytext=(0, 4 + 9 * offset),
@@ -247,15 +394,22 @@ def plot_stacked_exclusion_comparison(results, output_path=None, manual_configur
                             fontsize=7, fontweight="bold" if key in highlight_colors else "normal",
                             color=highlight_colors.get(key, "#49535C"),
                             bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
+            # Preserve the original test subtotal above the split stack.
+            if split:
+                ax.annotate(f"{test_totals[position]:,} tests", (position, total),
+                            xytext=(0, 4 + 9 * len(details)), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=7, fontweight="bold", color="#46535A",
+                            bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5})
             # Keep the total prominent, with separate smaller text for short segments.
             ax.annotate(f"{total:,}", (position, total),
-                        xytext=(0, 5 + 9 * len(details)), textcoords="offset points",
+                        xytext=(0, 5 + 9 * (len(details) + int(split))), textcoords="offset points",
                         ha="center", va="bottom", fontsize=8, fontweight="bold")
 
-        ax.set_title("Test files by exclusion mode", fontsize=15, fontweight="bold", pad=42)
+        ax.set_title("Test files by exclusion mode", fontsize=15, fontweight="bold",
+                     pad=58 if split and len(results) < 3 else 42)
         ax.set_ylabel("Files")
         ax.set_xlabel("")
-        ax.set_ylim(0, maximum * 1.25)
+        ax.set_ylim(0, maximum * (1.31 if split else 1.25))
         ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
         labels = {"included": "No excl.", "automatic": "Auto", "manual": "Manual"}
         ax.set_xticks(range(len(bars)), [
@@ -272,8 +426,8 @@ def plot_stacked_exclusion_comparison(results, output_path=None, manual_configur
             ax.axvline(3 * index - 0.5, color="#D8D8D8", linewidth=0.9, zorder=0)
         ax.grid(axis="x", visible=False)
         ax.set_axisbelow(True)
-        ax.legend(ax.containers, categories, loc="lower center", bbox_to_anchor=(0.5, 1.015),
-                  ncol=4, frameon=False, fontsize=10)
+        ax.legend(ax.containers, category_labels, loc="lower center", bbox_to_anchor=(0.5, 1.015),
+                  ncol=3 if split and len(results) < 3 else len(categories), frameon=False, fontsize=10)
         sns.despine(ax=ax, left=True)
 
     if output_path is not None:

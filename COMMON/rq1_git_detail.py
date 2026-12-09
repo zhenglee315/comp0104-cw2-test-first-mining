@@ -13,7 +13,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 
-from .git_remote import resolve_remote
+from .git_remote import git_object_env, resolve_remote
 
 
 _FUNCTION = (ast.FunctionDef, ast.AsyncFunctionDef)
@@ -306,11 +306,12 @@ class GitDetailEvidence:
     Historical blobs are fetched in batches from the selected Git remote.
     """
 
-    def __init__(self, repo_path, revision, *, remote: str | None = None):
+    def __init__(self, repo_path, revision, *, remote: str | None = None, allow_fetch: bool = True):
         self.repo_path = str(repo_path)
         self.revision = revision
+        self.allow_fetch = allow_fetch
         self.remote = resolve_remote(self.repo_path, remote) if remote is not None else None
-        self._env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0"}
+        self._env = git_object_env(allow_fetch) | {"GIT_OPTIONAL_LOCKS": "0"}
 
     @contextmanager
     def _blobs(self):
@@ -419,7 +420,7 @@ class GitDetailEvidence:
         if not current_tests:
             return
         try:
-            history = GitFileHistory(self.repo_path, self.revision, remote=self.remote)
+            history = GitFileHistory(self.repo_path, self.revision, remote=self.remote, allow_fetch=self.allow_fetch)
         except (RuntimeError, ValueError) as error:
             for methods in current_tests.values():
                 for rows in methods.values():

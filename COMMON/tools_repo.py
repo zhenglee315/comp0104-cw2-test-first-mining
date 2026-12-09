@@ -9,16 +9,25 @@ from xml.etree import ElementTree
 import ast
 import copy
 import json
-import os
 import re
 import shlex
 import subprocess
+import sys
 import tomllib
 
-from .git_remote import fetch_blob_batches, resolve_remote
+# Keep sibling imports valid when this module is run directly from an IDE or shell.
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "COMMON"
+
+from .git_remote import fetch_blob_batches, git_object_env, resolve_remote
 from .tools_history import FileHistoryInfo, GitFileHistory
 from .scope_jvm import inspect_jvm_scope
 from .scope_python import classify_pytest_items, inspect_python_scope, pytest_item_policy, workflow_script_paths
+
+
+class _MissingLocalBlobs(RuntimeError):
+    """Required Git objects are absent and downloading them was disabled."""
 
 
 # ■—< CLS >———————————————————————————————————————————————————————————————————■ Repository Control
@@ -43,6 +52,7 @@ class RepoControl:
         path_filter: Callable[[str], bool] | None = None,
         exclude_folders: Iterable[str] | None = None,
         remote: str | None = None,
+        allow_fetch: bool = True,
     ):
         """
             Initialize repository access without reading Git until it is needed.
@@ -51,6 +61,7 @@ class RepoControl:
             :param repo_path: Custom Git repository path; takes precedence over repo.
             :param revision: Git commit, branch, or tag to read.
             :param remote: Configured Git remote to use when required blobs are missing.
+            :param allow_fetch: Allow downloads of missing Git objects. False reads only local objects.
             :param batch: Read selected source blobs in batches when True.
             :param extensions: Allowed file suffixes; None includes every extension.
             :param path_filter: Optional predicate for selecting repository-relative paths.
@@ -66,10 +77,11 @@ class RepoControl:
         self.repo_path = str(repo_path or (self.DATA_DIR / repo / "upstream.git"))
         self.revision = revision
         self.remote = remote
+        self.allow_fetch = allow_fetch
         self.batch = batch
         self.extensions = None if extensions is None else {extension.lower() for extension in extensions}
         self.path_filter = path_filter
-        self._snapshot_source: tuple[str, str, str | None] | None = None
+        self._snapshot_source: tuple[str, str, str | None, bool] | None = None
         self._snapshot_sha: str | None = None
         self._object_remote: str | None = None
         self._file_history: GitFileHistory | None = None
@@ -80,8 +92,8 @@ class RepoControl:
         self, *args: str, input: bytes | None = None, env: dict[str, str] | None = None
     ) -> bytes:
         """Run Git without altering file contents or translating line endings."""
-        if self.remote is not None and env is None:
-            env = {**os.environ, "GIT_NO_LAZY_FETCH": "1"}
+        if not self.allow_fetch or (self.remote is not None and env is None):
+            env = git_object_env(self.allow_fetch, env)
         return subprocess.run(
             ["git", "-C", str(self.repo_path), *args],
             input=input, capture_output=True, check=True, env=env
@@ -98,9 +110,9 @@ class RepoControl:
         return path.parent.name if path.name == "upstream.git" else path.stem
 
     @property
-    def source_key(self) -> tuple[str, str, str | None]:
+    def source_key(self) -> tuple[str, str, str | None, bool]:
         """Identify the configured repository, revision and object source for cache validation."""
-        return str(self.repo_path), self.revision, self.remote
+        return str(self.repo_path), self.revision, self.remote, self.allow_fetch
 
     @property
     def snapshot_sha(self) -> str | None:
@@ -659,7 +671,7 @@ class RepoControl:
             return
 
         selected_extensions = None if extensions is None else {extension.lower() for extension in extensions}
-        env = {**os.environ, "GIT_NO_LAZY_FETCH": "1"}
+        env = git_object_env(self.allow_fetch)
         for path, oid in self._selected_blobs(selected_extensions):
             try:
                 data = self._git_bytes("cat-file", "blob", oid, env=env)
@@ -673,7 +685,7 @@ class RepoControl:
         """Check object availability without triggering individual lazy fetches."""
         if not oids:
             return []
-        env = {**os.environ, "GIT_NO_LAZY_FETCH": "1"}
+        env = git_object_env(self.allow_fetch)
         request = ("\n".join(oids) + "\n").encode("ascii")
         response = self._git_bytes("cat-file", "--batch-check=%(objectname) %(objecttype)", input=request, env=env)
         return [line.split()[0].decode("ascii") for line in response.splitlines()
@@ -684,6 +696,11 @@ class RepoControl:
         missing = self._missing_blobs(oids)
         if not missing:
             return
+        if not self.allow_fetch:
+            raise _MissingLocalBlobs(
+                f"{self.repo_name} at {self.pin_revision()}: {len(missing)} required Git blobs "
+                f"missing locally (first: {missing[0]}). Rerun with allow_fetch=True to download them."
+            )
 
         if self._object_remote is None:
             self._object_remote = resolve_remote(self.repo_path, self.remote)
@@ -721,7 +738,7 @@ class RepoControl:
         with subprocess.Popen(
             ["git", "-C", str(self.repo_path), "cat-file", "--batch"],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+            env=git_object_env(self.allow_fetch),
         ) as batch:
             assert batch.stdin is not None and batch.stdout is not None
             try:
@@ -763,7 +780,8 @@ class RepoControl:
         start = perf_counter()
         snapshot = self.pin_revision()
         if self._file_history is None:
-            self._file_history = GitFileHistory(self.repo_path, snapshot, remote=self.remote)
+            self._file_history = GitFileHistory(self.repo_path, snapshot, remote=self.remote,
+                                                allow_fetch=self.allow_fetch)
         history = self._file_history.trace_files(requested)
         print(f"[RepoControl] Git history traced for {len(history):,} files in "
               f"{perf_counter() - start:.3f}s", flush=True)
@@ -828,6 +846,7 @@ class RepoTestAnalysis:
 
     def __init__(self, repo_name: str, repo_path: str | Path, revision: str = "HEAD",
                  *, test_paths: Iterable[str] | None = None, remote: str | None = None,
+                 allow_fetch: bool = True,
                  production_include_folders: Iterable[str] = (), auto_detect_production_modules: bool = False):
         """
             Index production modules and selected tests at a fixed revision.
@@ -836,6 +855,7 @@ class RepoTestAnalysis:
             :param repo_path: Git working copy or bare repository.
             :param revision: Commit or ref to resolve once for evidence and history.
             :param remote: Configured Git remote for missing source and history blobs.
+            :param allow_fetch: Allow missing source and history objects to be downloaded.
             :param test_paths: Explicit test candidates from the source scan. If omitted,
                                discover candidates using conventional test filenames.
             :param production_include_folders: Repository-relative folders whose own path
@@ -851,7 +871,7 @@ class RepoTestAnalysis:
         folders = RepoControl.normalize_exclude_folders(production_include_folders) or ()
         self.production_include_folders = folders
         include_prefixes = sorted((PurePosixPath(folder).parts for folder in folders), key=len, reverse=True)
-        self._control = RepoControl(repo_path=repo_path, revision=revision, remote=remote)
+        self._control = RepoControl(repo_path=repo_path, revision=revision, remote=remote, allow_fetch=allow_fetch)
         self.revision = self._control.pin_revision()
         self.cohort = "retained_test_paths" if test_paths is not None else "filename_test_candidates"
         self.tests: dict[str, str] = {
@@ -1176,6 +1196,8 @@ class RepoTestAnalysis:
         oids = list(dict.fromkeys(oid for _, oid in selected))
         try:
             self._control._prefetch_missing(oids)
+        except _MissingLocalBlobs:
+            raise
         except (RuntimeError, subprocess.CalledProcessError):
             missing = set(self._control._missing_blobs(oids))
             selected = [(path, oid) for path, oid in selected if oid not in missing]
@@ -1355,7 +1377,8 @@ class RepoTestAnalysis:
     @classmethod
     def compare_modes(cls, repo_name, repo_path, revision, retained_paths, include_pairs=False,
                       include_timing=True, remote: str | None = None, production_include_folders: Iterable[str] = (),
-                      auto_detect_production_modules: bool = False, target_basis: str = "snapshot"):
+                      auto_detect_production_modules: bool = False, target_basis: str = "snapshot",
+                      allow_fetch: bool = True):
         """Analyze the supplied test-path dictionaries for every exclusion mode."""
         selections = {
             mode: paths if isinstance(paths, Mapping) else
@@ -1363,7 +1386,7 @@ class RepoTestAnalysis:
             for mode, paths in retained_paths.items()
         }
         candidates = {path for paths in selections.values() for path in paths}
-        return cls(repo_name, repo_path, revision, test_paths=candidates, remote=remote,
+        return cls(repo_name, repo_path, revision, test_paths=candidates, remote=remote, allow_fetch=allow_fetch,
                    production_include_folders=production_include_folders,
                    auto_detect_production_modules=auto_detect_production_modules).compare(
             selections, include_pairs=include_pairs, include_timing=include_timing, target_basis=target_basis)
@@ -1391,7 +1414,8 @@ class RepoTestAnalysis:
             selections[mode] = {p: frozenset(filters.get(p) or ()) for p in paths if p in self.tests}
         selected = {test for files in selections.values() for test in files}
         assertions = self._read_assertions(selected)
-        GitDetailEvidence(self._control.repo_path, self.revision, remote=self._control.remote).enrich(
+        GitDetailEvidence(self._control.repo_path, self.revision, remote=self._control.remote,
+                          allow_fetch=self._control.allow_fetch).enrich(
             assertions, self._test_blobs, self._module_blobs, python_modules=self.modules)
         matches = {}
         # Origin matching also needs files whose pinned assertions have no verified target.
@@ -1517,8 +1541,9 @@ class RepoTestAnalysis:
 
 
 def iter_blob_contents(
-    repo_path: str | Path, revision: str, extensions: Iterable[str] | None, *, remote: str | None = None
+    repo_path: str | Path, revision: str, extensions: Iterable[str] | None, *, remote: str | None = None,
+    allow_fetch: bool = True,
 ) -> Iterator[tuple[str, str]]:
     """Compatibility entry point for callers of the original batch Git reader."""
-    yield from RepoControl(repo_path=repo_path, revision=revision, batch=True, remote=remote,
+    yield from RepoControl(repo_path=repo_path, revision=revision, batch=True, remote=remote, allow_fetch=allow_fetch,
                            extensions=extensions).files_iter_contents()

@@ -41,7 +41,7 @@ for path, content in repo.files_iter_contents():
 
 ### Filename pattern discovery
 
-`MatchPattern` accepts the same `repo`, `repo_path`, `revision`, `remote`, `batch` and `exclude_folders` arguments. For example, Vic's PyIceberg settings can be used directly.
+`MatchPattern` accepts the same `repo`, `repo_path`, `revision`, `remote`, `allow_fetch`, `batch` and `exclude_folders` arguments. For example, Vic's PyIceberg settings can be used directly.
 
 ```python
 from COMMON.tools_pattern import MatchPattern
@@ -167,6 +167,8 @@ Omitting `repo`, or specifying `repo=None`, `repo=[]`, or `repo=""`, automatical
 
 For repositories stored elsewhere, pass a dictionary of report names and local Git paths. Those names also select per-repository settings. Each repository uses its local `HEAD` by default. A partial clone can retrieve missing Git objects by their IDs. Set `remote` to a configured Git remote name for all repositories, or use a dictionary for individual overrides. Repositories omitted from that dictionary use their own Git configuration.
 
+`main.py` sets `allow_fetch=False` to rerun the analysis using only Git objects already in each local repository. A missing source file required for the snapshot scan stops that scan. Missing historical evidence can leave RQ1 results unresolved. Set `allow_fetch=True` to let workers download missing objects on demand for the same pinned commit. This is the default for callers constructing `RepositoryAnalysis`. Both settings run the analysis again.
+
 ```python
 analysis = RepositoryAnalysis(
     repo={"library": "/projects/library", "service": "/mirrors/service.git"},
@@ -176,6 +178,8 @@ analysis = RepositoryAnalysis(
 ```
 
 `RepositoryAnalysis` accepts the same exclusion settings as `RepoControl`: `None` enables automatic exclusions by default, `[]` disables them, and a list applies manual exclusions to every selected repository. A mapping provides repository-specific settings; omitted repositories use automatic detection and an empty list disables exclusions for that repository. For custom source contents, no Git configuration is discovered; manual folder exclusions can still filter the supplied repository-relative paths.
+
+Use `languages=["python"]` or `languages=["python", "java"]` to restrict the source/test discovery cohort in every exclusion mode. Names are stripped, lowercased and de-duplicated; `None`, `[]` and lists containing only blank strings leave the original unrestricted discovery behaviour unchanged. JavaScript includes `.js` and `.jsx`; TypeScript includes `.ts` and `.tsx`. Unknown non-blank language names are rejected. This setting filters the input to both discovery detectors, not the configuration, production declarations, fixtures or Git history used as supporting evidence during RQ1. Python-only discovery identifies candidate Python test files statically; it does not execute a test runner or claim complete runtime collection.
 
 The separate `production_include_folders` constructor argument controls which source files RQ1 can consider as targets for those tests. The default is empty. For example, `production_include_folders={"library": ["src/listeners/spec"]}` makes ordinary source files under that exact directory eligible in all three modes for `library`. A new excluded directory below it, such as `src/listeners/spec/fixtures/`, still requires its own exception. Adding an eligible file requires assertion or historical evidence before RQ1 can count a verified pair. Record any supplied prefixes alongside the snapshot SHA when reporting a comparison.
 
@@ -187,11 +191,13 @@ from Wilson.scripts.main import RepositoryAnalysis
 if __name__ == "__main__":
     analysis = RepositoryAnalysis(
         repo=None, batch=True, max_workers=2,
+        languages=["python"],  # Source/test cohort only; evidence remains repository-wide.
         exclude_folders=None,  # Active scan mode: automatic exclusions.
         include_imports=False,
     )
     analysis.run(
         csv_summary=True,
+        draw_languages=True,
         draw_files=True,
         draw_exclusions=True,
         draw_test_exclusions=True,
@@ -206,13 +212,13 @@ if __name__ == "__main__":
     )
 ```
 
-`run()` returns the summary mapping for the active mode. Set `csv_summary=True` to write one `summary.csv` for all repositories. Each of the five chart switches defaults to `False` and independently enables its figure when set to `True`. If an `output_dir` is supplied, the CSV and PNG files are saved in that directory; without one, the CSV defaults to `Wilson/results` and charts remain in memory. The active scan and comparison scans reuse cached data at the pinned commit SHA; a new revision or `clear_cache()` discards the collected data. One repository or `max_workers=1` runs sequentially.
+`run()` returns the summary mapping for the active mode. Set `csv_summary=True` to write one `summary.csv` for all repositories. Each of the six chart switches defaults to `False` and independently enables its figure when set to `True`. Figure 0 (`draw_languages=True`) uses the full pinned regular-file inventory before language and folder exclusions. It counts recognized source-language suffixes, groups all other tracked files under Other, and hatches segments for explicitly selected research languages (no hatching when unrestricted). If an `output_dir` is supplied, the CSV and PNG files are saved in that directory; without one, the CSV defaults to `Wilson/results` and charts remain in memory. The active scan and comparison scans reuse cached data at the pinned commit SHA; a new revision or `clear_cache()` discards the collected data. One repository or `max_workers=1` runs sequentially.
 
 ### Summary CSV
 
 `summary.csv` contains one row per repository and each of the three comparison modes (`included`, `automatic`, `manual`). The `active` column is `True` for rows representing the active scan policy and `False` otherwise; identical comparison policies may share an active result. When that policy differs from all three comparison policies, an additional row with `mode=active` represents it.
 
-The original counts cover retained source files in the supported languages. Four file status counts sum to `total`. The additional fields describe how the selection was made.
+The original counts cover retained source files in the selected language cohort (or the unrestricted discovery population). Four file status counts sum to `total`. When a language cohort is explicitly selected, the `languages` column records its normalised names as a JSON list. The additional fields describe how the selection was made.
 
 | Fields | Interpretation |
 | --- | --- |
@@ -294,7 +300,7 @@ Call `analysis.compare_exclusions(manual_exclude_folders=...)` directly to colle
 
 #### Test file classification by exclusion mode
 
-`RepositoryAnalysis.graph_results(draw_test_exclusions=True)` draws **Test files by exclusion mode** as a grouped, stacked bar chart with three bars per repository (no exclusions, automatic exclusions, and manual exclusions). The Y-axis is **Files**. Each bar uses the original file classification status palette to show the four stacked categories: Others, Test files, Parse errors, and Incomplete files. The total stack height is the number of retained source files for that mode; the Test files segment counts only `test_candidates`, not test functions or verified unit tests. It uses the same three folder-selection policies and the same cached comparison results; drawing both figures does not require another scan.
+`RepositoryAnalysis.graph_results(draw_test_exclusions=True)` draws **Test files by exclusion mode** as a grouped, stacked bar chart with three bars per repository (no exclusions, automatic exclusions, and manual exclusions). The Y-axis is **Files**. Each bar shows Others, Test files, Parse errors, and Incomplete files. With filename patterns configured, both this chart and the ordinary file-count chart split Test files into green (both detectors), teal (Tree-sitter only), and yellow (path pattern only). The candidate subtotal is the sum of these three segments and matches the discovery counts in the summary CSV. The total stack height is the number of retained source files for that mode. Candidate counts precede RQ1 method-level filtering. The charts use the same cached scan results.
 
 The PyIceberg commit and policies in the preceding example yield these stack heights and Test files segments:
 
@@ -310,10 +316,11 @@ To request this figure alongside the other charts, set `graph_results(draw_test_
 
 The fourth figure shows the five matching statuses for each exclusion mode. The fifth figure places repositories in a single column. Within each repository, the three mode groups run down the page, with five horizontal bars per group. Each bar breaks one matching status down by file-level Git timing. The `Unresolved` segment retains files with insufficient evidence. The five bars for a mode sum to `rq1_selected`. Add `rq1_scope_excluded_files` to reconcile this number with the third figure. For PyIceberg in automatic mode, 92 selected files plus 7 files outside RQ1 scope account for all 99 test candidates.
 
-The main workflow enables all five chart switches. Set `csv_summary=True` to also export the summary. Both `RepositoryAnalysis.run()` and `RepositoryAnalysis.graph_results()` accept the following switches.
+The main workflow enables all six chart switches. Set `csv_summary=True` to also export the summary. Both `RepositoryAnalysis.run()` and `RepositoryAnalysis.graph_results()` accept the following switches.
 
 | Switch | `run()` default | `graph_results()` default | Returned figure key | Output PNG |
 | --- | --- | --- | --- | --- |
+| `draw_languages` | `False` | `False` | `languages` | `repository_language_composition.png` |
 | `draw_files` | `False` | `True` | `files` | `test_file_counts.png` |
 | `draw_exclusions` | `False` | `True` | `exclusions` | `folder_exclusion_counts.png` |
 | `draw_test_exclusions` | `False` | `True` | `test_exclusions` | `test_file_exclusion_counts.png` |

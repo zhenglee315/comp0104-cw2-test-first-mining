@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="COMP0104 RQ1: file-level test-first evidence, matching methodology, reproducible results and report guidance." data-i18n-content="metaDescription">
+  <title data-i18n="documentTitle">RQ1 Research Desk · Wilson</title>
+  <link rel="stylesheet" href="web/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="web/styles.css">
+  <script defer src="web/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="web/data.js"></script>
+  <script defer src="web/flow_data.js"></script>
+  <script defer src="web/i18n.js"></script>
+  <script defer src="web/methodology.js"></script>
+  <script defer src="web/results_i18n.js"></script>
+  <script defer src="web/results.js"></script>
+  <script defer src="web/flow_i18n.js"></script>
+  <script defer src="web/matching_decision.js"></script>
+  <script defer src="web/flow_explorer.js"></script>
+  <script defer src="web/selects.js"></script>
+  <script defer src="web/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+  <aside class="sidebar" id="site-nav" aria-label="Research site navigation" data-i18n-aria="siteNavigation">
+    <a class="brand" href="#overview" aria-label="RQ1 Research Desk home" data-i18n-aria="brandHome">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44" fill="none"><path d="M12 11v22M32 11v22M12 21h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11" r="3.8" fill="currentColor"/><circle cx="12" cy="33" r="3.8" fill="currentColor"/><circle cx="32" cy="11" r="3.8" fill="currentColor"/><circle cx="32" cy="33" r="3.8" fill="currentColor"/></svg></span>
+      <span><strong>RQ1<span class="brand-accent">.</span></strong><small data-i18n="brand">Research Desk</small></span>
+    </a>
+    <div class="nav-context" data-i18n-text="coursework">COMP0104 · COURSEWORK 2<br><span data-i18n="group">Group 002 / Wilson</span></div>
+    <nav class="nav-links" aria-label="Page sections" data-i18n-aria="pageSections">
+      <div class="nav-group-label" data-i18n="navResearch">RESEARCH</div>
+      <a href="#overview" class="active" aria-current="location" data-i18n-text="nav_overview"><span class="nav-index">00</span>Overview</a>
+      <a href="#architecture" data-i18n-text="nav_architecture"><span class="nav-index">01</span>Architecture &amp; flow</a>
+      <a href="#steps" data-i18n-text="nav_steps"><span class="nav-index">02</span>Methods by step</a>
+      <a href="#rules" data-i18n-text="nav_rules"><span class="nav-index">03</span>Rule-based logic</a>
+      <a href="#flow-explorer" data-i18n-text="nav_flow_explorer"><span class="nav-index">EX</span>Flow Explorer</a>
+      <div class="nav-group-label" data-i18n="navEvidence">EVIDENCE</div>
+      <a href="#results" data-i18n-text="nav_results"><span class="nav-index">04</span>Results Explorer</a>
+      <a href="#figures" data-i18n-text="nav_figures"><span class="nav-index">05</span>Figures</a>
+      <a href="#conclusion" data-i18n-text="nav_conclusion"><span class="nav-index">06</span>Conclusion</a>
+      <div class="nav-group-label" data-i18n="navWrite">WRITE THE REPORT</div>
+      <a href="#report" data-i18n-text="nav_report"><span class="nav-index">07</span>Report toolkit</a>
+      <a href="#validity" data-i18n-text="nav_validity"><span class="nav-index">08</span>Validity &amp; limits</a>
+      <a href="#maintenance" data-i18n-text="nav_maintenance"><span class="nav-index">09</span>Data &amp; maintenance</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="live-dot" aria-hidden="true"></span><div><strong data-i18n="localWorkspace">Local research workspace</strong><small data-i18n="offline">No external network required</small></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle icon-button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation" data-i18n-aria="openNav"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="breadcrumb"><span>Wilson</span><span class="crumb-separator">/</span><strong id="view-breadcrumb" data-i18n="breadcrumb">RQ1 research notebook</strong></div>
+      </div>
+      <div class="topbar-right"><label class="language-control" for="language-select"><span data-i18n="language">Language</span><select id="language-select" aria-label="Language" data-i18n-aria="language"><option value="en" selected>English</option><option value="th">ไทย</option><option value="zh-CN">简体中文</option></select></label><span class="update-indicator" id="refresh-note" role="status">Reading saved data…</span><button class="button button-secondary refresh-button" id="refresh-button" type="button" title="Reload website data generated by main.py" data-i18n-title="refreshTitle"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="refresh">Refresh data</span></button></div>
+    </header>
+    <main id="main-content" class="main-content">
+      <section class="overview-section" id="overview" aria-labelledby="overview-title">
+        <div class="hero">
+          <div class="hero-content">
+            <div class="eyebrow hero-eyebrow" data-i18n-text="course"><span class="hero-dot"></span>COMP0104 SOFTWARE DEVELOPMENT PRACTICE</div>
+            <h1 id="overview-title" data-i18n-text="heroTitleA">Test-first evidence,<br><span data-i18n="heroTitleB">from Git history.</span></h1>
+            <p class="hero-question" data-i18n="heroQuestion">When was a test file introduced relative to the production module(s) checked by its first committed version?</p>
+            <p class="hero-description" data-i18n="heroDescription">Our operational definition of RQ1 uses Git file history and static assertion evidence to examine test-first behaviour. Commit order is not treated as equivalent to TDD.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#results" data-i18n-text="heroExplore">Explore current results<span aria-hidden="true">↘</span></a><a class="button button-outline" href="#architecture" data-i18n-text="heroUnderstand">Understand the method<span aria-hidden="true">→</span></a></div>
+          </div>
+          <div class="hero-diagram" aria-label="Definitions of T and M commit ancestry" data-i18n-aria="temporalAria">
+            <div class="diagram-label" data-i18n-text="temporalLabel">TEMPORAL EVIDENCE<span data-i18n="gitAncestry">Git ancestry</span></div>
+            <div class="mini-time-row"><div class="time-label"><strong data-i18n="before">Before</strong><small data-i18n="testFirst">Test first</small></div><div class="mini-track"><span class="commit-node commit-test">T</span><span class="track-line"></span><span class="commit-node commit-module">M</span></div></div>
+            <div class="mini-time-row"><div class="time-label"><strong data-i18n="same">Same</strong><small data-i18n="oneCommit">One commit</small></div><div class="mini-track"><span class="combined-commit">T = M</span></div></div>
+            <div class="mini-time-row"><div class="time-label"><strong data-i18n="after">After</strong><small data-i18n="moduleFirst">Module first</small></div><div class="mini-track"><span class="commit-node commit-module">M</span><span class="track-line"></span><span class="commit-node commit-test">T</span></div></div>
+            <div class="diagram-key"><span data-i18n-text="testIntro"><i class="key-dot key-test"></i>T · Test introduction</span><span data-i18n-text="moduleIntro"><i class="key-dot key-module"></i>M · Module introduction</span></div>
+          </div>
+        </div>
+        <div id="data-banner" class="data-banner" aria-live="polite"><div class="loading-state" data-i18n="loadingCsv">Reading the latest completed CSV…</div></div>
+        <div class="scope-grid">
+          <article class="scope-card"><div class="scope-icon">01</div><div><div class="eyebrow" data-i18n="researchCohort">RESEARCH COHORT</div><h3 id="overview-config">Language selection</h3><p data-i18n="languageScope">Select source/test files at a pinned revision. Language selection does not restrict configurations, fixtures, production evidence or Git history needed for analysis.</p></div></article>
+          <article class="scope-card"><div class="scope-icon">02</div><div><div class="eyebrow" data-i18n="analysisUnit">UNIT OF ANALYSIS</div><h3 data-i18n="fileUnit">One test file per mode</h3><p data-i18n="fileUnitDescription">Each test file is counted once. Verified test–module pairs are counted separately; multiple targets do not become multiple test files.</p></div></article>
+          <article class="scope-card"><div class="scope-icon">03</div><div><div class="eyebrow" data-i18n="comparison">COMPARISON</div><h3 data-i18n="originSnapshot">Origin + snapshot</h3><p data-i18n="comparisonDescription">Primary results use the first committed test source; snapshot matching of the same cohort provides a sensitivity baseline.</p></div></article>
+        </div>
+        <article class="panel overview-panel">
+          <div class="panel-heading"><div><div class="eyebrow" data-i18n="researchDesign">Research design</div><h2 data-i18n="evidenceTitle">What counts as evidence?</h2></div><span class="badge badge-neutral" data-i18n="staticAnalysis">Static analysis</span></div>
+          <div class="definition-grid">
+            <div><h3 data-i18n="population">Population</h3><p data-i18n="populationDescription">Six Apache repositories, each pinned to a commit SHA. Compare results under No exclusions, Automatic and Manual scope policies.</p></div>
+            <div><h3 data-i18n="discoveryMatching">Discovery ≠ matching</h3><p data-i18n="discoveryMatchingDescription">Path Pattern and Tree-sitter identify candidate tests. Step 2 re-parses the source and traces assertions to verify test-to-module relationships.</p></div>
+            <div><h3 data-i18n="strictEvidence">Strict single-file evidence</h3><p data-i18n="strictEvidenceDescription">Single requires complete assertion evidence linking to exactly one production file. A shared name or import alone does not establish a verified match.</p></div>
+            <div><h3 data-i18n="temporalEvidence">Temporal evidence</h3><p data-i18n="temporalEvidenceDescription">T and M are commit SHAs. Before / Same / After are determined from provable Git ancestry, not by forcing an order from timestamps.</p></div>
+          </div>
+          <div class="report-block"><div class="report-label" data-i18n="reportOperational">REPORT · Research question &amp; operationalisation</div><p data-report-text>We investigate the relative introduction order of test files and the production modules checked by their first committed versions. We use pinned Apache Git histories and deterministic static analysis to identify candidate test files, verify their production targets, and compare file-introduction commits. This operationalisation measures file-level evidence of test-first development rather than developer intent or actual test execution.</p></div>
+        </article>
+      </section>
+      <section id="architecture" class="page-section" aria-labelledby="architecture-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="architectureKicker">01 · Method architecture</div><h2 id="architecture-title" data-i18n="architectureTitle">Architecture &amp; execution flow</h2><p data-i18n="architectureDescription">Three research stages and six logical layers, including the actual program execution order and data handoff.</p></div><span class="section-chip" data-i18n="architectureChip">STRUCTURE</span></div>
+        <div id="architecture-content"></div>
+      </section>
+      <section id="steps" class="page-section" aria-labelledby="steps-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="stepsKicker">02 · Methodology</div><h2 id="steps-title" data-i18n="stepsTitle">Step-by-step methods</h2><p data-i18n="stepsDescription">Inputs, methods, outputs, implementation references and English report-ready paragraphs for each layer.</p></div><span class="section-chip" data-i18n="stepsChip">METHODS</span></div>
+        <div id="steps-content"></div>
+      </section>
+      <section id="rules" class="page-section" aria-labelledby="rules-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="rulesKicker">03 · Deterministic decisions</div><h2 id="rules-title" data-i18n="rulesTitle">Rule-based logic library</h2><p data-i18n="rulesDescription">Explicit detection, association and timing rules that distinguish verified evidence from candidate hints.</p></div><span class="section-chip" data-i18n="rulesChip">RULES</span></div>
+        <div id="rules-content"></div>
+      </section>
+      <section id="results" class="page-section" aria-labelledby="results-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="resultsKicker">04 · Results Explorer</div><h2 id="results-title" data-i18n="resultsTitle">Explore the latest completed analysis</h2><p data-i18n="resultsDescription">Every number comes from the selected summary.csv. Exclusion modes and language cohorts are never pooled together.</p></div><span class="section-chip live-chip" data-i18n-text="resultsChip"><span class="live-dot"></span>CSV-DRIVEN</span></div>
+        <div id="results-content"><div class="empty-state" data-i18n="loadingResults">Loading analysis results…</div></div>
+      </section>
+      <section id="figures" class="page-section" aria-labelledby="figures-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="figuresKicker">05 · Figures</div><h2 id="figures-title" data-i18n="figuresTitle">Figures &amp; interpretation</h2><p data-i18n="figuresDescription">Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Each figure is linked to its CSV source so charts from another run are not mistaken for these results.</p></div><span class="section-chip" data-i18n="figuresChip">EVIDENCE</span></div>
+        <div id="figure-content"></div>
+      </section>
+      <section id="conclusion" class="page-section" aria-labelledby="conclusion-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="conclusionKicker">06 · Synthesis</div><h2 id="conclusion-title" data-i18n="conclusionTitle">Current conclusion</h2><p data-i18n="conclusionDescription">Conclusions are calculated from the selected data, mode and evidence completeness, with English results paragraphs ready to adapt for the report.</p></div><span class="section-chip" data-i18n="conclusionChip">RESULTS</span></div>
+        <div id="conclusion-content"></div>
+      </section>
+      <section id="report" class="page-section" aria-labelledby="report-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="reportKicker">07 · Write with evidence</div><h2 id="report-title" data-i18n="reportTitle">Report toolkit</h2><p data-i18n="reportDescription">Suggested report order: define the unit of analysis, present evidence and results, then discuss limitations. Report paragraphs are editable drafts, not additional claims beyond the experiment.</p></div><span class="section-chip" data-i18n="reportChip">WRITING GUIDE</span></div>
+        <div class="report-roadmap">
+          <article><div class="roadmap-step">01</div><h3 data-i18n="roadmap1">Research question</h3><p data-i18n="roadmap1Description">Distinguish file-level introduction order from TDD intent; describe the research cohort and pinned snapshots.</p><a href="#overview" data-i18n="roadmap1Link">RQ &amp; scope →</a></article>
+          <article><div class="roadmap-step">02</div><h3 data-i18n="roadmap2">Methodology</h3><p data-i18n="roadmap2Description">Illustrate the architecture first, then explain detector union, assertion matching, lineage, ancestry and aggregation rules.</p><a href="#steps" data-i18n="roadmap2Link">Methods &amp; workflow →</a></article>
+          <article><div class="roadmap-step">03</div><h3 data-i18n="roadmap3">Results</h3><p data-i18n="roadmap3Description">Report the selected mode’s denominator, matching coverage and timing. Keep the strict Single subset separate from all selected files.</p><a href="#results" data-i18n="roadmap3Link">Results Explorer →</a></article>
+          <article><div class="roadmap-step">04</div><h3 data-i18n="roadmap4">Discussion</h3><p data-i18n="roadmap4Description">Compare sensitivity to exclusions and the snapshot baseline. Retain Unresolved cases and avoid generalising from low coverage.</p><a href="#validity" data-i18n="roadmap4Link">Threats to validity →</a></article>
+        </div>
+        <div id="report-content"></div>
+        <article class="panel checklist-panel"><div class="panel-heading"><div><div class="eyebrow" data-i18n="beforeSubmission">Before submission</div><h3 data-i18n="evidenceChecklist">Evidence checklist</h3></div><span class="badge badge-neutral" data-i18n="reproducibility">Reproducibility</span></div><ul class="checklist"><li><strong data-i18n="check_scope">Scope &amp; provenance:</strong><span data-i18n="check_scopeDescription"> Cite repositories, commit SHAs, language selection, exclusion mode, target basis and CSV generation date.</span></li><li><strong data-i18n="check_denominator">Denominator:</strong><span data-i18n="check_denominatorDescription"> Distinguish source files, test candidates, RQ1-selected test files, the Single subset and verified pairs.</span></li><li><strong data-i18n="check_uncertainty">Uncertainty:</strong><span data-i18n="check_uncertaintyDescription"> Report unresolved, ambiguous and review-required proportions; never automatically classify unknown cases as After or Before.</span></li><li><strong data-i18n="check_sensitivity">Sensitivity:</strong><span data-i18n="check_sensitivityDescription"> Compare all three exclusion modes and Origin versus Snapshot at the same pins; do not sum the same tests across modes.</span></li><li><strong data-i18n="check_interpretation">Interpretation:</strong><span data-i18n="check_interpretationDescription"> Same cannot reveal editing order inside a commit; Before does not prove that tests ran or that full TDD was practised.</span></li><li><strong data-i18n="check_validation">Validation:</strong><span data-i18n="check_validationDescription"> Sample each matching/timing category and inspect original source, declarations and Git commits; disclose if manual validation has not yet been performed.</span></li></ul></article>
+      </section>
+      <section id="validity" class="page-section" aria-labelledby="validity-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="validityKicker">08 · Research quality</div><h2 id="validity-title" data-i18n="validityTitle">Threats to validity &amp; limitations</h2><p data-i18n="validityDescription">The method should be reproducible and explicit about what it cannot establish.</p></div><span class="section-chip" data-i18n="validityChip">LIMITATIONS</span></div>
+        <div id="limitations-content"></div>
+      </section>
+      <section id="maintenance" class="page-section" aria-labelledby="maintenance-title">
+        <div class="section-heading"><div><div class="eyebrow section-kicker" data-i18n="maintenanceKicker">09 · Local workflow</div><h2 id="maintenance-title" data-i18n="maintenanceTitle">Data &amp; maintenance</h2><p data-i18n="maintenanceDescription">The data page and analysis logic are maintained separately. A completed analysis automatically refreshes the website data.</p></div><span class="section-chip" data-i18n="maintenanceChip">AUTO-REFRESH</span></div>
+        <div class="maintenance-grid"><article class="panel"><h3 data-i18n="normalWorkflow">Normal research workflow</h3><ol class="number-list"><li><span data-i18n="editPrefix">Edit </span><a href="scripts/main.py">Wilson/scripts/main.py</a><span data-i18n="editMiddle"> to change research settings, such as </span><code>languages</code><span data-i18n="editSuffix">.</span></li><li data-i18n="runMain">Run the main analysis from the repository root. Wait until all CSVs and figures are complete.</li><li data-i18n="autoData">Website data is regenerated after the run. Reopen this page or select Refresh data.</li></ol><pre class="command"><code>uv run --locked python -m Wilson.scripts.main</code></pre><p class="muted" data-i18n="manualRefresh">If only existing CSVs changed or you need to select a different completed folder, refresh the data manually:</p><pre class="command"><code>python3 Wilson/web/update_data.py</code></pre><p data-i18n="offlineData">Data loads from a local JavaScript snapshot. No server or network connection is needed.</p></article><article class="panel"><h3 data-i18n="maintenanceRules">Maintenance guidelines</h3><div class="note" data-i18n="maintenanceNote">When analysis code, matching rules, exclusion policy, CSV schema or chart semantics change, update the website explanation and data generator together. Do not refresh numbers while retaining outdated methodology.</div><div class="file-links"><a href=".agent" data-i18n="fileAgent">.agent · Maintenance log</a><a href="../MATCH.md" data-i18n="fileMatch">MATCH.md · Discovery</a><a href="../TRACE.md" data-i18n="fileTrace">TRACE.md · Matching &amp; history</a><a href="../COMMON/README.md" data-i18n="fileCommon">COMMON/README.md · Implementation</a><a href="../RQ1_RESEARCH_NOTES.md" data-i18n="fileNotes">RQ1 research notes</a></div></article></div>
+      </section>
+      <footer class="site-footer"><div><strong data-i18n="footerBrand">RQ1 Research Desk</strong><p data-i18n="footerTag">COMP0104 · Group 002 · File-level test-first evidence</p></div><span data-i18n-text="localByDesign">Local by design · <a href="#overview" data-i18n="backTop">Back to top ↑</a></span></footer>
+    </main>
+    <main id="flow-explorer" class="main-content flow-view" hidden>
+      <div id="flow-explorer-content"></div>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+  <dialog id="figure-preview" class="figure-preview" aria-labelledby="figure-preview-title">
+    <div class="figure-preview-header">
+      <div class="figure-preview-heading"><div class="eyebrow" data-i18n="figurePreviewKicker">Figure preview</div><h2 id="figure-preview-title"></h2></div>
+      <div class="figure-preview-actions">
+        <button type="button" class="button button-secondary" id="figure-preview-zoom" aria-pressed="false">Actual size</button>
+        <button type="button" class="icon-button figure-preview-close" id="figure-preview-close" aria-label="Close preview" data-i18n-aria="figurePreviewClose" data-i18n-title="figurePreviewClose" title="Close preview" autofocus><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <div id="figure-preview-scroll" class="figure-preview-scroll" tabindex="0" data-i18n-aria="figurePreviewArea" aria-label="Figure image">
+      <img id="figure-preview-image" alt="" hidden>
+      <p id="figure-preview-error" class="note warning" data-i18n="figurePreviewError" hidden>Unable to load this figure. It may have been replaced or removed.</p>
+    </div>
+    <p class="figure-preview-hint" data-i18n="figurePreviewHint">Use Actual size to inspect image details. Press Esc or click outside to close.</p>
+  </dialog>
+  <noscript><div class="noscript" data-i18n="noscript">Enable JavaScript to load local analysis data and display the research architecture.</div></noscript>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Wilson RQ1 website maintenance contract
+
+The research website lives at `Wilson/index.html`; all web assets and the data generator live in `Wilson/web/`. It is a local, offline-capable static website. Keep it consistent with the actual implementation and the latest **complete** saved research run.
+
+## Required when analysis logic changes
+
+When editing code under `Wilson/` or shared `COMMON/` code that affects RQ1:
+
+1. Review `Wilson/index.html`, `Wilson/web/methodology.js`, `Wilson/web/results.js`, `Wilson/web/flow_explorer.js`, `Wilson/web/matching_decision.js`, `Wilson/web/update_data.py` and `Wilson/web/update_flow_data.py` against the updated code. Revise the architecture, execution flow, data handoffs, rule descriptions, highlighted source excerpts, report-ready wording, figure captions, validation notes and conclusions that the change affects.
+2. Keep `README.md`, `MATCH.md`, `TRACE.md`, and `COMMON/README.md` aligned with the methodology where relevant. Do not claim a rule is implemented if it is only proposed.
+3. Preserve the distinction between the configured `languages` research cohort and the full evidence available for matching; Figure 0 is the complete pinned regular-file inventory, not the restricted discovery cohort. Continue to distinguish Origin (primary) from Snapshot (same-cohort baseline), selected test files from verified pairs, and each exclusion mode separately.
+4. On each successful complete `main.py` run, refresh `Wilson/web/data.js` from that run's current `summary.csv` and its own figures, using the data generator. If CSV output is manually replaced or a completed run is copied in, execute `python3 Wilson/web/update_data.py` (or use its CLI options to prefer the correct output directory). Do not hardcode results, percentages, conclusions, or a specific run's data into the UI. Keep old results identifiable by source, scope, basis, commit SHA, and date. Never label a figure-only/incomplete run as a complete RQ1 result.
+5. Recheck that dynamic result tables, plots, copy-ready report drafts, sensitivity comparisons, and uncertainty disclosures use the actual current CSV fields and appropriate denominators. Treat missing data as unavailable, not zero; don't combine modes or different cohorts. Do not infer TDD intent or commit-internal edit order.
+6. Test changes with the relevant Wilson unittest suite, regenerate the data if needed, and verify the page opens without external dependencies (both `file://` and a local HTTP server when practical). Check desktop/mobile layout and ensure no errors or broken links. Update this maintenance contract if conventions change.
+
+## Data ownership
+
+- `web/data.js` is generated output, not manually authored. `web/update_data.py` is the data generation source.
+- Source of numerical truth: each run's `summary.csv`; optional `pairs.csv` and PNGs in that same run's directory.
+- The frontend must clearly flag a planned/configured cohort with no completed CSV, and fall back only to a labeled completed run.
+- Website derivations and report draft text must update whenever the selected dataset/mode/repository/basis changes. Show provenance and maintain limitations.
+- Figure gallery previews and full-size image controls must open the in-page modal, not a new browser tab. Maintain fit/actual-size viewing, keyboard/backdrop closing and localized controls.
+- Flow Explorer is a distinct same-tab view (`#flow-explorer`) with repository selection and staged detection, matching and timing explanations. Keep the main report view separate. Rebuild `web/flow_data.js` with `uv run --locked python -m Wilson.web.update_flow_data` after relevant source logic changes; successful main.py runs regenerate it automatically. Its limited pinned-file detector replays are illustrative and must not be represented as complete RQ1 pair/timing results. Keep real saved aggregate results labeled with their own pin, cohort and mode.
+- Maintain the explicit rule-library split: discovery prerequisites, pair verification/classification, and temporal ordering/aggregation. Keep the interactive matching lab's precedence identical to `_match`, including incomplete evidence and verified pairs within Review required.
+- Bootstrap is vendored locally (no CDN). Keep single-choice research filters as single-valued controls with check-mark dropdown presentation, and preserve keyboard support and native change events. Use the quiet, light pastel UI theme.
+- GitHub Pages deployment is defined in `.github/workflows/wilson-pages.yml` and packages the site using `Wilson/web/package_pages.py`. Keep the local page and hosted artifact compatible. Publish only the required static assets and explicitly referenced summary CSVs/figures; do not publish the complete repository, raw clones, detailed mining outputs, contributor identifiers or unrelated RZ/Vic files. Keep source links pointed at the corresponding GitHub commit in the hosted copy. Commit the generated data and its referenced assets together; do not rerun mining or change research timestamps during CI checkout. Preserve the repository's visibility and confirm public website release before enabling Pages.
+
+## Mandatory multilingual maintenance
+
+The site supports **English (`en`, default), Thai (`th`), and Simplified Chinese (`zh-CN`)**. Every change to the UI, explanation, methodology, rule, figure caption, result interpretation, or report guidance must update all three locale variants in the same task. Do not introduce Traditional Chinese or partial untranslated narrative into the Thai/English pages. Standard technical names, source identifiers, and the English report-ready draft text may remain in English by design; localize their surrounding explanations and labels. Use the language selector to verify all three pages, preserve selected dataset/filters across locale switches, and update any localized date/number/empty/pending states when their schema changes.

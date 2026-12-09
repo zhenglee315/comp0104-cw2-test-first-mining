@@ -744,6 +744,35 @@ class MatchTreeSitterTest(unittest.TestCase):
             self.assertFalse(file.exists())
             self.assertEqual(set(plt.get_fignums()), existing_figures)
 
+    def test_detector_breakdown_respects_graph_switches_and_validates_the_total(self):
+        statistics = {
+            "repo": {"test_candidates": 9, "other_parsed": 20, "parse_errors": 3,
+                     "incomplete_artifacts": 1},
+        }
+        discovery_counts = {
+            "repo": {"both_detectors": 6, "tree_sitter_only": 2, "pattern_only": 1},
+        }
+        for enabled, heights, legends in (
+            (True, [6, 2, 1], ["Both detectors", "Tree-sitter only (TS)", "Path pattern only (PP)"]),
+            (False, [20], ["Others"]),
+        ):
+            with self.subTest(draw_test_candidates=enabled):
+                figure = MatchTreeSitter.graph_test_files(
+                    statistics, discovery_counts=discovery_counts,
+                    draw_test_candidates=enabled, draw_other_parsed=not enabled,
+                    draw_parse_errors=False, draw_incomplete_artifacts=False,
+                )
+                try:
+                    ax = figure.axes[0]
+                    self.assertEqual([bar.get_height() for bar in ax.patches], heights)
+                    self.assertEqual([item.get_text() for item in ax.get_legend().get_texts()], legends)
+                finally:
+                    plt.close(figure)
+
+        discovery_counts["repo"]["pattern_only"] = 2
+        with self.assertRaises(ValueError):
+            MatchTreeSitter.graph_test_files(statistics, discovery_counts=discovery_counts)
+
     def test_shared_file_graph_highlights_warning_counts_and_short_details(self):
         statistics = {
             "first": {"other_parsed": 100, "test_candidates": 1, "parse_errors": 10,

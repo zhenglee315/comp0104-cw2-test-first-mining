@@ -385,6 +385,9 @@ class GitFileHistoryTest(unittest.TestCase):
                 fetch_head = partial / "FETCH_HEAD"
                 fetch_head.write_bytes(b"previous fetch\n")
                 self.assertEqual(self.missing_objects(partial), {old, new, unrelated})
+                offline = GitFileHistory(partial, "HEAD", remote=remote, allow_fetch=False)
+                self.assert_unresolved(offline.trace_file("tests/test_new.py"))
+                self.assertEqual(self.missing_objects(partial), {old, new, unrelated})
                 self.assert_origin(tracer.trace_file("tests/test_new.py"), origin, "2024-08-01", 1)
                 self.assertEqual(self.missing_objects(partial), {unrelated})
                 self.assertEqual(self.git("show-ref", cwd=partial), refs)
@@ -435,6 +438,58 @@ class GitFileHistoryTest(unittest.TestCase):
         history = GitFileHistory(partial, "HEAD", remote="origin")
         self.assert_unresolved(history.trace_file("new.py"))
         self.assertEqual(self.missing_objects(partial), before)
+
+    def test_offline_discovery_requires_local_source_in_both_read_modes(self):
+        from Wilson.scripts.repository_analysis import RepositoryAnalysis
+
+        path = "tests/test_ready.py"
+        self.write(path, "def test_ready():\n    assert True\n")
+        self.commit("Introduce test", "2024-08-01")
+        oid = self.git("rev-parse", f"HEAD:{path}")
+        for batch in (False, True):
+            with self.subTest(batch=batch):
+                clone = self.partial_clone(f"discovery-{batch}.git")
+                settings = dict(repo_path=clone, batch=batch, patterns=["test_*.py"])
+                self.assertEqual(self.missing_objects(clone), {oid})
+                with self.assertRaisesRegex(RuntimeError, "(?i)(local|offline|allow_fetch)"):
+                    RepositoryAnalysis(**settings, allow_fetch=False).run()
+                self.assertEqual(self.missing_objects(clone), {oid})
+                online = RepositoryAnalysis(**settings, allow_fetch=True).run()
+                self.assertEqual(self.missing_objects(clone), set())
+                self.assertEqual(RepositoryAnalysis(**settings, allow_fetch=False).run(), online)
+                self.assertEqual(next(iter(online.values()))["files"]["test_candidates"], 1)
+
+    def test_offline_origin_workers_leave_missing_birth_source_unresolved(self):
+        from Wilson.scripts.repository_analysis import RepositoryAnalysis
+
+        path = "tests/test_ready.py"
+        test = "from service import ready\n\ndef test_ready():\n    assert ready()\n"
+        self.write("service.py", "def ready(): return True\n")
+        self.write(path, test)
+        birth = self.commit("Introduce implementation and test", "2024-08-01")
+        original = self.git("rev-parse", f"{birth}:{path}")
+        self.write(path, "# Updated test\n" + test)
+        self.commit("Update test", "2024-08-02")
+        clones = {name: self.partial_clone(name + ".git") for name in ("first", "second")}
+        for clone in clones.values():
+            # Discovery has already populated the pinned files. Only origin and
+            # Git evidence collection could now retrieve the original test blob.
+            dict(RepoControl(repo_path=clone, batch=True).files_iter_contents())
+            self.assertEqual(self.missing_objects(clone), {original})
+
+        directory = self.repo.parent / "reports"
+        for fetch, expected in ((False, "Unresolved"), (True, "Same"), (False, "Same")):
+            with self.subTest(allow_fetch=fetch, expected=expected):
+                analysis = RepositoryAnalysis(repo=clones, batch=True, max_workers=2,
+                                              target_basis="origin", allow_fetch=fetch)
+                analysis.run(csv_pairs=True, output_dir=directory)
+                with (directory / "pairs.csv").open(encoding="utf-8-sig", newline="") as stream:
+                    rows = list(csv.DictReader(stream))
+                self.assertEqual({(r["repo"], r["mode"]) for r in rows},
+                                 {(name, mode) for name in clones for mode in ("included", "automatic", "manual")})
+                self.assertTrue(all(r["test_path"] == path and r["file_timing"] == expected for r in rows))
+                for clone in clones.values():
+                    self.assertEqual(self.missing_objects(clone), {original} if expected == "Unresolved" else set())
 
     def test_complete_repository_can_read_with_unreachable_remotes(self):
         self.write("test_local.py", "def test_local(): pass\n")

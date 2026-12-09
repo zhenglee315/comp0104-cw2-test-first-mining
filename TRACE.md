@@ -147,6 +147,8 @@ For the next optimisation, save a summary immediately before and after the chang
 
 The main analysis pins one commit per repository. Each mode takes the union of Tree-sitter candidates and files matching the configured filename patterns in the specified folders. It applies the mode's scope rules and passes each retained path once, with its excluded methods, to the matcher. The optional per-file export records which detector found the path. Evidence from the original test source determines its production targets. [Test-file detection and report fields](MATCH.md#reading-the-counts) · [Analysis entry point](Wilson/scripts/repository_analysis.py)
 
+The `allow_fetch` setting controls which Git objects are available as evidence. A local-only run (`False`) can leave an original target unresolved when its source is missing. Enabling downloads (`True`) can supply that source on a later run at the same commit. Record the setting when comparing runs on a partial clone. [Run options](COMMON/README.md#main-repository-analysis)
+
 When an original assertion calls a helper from another selected test file, the matcher checks that file's Git lineage and its role in the historical version. A confirmed test dependency is recorded as `test_dependency`. A production file that previously occupied the same pathname can still qualify as a target. [Origin matcher](COMMON/rq1_origin.py) · [Regression cases](Wilson/tests/test_tools_pattern.py)
 
 **RQ1 alignment.** Specifies the population for every count and keeps changes in repository contents from confounding the mode comparison.

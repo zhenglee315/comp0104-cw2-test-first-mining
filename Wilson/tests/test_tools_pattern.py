@@ -7,6 +7,11 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import to_hex
+
 from COMMON.tools_pattern import MatchPattern
 from Wilson.scripts.repository_analysis import RepositoryAnalysis, _rq1_paths
 
@@ -30,6 +35,69 @@ def commit_files(repo, files):
 
 
 class MatchPatternTest(unittest.TestCase):
+    def test_discovery_charts_preserve_file_totals_and_report_detector_overlap(self):
+        with TemporaryDirectory() as temp:
+            repo = Path(temp) / "repo"
+            repo.mkdir()
+            git(repo, "init", "-q")
+            pin = commit_files(repo, {
+                "Makefile": "test:\n\tpytest tests/ --ignore=tests/integration\n",
+                "src/service.py": "def service(): return True\n",
+                "tests/test_both.py": "def test_ready():\n    assert True\n",
+                "src/test_outside.py": "def test_algorithm():\n    assert solve() == 1\n",
+                "tests/test_pattern.py": "def test_ready():\n    reload_package()\n",
+                "tests/test_broken.py": "def test_ready(",
+                "src/test/testData/TestCompletion.java": "class T { void run() { apply(Fi<caret>); } }",
+                "tests/integration/test_store.py": "def test_store():\n    assert True\n",
+                "tests/e2e/test_smoke.py": "def test_smoke():\n    reload_package()\n",
+            })
+            output = Path(temp) / "output"
+            analysis = RepositoryAnalysis(
+                repo_path=repo, revision=pin, batch=True, max_workers=1,
+                patterns=["test_*.py"], test_folders=["tests"], exclude_folders=None,
+            )
+            manual = ["tests/e2e"]
+            analysis.run(csv_summary=True, manual_exclude_folders=manual, output_dir=output)
+            with (output / "summary.csv").open(encoding="utf-8-sig", newline="") as stream:
+                rows = {row["mode"]: row for row in csv.DictReader(stream)}
+            keys = ("other_parsed", "both_detectors", "tree_sitter_only", "pattern_only",
+                    "parse_errors", "incomplete_artifacts")
+            self.assertEqual(
+                {mode: [int(row[key]) for key in keys] for mode, row in rows.items()},
+                {"included": [1, 2, 1, 2, 1, 1],
+                 "automatic": [1, 1, 1, 2, 1, 1],
+                 "manual": [1, 2, 1, 1, 1, 1]},
+            )
+            figures = analysis.graph_results(
+                draw_files=True, draw_exclusions=False, draw_test_exclusions=True,
+                manual_exclude_folders=manual, output_dir=output,
+            )
+            try:
+                self.assertEqual(set(figures), {"files", "test_exclusions"})
+                for name, modes in (("files", ("automatic",)),
+                                    ("test_exclusions", ("included", "automatic", "manual"))):
+                    ax = figures[name].axes[0]
+                    self.assertEqual([item.get_text() for item in ax.get_legend().get_texts()],
+                                     ["Others", "Both detectors", "Tree-sitter only (TS)",
+                                      "Path pattern only (PP)", "Parse errors", "Incomplete files"])
+                    counts = [[int(rows[mode][key]) for mode in modes] for key in keys]
+                    self.assertEqual([[bar.get_height() for bar in group] for group in ax.containers],
+                                     counts)
+                    self.assertEqual([[bar.get_y() for bar in group] for group in ax.containers],
+                                     [[sum(counts[i][j] for i in range(layer)) for j in range(len(modes))]
+                                      for layer in range(len(keys))])
+                    self.assertEqual([sum(series) for series in zip(*counts)],
+                                     [int(rows[mode]["total"]) for mode in modes])
+                    self.assertEqual([to_hex(group[0].get_facecolor()) for group in ax.containers[1:4]],
+                                     ["#b5d98a", "#77bfbb", "#f3ce77"])
+                    self.assertEqual([sum(counts[i][j] for i in (1, 2, 3)) for j in range(len(modes))],
+                                     [int(rows[mode]["test_candidates"]) for mode in modes])
+                self.assertTrue((output / "test_file_counts.png").is_file())
+                self.assertTrue((output / "test_file_exclusion_counts.png").is_file())
+            finally:
+                for figure in figures.values():
+                    plt.close(figure)
+
     def test_bare_clone_uses_pinned_paths_basename_globs_and_directory_boundaries(self):
         with TemporaryDirectory() as temp:
             repo = Path(temp) / "project"

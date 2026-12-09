@@ -8,6 +8,8 @@ import logging
 import os
 import subprocess
 
+from .git_remote import git_object_env
+
 
 def assertion_signature(node):
     """Hash syntax tokens, preserving literal values but ignoring layout and comments."""
@@ -60,7 +62,7 @@ def _path_edits(history, targets, test_blobs, module_blobs):
     args = ["git", "-C", history.repo_path, "log", "--first-parent",
             "--diff-merges=first-parent", "--root", "--no-renames", "--raw", "--no-abbrev", "-z",
             "--format=commit %H %P", history.revision, "--"]
-    env = {**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_OPTIONAL_LOCKS": "0"}
+    env = git_object_env(history.allow_fetch) | {"GIT_OPTIONAL_LOCKS": "0"}
 
     def collect(commit, parents, changes):
         # All paths here are still in their post-commit state until the second loop.

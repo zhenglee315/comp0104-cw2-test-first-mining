@@ -8,7 +8,7 @@ import os
 import re
 import subprocess
 
-from .git_remote import fetch_blob_batches, resolve_remote
+from .git_remote import fetch_blob_batches, git_object_env, resolve_remote
 
 
 class FileHistoryInfo(TypedDict):
@@ -73,7 +73,8 @@ class GitFileHistory:
 
     def __init__(
         self, repo_path: str | Path, revision: str, *,
-        rename_similarity: int = 50, max_rename_candidates: int = 32, remote: str | None = None
+        rename_similarity: int = 50, max_rename_candidates: int = 32, remote: str | None = None,
+        allow_fetch: bool = True,
     ):
         """
             Initialize the history tracer at an immutable commit SHA.
@@ -81,6 +82,7 @@ class GitFileHistory:
             :param repo_path: Local Git repository (bare or working copy).
             :param revision: Git commit, branch or tag to resolve.
             :param remote: Configured remote for missing blobs. Defaults to a configured promisor.
+            :param allow_fetch: Download missing history blobs when True; otherwise retain incomplete evidence.
             :param rename_similarity: Git similarity threshold for edited renames.
             :param max_rename_candidates: Maximum number of deleted paths to compare.
             :raises ValueError: If the history is shallow or the settings are invalid.
@@ -88,6 +90,7 @@ class GitFileHistory:
         if not 1 <= rename_similarity <= 100 or max_rename_candidates < 1:
             raise ValueError("Invalid rename similarity or candidate limit.")
         self.repo_path = str(Path(repo_path).resolve())
+        self.allow_fetch = allow_fetch
         self._object_remote = resolve_remote(self.repo_path, remote) if remote is not None else None
         self.rename_similarity = rename_similarity
         self.max_rename_candidates = max_rename_candidates
@@ -116,7 +119,7 @@ class GitFileHistory:
         """Keep all metadata operations local unless an explicit object fetch is requested."""
         return subprocess.run(
             ["git", "--literal-pathspecs", "-C", self.repo_path, *args],
-            input=input, capture_output=True, env={**os.environ, "GIT_NO_LAZY_FETCH": "1"},
+            input=input, capture_output=True, env=git_object_env(self.allow_fetch),
         )
 
     def _git(self, *args: str, input: bytes | None = None) -> bytes:
@@ -362,13 +365,13 @@ class GitFileHistory:
             return requested & self._unavailable
         try:
             missing = self._missing_blobs(pending)
-            if missing:
+            if missing and self.allow_fetch:
                 if self._object_remote is None:
                     self._object_remote = resolve_remote(self.repo_path, promisor_only=True)
                 if self._object_remote is not None:
                     fetch_blob_batches(self.repo_path, self._object_remote, sorted(missing), check=False)
                     missing = self._missing_blobs(sorted(missing))
-                self._unavailable.update(missing)
+            self._unavailable.update(missing)
         except RuntimeError:
             self._unavailable.update(pending)
         return requested & self._unavailable

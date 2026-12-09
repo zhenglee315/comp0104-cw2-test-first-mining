@@ -445,6 +445,10 @@ sourceSets {
             cwd=Path(__file__).resolve().parents[2], capture_output=True, check=True,
         )
 
+    def test_controller_module_can_run_directly_outside_the_project_root(self):
+        module = Path(__file__).resolve().parents[2] / "COMMON" / "tools_repo.py"
+        subprocess.run([sys.executable, str(module)], cwd=self.workspace, capture_output=True, check=True)
+
 
 if __name__ == "__main__":
     unittest.main()
