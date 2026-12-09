@@ -166,7 +166,7 @@ Run the main script from the repository root with `uv run --locked python -m Wil
 
 Omitting `repo`, or specifying `repo=None`, `repo=[]`, or `repo=""`, automatically selects all locally available repositories from `data/<name>/upstream.git`. A supplied `repo_path` overrides this empty selection and analyzes just that custom repository. Pass a name or list of names to limit the analysis to particular repositories.
 
-The current Wilson main entry point explicitly passes five names: `apache-airflow`, `apache-beam`, `apache-iceberg-python`, `apache-spark` and `apache-superset`. Java `apache-iceberg` remains available to other callers and older saved runs, but is not part of the configured Python study.
+The current Wilson main entry point explicitly passes five names: `apache-airflow`, `apache-burr`, `apache-iceberg-python`, `apache-libcloud` and `apache-superset`. Their frozen revisions are recorded in `Wilson/results/frozen/manifest.csv`. Java `apache-iceberg`, Beam and Spark remain available to other callers and older saved runs, but are not part of the configured Python study. Manual exclusions may name either a directory prefix or an exact file path; exact-file entries are reported separately from folder entries.
 
 For repositories stored elsewhere, pass a dictionary of report names and local Git paths. Those names also select per-repository settings. Each repository uses its local `HEAD` by default. A partial clone can retrieve missing Git objects by their IDs. Set `remote` to a configured Git remote name for all repositories, or use a dictionary for individual overrides. Repositories omitted from that dictionary use their own Git configuration.
 
