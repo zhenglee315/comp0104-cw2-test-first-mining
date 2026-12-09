@@ -1,0 +1,56 @@
+name: Deploy Wilson research website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: wilson-github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the published revision
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Package the static research website
+        run: |
+          python3 Wilson/web/package_pages.py \
+            --output "$RUNNER_TEMP/wilson-pages" \
+            --repository "$GITHUB_REPOSITORY" \
+            --revision "$GITHUB_SHA"
+      # Do not attempt to enable Pages or change repository visibility. While
+      # Pages is disabled, every push still validates the static package.
+      - name: Configure GitHub Pages
+        if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: false
+      - name: Upload only the website artifact
+        if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/wilson-pages
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.repository.has_pages)
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
