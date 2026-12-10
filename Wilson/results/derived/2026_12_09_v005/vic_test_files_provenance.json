@@ -1,0 +1,11 @@
+{
+  "kind": "derived-column-projection",
+  "sourceRunId": "2026_12_09_v005",
+  "sourcePairs": "web/data/2026_12_09_v005/pairs.csv",
+  "sourcePairsSha256": "2f3de46a3cd8657669c2a5117e27e9a673f99bb065d06d60971d31e620c4638f",
+  "automaticScopePolicy": "airflow-breeze-v1",
+  "generatedAt": "2026-12-09T20:22:15.851599+00:00",
+  "rows": 15522,
+  "sha256": "e736c32e63c571f6f77a01af00551e29b9ef79d4545561695e756a9142637823",
+  "note": "Lossless display of relevant recorded naming Baseline fields as separate spreadsheet columns; original pair ledger is authoritative. No additional mining or calculation."
+}

@@ -8,7 +8,9 @@ import os
 import re
 import subprocess
 
+from .performance_metrics import timed
 from .git_remote import fetch_blob_batches, git_object_env, resolve_remote
+from .git_object_reader import git_object_reader, invalidate_git_object_reader
 
 
 class FileHistoryInfo(TypedDict):
@@ -74,7 +76,7 @@ class GitFileHistory:
     def __init__(
         self, repo_path: str | Path, revision: str, *,
         rename_similarity: int = 50, max_rename_candidates: int = 32, remote: str | None = None,
-        allow_fetch: bool = True,
+        allow_fetch: bool = True, lower_bound: str | None = None,
     ):
         """
             Initialize the history tracer at an immutable commit SHA.
@@ -83,6 +85,9 @@ class GitFileHistory:
             :param revision: Git commit, branch or tag to resolve.
             :param remote: Configured remote for missing blobs. Defaults to a configured promisor.
             :param allow_fetch: Download missing history blobs when True; otherwise retain incomplete evidence.
+            :param lower_bound: Optional verified ancestor; trace only introductions in its excluded-
+                ancestry range. All external parent boundaries must belong to its history; a lineage
+                already present at any such boundary remains unresolved. Used for short squash PRs.
             :param rename_similarity: Git similarity threshold for edited renames.
             :param max_rename_candidates: Maximum number of deleted paths to compare.
             :raises ValueError: If the history is shallow or the settings are invalid.
@@ -113,8 +118,16 @@ class GitFileHistory:
         self._first_parent_rank: dict[str, int] | None = None
         self._unavailable: set[str] = set()
         self._paths_by_basename: dict[str, list[str]] | None = None
+        self.lower_bound = (self._git("rev-parse", "--verify", "--end-of-options", f"{lower_bound}^{{commit}}")
+                            .strip().decode("ascii") if lower_bound is not None else None)
+        if self.lower_bound is not None and (self.lower_bound == self.revision or
+                                              not self._is_ancestor(self.lower_bound, self.revision)):
+            raise ValueError("A bounded history needs a distinct ancestor as its lower bound.")
+        self._boundary_presence: dict[str, bool] = {}
+        self._boundaries: tuple[str, ...] = ()
 
     # ■—< FUNC >----------------------------------------------------------■ Git Control
+    @timed("history_git_command")
     def _run(self, *args: str, input: bytes | None = None) -> subprocess.CompletedProcess[bytes]:
         """Keep all metadata operations local unless an explicit object fetch is requested."""
         return subprocess.run(
@@ -196,6 +209,7 @@ class GitFileHistory:
         deleted = Counter(change.identity for change in deletions)
         return raw_count - sum(1 for key, count in added.items() if count == 1 and deleted[key] == 1)
 
+    @timed("history_index")
     def _build_index(self) -> None:
         """Index all additions and relevant commit metadata in one raw Git history walk."""
         if self._additions is not None:
@@ -203,6 +217,7 @@ class GitFileHistory:
         raw = self._git(
             "log", "--topo-order", "--full-history", "--diff-merges=combined", "--no-renames", "--no-abbrev",
             "--raw", "-z", "--format=%x00%x00%H%x00%P%x00%as%x00", self.revision,
+            *(("^" + self.lower_bound,) if self.lower_bound else ()),
         )
         headers = list(re.finditer(rb"\0\0([0-9a-f]{40,64})\0([0-9a-f ]*)\0(\d{4}-\d{2}-\d{2})\0", raw))
         if not headers:
@@ -252,14 +267,27 @@ class GitFileHistory:
                     parents, raw_date.decode("ascii"), tuple(added), tuple(deleted),
                     self._commit_file_count(count, added, deleted),
                 )
-        tree = self._git("ls-tree", "-rz", "--full-tree", self.revision)
-        self._current_paths = {
-            os.fsdecode(entry.split(b"\t", 1)[1]) for entry in tree.split(b"\0")
-            if entry.startswith((b"100644 blob ", b"100755 blob "))
-        }
-        self._additions = dict(additions)
         self._topology.reverse()  # Parent commits now precede their children.
         self._position = {sha: i for i, (sha, _) in enumerate(self._topology)}
+        if self.lower_bound:
+            # The PR may have forked earlier and merged a newer base into its
+            # own branch. Every excluded parent must be a proven ancestor of
+            # the base; otherwise the range might contain disconnected history.
+            boundaries = {parent for _, parents in self._topology for parent in parents
+                          if parent not in self._position}
+            if (any(not parents for _, parents in self._topology) or not boundaries or
+                    any(not self._is_ancestor(parent, self.lower_bound) for parent in boundaries)):
+                raise RuntimeError("The PR range has a disconnected or unverified parent boundary.")
+            self._boundaries = tuple(sorted(boundaries | {self.lower_bound}))
+            # A short PR usually needs only a few paths, not a complete copy of
+            # the main repository's file inventory for each candidate PR.
+        else:
+            tree = self._git("ls-tree", "-rz", "--full-tree", self.revision)
+            self._current_paths = {
+                os.fsdecode(entry.split(b"\t", 1)[1]) for entry in tree.split(b"\0")
+                if entry.startswith((b"100644 blob ", b"100755 blob "))
+            }
+        self._additions = dict(additions)
         self._path_breaks = {p: events for p, events in path_breaks.items()
                              if len(additions.get(p, ())) > 1 or p in self._type_restorations}
 
@@ -348,14 +376,8 @@ class GitFileHistory:
     def _missing_blobs(self, oids: Sequence[str]) -> set[str]:
         if not oids:
             return set()
-        response = self._git(
-            "cat-file", "--batch-check=%(objectname) %(objecttype)",
-            input=("\n".join(oids) + "\n").encode("ascii"),
-        )
-        return {
-            line.split()[0].decode("ascii") for line in response.splitlines()
-            if line.endswith(b" missing") or not line.endswith(b" blob")
-        }
+        with git_object_reader(self.repo_path) as reader:
+            return {oid for oid, kind in zip(oids, reader.check(oids), strict=True) if kind != "blob"}
 
     def _prefetch(self, oids: Iterable[str]) -> set[str]:
         """Fetch only the missing blobs required by this phase of edited-rename checks."""
@@ -369,7 +391,11 @@ class GitFileHistory:
                 if self._object_remote is None:
                     self._object_remote = resolve_remote(self.repo_path, promisor_only=True)
                 if self._object_remote is not None:
-                    fetch_blob_batches(self.repo_path, self._object_remote, sorted(missing), check=False)
+                    options = {"timeout": 180, "noninteractive": True} if self.lower_bound else {}
+                    try:
+                        fetch_blob_batches(self.repo_path, self._object_remote, sorted(missing), check=False, **options)
+                    finally:
+                        invalidate_git_object_reader(self.repo_path)
                     missing = self._missing_blobs(sorted(missing))
             self._unavailable.update(missing)
         except RuntimeError:
@@ -432,6 +458,11 @@ class GitFileHistory:
         """Follow exact renames until an addition is resolved or a fuzzy check is needed."""
         assert self._additions is not None
         while True:
+            if self.lower_bound:
+                if lineage.path not in self._boundary_presence:
+                    self._check_boundary_paths([lineage.path])
+                if self._boundary_presence[lineage.path]:
+                    return self._unresolved("A predecessor path already existed at the PR's verified base or earlier parent boundary.")
             candidates = self._additions.get(lineage.path, [])
             if lineage.tip != self.revision:
                 candidates = [(sha, change) for sha, change in candidates if self._is_ancestor(sha, lineage.tip)]
@@ -518,6 +549,21 @@ class GitFileHistory:
                            if entry.startswith((b"100644 blob ", b"100755 blob ")))
         return present
 
+    def _check_boundary_paths(self, paths: Sequence[str]) -> None:
+        """Require path absence at every verified parent entering the bounded range.
+
+        This prevents an earlier fork or a rename from inheriting an old file
+        whose introduction is outside the PR range. Query exact tree metadata in
+        batches; no missing historical blobs need be downloaded for this check.
+        """
+        pending = set(paths) - self._boundary_presence.keys()
+        present = set()
+        for boundary in self._boundaries:
+            if pending <= present:
+                break
+            present.update(self.regular_paths_at(boundary, sorted(pending - present)))
+        self._boundary_presence.update({path: path in present for path in pending})
+
     def historical_parent_presence(self, revision: str, paths: Sequence[str]) -> dict[str, str]:
         """Witness a regular path on both sides of the test's addition commit."""
         if not paths:
@@ -530,6 +576,7 @@ class GitFileHistory:
         prior = self.regular_paths_at(parents[0], sorted(present))
         return dict.fromkeys(prior, parents[0])
 
+    @timed("history_trace_at")
     def trace_files_at(self, revision: str, paths: Iterable[str]) -> dict[str, FileHistoryInfo]:
         """Trace paths at a reachable historical SHA using the shared commit index."""
         requested = list(dict.fromkeys(paths))
@@ -540,7 +587,10 @@ class GitFileHistory:
             raise ValueError("The historical revision must be a commit in the pinned history.")
         cache = self._traced.setdefault(revision, {})
         missing = [path for path in requested if path not in cache]
-        present = self._current_paths if revision == self.revision else self.regular_paths_at(revision, missing)
+        present = (self._current_paths if revision == self.revision and self._current_paths is not None
+                   else self.regular_paths_at(revision, missing))
+        if self.lower_bound:
+            self._check_boundary_paths(missing)
         pending = {}
         for path in missing:
             if path in present:

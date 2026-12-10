@@ -32,8 +32,17 @@
     try {
       text = Number.isNaN(timestamp.getTime()) ? words[locale].noTimestamp : new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short", timeZone: "UTC" }).format(timestamp) + " UTC";
     } catch (_) { text = data.generatedAt || words[locale].noTimestamp; }
-    note.textContent = `${updated ? words[locale].updated : words[locale].synced} · ${text}`;
-    note.title = note.textContent;
+    const status = updated ? words[locale].updated : words[locale].synced;
+    note.title = `${status} · ${text}`;
+    // Full timestamp remains in the tooltip; the compact tools use the time
+    // only, rather than allowing a full date to widen the research header.
+    let shortTime = text;
+    try {
+      if (!Number.isNaN(timestamp.getTime())) shortTime = new Intl.DateTimeFormat(locale, {
+        hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC"
+      }).format(timestamp) + " UTC";
+    } catch (_) { /* use the full fallback label */ }
+    note.textContent = `${status} · ${shortTime}`;
   }
 
   function reportText(block) {
@@ -83,13 +92,24 @@
     displayed = data || null;
     const scope = byId("overview-config");
     if (scope) scope.textContent = words[locale].cohort(languageLabel(data?.configured?.languages));
-    if (typeof window.renderRQ1Results === "function") window.renderRQ1Results(data, locale);
     if (typeof window.renderRQ1Comparison === "function") window.renderRQ1Comparison(data, locale);
+    if (typeof window.renderRQ1Results === "function") window.renderRQ1Results(data, locale);
     renderFlow();
     syncNote(data, updated);
     enhanceReportBlocks();
     window.enhanceRQ1Selects?.();
   }
+
+  // Only the global research filter owns result selection; updating it must
+  // refresh the report, conclusion and figure preview without resetting controls.
+  window.addEventListener("rq1-selection", () => {
+    const dialog = byId("figure-preview");
+    if (dialog?.open) dialog.close();
+    window.renderRQ1Results?.(displayed || window.RQ1_DATA || null, locale);
+    renderFlow();
+    enhanceReportBlocks();
+    window.enhanceRQ1Selects?.();
+  });
 
   function renderFlow() {
     if (showingFlow && typeof window.renderRQ1Flow === "function") {
@@ -122,7 +142,7 @@
       window.enhanceRQ1Selects?.();
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     } else if (wasFlow) {
-      const anchor = byId(location.hash.slice(1)) || byId("overview");
+      const anchor = byId(location.hash.slice(1)) || byId("results");
       requestAnimationFrame(() => { anchor?.scrollIntoView({ block: "start", behavior: "instant" }); scrollSpy(); });
     } else scrollSpy();
   }
@@ -243,7 +263,10 @@
   }
   function setNav(open) { document.body.classList.toggle("nav-open", open); if (backdrop) backdrop.hidden = !open; updateNavigationLabel(); }
   const navLinks = [...document.querySelectorAll(".nav-links a[href^='#']")];
-  const sections = navLinks.filter((link) => link.hash !== "#flow-explorer").map((link) => byId(link.hash.slice(1))).filter(Boolean);
+  // Scroll tracking follows the actual document, not a second copy of the
+  // sidebar order. Flow Explorer has its own view and is not a scroll target.
+  const sections = [...document.querySelectorAll("#main-content > section[id]")]
+    .filter((section) => navLinks.some((link) => link.hash === `#${section.id}`));
   function activate(id) {
     navLinks.forEach((link) => {
       const active = link.hash === `#${id}`;
@@ -252,20 +275,44 @@
     });
   }
   let scrollScheduled = false;
+  function stickyHeaderOffset() {
+    const header = document.querySelector(".research-header");
+    return header && getComputedStyle(header).position === "sticky"
+      ? Math.ceil(header.getBoundingClientRect().height) + 12 : 12;
+  }
+  function updateHeaderOffset() {
+    document.documentElement.style.setProperty("--rq1-header-height", stickyHeaderOffset()+"px");
+  }
+  function updateMobileNavPosition() {
+    const header = document.querySelector(".research-header");
+    const floating = window.innerWidth <= 790 && header &&
+      header.getBoundingClientRect().top < -5;
+    document.body.classList.toggle("nav-trigger-floating", Boolean(floating));
+  }
   function scrollSpy() {
-    if (showingFlow) { activate("flow-explorer"); return; }
     if (scrollScheduled) return;
     scrollScheduled = true;
     requestAnimationFrame(() => {
       scrollScheduled = false;
+      updateMobileNavPosition();
       if (showingFlow) { activate("flow-explorer"); return; }
       let current = sections[0];
-      for (const section of sections) if (section.getBoundingClientRect().top <= 135) current = section; else break;
+      for (const section of sections) if (section.getBoundingClientRect().top <= stickyHeaderOffset()+28) current = section; else break;
+      // The final section may be too short to reach the sticky header.
+      const page = document.scrollingElement;
+      if (page && page.scrollHeight > page.clientHeight &&
+          page.scrollHeight - page.clientHeight - page.scrollTop <= 2) current = sections.at(-1);
       if (current) activate(current.id);
     });
   }
 
   function start() {
+    const researchHeader = document.querySelector(".research-header");
+    if (researchHeader && typeof ResizeObserver === "function") {
+      new ResizeObserver(updateHeaderOffset).observe(researchHeader);
+    }
+    addEventListener("resize",updateHeaderOffset);
+    updateHeaderOffset();
     byId("language-select")?.addEventListener("change", (event) => setLocale(event.target.value));
     byId("refresh-button")?.addEventListener("click", () => refreshData(true));
     bindFigurePreview();
@@ -281,6 +328,23 @@
     setLocale(locale);
     window.addEventListener("hashchange", routeView);
     routeView();
+    // Rendering saved data creates the stage anchors and changes chapter
+    // heights. Re-align an initial deep link after the page has fully loaded
+    // instead of relying on the browser's pre-render anchor position.
+    const initialHash = location.hash;
+    const initialAnchor = byId(initialHash.slice(1));
+    if (initialAnchor && (sections.includes(initialAnchor) ||
+        initialAnchor.id === "method-comparison" || /^rq1-stage-[1-4]$/.test(initialAnchor.id))) {
+      const align = () => requestAnimationFrame(() => {
+        if (!showingFlow && location.hash === initialHash) {
+          updateHeaderOffset();
+          byId(initialHash.slice(1))?.scrollIntoView({ block: "start", behavior: "instant" });
+          scrollSpy();
+        }
+      });
+      if (document.readyState === "complete") align();
+      else window.addEventListener("load", align, { once: true });
+    }
     scrollSpy();
     window.setInterval(() => { if (!document.hidden) refreshData(false); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshData(false); });

@@ -11,6 +11,8 @@ from pathlib import PurePosixPath
 
 import yaml
 
+from .scope_breeze import inspect_breeze_scope
+
 
 class _WorkflowLoader(yaml.SafeLoader):
     """Bound alias expansion work before inspecting untrusted workflow data."""
@@ -205,6 +207,294 @@ def _command_roots(args, cwd, paths, dirs, *, unit):
     return roots or None
 
 
+# Direct ordinary-runner ignores (not a tox or shell interpreter).  A command
+# can provide positive exclusion evidence only when its invocation, collection
+# roots and ignored target are all literal. Other ordinary invocations that
+# could collect the same target veto that exclusion unless they ignore it too.
+_PYTEST_VALUE_FLAGS = frozenset({
+    "--color", "--capture", "--durations", "--durations-min", "--timeout", "-n", "--dist",
+    "-m", "-k", "-o", "--override-ini", "--maxfail", "--junit-xml", "--junitxml",
+})
+_PYTEST_SWITCH_FLAGS = frozenset({
+    "--disable-warnings", "--no-header", "--no-summary", "--cache-clear", "--verbose", "--quiet",
+    "--strict-markers", "--strict-config", "--showlocals", "--exitfirst", "--benchmark-disable",
+})
+_ORDINARY_JOB_NAMES = frozenset({"test", "tests", "test-python", "tests-python", "python-test", "python-tests"})
+_TOX_PY_ENV = re.compile(r"(?:py(?:\d+(?:\.\d+)?|(?:py){1,2}\d*(?:\.\d+)?|jion)?|unit|unit[-_]tests?|tests?)$")
+_TOX_SCOPE_KEYS = frozenset({"commands", "commands_pre", "commands_post", "changedir", "change_dir",
+                             "setenv", "set_env", "passenv", "pass_env"})
+_TOX_SEPARATE_FACTOR = re.compile(r"(?:^|[-_])(?:dist|wheel|integration|benchmark|e2e|system|coverage|lint|docs|mypy)(?:$|[-_])")
+_SHELL_CONTROL = re.compile(r"(?m)^\s*(?:cd|pushd|popd|source|eval|if|for|while|case|export|unset|set|\.)\s")
+
+
+def _default_test_roots(configs, cwd, dirs):
+    """Do not infer pytest's implicit collection tree when testpaths is absent."""
+    for name in ("pytest.ini", ".pytest.ini", "pyproject.toml"):
+        source = str(PurePosixPath(cwd) / name)
+        if source not in configs:
+            continue
+        try:
+            value = _pytest_options(source, configs[source]).get("testpaths", [])
+            words = shlex.split(value) if isinstance(value, str) else value
+            if not isinstance(words, (list, tuple)) or not words:
+                return None
+            roots = {_path(word, cwd) for word in words}
+            if None in roots or not all(root in dirs and _test_tree(root) for root in roots):
+                return None
+            return roots
+        except (IniError, ValueError, TypeError, AttributeError):
+            return None
+    return None
+
+
+def _literal_runner_command(line, cwd, configs, paths, dirs, source, runner, notes):
+    """Return (roots, rules), or (None, {}) for ambiguous pytest invocations."""
+    try:
+        tokens = shlex.split(line, comments=True)
+    except ValueError:
+        return None, {}
+    if (not tokens or any(re.search(r"[\x00\n\r$`{};&|<>]", token) for token in tokens)
+            or any(re.match(r"PYTEST_\w+=", token) for token in tokens)):
+        return None, {}
+    args = _pytest_args(tokens)
+    if args is None:
+        return None, {}
+    roots, ignores = set(), []
+    index = 0
+    while index < len(args):
+        arg = args[index]
+        index += 1
+        flag, sep, value = arg.partition("=")
+        if flag in _PYTEST_VALUE_FLAGS | {"--ignore", "--ignore-glob"}:
+            if not sep:
+                if index >= len(args) or args[index].startswith("-"):
+                    return None, {}
+                value = args[index]
+                index += 1
+            if not value:
+                return None, {}
+            if flag in {"-o", "--override-ini"} and not re.fullmatch(r"log_cli=(?:True|False|true|false|0|1)", value):
+                return None, {}  # could change testpaths/addopts/collection semantics
+            if flag in {"--ignore", "--ignore-glob"}:
+                ignores.append((flag, value))
+        elif arg in _PYTEST_SWITCH_FLAGS or re.fullmatch(r"-[qvsxrfa]+", arg):
+            continue
+        elif arg.startswith("-"):
+            return None, {}  # unknown option arity or collection semantics
+        else:
+            root = _path(arg, cwd)
+            if root is None or root not in dirs and root not in paths:
+                return None, {}
+            roots.add(root)
+    if not roots:
+        roots = _default_test_roots(configs, cwd, dirs)
+    if not roots:
+        return None, {}
+    found = {}
+    for flag, value in ignores:
+        if flag == "--ignore":
+            target = _path(value, cwd)
+            candidates = [target] if target in dirs or target in paths else []
+            if not candidates:
+                notes.append(f"{source}: literal pytest ignore target {value!r} could not be resolved.")
+        else:
+            # A quoted leading-star basename pattern matches the absolute
+            # collection path whenever it matches its basename. Resolve only
+            # exact tracked .py paths, not parent directories or broader globs.
+            if (not re.fullmatch(r"\*[\w.-]*[\w-][\w.*-]*", value) or value.count("*") > 3
+                    or value in {"*.py", "*.pyi"}):
+                notes.append(f"{source}: unsupported pytest ignore-glob {value!r}; retained uncertain paths.")
+                continue
+            if runner == "GitHub Actions" and not any(quote + value + quote in line for quote in ('"', "'")):
+                notes.append(f"{source}: unquoted shell pytest ignore-glob {value!r}; retained uncertain paths.")
+                continue
+            candidates = [path for path in paths if path.endswith(".py")
+                          and fnmatchcase(PurePosixPath(path).name, value)]
+            if len(candidates) > 512:
+                notes.append(f"{source}: pytest ignore-glob {value!r} exceeds the static path bound; retained uncertain paths.")
+                continue
+        for target in candidates:
+            if any(root in dirs and _test_tree(root) and target != root and _within(target, root) for root in roots):
+                found[target] = {"source": source, "reason": f"Ordinary {runner} pytest {flag}={value}",
+                                 "kind": "file" if target in paths else "folder"}
+    return roots, found
+
+
+def _ordinary_job(document, name, job, step):
+    """A generic step name in an integration/service job is not a unit runner."""
+    names = [document.get("name"), name, job.get("name"), step.get("name")]
+    explicit_unit = any(_suite(value) == "unit" for value in names)
+    if any(_suite(value) in {"integration", "mixed"} for value in names) or (job.get("services") and not explicit_unit):
+        return False
+    if any(isinstance(value, str) and re.search(r"\b(?:examples?|coverage|smoke|docs|documentation|lint)\b",
+                                               value.lower().replace("_", "-").replace("-", " ")) for value in names):
+        return False
+    normalized = name.lower().replace("_", "-") if isinstance(name, str) else ""
+    return normalized in _ORDINARY_JOB_NAMES or explicit_unit
+
+
+def _command_source(source, text, line):
+    """Use exact unique source line when available; never invent a line number."""
+    def match(value):
+        value = value.strip()
+        if value == line.strip():
+            return True
+        # INI command assignment and YAML inline scalar representations.
+        prefix = r"commands(?:_pre|_post)?\s*=\s*" if PurePosixPath(source).name == "tox.ini" else r"(?:-\s+)?run:\s*"
+        return re.fullmatch(prefix + re.escape(line.strip()), value) is not None
+    matches = [number for number, value in enumerate(text.splitlines(), 1) if match(value)]
+    return f"{source}:{matches[0]}" if len(matches) == 1 else source
+
+
+def _ordinary_ci_commands(configs, notes):
+    for source, text in configs.items():
+        if not re.fullmatch(r"\.github/workflows/[^/]+\.ya?ml", source) or "pytest" not in text:
+            continue
+        try:
+            document = yaml.load(text, Loader=_WorkflowLoader) or {}
+            for name, job in document.get("jobs", {}).items():
+                steps = job.get("steps", [])
+                checkout_uncertain = any(step.get("uses", "").startswith("actions/checkout@") and
+                                         {"path", "repository", "ref"}.intersection(step.get("with", {}))
+                                         for step in steps)
+                workflow_defaults = document.get("defaults", {}).get("run", {})
+                job_defaults = job.get("defaults", {}).get("run", {})
+                default = job_defaults.get("working-directory", workflow_defaults.get("working-directory", "."))
+                default_shell = job_defaults.get("shell", workflow_defaults.get("shell"))
+                env_file_override = any(isinstance(step.get("run"), str) and
+                                        "GITHUB_ENV" in step["run"] and "PYTEST" in step["run"] for step in steps)
+                for index, step in enumerate(steps, 1):
+                    run = step.get("run")
+                    if not isinstance(run, str) or not re.search(r"\bpytest\b", run) or not _ordinary_job(document, name, job, step):
+                        continue
+                    cwd = _path(step.get("working-directory", default))
+                    location = f"{source} [{name}, step {index}]"
+                    # Environment/cwd mutations and shell control flow can change
+                    # collection. Keep these commands only as uncertainty evidence.
+                    env_override = any(any(isinstance(key, str) and key.startswith("PYTEST_") for key in thing.get("env", {}))
+                                       for thing in (document, job, step))
+                    if (cwd is None or checkout_uncertain or env_override or env_file_override or
+                            step.get("if") is not None or job.get("if") is not None or
+                            step.get("shell", default_shell) not in {None, "bash", "sh"} or _SHELL_CONTROL.search(run)):
+                        yield None, cwd or ".", location, "GitHub Actions"
+                        continue
+                    for line in run.replace("\\\n", " ").splitlines():
+                        if re.search(r"\bpytest\b", line) and not line.lstrip().startswith("#"):
+                            yield line, cwd, _command_source(source, text, line), "GitHub Actions"
+        except (yaml.YAMLError, AttributeError, TypeError, RecursionError, ValueError):
+            notes.append(f"{source}: unsupported workflow structure; retained uncertain paths.")
+            yield None, ".", source, "GitHub Actions"
+
+
+def _tox_commands(configs, notes):
+    """Inspect ordinary testenv declarations only; never run or interpolate tox."""
+    for source, text in configs.items():
+        if PurePosixPath(source).name != "tox.ini" or "pytest" not in text:
+            continue
+        base = str(PurePosixPath(source).parent)
+        try:
+            config = ConfigParser(interpolation=None)
+            config.read_string(text)
+        except (IniError, ValueError):
+            notes.append(f"{source}: unsupported tox configuration; retained uncertain paths.")
+            yield None, base, source, "tox"
+            continue
+        defaults = config["testenv"] if config.has_section("testenv") else {}
+        # Only default testenv or ordinary Python/unit/test environments. A
+        # separate benchmark, integration, coverage or distribution environment
+        # does not redefine the ordinary test suite's explicit ignored paths.
+        ordinary_sections = []
+        for name in config.sections():
+            if not name.startswith("testenv:"):
+                continue
+            envnames = name.split(":", 1)[1]
+            # Literal lists are recognized. Dynamic/factor-expanded definitions
+            # that could alter ordinary commands are uncertainty, not evidence.
+            if all(_TOX_PY_ENV.fullmatch(env.strip()) for env in envnames.split(",")):
+                ordinary_sections.append(config[name])
+            elif ((any(char in envnames for char in "{},") and re.search(r"\b(?:py|unit|test)", envnames)) or
+                    (re.search(r"\b(?:py[\w.]*|unit|tests?)[-_]", envnames) and not _TOX_SEPARATE_FACTOR.search(envnames))):
+                if _TOX_SCOPE_KEYS.intersection(config[name]):
+                    yield None, base, source, "tox"
+        envlist = config["tox"].get("envlist", config["tox"].get("env_list", "")) if config.has_section("tox") else ""
+        if envlist and not any(_TOX_PY_ENV.fullmatch(env.strip()) for env in re.split(r"[,\s]+", envlist)) \
+                and not re.search(r"(?:^|[,\s])py\{[\w.,]+\}(?:$|[,\s])", envlist):
+            # An explicitly specialized-only environment list cannot establish
+            # that the default testenv is actually an ordinary test runner.
+            sections = ordinary_sections
+        else:
+            sections = ([defaults] if config.has_section("testenv") else []) + ordinary_sections
+        seen = set()
+        for section in sections:
+            commands = []
+            for key in ("commands_pre", "commands", "commands_post"):
+                value = section.get(key, defaults.get(key, ""))
+                if value not in commands:
+                    commands.append(value)
+            command = "\n".join(commands)
+            if not re.search(r"\bpytest\b", command):
+                if section is not defaults and any(key in section for key in ("commands", "commands_pre", "commands_post")):
+                    yield None, base, source, "tox"
+                continue
+            cwd_setting = section.get("changedir", section.get("change_dir", defaults.get(
+                "changedir", defaults.get("change_dir", "."))))
+            cwd = base if cwd_setting in {".", "{toxinidir}", "{tox_root}"} else _path(cwd_setting, base)
+            env = section.get("setenv", defaults.get("setenv", "")) + section.get("set_env", defaults.get("set_env", ""))
+            inherited = section.get("passenv", defaults.get("passenv", "")) + section.get("pass_env", defaults.get("pass_env", ""))
+            if (cwd is None or "PYTEST_" in env or any(fnmatchcase("PYTEST_ADDOPTS", word) for word in inherited.split())
+                    or _SHELL_CONTROL.search(command)):
+                yield None, base, source, "tox"
+                continue
+            for line in command.replace("\\\n", " ").splitlines():
+                if not re.search(r"\bpytest\b", line) or line.lstrip().startswith("#") or (line, cwd) in seen:
+                    continue
+                seen.add((line, cwd))
+                yield line, cwd, _command_source(source, text, line), "tox"
+
+
+def inspect_runner_ignores(configs, paths, dirs):
+    """Resolve literal ignores shared by overlapping ordinary runner commands."""
+    notes, invocations = [], []
+    for line, cwd, source, runner in (*_tox_commands(configs, notes), *_ordinary_ci_commands(configs, notes)):
+        roots, rules = (_literal_runner_command(line, cwd, configs, paths, dirs, source, runner, notes)
+                        if line is not None else (None, {}))
+        invocations.append((roots or {cwd}, rules))
+        if roots is None and (line is None or "--ignore" in line):
+            notes.append(f"{source}: ordinary pytest command could not be resolved; retained uncertain paths.")
+    candidates = {target for _, rules in invocations for target in rules}
+    result = {}
+    for target in sorted(candidates):
+        supporting = []
+        for roots, rules in invocations:
+            if not any(_within(target, root) or _within(root, target) for root in roots):
+                continue
+            covered = next((rule for ignored, rule in rules.items() if ignored == target or
+                            rule.get("kind") == "folder" and _within(target, ignored)), None)
+            if covered is None:
+                notes.append(f"{target}: retained because an ordinary pytest command did not establish its exclusion.")
+                break
+            if target in rules and rules[target] not in supporting:
+                supporting.append(rules[target])
+        else:
+            if supporting:
+                first = supporting[0]
+                # Adjacent lines in the same source establish the shared
+                # serial/non-serial ignore; compact provenance to a line range.
+                source, _, line = first["source"].rpartition(":")
+                same = [rule for rule in supporting if rule["reason"] == first["reason"] and
+                        rule["source"].startswith(source + ":") and rule["source"].rsplit(":", 1)[1].isdigit()]
+                lines = sorted({int(rule["source"].rsplit(":", 1)[1]) for rule in same}) if line.isdigit() else []
+                if lines and lines == list(range(lines[0], lines[-1] + 1)) and len(lines) > 1:
+                    first = dict(first, source=f"{source}:{lines[0]}-{lines[-1]}")
+                    supporting = [rule for rule in supporting if rule not in same]
+                else:
+                    supporting = supporting[1:]
+                if supporting:
+                    first = dict(first, also_supported_by=supporting)
+                result[target] = first
+    return result, notes
+
+
 def inspect_python_scope(configs: dict[str, str], paths: set[str], existing_rules=None) -> tuple[dict[str, dict], list[str]]:
     dirs = {str(parent) for path in paths for parent in PurePosixPath(path).parents}
     rules, notes = dict(existing_rules or {}), []
@@ -212,7 +502,7 @@ def inspect_python_scope(configs: dict[str, str], paths: set[str], existing_rule
     def add(folder, rule):
         previous = rules.get(folder)
         if previous is None:
-            rules[folder] = dict(rule, kind="folder")
+            rules[folder] = {"kind": "folder", **rule}
         elif (previous["source"], previous["reason"]) != (rule["source"], rule["reason"]):
             extra = previous.get("also_supported_by", [])
             if rule not in extra:
@@ -226,6 +516,11 @@ def inspect_python_scope(configs: dict[str, str], paths: set[str], existing_rule
                 add(folder, rule)
         except (ValueError, TypeError, AttributeError, IniError):
             notes.append(f"{source}: unsupported pytest options; retained uncertain paths.")
+
+    breeze_rules, breeze_notes = inspect_breeze_scope(configs, dirs)
+    for folder, rule in breeze_rules.items():
+        add(folder, rule)
+    notes.extend(breeze_notes)
 
     suites = {"unit": defaultdict(set), "integration": defaultdict(set)}
     overriding_roots = set()
@@ -249,7 +544,8 @@ def inspect_python_scope(configs: dict[str, str], paths: set[str], existing_rule
                 if roots is None:
                     notes.append(f"{evidence}: pytest target could not be resolved; retained uncertain paths.")
                     roots = {cwd} if kind == "unit" else set()
-                if kind == "unit" and any(re.match(r"^(?:-o|--override-ini=)?addopts=", arg) for arg in args):
+                if kind == "unit" and any(re.match(
+                    r"^(?:-o|--override-ini=)?(?:addopts|norecursedirs)=", arg) for arg in args):
                     overriding_roots.update(roots)
                 for path in roots:
                     suites[kind][path].add(evidence)
@@ -273,6 +569,16 @@ def inspect_python_scope(configs: dict[str, str], paths: set[str], existing_rule
             unit_source = min(e for root in related for e in units[root])
             add(folder, {"source": f"{min(locations)}; {unit_source}",
                          "reason": "Dedicated integration pytest root, disjoint from declared unit roots in its test tree"})
+    runner_rules, runner_notes = inspect_runner_ignores(configs, paths, dirs)
+    notes.extend(runner_notes)
+    for target, rule in runner_rules.items():
+        # Existing explicit unit roots (including a recognised shell script)
+        # can still contradict an otherwise proven ordinary runner ignore.
+        if (unresolved_unit_root or any(_within(root, target) for root in units)
+                or any(_within(target, root) for root in overriding_roots)):
+            notes.append(f"{target}: retained because an explicit unit target overlaps its runner ignore rule.")
+            continue
+        add(target, rule)
     return rules, sorted(set(notes))
 
 

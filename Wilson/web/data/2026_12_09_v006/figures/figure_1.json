@@ -1,0 +1,58 @@
+{
+  "categories": [
+    "other_parsed",
+    "both_detectors",
+    "tree_sitter_only",
+    "pattern_only",
+    "parse_errors",
+    "incomplete_artifacts"
+  ],
+  "id": "files",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2406,
+      "repo": "apache-airflow",
+      "total": 7834,
+      "values": {
+        "both_detectors": 2281,
+        "incomplete_artifacts": 0,
+        "other_parsed": 5428,
+        "parse_errors": 0,
+        "pattern_only": 82,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "repo": "apache-iceberg-python",
+      "total": 211,
+      "values": {
+        "both_detectors": 96,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1151,
+      "repo": "apache-superset",
+      "total": 3192,
+      "values": {
+        "both_detectors": 1137,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2041,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

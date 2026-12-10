@@ -1,0 +1,19 @@
+{
+  "kind": "read-only-scope-audit",
+  "sourceRunId": "2026_12_09_v005",
+  "sourceLedger": "Wilson/results/derived/2026_12_09_v005/vic_test_files.csv",
+  "sourceLedgerSha256": "e736c32e63c571f6f77a01af00551e29b9ef79d4545561695e756a9142637823",
+  "snapshotSha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+  "createdAt": "2026-12-09T20:33:47.857403+00:00",
+  "note": "Recommendation and counts projected from the measured Baseline audit rows. No scope policy applied and no new matching/timing run. Review and conditional paths are not assumed excluded. Evidence comes from pinned source.",
+  "artifacts": [
+    {
+      "path": "airflow_scope_audit.csv",
+      "sha256": "c7c0013c8ba6358f40535fee4991f7d191c335bf521d3a6433a9ca1bd0f61b13"
+    },
+    {
+      "path": "airflow_scope_audit_files.csv",
+      "sha256": "cef9180c23098339f78716f35858bae43b9bb340fd6f5b0bdda31a97d19a8c4b"
+    }
+  ]
+}

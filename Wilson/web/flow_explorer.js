@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const STEPS = ["scope", "pattern", "syntax", "union", "assertions", "matching", "timing", "aggregate"];
+  const STEPS = ["scope", "pattern", "syntax", "union", "assertions", "matching", "timing", "pr", "aggregate"];
   const MODES = ["included", "automatic", "manual", "active"];
   const MATCH_COUNTS = [
     ["single", "rq1_matched"], ["multiple", "rq1_multiple_modules"],
@@ -65,7 +65,15 @@
   }
 
   function repoLabel(repo) {
-    return repo?.name ?? t("na");
+    if (!repo) return t("na");
+    const selection = window.RQ1_ACTIVE_SELECTION?.();
+    return isPlannedOnly(repo,selection) ? `${repo.name} · ${t("plannedSampleOnly")}` : repo.name;
+  }
+
+  function isPlannedOnly(repo,selection) {
+    const configured = (snapshot?.configured?.repositories || []).map(value=>typeof value==="string"?value:value?.repo);
+    return Boolean(selection?.dataset && configured.includes(repo.name) &&
+      !(selection.dataset.rows || []).some(row=>row.repo===repo.name));
   }
 
   function status(value, kind = "pass") {
@@ -126,7 +134,9 @@
   }
 
   function chooseView() {
-    const repos = Array.isArray(flow?.repos) ? flow.repos : [];
+    const selection = window.RQ1_ACTIVE_SELECTION?.();
+    const repos = (Array.isArray(flow?.repos) ? flow.repos : []).filter(repo =>
+      !selection?.dataset || selection.repos.includes(repo.name) || isPlannedOnly(repo,selection));
     const repo = repos.find((item) => item.name === state.repo) || repos.find((item) => item.samples?.length && item.name === "apache-iceberg-python") || repos.find((item) => item.samples?.length) || repos[0];
     if (!repo) return { repos, repo: null, sample: null };
     const changedRepo = state.repo !== repo.name;
@@ -155,7 +165,9 @@
   function scopeStage(view) {
     const { repo, sample } = view;
     const allowed = sample.languageAllowed;
-    return `<p>${te("stage1Desc")}</p><div class="flow-detail-grid">${info("repository", `<strong>${esc(repo.name)}</strong>`)}${info("pinned", `<code>${esc(repo.pin || t("na"))}</code>`)}${info("configured", `<strong>${esc(languagesLabel(flow.configuredLanguages))}</strong>`)}${info("languageGate", `${status(allowed)} <strong>${esc(languageName(sample.language))}</strong>`, t(allowed === false ? "excludedDesc" : allowed === true ? "allowedDesc" : "languageUnknown"))}</div><div class="flow-detail-grid">${info("patternSettings", tokenList(repo.patterns))}${info("roots", tokenList(repo.testFolders))}</div>${note("noExclusionsReplay")}${implementation("sourceCode", "language", true)}`;
+    const breeze = repo.name === "apache-airflow" ? note("breezeAutomatic") + (flow?.snippets?.breeze ? implementation("breezeCode", "breeze") : "") : "";
+    const runner=note("runnerAutomaticV3")+(flow?.snippets?.runner?implementation("runnerCode","runner"):"");
+    return `<p>${te("stage1Desc")}</p><div class="flow-detail-grid">${info("repository", `<strong>${esc(repo.name)}</strong>`)}${info("pinned", `<code>${esc(repo.pin || t("na"))}</code>`)}${info("configured", `<strong>${esc(languagesLabel(flow.configuredLanguages))}</strong>`)}${info("languageGate", `${status(allowed)} <strong>${esc(languageName(sample.language))}</strong>`, t(allowed === false ? "excludedDesc" : allowed === true ? "allowedDesc" : "languageUnknown"))}</div><div class="flow-detail-grid">${info("patternSettings", tokenList(repo.patterns))}${info("roots", tokenList(repo.testFolders))}</div>${breeze}${runner}${note("researchScopeReplay")}${note("noExclusionsReplay")}${implementation("sourceCode", "language", true)}`;
   }
 
   function patternStage(view) {
@@ -193,11 +205,27 @@
   }
 
   function matchingStage() {
-    return `<p>${te("matchingDesc")}</p>${note("sampleEvidenceBoundary")}<p>${te("nameMethodBoundary")} <a href="#method-comparison">${te("methodComparisonLink")}</a></p><div class="flow-lab"><h3>${te("matchingLab")}</h3><p>${te("matchingLabDesc")}</p><div id="matching-decision-lab"></div></div>${implementation("matchCode", "matchDecision", true)}`;
+    const baselineSteps=[["baselineNamesTitle","baselineNamesBody"],["baselineFallbackTitle","baselineFallbackBody"],["baselineStatusTitle","baselineStatusBody"]];
+    return `<p>${te("matchingDesc")}</p>${note("sampleEvidenceBoundary")}<p>${te("nameMethodBoundary")} <a href="#method-comparison">${te("methodComparisonLink")}</a></p><div class="flow-lab"><h3>${te("matchingLab")}</h3><p>${te("matchingLabDesc")}</p><div id="matching-decision-lab"></div></div>${implementation("matchCode", "matchDecision", true)}
+      <section class="flow-data-card"><h3>${te("baselineMatchingFlow")}</h3><div class="flow-detail-grid">${baselineSteps.map(([title,body])=>info(title,`<p>${te(body)}</p>`)).join("")}</div></section>`;
   }
 
   function timingStage() {
-    return `<p>${te("originDesc")}</p>${note("sampleEvidenceBoundary")}<div class="flow-detail-grid">${info("testCommit", '<code>T</code>')}${info("moduleCommit", '<code>M</code>')}</div><ul class="flow-rule-list">${["before", "same", "after", "unclear", "unresolved"].map((key) => `<li>${te(key)}</li>`).join("")}</ul><p>${te("timingDesc")}</p>${implementation("originCode", "origin", true)}${implementation("timingCode", "timing", true)}`;
+    return `<p>${te("originDesc")}</p>${note("sampleEvidenceBoundary")}<div class="flow-detail-grid">${info("testCommit", '<code>T</code>')}${info("moduleCommit", '<code>M</code>')}</div><ul class="flow-rule-list">${["before", "same", "after", "unclear", "unresolved"].map((key) => `<li>${te(key)}</li>`).join("")}</ul><p>${te("timingDesc")}</p>${note("prTimingNext")}${implementation("originCode", "origin", true)}${implementation("timingCode", "timing", true)}`;
+  }
+
+  function prStage() {
+    const stages=["prEligible","prAcquire","prProof","prTrace"];
+    return `<p>${te("prTimingDesc")}</p>${note("sampleEvidenceBoundary")}
+      <div class="flow-detail-grid" data-flow-pr-steps>${stages.map(key=>info(key,`<p>${te(key+"Body")}</p>`)).join("")}</div>
+      <section class="flow-data-card" data-flow-pr-example><h3>${te("prExampleTitle")}</h3>
+        <div class="rule-flow-track"><div class="rule-flow-node"><b>S · Same</b><small>${te("prExampleMain")}</small></div>
+          <span aria-hidden="true" class="rule-flow-arrow">→</span><div class="rule-flow-node"><b>A → B</b><small>${te("prExampleInside")}</small></div>
+        </div><p><strong>${te("prExampleResult")}</strong></p></section>
+      ${implementation("prAcquisitionCode", "prAcquisition", true)}
+      ${implementation("prTimingCode", "prTiming", true)}
+      ${implementation("prTraceCode", "prTrace")}
+      <p><a href="#method-comparison">${te("methodComparisonLink")} →</a></p>`;
   }
 
   function sameLanguages(a, b) {
@@ -226,11 +254,41 @@
     return `<article class="flow-data-card"><h3>${te(title)}</h3><div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">${te("status")}</th><th scope="col">${te("count")}</th><th scope="col">%</th></tr></thead><tbody>${lines}<tr class="total-row"><th scope="row">${te("total")}</th><td>${esc(fmt(denominator))}</td><td>${esc(totals)}</td></tr></tbody></table></div>${!reconciled ? `<p class="chart-note">${te("countsUnavailable")}</p>` : ""}</article>`;
   }
 
+  function savedScopeNotice(dataset,mode) {
+    if (mode!=="automatic") return "";
+    if(dataset?.automaticScopePolicy==="airflow-breeze-pytest-runner-v3") return note("runnerSavedV3");
+    return snapshot?.configured?.automaticScopePolicy==="airflow-breeze-pytest-runner-v3"?note("runnerHistorical"):"";
+  }
+  function selectedAggregate(view, selection) {
+    const repo = view.repo, dataset=selection?.dataset;
+    const intro = `<p>${te("aggregationDesc")}</p>${note("sharedFilterAggregate")}`;
+    if (!dataset || !repo || !selection.repos.includes(repo.name)) return intro+note("noAggregate");
+    const row=dataset.rows?.find(row=>row.repo===repo.name&&row.sha===repo.pin&&row.mode===selection.mode);
+    if (!row) return intro+note("noAggregate");
+    const p=window.RQ1_METHOD_COMPARISON;
+    const methods=selection.methods.map(method=>{
+      const value=method==="baseline"?p?.baselineView(row):selection.basis==="snapshot"?p?.snapshotView(row):p?.primaryView(row);
+      const name=method==="baseline"?te(value?.schemaVersion===2?"baselineV2":value?.schemaVersion===1?"baselineV1":"baselineUnknown"):"Assertion · "+(selection.basis==="snapshot"?t("snapshot"):t(dataset.targetBasis));
+      if (!value?.matching || !value?.timing) return `<article class="flow-data-card"><h3>${esc(name)}</h3>${note("countsUnavailable")}</article>`;
+      const timing=Object.fromEntries(Object.entries(value.timing).map(([key,count])=>[key,count]));
+      const label={before:"Before",same:"Same",after:"After",mixed:"Mixed",unclear:"Unclear",unresolved:"Unresolved"};
+      const matchLabels={single:"single",multiple:"multiple",review:"review",ambiguous:"ambiguous",unmatched:"unmatched",linked:"nameLinked",unsupported:"nameUnsupported"};
+      const pairLabels={before:"Before",same:"Same",after:"After",unclear:"Unclear",history_unresolved:"HistoryUnresolved"};
+      const pairTable=(key, counts)=>counts?aggregateTable(key,Object.keys(pairLabels).map(k=>[pairLabels[k],k]),{...counts,total:value.pairTotal},"total"):
+        `<article class="flow-data-card"><h3>${te(key)}</h3>${note("countsUnavailable")}</article>`;
+      return `<section><h3>${esc(name)}</h3><div class="flow-detail-grid">${aggregateTable("matched",Object.keys(value.matching).map(key=>[matchLabels[key],key]),{...value.matching,total:value.total},"total")}${aggregateTable("fileTiming",Object.keys(timing).map(key=>[label[key],key]),{...timing,total:value.total},"total")}${pairTable("pairGitTiming",value.pairGit)}${pairTable("pairPrTiming",value.pairAdjusted)}</div></section>`;
+    }).join("");
+    return intro+`<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path">${esc(datasetLabel(dataset))} · ${esc(t(selection.mode))} · <code>${esc(repo.pin)}</code></p>${note("archivedSampleBoundary")}${savedScopeNotice(dataset,selection.mode)}<div class="flow-stat-grid"><article class="flow-stat"><span>${te("candidates")}</span><strong>${esc(fmt(row.test_candidates))}</strong></article><article class="flow-stat"><span>${te("selected")}</span><strong>${esc(fmt(row.rq1_selected))}</strong></article></div></article>${methods}`;
+  }
+
   function aggregateStage(view) {
+    const selection = window.RQ1_ACTIVE_SELECTION?.();
+    if (selection?.dataset) return selectedAggregate(view,selection);
     const repo = view.repo;
     const eligible = (snapshot?.datasets || []).filter((dataset) => dataset.rows?.some((row) => row.repo === repo.name && row.sha === repo.pin));
     const dataset = eligible.find((item) => item.id === state.dataset) || eligible.find((item) => item.id === snapshot?.selectedId) || eligible[0];
-    if (!dataset) return `<p>${te("aggregationDesc")}</p>${note("noAggregate")}${implementation("aggregateCode", "aggregate", true)}`;
+    const methodNotice = snapshot?.configured?.baselineOnly ? `${note("baselineOnlyAggregate")}<p><a href="#method-comparison">${te("methodComparisonLink")} →</a></p>` : "";
+    if (!dataset) return `<p>${te("aggregationDesc")}</p>${methodNotice}${note("noAggregate")}${implementation("aggregateCode", "aggregate", true)}`;
     state.dataset = dataset.id;
     const rows = dataset.rows.filter((row) => row.repo === repo.name && row.sha === repo.pin);
     const availableModes = MODES.filter((mode) => rows.some((row) => row.mode === mode));
@@ -240,16 +298,17 @@
     if (!row) return `<p>${te("aggregationDesc")}</p>${selector}${note("noAggregateMode")}${implementation("aggregateCode", "aggregate", true)}`;
     const matchingCohort = sameLanguages(dataset.languages, flow.configuredLanguages);
     const source = safePath(dataset.source);
+    const breeze = repo.name === "apache-airflow" && state.mode === "automatic" ? note(["airflow-breeze-v1","airflow-breeze-pytest-v2","airflow-breeze-pytest-runner-v3"].includes(dataset.automaticScopePolicy) ? "breezeCurrentRun" : "breezeOlderRun") : "";
     const summary = `<div class="flow-stat-grid"><article class="flow-stat"><span>${te("candidates")}</span><strong>${esc(fmt(row.test_candidates))}</strong></article><article class="flow-stat"><span>${te("selected")}</span><strong>${esc(fmt(row.rq1_selected))}</strong></article><article class="flow-stat"><span>${te("strict")}</span><strong>${esc(fmt(row.rq1_matched))}</strong></article></div>`;
-    return `<p>${te("aggregationDesc")}</p>${selector}<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path"><strong>${esc(datasetLabel(dataset))}</strong> · <code>${esc(repo.pin)}</code></p>${note("archivedSampleBoundary")}${matchingCohort ? note("aggregateSameCohort") : note("differentCohort", { languages: languagesLabel(dataset.languages), configured: languagesLabel(flow.configuredLanguages) })}${summary}${source ? `<p class="source-links"><a href="${esc(source)}" target="_blank" rel="noopener">${te("sourceCsv")}</a></p>` : ""}</article><div class="flow-detail-grid">${aggregateTable("matched", MATCH_COUNTS, row, "rq1_selected")}${aggregateTable("fileTiming", FILE_TIMINGS, row, "rq1_selected")}${aggregateTable("strict", STRICT_TIMINGS, row, "rq1_matched")}</div>${implementation("aggregateCode", "aggregate", true)}`;
+    return `<p>${te("aggregationDesc")}</p>${methodNotice}${selector}<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path"><strong>${esc(datasetLabel(dataset))}</strong> · <code>${esc(repo.pin)}</code></p>${note("archivedSampleBoundary")}${matchingCohort ? note("aggregateSameCohort") : note("differentCohort", { languages: languagesLabel(dataset.languages), configured: languagesLabel(flow.configuredLanguages) })}${breeze}${savedScopeNotice(dataset,state.mode)}${summary}${source ? `<p class="source-links"><a href="${esc(source)}" target="_blank" rel="noopener">${te("sourceCsv")}</a></p>` : ""}</article><div class="flow-detail-grid">${aggregateTable("matched", MATCH_COUNTS, row, "rq1_selected")}${aggregateTable("fileTiming", FILE_TIMINGS, row, "rq1_selected")}${aggregateTable("strict", STRICT_TIMINGS, row, "rq1_matched")}</div>${implementation("aggregateCode", "aggregate", true)}`;
   }
 
-  const STAGE_RENDERERS = [scopeStage, patternStage, syntaxStage, unionStage, assertionStage, matchingStage, timingStage, aggregateStage];
+  const STAGE_RENDERERS = [scopeStage, patternStage, syntaxStage, unionStage, assertionStage, matchingStage, timingStage, prStage, aggregateStage];
 
   function stageInfo(view) {
     if (!view.sample) return `<div class="flow-empty"><h3>${te("noSamples")}</h3>${view.repo?.error ? `<p>${esc(view.repo.error)}</p>` : ""}</div>`;
     if (!state.started) return `<div class="flow-empty"><h3>${te("chooseAndStart")}</h3><p>${te("introReplay")}</p><p>${te("introLater")}</p><button type="button" class="button button-primary primary-button" data-flow-action="start">${te("start")}</button></div>`;
-    const sourceKind = state.step < 4 ? "replay" : state.step < 7 ? "method" : "aggregate";
+    const sourceKind = state.step < 4 ? "replay" : STEPS[state.step] === "aggregate" ? "aggregate" : "method";
     const title = t(`stage${state.step + 1}`);
     const previous = `<button type="button" class="button button-secondary secondary-button" data-flow-action="previous"${state.step === 0 ? " disabled" : ""}>← ${te("previous")}</button>`;
     const next = state.step === STEPS.length - 1 ? `<button type="button" class="button button-primary primary-button" data-flow-action="finish">${te("finish")}</button>` : `<button type="button" class="button button-primary primary-button" data-flow-action="next">${te("next")} →</button>`;

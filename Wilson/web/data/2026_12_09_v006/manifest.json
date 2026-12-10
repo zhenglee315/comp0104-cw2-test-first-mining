@@ -1,0 +1,321 @@
+{
+  "artifacts": [
+    {
+      "path": "figures/figure_0.json",
+      "sha256": "391d129e34319cc6692f7161b7753711b31e481877d2980d3487faa82093f68b",
+      "size": 1224
+    },
+    {
+      "path": "figures/figure_0.png",
+      "sha256": "8cf1c37763fb42ee32eb1762ca608ba24ccb566be614857aef6e99679204ffa2",
+      "size": 192867
+    },
+    {
+      "path": "figures/figure_1.json",
+      "sha256": "997125ad2d6c6ca3a9585d6a86c341d70ad8376f63e9e1a56a4d556a382f66b4",
+      "size": 1232
+    },
+    {
+      "path": "figures/figure_1.png",
+      "sha256": "69211abe3fab12b6b332c930948a8d8d270da56014bf724ab05221e3dab9ea07",
+      "size": 125508
+    },
+    {
+      "path": "figures/figure_2.json",
+      "sha256": "bf98ae2882efd30e6e360a12830869d92f75dbf65b41706c17bc445778367ab1",
+      "size": 1956
+    },
+    {
+      "path": "figures/figure_2.png",
+      "sha256": "cf55cef3e73bfe73f8eb87aca0984badafa2053e808bbcaf83522f2fa4c9f480",
+      "size": 92688
+    },
+    {
+      "path": "figures/figure_3.json",
+      "sha256": "1b6a4c61cfe47038d009208d7415b5bb76e479402a848fde5f4b1371d988e696",
+      "size": 3717
+    },
+    {
+      "path": "figures/figure_3.png",
+      "sha256": "ec5b8b701b6630d33a97dc37ec72d6a0255871ed2f77b646ae1c11e298c4a641",
+      "size": 184148
+    },
+    {
+      "path": "figures/figure_4.json",
+      "sha256": "a4b4503483516e2a5871d309e6fbd288e2f2c04d7e7e2b48cc616e4db0107b52",
+      "size": 3213
+    },
+    {
+      "path": "figures/figure_4.png",
+      "sha256": "14efebf78b0908ea2484c089a5f15ce9760f93bd87a7ca7dcc025728dd3a1018",
+      "size": 180947
+    },
+    {
+      "path": "figures/figure_5.json",
+      "sha256": "d92a2de6bb2e54767e27f1e3a02b70354a9fbcd923496ab39446c624164c2c89",
+      "size": 15454
+    },
+    {
+      "path": "figures/figure_5.png",
+      "sha256": "28537d497345e3e1002b651108aeee842ff404eacd68f7e07cc79a16da834f36",
+      "size": 597214
+    },
+    {
+      "path": "figures/figure_6.json",
+      "sha256": "6a71ad7ce32de16d64a8e8bfe65de7682af8f527ce04502d6a9bc1edf9ca52d8",
+      "size": 2937
+    },
+    {
+      "path": "figures/figure_6.png",
+      "sha256": "b154a04e42a2348800d275f3dfb22050d9a80c1a6303f985e6e57b3ad64b219b",
+      "size": 169596
+    },
+    {
+      "path": "figures/figure_7.json",
+      "sha256": "1e7202583eb7129dad5bb32dfde7f9d966199a150f53bebeea5bcf6444a672be",
+      "size": 3060
+    },
+    {
+      "path": "figures/figure_7.png",
+      "sha256": "89589cfaef4b201c7eba7ae0b86b6bf7148bf04b5c8c718722b34713ac9dd49c",
+      "size": 203327
+    },
+    {
+      "path": "pairs.csv",
+      "sha256": "527edd5e30724c3c8b3258243183da08cc468c07cd85bdb9c269e33d62d3fc46",
+      "size": 51109803
+    },
+    {
+      "path": "pairs.json",
+      "sha256": "28f308e60fba9481ddd1f393275c977b35686980c1f8d973a3e1dcbfcac7b0a8",
+      "size": 64557858
+    },
+    {
+      "path": "run.json",
+      "sha256": "c28b26926b566fdbf9e68c3a8f224f41823eb5f807fcc2b2d886b7f3f852ec24",
+      "size": 110303
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "96369234fd2ed2012901f12b338ccdaaa3d0250e7bc335d7316bb9faa8327c99",
+      "size": 36421
+    },
+    {
+      "path": "summary.json",
+      "sha256": "1b5e19534b0ab5413bc49cf37decbcfc84580b28edd56c889a45d5faeb87275f",
+      "size": 61272
+    }
+  ],
+  "catalog": {
+    "automaticScopePolicy": "airflow-breeze-v1",
+    "completedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "languages": [
+      "python"
+    ],
+    "requestedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "rq1Complete": true,
+    "targetBasis": "origin"
+  },
+  "completedAt": "2026-12-09T21:50:59.050737+00:00",
+  "createdAt": "2026-12-09T20:36:29.495741+00:00",
+  "metadata": {
+    "activeExcludeFolders": null,
+    "automaticScopePolicy": "airflow-breeze-v1",
+    "completedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "languages": [
+      "python"
+    ],
+    "manualConfigured": {
+      "apache-airflow": true,
+      "apache-iceberg-python": true,
+      "apache-superset": true
+    },
+    "manualExcludeFolders": {
+      "apache-airflow": [
+        "airflow-core/tests/system",
+        "dev/breeze/tests/integration_tests",
+        "airflow-e2e-tests/tests",
+        "task-sdk-integration-tests/tests"
+      ],
+      "apache-beam": [
+        "learning/tour-of-beam/backend/integration_tests"
+      ],
+      "apache-iceberg-python": [
+        "tests/integration",
+        "tests/benchmark",
+        "tests/notebooks"
+      ],
+      "apache-spark": [
+        "connector/credential-aws-integration-tests/src/test",
+        "connector/docker-integration-tests/src/test",
+        "resource-managers/kubernetes/integration-tests/src/test"
+      ],
+      "apache-superset": [
+        "tests/integration_tests",
+        "tests/testcontainers",
+        "superset-frontend/playwright/tests"
+      ]
+    },
+    "nameBaseline": {
+      "cohort": "same-selected-test-files-and-pinned-production-index",
+      "enabled": true,
+      "method": "vic-naming-adapted",
+      "prPolicy": "local-refs-only; supplementary; never changes Git timing",
+      "schemaVersion": 1,
+      "sourceFolders": {
+        "apache-airflow": [
+          "airflow-core/src/airflow",
+          "task-sdk/src/airflow",
+          "airflow-ctl/src/airflowctl",
+          "providers",
+          "shared",
+          "dev/breeze/src/airflow_breeze",
+          "devel-common/src",
+          "clients/python",
+          "dev/registry",
+          "dev/registry/registry_tools",
+          "dev/mypy/src/airflow_mypy"
+        ],
+        "apache-beam": [
+          "sdks/python/apache_beam"
+        ],
+        "apache-iceberg-python": [
+          "pyiceberg"
+        ],
+        "apache-spark": [
+          "python/pyspark"
+        ],
+        "apache-superset": [
+          "superset",
+          "superset-core/src/superset_core",
+          "superset-extensions-cli/src/superset_extensions_cli"
+        ]
+      },
+      "testFolders": {
+        "apache-airflow": [
+          "airflow-core/tests",
+          "task-sdk/tests",
+          "airflow-ctl/tests",
+          "chart/tests",
+          "providers",
+          "shared",
+          "dev/breeze/tests",
+          "devel-common/tests",
+          "scripts",
+          "clients/python",
+          "airflow-core/tests/unit",
+          "dev/registry/tests",
+          "dev/mypy/tests"
+        ],
+        "apache-beam": [
+          "sdks/python/apache_beam",
+          "sdks/python"
+        ],
+        "apache-iceberg-python": [
+          "tests"
+        ],
+        "apache-spark": [
+          "python/pyspark"
+        ],
+        "apache-superset": [
+          "tests",
+          "tests/unit_tests",
+          "tests/integration_tests",
+          "superset-core/tests",
+          "superset-extensions-cli/tests"
+        ]
+      }
+    },
+    "outputs": {
+      "csv_RQ1": true,
+      "csv_pairs": true,
+      "csv_summary": true,
+      "draw_baseline_matching": true,
+      "draw_baseline_timing": true,
+      "draw_exclusions": true,
+      "draw_files": true,
+      "draw_languages": true,
+      "draw_rq1_matching": true,
+      "draw_rq1_timing": true,
+      "draw_test_exclusions": true
+    },
+    "repositories": [
+      {
+        "patterns": [
+          "test_*.py"
+        ],
+        "repo": "apache-airflow",
+        "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+        "testFolders": [
+          "airflow-core/tests",
+          "providers",
+          "task-sdk/tests",
+          "airflow-ctl/tests",
+          "chart/tests",
+          "dev/breeze/tests",
+          "devel-common/tests",
+          "shared",
+          "scripts",
+          "clients/python",
+          "dev/registry/tests",
+          "dev/mypy/tests"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "repo": "apache-iceberg-python",
+        "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+        "testFolders": [
+          "tests"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py",
+          "*_tests.py",
+          "*.test.[jt]s",
+          "*.test.[jt]sx",
+          "*_spec.[jt]s",
+          "*_spec.[jt]sx"
+        ],
+        "repo": "apache-superset",
+        "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+        "testFolders": [
+          "tests",
+          "superset-core/tests",
+          "superset-extensions-cli/tests",
+          "superset-frontend/src",
+          "superset-frontend/spec",
+          "superset-frontend/plugins",
+          "superset-frontend/packages",
+          "superset-frontend/tools",
+          "superset-frontend/playwright",
+          "superset-embedded-sdk/src",
+          "superset-websocket/spec"
+        ]
+      }
+    ],
+    "requestedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "rq1Complete": true,
+    "targetBasis": "origin"
+  },
+  "run": "run.json",
+  "runId": "2026_12_09_v006",
+  "schemaVersion": 1
+}

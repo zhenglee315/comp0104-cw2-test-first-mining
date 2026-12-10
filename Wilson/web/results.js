@@ -3,7 +3,7 @@
   "use strict";
 
   const MODES = {
-    included: "No folder exclusions",
+    included: "No scan exclusions",
     automatic: "Automatic unit scope",
     manual: "Manual folder scope",
     active: "Active custom scope",
@@ -36,15 +36,15 @@
   const FIGURES = [
     {
       id: "languages", number: "0", title: "Repository language composition",
-      report: "Figure 0 reports the file-extension composition of each pinned repository and identifies the languages selected for test discovery using hatching.",
+      report: "Figure 0 reports the full tracked regular-file composition of each pinned repository independently of the discovery language filter. It separately identifies and counts selected-language files before test-scope exclusions; hatching marks that subset.",
     },
     {
       id: "files", number: "1", title: "Test file discovery",
       report: "Figure 1 summarises the source-file population and statically discovered test candidates under the active scope, retaining parse errors and incomplete artifacts as explicit categories.",
     },
     {
-      id: "exclusions", number: "2", title: "Folder exclusions",
-      report: "Figure 2 compares source-file retention across the no-exclusion, configuration-derived and manually specified scopes.",
+      id: "exclusions", number: "2", title: "Scan exclusions",
+      report: "Figure 2 compares source-file retention across the no-exclusion, configuration-derived (folder/file) and manually specified (folder) scan scopes.",
     },
     {
       id: "test_exclusions", number: "3", title: "Test discovery by scope",
@@ -58,6 +58,22 @@
       id: "rq1_timing", number: "5", title: "Git timing by matching status",
       report: "Figure 5 decomposes each matching outcome into file-level Git timing categories, preserving incomplete and uncertain observations in the denominator.",
     },
+    {
+      id: "baseline_matching", number: "6", title: "Vic Baseline matching outcomes", optional: true,
+      report: "Figure 6 partitions the pinned-snapshot cohort into Single (heuristic) (original Linked), Ambiguous, Unmatched and Unsupported. Baseline chooses at most one proposed module per test file, so Multiple targets is not applicable, not a measured zero. A heuristic link is not assertion verification.",
+    },
+    {
+      id: "baseline_timing", number: "7", title: "Vic Baseline Git timing", optional: true,
+      report: "Figure 7 compares Git introductions under the pinned-snapshot Vic Baseline, preserving unlinked files and unresolved history as Unresolved. Each bar uses all selected files as its denominator.",
+    },
+    {
+      id: "pair_git_timing", number: "8", title: "Git-level test–module pair timing", optional: true,
+      report: "Figure 8 compares the original Git introduction order of every recorded test–module pair. Assertion-verified pairs and Vic Baseline heuristic links have separate denominators, including unresolved histories.",
+    },
+    {
+      id: "pair_pr_adjusted_timing", number: "9", title: "PR-adjusted test–module pair timing", optional: true,
+      report: "Figure 9 uses the same measured pairs as Figure 8. Only verified within-PR Before or After evidence moves a Git-level Same pair; unknown, unclear or unavailable PR evidence retains Same. No change to the original Git outcome is implied.",
+    },
   ];
   const INTEGER_KEYS = [...new Set([
     "rq1_selected", "rq1_known_origins", "rq1_unsupported_language", "rq1_git_evidence_files",
@@ -66,7 +82,7 @@
     ...PAIR_TIMING.map((item) => item.key),
   ])];
   const NUMBER_FORMAT = new Intl.NumberFormat("en-GB");
-  const state = { datasetId: null, mode: null, repo: "*", basis: "primary", pinned: false, defaultId: null, partialId: null };
+  const state = { datasetId: null, mode: null, repo: "*", basis: "primary", pinned: false, defaultId: null, partialId: null, partialDefaultId: null };
   let currentData = null;
   let locale = "en";
   const previewCharts = new Map();
@@ -132,7 +148,7 @@
   }
 
   function datasetTitle(dataset) {
-    const title = `${basisLabel(dataset.targetBasis)} · ${languageLabel(dataset.languages)}`;
+    const title = `${dataset.status === "baseline-complete" ? t("baselineOnlyComplete") + " · " + basisLabel("snapshot") : basisLabel(dataset.targetBasis)} · ${languageLabel(dataset.languages)}`;
     if (dataset.runId) return `${title} · ${dataset.runId}`;
     return `${title} · ${t("legacy")}`;
   }
@@ -160,6 +176,56 @@
     const url = artifactUrl(path);
     return url ? `<a class="button button-secondary figure-download" href="${esc(url)}" download>${esc(label)}</a>` : "";
   }
+
+  // CSV is the downloadable original research artifact. The offline adapter
+  // embeds the exact validated file bytes, not a reconstruction from JSON rows.
+  function summaryCsvName(dataset) {
+    const run = String(dataset?.runId || dataset?.id || "").replace(/[^a-zA-Z0-9_-]/g, "_");
+    return run ? `${run}_summary.csv` : "summary.csv";
+  }
+
+  function csvEnvelope(dataset) {
+    const csv = dataset?.summaryCsv;
+    return csv?.encoding === "base64" && typeof csv.content === "string" && Number.isSafeInteger(csv.size) && csv.size > 0 ? csv : null;
+  }
+
+  function summaryCsvButton(dataset, label, className = "button button-secondary") {
+    const key = dataset?.id || dataset?.runId;
+    if (key && csvEnvelope(dataset)) return `<button type="button" class="${esc(className)}" data-summary-csv="${esc(key)}">${esc(label)}</button>`;
+    // Compatibility with an older adapter: offer the saved CSV path only.
+    const source = dataset?.source;
+    const url = typeof source === "string" && source.endsWith(".csv") ? artifactUrl(source) : null;
+    return url ? `<a class="${esc(className)}" href="${esc(url)}" download="${esc(summaryCsvName(dataset))}">${esc(label)}</a>` : "";
+  }
+
+  function downloadSummaryCsv(dataset) {
+    const csv = csvEnvelope(dataset);
+    if (!csv) return;
+    let bytes;
+    try { bytes = Uint8Array.from(atob(csv.content), character => character.charCodeAt(0)); }
+    catch (_) { return; }
+    if (bytes.byteLength !== csv.size) return;
+    const href = URL.createObjectURL(new Blob([bytes], {type:"text/csv;charset=utf-8"}));
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.download = summaryCsvName(dataset);
+    document.body.append(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  }
+
+  function bindSummaryCsv(root, datasets) {
+    if (!root) return;
+    for (const button of root.querySelectorAll("[data-summary-csv]")) {
+      const dataset = datasets.find(run => (run.id || run.runId) === button.dataset.summaryCsv);
+      if (!dataset || button.dataset.summaryCsvBound === "true") continue;
+      button.dataset.summaryCsvBound = "true";
+      button.addEventListener("click", () => downloadSummaryCsv(dataset));
+    }
+  }
+
+  window.RQ1_SUMMARY_CSV = Object.freeze({button: summaryCsvButton, bind: bindSummaryCsv});
 
   function rowsFor(dataset, mode, repo) {
     return (dataset?.rows || []).filter((row) => row.mode === mode && (repo === "*" || row.repo === repo));
@@ -228,7 +294,7 @@
     return `<div class="chart-row"><span class="chart-row-label">${esc(label)}</span><div class="stacked-bar${group.total === 0 ? " empty-bar" : ""}" role="img" aria-label="${esc(group.total ? descriptions.join(" · ") : t("noObservations"))}">${segments}</div><span class="chart-row-value">${esc(fmt(group.total))}</span></div>`;
   }
 
-  function chartCard(title, subtitle, rows, basis, categories, denominatorKey, summary) {
+  function chartCard(title, subtitle, rows, basis, categories, denominatorKey, summary, provenance = "") {
     const totals = breakdown(summary, categories, summary[denominatorKey]);
     const chartRows = rows.map((row) => {
       const individual = aggregate([row], basis);
@@ -236,7 +302,7 @@
     });
     if (rows.length > 1 || !rows.length) chartRows.push(chartBar(t("total"), categories, totals));
     const note = t(totals.total === 0 ? "chartZero" : !totals.valid ? "chartInvalid" : "chartDenom");
-    return `<article class="chart-card"><h3>${esc(title)}</h3><p class="section-subtitle">${esc(subtitle)}</p><div class="chart-bars">${chartRows.join("")}</div>${chartLegend(categories, totals)}<p class="chart-note">${esc(note)}</p></article>`;
+    return `<article class="chart-card"><h3>${esc(title)}</h3><p class="section-subtitle">${esc(subtitle)}</p>${provenance}<div class="chart-bars">${chartRows.join("")}</div>${chartLegend(categories, totals)}<p class="chart-note">${esc(note)}</p></article>`;
   }
 
   function activeMode(dataset) {
@@ -272,18 +338,30 @@
     const configured = data?.configured || {};
     const pending = configured.ready !== true;
     const configuredText = `${basisLabel(configured.targetBasis)} · ${languageLabel(configured.languages)}`;
-    const configBadge = `<span class="badge status-badge ${pending ? "warning" : "ready"}">${te(pending ? "pendingCsv" : "configuredAvailable")}</span>`;
+    const baselineOnly = configured.baselineOnly === true;
+    const methodReady = configured.methodReady === true;
+    const configBadge = `<span class="badge status-badge ${(baselineOnly ? !methodReady : pending) ? "warning" : "ready"}">${te(baselineOnly ? methodReady ? "baselineOnlyComplete" : "baselineOnlyPending" : pending ? "pendingCsv" : "configuredAvailable")}</span>`;
     const selected = view?.dataset;
     const refreshed = data?.generatedAt ? `<span class="muted">${te("refreshed", {date: dateLabel(data.generatedAt)})}</span>` : "";
-    const source = selected ? `<div class="data-banner-run"><span class="badge">${te("showingResults")}</span><strong>${esc(datasetTitle(selected))}</strong><span>${esc(dateLabel(selected.modifiedAt))}</span>${link(selected.source, t("openCsv"))}</div>` : `<p class="muted">${te("noSummary")}</p>`;
-    const status = !data ? te("awaitingData") : te(pending ? "pendingStatus" : "configuredStatus", { configuration: configuredText });
-    const expected = data && pending && configured.expectedSummary ? `<br><code>${esc(configured.expectedSummary)}</code>` : "";
-    const partial = data?.latestRunId && data.latestRunComplete === false ? `<p class="muted"><span class="badge badge-warning">${te("partialRun")}</span> ${te("latestPartialNotice", {runId:data.latestRunId})} <a href="#figures">${te("seeFigures")} →</a></p>` : "";
-    return `<div class="data-banner-config">${configBadge}<div><p>${status}${expected}</p>${refreshed}${partial}</div></div>${source}`;
+    const source = selected ? `<div class="data-banner-run"><span class="badge">${te(baselineOnly ? "assertionFallback" : "showingResults")}</span><strong>${esc(datasetTitle(selected))}</strong><span>${esc(dateLabel(selected.modifiedAt))}</span>${summaryCsvButton(selected, t("downloadOriginalCsv"))}</div>` : `<p class="muted">${te(baselineOnly ? "noAssertionSummary" : "noSummary")}</p>`;
+    const status = !data ? te("awaitingData") : baselineOnly ? `${te(methodReady ? "baselineOnlyReadyStatus" : "baselineOnlyPendingStatus")} <a href="#method-comparison">${te("methodComparisonLink")} →</a>` : te(pending ? "pendingStatus" : "configuredStatus", { configuration: configuredText });
+    const baselineRun = baselineOnly && methodReady && (data.partialRuns || []).find(run => run.id === configured.methodRunId);
+    const baselineDownload = baselineRun ? `<div class="data-banner-run"><strong>${esc(datasetTitle(baselineRun))}</strong>${summaryCsvButton(baselineRun,t("downloadOriginalCsv"))}</div>` : "";
+    const expected = data && (baselineOnly ? !methodReady : pending) && configured.expectedSummary ? `<br><code>${esc(configured.expectedSummary)}</code>` : "";
+    const partial = data?.latestRunId && data.latestRunComplete === false && !data.latestRunCompletedMethods?.length ? `<p class="muted"><span class="badge badge-warning">${te("partialRun")}</span> ${te("latestPartialNotice", {runId:data.latestRunId})} <a href="#figures">${te("seeFigures")} →</a></p>` : "";
+    const latestBaseline = !baselineOnly && data?.latestRunId && data.latestRunCompletedMethods?.includes("baseline") &&
+      !data.latestRunCompletedMethods.includes("assertion")
+      ? `<p class="muted">${te("latestBaselineOnlyNotice",{runId:data.latestRunId})} <a href="#method-comparison">${te("methodComparisonLink")} →</a></p>` : "";
+    return `<div class="data-banner-config">${configBadge}<div><p>${status}${expected}</p>${baselineDownload}${refreshed}${partial}${latestBaseline}</div></div>${source}`;
   }
 
   function contextText(view) {
     return `${basisLabel(view.basis)} · ${modeLabel(state.mode)} · ${state.repo === "*" ? t("repoCount", {count: view.rows.length}) : state.repo} · ${languageLabel(view.dataset.languages)}${view.dataset.runId ? ` · ${view.dataset.runId}` : ""}`;
+  }
+
+  function breezeNotice(view, scope = state.mode) {
+    if (scope !== "automatic" || !view?.rows?.some(row => row.repo === "apache-airflow")) return "";
+    return `<p class="note">${te(["airflow-breeze-v1","airflow-breeze-pytest-v2","airflow-breeze-pytest-runner-v3"].includes(view.dataset.automaticScopePolicy) ? "breezeCurrentRun" : "breezeOlderRun")}</p>`;
   }
 
   function renderToolbar(view) {
@@ -298,7 +376,7 @@
     ];
     const archiveCount = view.datasets.filter(dataset => dataset.archive === true).length;
     const archiveNotice = archiveCount ? te("versionedRunCount", {count: archiveCount}) : te("legacyRunNotice");
-    return `<div class="run-history-strip"><div><span class="badge">${te("runHistory")}</span><strong>${archiveNotice}</strong></div><div class="run-history-actions">${state.pinned ? `<button type="button" id="rq1-latest" class="button button-secondary">${te("returnLatest")}</button>` : `<span class="badge status-badge success">${te("followingLatest")}</span>`}${downloadLink(view.dataset.runSource || (view.dataset.runId ? `web/data/${view.dataset.runId}/run.json` : null), t("downloadRun"))}${downloadLink(view.dataset.manifestSource || (view.dataset.runId ? `web/data/${view.dataset.runId}/manifest.json` : null), t("downloadManifest"))}${downloadLink(view.dataset.source, t("downloadSummaryCsv"))}${downloadLink(view.dataset.runId && view.dataset.source ? `web/data/${view.dataset.runId}/summary.json` : null, t("downloadSummaryJson"))}</div></div><div class="toolbar" aria-label="${te("resultFilters")}">${fields.join("")}</div><p class="selection-context">${esc(contextText(view))}</p>`;
+    return `<div class="run-history-strip"><div><span class="badge">${te("runHistory")}</span><strong>${archiveNotice}</strong></div><div class="run-history-actions">${state.pinned ? `<button type="button" id="rq1-latest" class="button button-secondary">${te("returnLatest")}</button>` : `<span class="badge status-badge success">${te("followingLatest")}</span>`}${summaryCsvButton(view.dataset,t("downloadOriginalCsv"))}</div></div><p class="muted">${te("originalCsvNote")}</p><div class="toolbar" aria-label="${te("resultFilters")}">${fields.join("")}</div><p class="selection-context">${esc(contextText(view))}</p>${breezeNotice(view)}`;
   }
 
   function renderMetrics(summary) {
@@ -311,7 +389,7 @@
       metricCard(t("definiteTiming"), fmt(summary.definite), t("definiteDetail", {percent: totalsTiming.valid ? percent(summary.definite, summary.rq1_selected) : "N/A"}), "orange"),
       metricCard(t("unresolvedTiming"), fmt(summary.rq1_file_unresolved), t("ofSelected", {percent: totalsTiming.valid ? percent(summary.rq1_file_unresolved, summary.rq1_selected) : "N/A"}), "muted"),
       metricCard(t("verifiedPairs"), fmt(summary.pairs), t("pairDetail"), "purple"),
-    ].join("")}</div>`;
+    ].join("")}</div><p class="muted">${te("fileCountsNote")}</p>`;
   }
 
   function renderSensitivity(view) {
@@ -387,9 +465,16 @@
 
   function renderResults(view) {
     const s = view.summary;
+    const chartSource = te("assertionChartSource", {basis:basisLabel(view.basis),runId:view.dataset.runId || view.dataset.id,mode:modeLabel(state.mode)});
+    const oldScope = state.mode === "automatic" && view.rows.some(row => row.repo === "apache-airflow") &&
+      !["airflow-breeze-v1","airflow-breeze-pytest-v2","airflow-breeze-pytest-runner-v3"].includes(view.dataset.automaticScopePolicy) ? `<br>${te("assertionChartOlderScope")}` : "";
+    const latestBaseline = view.data.latestRunId && view.data.latestRunCompletedMethods?.includes("baseline") &&
+      !view.data.latestRunCompletedMethods.includes("assertion")
+      ? `<br>${te("latestBaselineChartLink", {runId:view.data.latestRunId})}` : "";
+    const provenance = `<p class="chart-note"><strong>${chartSource}</strong>${oldScope}${latestBaseline}</p><p><a class="button button-secondary" href="#method-comparison">${te("switchCompareMethods")} →</a></p>`;
     return `${renderToolbar(view)}${renderMetrics(s)}
-      <div class="chart-grid">${chartCard(t("matchingCoverage"), t("matchingCoverageDesc"), view.rows, state.basis, MATCHING, "rq1_selected", s)}
-      ${chartCard(t("fileTimingTitle"), t("fileTimingDesc"), view.rows, state.basis, FILE_TIMING, "rq1_selected", s)}
+      <div class="chart-grid">${chartCard(t("matchingCoverage"), t("matchingCoverageDesc"), view.rows, state.basis, MATCHING, "rq1_selected", s, provenance)}
+      ${chartCard(t("fileTimingTitle"), t("fileTimingDesc"), view.rows, state.basis, FILE_TIMING, "rq1_selected", s, provenance)}
       ${chartCard(t("strictTimingTitle"), t("strictTimingDesc"), view.rows, state.basis, SINGLE_TIMING, "rq1_matched", s)}
       ${chartCard(t("pairsTitle"), t("pairsDesc"), view.rows, state.basis, PAIR_TIMING, "pairs", s)}</div>
       ${renderTimingMatrix(view)}<div class="comparison-grid">${renderSensitivity(view)}${renderBasisComparison(view)}</div>${renderDiscovery(view)}${renderPins(view)}`;
@@ -433,9 +518,15 @@
   function methodologyReport(view) {
     const basis = view.basis === "origin" ? "the earliest identifiable introduction of each selected test file" : "the pinned snapshot";
     const languages = languageLabel(view.dataset.languages, "en");
-    const scope = state.mode === "automatic" ? "a configuration-derived unit scope" : state.mode === "manual" ? "the manually specified folder scope" : state.mode === "included" ? "the no-folder-exclusion scope" : "the active custom scope";
+    const scope = state.mode === "automatic" ? "a configuration-derived unit scope" : state.mode === "manual" ? "the manually specified folder scope" : state.mode === "included" ? "the no-scan-exclusion scope" : "the active custom scope";
     const scopeStatement = Array.isArray(view.dataset.languages) && view.dataset.languages.length ? `The discovery cohort was restricted to ${languages}. Repository-wide build and history evidence remained available during matching.` : "We used the unrestricted source-language discovery configuration for this run.";
-    return `We pinned ${view.rows.length} ${view.rows.length === 1 ? "repository" : "repositories"} to recorded Git commits and analysed ${scope}. ${scopeStatement} Test candidates were statically discovered, and retained test files were matched to production modules using assertion and declaration evidence at ${basis}. We then compared test and module introduction commits using the reachable Git ancestry. We report one mutually exclusive matching and file-timing status per selected test file, with complete single-module matches as the primary RQ1 cohort and verified pairs as supplementary observations.`;
+    const breezeStatement = state.mode === "automatic" && view.rows.some(row => row.repo === "apache-airflow")
+      ? (["airflow-breeze-v1","airflow-breeze-pytest-v2","airflow-breeze-pytest-runner-v3"].includes(view.dataset.automaticScopePolicy)
+        ? " The run recorded the Breeze-aware Automatic scope policy for Airflow, which uses statically verified Core and Provider Integration folder exclusions when supported by the pinned runner."
+        : " The saved Airflow Automatic results do not record the revised Breeze-aware policy, so integration tests may remain in their cohort.")
+      : "";
+    const runnerStatement=state.mode==="automatic"&&view.dataset.automaticScopePolicy==="airflow-breeze-pytest-runner-v3"?" The saved v3 policy derives literal ordinary tox and CI pytest ignores from the pinned test tree: exact-file and directory rules stay distinct, and uncertain or conflicting paths are retained without executing runners.":"";
+    return `We pinned ${view.rows.length} ${view.rows.length === 1 ? "repository" : "repositories"} to recorded Git commits and analysed ${scope}. ${scopeStatement}${breezeStatement}${runnerStatement} Test candidates were statically discovered, and retained test files were matched to production modules using assertion and declaration evidence at ${basis}. We then compared test and module introduction commits using the reachable Git ancestry. We report one mutually exclusive matching and file-timing status per selected test file, with complete single-module matches as the primary RQ1 cohort and verified pairs as supplementary observations.`;
   }
 
   function resultsReport(view) {
@@ -482,7 +573,7 @@
 
   function renderReport(view) {
     const pending = view.data.configured?.ready === false;
-    const cohortNote = pending ? `<p class="note">${te("reportPending", {configured: languageLabel(view.data.configured.languages), selected: languageLabel(view.dataset.languages)})}</p>` : "";
+    const cohortNote = view.data.configured?.baselineOnly ? `<p class="note">${te("baselineReportFallback")}</p>` : pending ? `<p class="note">${te("reportPending", {configured: languageLabel(view.data.configured.languages), selected: languageLabel(view.dataset.languages)})}</p>` : "";
     const snapshots = view.hasBaseline ? (() => {
       const origin = aggregate(view.rows, "primary"), snapshot = aggregate(view.rows, "baseline");
       const complete = [origin.rq1_selected, origin.rq1_before, snapshot.rq1_before, origin.rq1_pair_before, snapshot.rq1_pair_before].every((value) => value !== null);
@@ -500,8 +591,9 @@
   }
 
   function figureCard(definition, figure, selected, chartOptions = {}) {
-    const context = t(chartOptions.dataset?.status === "partial" ? "partialRun" : selected ? "configuredObservation" : "publishedRun");
-    const title = t(`${definition.id}.title`);
+    const context = t(chartOptions.dataset?.status === "baseline-complete" ? "baselineOnlyComplete" : chartOptions.dataset?.status === "partial" ? "partialRun" : selected ? "configuredObservation" : "publishedRun");
+    const version=definition.id.startsWith("baseline_")?window.RQ1_METHOD_COMPARISON?.baselineVersion(chartOptions.dataset):null;
+    const title = t(`${definition.id}.title`) + (version?" · v"+version:"");
     const previewTitle = `${t("figure", {number: definition.number})} · ${title}`;
     const chart = figure && window.RQ1_CHARTS?.render(figure, {locale, ...chartOptions});
     const previewKey = `figure-${previewCharts.size}`;
@@ -509,43 +601,28 @@
     const chartAttrs = `data-figure-preview-key="${esc(previewKey)}" aria-haspopup="dialog" aria-label="${te("previewFigure", {title: previewTitle})}"`;
     const media = chart ? `<div class="figure-visualization" data-figure-interactive="${esc(previewKey)}">${chart}</div>` : `<div class="figure-placeholder"><strong>${te("figureUnavailable")}</strong><p>${te(figure?.available ? "figureJsonMissing" : figure?.stale ? "figureStale" : "figureNotSaved")}</p></div>`;
     const provenance = chart ? (figure.sourceKind === "summary-derived" ? te("chartSummaryDerived") : figure.sourceKind === "pinned-tree-derived" ? te("chartPinnedTree") : te("chartArchived")) : te("chartDataUnavailable");
-    // Some browsers ignore local-file download attributes. The already
-    // validated offline adapter provides the same chart values as a Blob.
-    const directJson = figure?.sourceKind === "run-exported" && globalThis.location?.protocol !== "file:";
-    const jsonDownload = chart ? (directJson && downloadLink(figure.dataSource || figure.dataSrc, t("downloadChartData")) || `<button type="button" class="button button-secondary figure-download" data-figure-json-key="${esc(previewKey)}">${te("downloadChartData")}</button>`) : "";
-    return `<article class="figure-card" data-figure-id="${esc(definition.id)}"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3><div class="figure-provenance"><span class="badge ${chart ? "badge-success" : "badge-neutral"}">${provenance}</span>${chart ? `<button type="button" class="button button-secondary figure-expand" ${chartAttrs}>${te("openInteractive")} ↗</button>` : ""}</div>${media}<p>${te(`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.report)}</p></details><div class="figure-actions">${jsonDownload}${downloadLink(figure?.available ? figure.src : null, t("downloadPng"))}</div></div></article>`;
-  }
-
-  function downloadChartJson(key) {
-    // Legacy charts have verified, derived data embedded in the offline adapter
-    // rather than a separate archive member. Export that payload, not a claim
-    // of an original run artifact and not a conversion of PNG pixels.
-    const selection = previewCharts.get(key);
-    const figure = selection?.figure;
-    if (!figure?.data) return;
-    const archived = figure.sourceKind === "run-exported";
-    const payload = archived ? figure.data : {...figure.data, sourceKind: figure.sourceKind || figure.data.sourceKind};
-    const blob = new Blob([JSON.stringify(payload, null, 2) + "\n"], {type: "application/json"});
-    const href = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = href;
-    const run = selection.options?.dataset?.id;
-    anchor.download = archived ? (figure.dataSource || figure.dataSrc || `${figure.id}.json`).split("/").at(-1) :
-      `${run ? run + "_" : ""}${figure.id}_${payload.sourceKind || "chart"}.json`;
-    document.body.append(anchor);
-    anchor.click();
-    anchor.remove();
-    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    // Figure-specific exact counts remain in the chart table. The original
+    // whole-run summary CSV is offered by the gallery header, not mislabeled
+    // as an export of the current figure or its selected basis.
+    return `<article class="figure-card" data-figure-id="${esc(definition.id)}"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3><div class="figure-provenance"><span class="badge ${chart ? "badge-success" : "badge-neutral"}">${provenance}</span>${chart ? `<button type="button" class="button button-secondary figure-expand" ${chartAttrs}>${te("openInteractive")} ↗</button>` : ""}</div>${media}<p>${te(`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.report)}</p></details><div class="figure-actions">${downloadLink(figure?.available ? figure.src : null, t("downloadPng"))}</div></div></article>`;
   }
 
   function partialFigures(data) {
     const hasEvidence = figure => figure.data || figure.available;
     const runs = (data?.partialRuns || []).filter(run => run.figures?.some(hasEvidence));
     if (!runs.length) return "";
-    const selected = runs.find(run => run.id === state.partialId) || runs[0];
+    const preferred = runs.find(run => run.id === data?.configured?.methodRunId) ||
+      runs.find(run => run.id === data?.configured?.partialRunId) || runs[0];
+    if (state.partialDefaultId !== preferred.id) {
+      state.partialId = preferred.id;
+      state.partialDefaultId = preferred.id;
+    }
+    const selected = runs.find(run => run.id === state.partialId) || preferred;
     state.partialId = selected.id;
     const fig = selected.figures.filter(hasEvidence).map(f => FIGURES.find(def => def.id === f.id)).filter(Boolean);
-    const header = `<aside class="partial-run-card"><div><span class="badge badge-warning">${te("partialRun")}</span><h3>${te("partialRunsTitle")}</h3><p>${te("partialRunsDesc")}</p></div>${selectField("rq1-partial-run", t("reportRun"), runs.map(run => ({value:run.id,label:`${datasetTitle(run)} (${dateLabel(run.modifiedAt || run.completedAt)})`})), selected.id)}<div class="run-history-actions">${downloadLink(selected.runSource || (selected.runId ? `web/data/${selected.runId}/run.json` : null), t("downloadRun"))}${downloadLink(selected.source, t("openCsv"))}</div></aside>`;
+    const baselineOnly=selected.status==="baseline-complete";
+    const csv = summaryCsvButton(selected,t("downloadOriginalCsv"));
+    const header = `<aside class="partial-run-card"><div><span class="badge ${baselineOnly?"badge-success":"badge-warning"}">${te(baselineOnly?"baselineOnlyComplete":"partialRun")}</span><h3>${te(baselineOnly?"baselineOnlyFiguresTitle":"partialRunsTitle")}</h3><p>${te(baselineOnly?"baselineOnlyFiguresDesc":"partialRunsDesc")}</p>${baselineOnly?`<a href="#method-comparison">${te("methodComparisonLink")} →</a>`:""}</div>${selectField("rq1-partial-run", t("reportRun"), runs.map(run => ({value:run.id,label:`${datasetTitle(run)} (${dateLabel(run.modifiedAt || run.completedAt)})`})), selected.id)}<div class="run-history-actions">${csv}<span class="muted">${te(csv?"originalCsvNote":"noSavedRunCsv")}</span></div></aside>`;
     return header + `<div class="figure-grid partial-figure-grid">${fig.map(definition => figureCard(definition, selected.figures.find(f => f.id === definition.id), true, {dataset:selected,repo:"*",mode:null,basis:"primary"})).join("")}</div>`;
   }
 
@@ -553,11 +630,14 @@
     const dataset = view.dataset;
     const explanation = t(state.basis === "baseline" ? "figuresComparator" : "figuresPrimary");
     const options = {dataset,repo:state.repo,mode:state.mode,basis:state.basis};
-    const cards = FIGURES.map((definition) => figureCard(definition, (dataset.figures || []).find((figure) => figure.id === definition.id), false, options));
+    const cards = FIGURES.flatMap(definition => {
+      const figure=(dataset.figures || []).find(item=>item.id===definition.id);
+      return definition.optional && !(figure?.data || figure?.available) ? [] : [figureCard(definition,figure,false,options)];
+    });
     const configured = view.data.configured || {};
     const pending = configured.ready === false && !configured.partialRunId ? (configured.figures || []).find((figure) => figure.id === "languages" && (figure.data || figure.available)) : null;
     const pendingFigure = pending ? `<aside class="note"><strong>${te("pendingFigureTitle")}</strong><p>${te("pendingFigureDesc", {scope: `${basisLabel(configured.targetBasis)} · ${languageLabel(configured.languages)}`})}</p></aside><div class="figure-grid pending-figure">${figureCard(FIGURES[0], pending, true)}</div>` : "";
-    return `<p class="section-subtitle">${esc(explanation)}</p><div class="data-banner-run"><span class="badge">${te("publishedFigures")}</span><strong>${esc(datasetTitle(dataset))}</strong><span>${esc(dateLabel(dataset.modifiedAt))}</span></div><div class="figure-grid interactive-figure-grid">${cards.join("")}</div>${pendingFigure}${partialFigures(view.data)}`;
+    return `<p class="section-subtitle">${esc(explanation)}</p><div class="data-banner-run"><span class="badge">${te(configured.baselineOnly ? "assertionFallback" : "publishedFigures")}</span><strong>${esc(datasetTitle(dataset))}</strong><span>${esc(dateLabel(dataset.modifiedAt))}</span>${summaryCsvButton(dataset,t("downloadOriginalCsv"))}</div><div class="figure-grid interactive-figure-grid">${cards.join("")}</div>${pendingFigure}${partialFigures(view.data)}`;
   }
 
   function setContent(id, html) {
@@ -622,7 +702,150 @@
       render(currentData); window.enhanceRQ1Selects?.();
     });
     window.RQ1_CHARTS?.bind(document.getElementById("figure-content"));
-    document.querySelectorAll("#figure-content [data-figure-json-key]").forEach(button => button.addEventListener("click", () => downloadChartJson(button.dataset.figureJsonKey)));
+    const datasets = [...(currentData?.datasets || []), ...(currentData?.partialRuns || [])];
+    for (const id of ["data-banner", "results-content", "figure-content"]) bindSummaryCsv(document.getElementById(id), datasets);
+  }
+
+  // The application shell's shared filter is the only source of result
+  // selection. Keep the older standalone renderer for isolated tests/embeds,
+  // but never fall back to another saved run in the notebook.
+  function unifiedLabel(selection) {
+    const dataset = selection.dataset;
+    const methods = selection.methods.map(method => method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(dataset) || "Vic Baseline") :
+      "Assertion · " + basisLabel(selection.basis === "snapshot" ? "snapshot" : dataset.targetBasis));
+    return [dataset.runId || dataset.id, languageLabel(dataset.languages), modeLabel(selection.mode),
+      selection.repos.join(", "), methods.join(" + ")].filter(Boolean).join(" · ");
+  }
+
+  function unifiedMethodRows(selection) {
+    const projections = window.RQ1_METHOD_COMPARISON;
+    const rows = (selection.dataset.rows || []).filter(row =>
+      row.mode === selection.mode && selection.repos.includes(row.repo));
+    const observations = selection.methods.map(method => {
+      const project = method === "baseline" ? projections?.baselineView :
+        selection.basis === "snapshot" ? projections?.snapshotView : projections?.primaryView;
+      if (!project || !projections?.aggregate) return {method, values:null};
+      const views = rows.map(project);
+      return {method, values: views.length && views.every(Boolean) ? projections.aggregate(views) : null};
+    });
+    return {rows, observations};
+  }
+
+  function unifiedConclusion(selection, rows, observations) {
+    const selected = sumCounts(rows, "rq1_selected");
+    const candidates = sumCounts(rows, "test_candidates");
+    const methods = observations.map(({method, values}) => {
+      const name = method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(selection.dataset) || "Vic Baseline") : "Assertion · " +
+        basisLabel(selection.basis === "snapshot" ? "snapshot" : selection.dataset.targetBasis);
+      const timing = values?.timing;
+      if (!timing) return `<article class="panel"><h3>${esc(name)}</h3><p>${te("unifiedUnavailable")}</p></article>`;
+      const fields = ["before", "same", "after", "unclear", "mixed", "unresolved"];
+      const labels = {before:"Before",same:"Same",after:"After",unclear:"Unclear",mixed:"Mixed",unresolved:"Unresolved"};
+      const body = fields.map(key => `<li><strong>${te(labels[key])}</strong> · ${esc(numberWithShare(timing[key], values.total))}</li>`).join("");
+      const pairFields=["before","same","after","unclear","history_unresolved"], pairLabels={...labels,history_unresolved:"History unresolved"};
+      const pairSummary=(title,record)=>`<h4>${te(title)}</h4>${record?`<p>${te("unifiedPairCounts",{count:fmt(values.pairTotal)})}</p><ul class="finding-list">${pairFields.map(k=>`<li><strong>${te(pairLabels[k])}</strong> · ${esc(numberWithShare(record[k],values.pairTotal))}</li>`).join("")}</ul>`:`<p>${te("unifiedUnavailable")}</p>`}`;
+      return `<article class="panel"><h3>${esc(name)}</h3><ul class="finding-list">${body}</ul>
+        <p class="chart-note">${te(method === "baseline" ? "unifiedHeuristic" : "unifiedAssertion")}</p>
+        ${pairSummary("pair_git_timing.title",values.pairGit)}
+        ${pairSummary("pair_pr_adjusted_timing.title",values.pairAdjusted)}
+        ${values.prEvidence?`<p>${te("unifiedPrCoverage",{same:fmt(values.prEvidenceTotal),unavailable:fmt(values.prEvidence.unavailable),changed:fmt(values.prEvidence.before+values.prEvidence.after)})}</p>`:""}</article>`;
+    }).join("");
+    return `<p class="selection-context">${esc(unifiedLabel(selection))}</p><div class="findings-list"><h3>${te("currentSummary")}</h3>
+      <p>${te("unifiedCohortCounts", {candidates:fmt(candidates),selected:fmt(selected)})}</p></div>
+      <div class="chart-grid">${methods}</div><aside class="note"><strong>${te("interpretationLimits")}</strong><p>${te("limitsText")}</p></aside>`;
+  }
+
+  function unifiedReport(selection, rows, observations) {
+    const dataset = selection.dataset;
+    const selected = sumCounts(rows, "rq1_selected"), candidates = sumCounts(rows, "test_candidates");
+    const studyScope = dataset.researchExclusions
+      ? "The archived run records explicit researcher-defined product-test exclusions in addition to its selected scan policy."
+      : "This saved run does not record the revised explicit research-scope exclusion policy.";
+    const runnerScope = selection.mode === "automatic" && dataset.automaticScopePolicy === "airflow-breeze-pytest-runner-v3" ? " The saved v3 scan policy interprets supported literal ordinary tox/CI pytest ignores statically against the pinned test tree, keeping exact files distinct from directory subtrees and retaining uncertain or conflicting paths. No runner is executed." : "";
+    const methodDescriptions = [];
+    if (selection.methods.includes("primary")) {
+      methodDescriptions.push(`The Assertion method used static assertions and declarations at ${selection.basis === "snapshot" || dataset.targetBasis === "snapshot" ? "the pinned snapshot" : "the earliest identifiable test-file introduction"} to verify production targets; multiple verified targets and incomplete evidence were retained as distinct outcomes.`);
+    }
+    if (selection.methods.includes("baseline")) {
+      const version=window.RQ1_METHOD_COMPARISON?.baselineVersion(dataset);
+      if (version===2) {
+        methodDescriptions.push("Vic Baseline v2 proposed at most one Python module at the pinned snapshot. It tried four ordered name rules before a static Tree-sitter import/call fallback for unresolved names. Frequently imported helpers (strictly above 10% of the selected Python-file union) were excluded from the fallback; the most similar imported candidate was selected at a rounded name-similarity ratio of at least 0.60, breaking ties by call count then path. Recognized physical subprojects were kept separate. Dynamic coverage and standalone most-called fallback were not used. These links are heuristic and not assertion-verified.");
+      } else if (version===1) {
+        methodDescriptions.push("The historical Vic naming Baseline v1 proposed at most one Python module at the pinned snapshot using four ordered naming rules only; these links are heuristic and not assertion-verified.");
+      } else {
+        methodDescriptions.push("No versioned Vic Baseline measurement is established for this saved run.");
+      }
+    }
+    const anyPr=observations.some(({values})=>values?.pairAdjusted);
+    const report = `We examined ${rows.length} pinned ${rows.length === 1 ? "repository" : "repositories"} (${rows.map(row=>row.repo).join(", ")}) in saved run ${dataset.runId || dataset.id}, using ${languageLabel(dataset.languages,"en")} discovery and ${modeLabel(selection.mode,"en").toLowerCase()}. ${studyScope}${runnerScope} ${methodDescriptions.join(" ")} We compared identifiable Git introductions and retained unresolved observations in file-level denominators. ${anyPr?"Where PR history was measured and verified, we separately refined Same pairs using within-PR commit ancestry; absent or inconclusive evidence retained Same, and the original Git outcomes were unchanged.":"No PR-adjusted measurement is established for all selected method observations."}`;
+    const results = [`The selected scan contained ${fmt(candidates)} discovered candidate test files, of which ${fmt(selected)} were retained for RQ1.`];
+    for (const {method,values} of observations) {
+      const name = method === "baseline" ? "Vic Baseline"+(values?.schemaVersion?" v"+values.schemaVersion:"") : "Assertion";
+      if (!values?.matching || !values?.timing) {
+        results.push(`${name} measurements for the selected files are unavailable in this saved run.`); continue;
+      }
+      const matching = values.matching, timing = values.timing, total = values.total;
+      if (method === "baseline") {
+        results.push(`${name} proposed one heuristic module per linked file (${numberWithShare(matching.linked,total)} files; original Linked category; Multiple is not applicable); ${fmt(matching.ambiguous)} files were ambiguous, ${fmt(matching.unmatched)} unmatched and ${fmt(matching.unsupported)} unsupported.`);
+        if (values.schemaVersion===2 && values.rules) results.push(`Of the ${fmt(matching.linked)} links, ${fmt(values.rules.similar_name)} came from the static code fallback; the rest came from the four name rules.`);
+      } else {
+        results.push(`Assertion matching produced ${numberWithShare(matching.single,total)} complete Single, ${numberWithShare(matching.multiple,total)} Multiple, ${fmt(matching.review)} Review required, ${fmt(matching.ambiguous)} Ambiguous and ${fmt(matching.unmatched)} Unmatched files.`);
+      }
+      results.push(`${name} file timing across all ${fmt(total)} selected files was Before ${numberWithShare(timing.before,total)}, Same ${numberWithShare(timing.same,total)}, After ${numberWithShare(timing.after,total)}, Mixed ${numberWithShare(timing.mixed,total)}, Unclear ${numberWithShare(timing.unclear,total)} and Unresolved ${numberWithShare(timing.unresolved,total)}.`);
+      const pairOrder=(record)=>["before","same","after","unclear","history_unresolved"].map(k=>`${k.replaceAll("_"," ")} ${numberWithShare(record[k],values.pairTotal)}`).join(", ");
+      if(values.pairGit)results.push(`${name} Git-level timing over ${fmt(values.pairTotal)} measured pairs: ${pairOrder(values.pairGit)}.`);
+      if(values.pairAdjusted)results.push(`${name} PR-adjusted timing over the same ${fmt(values.pairTotal)} pairs: ${pairOrder(values.pairAdjusted)}. Of ${fmt(values.prEvidenceTotal)} original Same pairs, ${fmt(values.prEvidence.unavailable)} lacked verified PR evidence and ${fmt(values.prEvidence.before+values.prEvidence.after)} were reclassified.`);
+      else results.push(`${name} PR-adjusted timing is unavailable in the selected saved run.`);
+    }
+    const limits = "Selected files are the common denominator for file-level method outcomes. Pair-level outcomes count distinct relationships, and each method keeps its own pair denominator before and after PR refinement. Coverage differences are not an accuracy estimate: assertion-verified targets and heuristic links are different evidence. Same indicates one commit with unobserved internal edit order. Deleted files and unavailable history can limit inference; commit introduction order alone, including within PRs, does not establish TDD intent or test execution order.";
+    const discoveryRationale = window.RQ1_DISCOVERY_RATIONALE?.report(currentData,dataset,rows,selection.mode);
+    return `<p class="selection-context">${esc(unifiedLabel(selection))}</p>
+      ${reportBlock(t("reportMethod"),report,"rq1-report-method")}
+      ${discoveryRationale ? `<p class="muted">${te("reportDiscoveryRationaleDesc")} <a href="../Wilson/DISCOVERY_RATIONALE.md">${te("reportDiscoveryAuditLink")} ↗</a></p>${reportBlock(t("reportDiscoveryRationale"),discoveryRationale,"rq1-report-discovery-rationale")}` : ""}
+      ${reportBlock(t("reportResults"),results.join(" "),"rq1-report-results")}
+      ${reportBlock(t("reportDiscussion"),limits,"rq1-report-discussion")}
+      <p class="muted">${te("reportNote")}</p>`;
+  }
+
+  function unifiedFigures(selection, rows) {
+    const dataset=selection.dataset;
+    const methodIds = new Set(selection.methods.flatMap(method => method === "baseline" ? ["baseline_matching","baseline_timing"] : ["rq1_matching","rq1_timing"]));
+    methodIds.add("pair_git_timing");methodIds.add("pair_pr_adjusted_timing");
+    const shared = new Set(["languages","exclusions","test_exclusions"]);
+    // Figure 1 was captured for the active scan only; never relabel it as a
+    // different mode. Figure 3 already contains each selected mode.
+    if (rows.length && rows.every(row => row.active === true)) shared.add("files");
+    const options = {dataset, repos: selection.repos, mode:selection.mode,
+      basis:selection.basis === "snapshot" && dataset.targetBasis === "origin" ? "baseline" : "primary",
+      scale:selection.scale, selectionLocked:true, methods:selection.methods};
+    const cards = FIGURES.filter(def => shared.has(def.id) || methodIds.has(def.id)).map(definition =>
+      figureCard(definition,(dataset.figures || []).find(item=>item.id===definition.id),false,options));
+    return `<p class="selection-context">${esc(unifiedLabel(selection))}</p><p class="section-subtitle">${te("unifiedGalleryNote")}</p>
+      <div class="data-banner-run">${summaryCsvButton(dataset,t("downloadOriginalCsv"))}</div><div class="figure-grid interactive-figure-grid">${cards.join("")}</div>`;
+  }
+
+  function renderUnified(data, selection) {
+    previewCharts.clear();
+    if (window.RQ1_PERFORMANCE) setContent("performance-content", window.RQ1_PERFORMANCE.render(selection, locale));
+    // The dashboard has one measured-run context and pending notice; hide the
+    // former independent results banner rather than duplicate its controls.
+    const legacyBanner = document.getElementById("data-banner");
+    if (legacyBanner) { legacyBanner.hidden = true; legacyBanner.innerHTML = ""; }
+    const empty='<div class="empty-state">'+te("unifiedChoose")+'</div>';
+    if (!selection?.dataset || !selection.repos?.length || !selection.methods?.length) {
+      for (const id of ["results-content","conclusion-content","report-content","figure-content"]) setContent(id,empty);
+      bind(null);
+      return;
+    }
+    const {rows,observations}=unifiedMethodRows(selection);
+    if (!rows.length) {
+      for (const id of ["conclusion-content","report-content","figure-content"]) setContent(id,empty);
+      bind(null); return;
+    }
+    setContent("conclusion-content",unifiedConclusion(selection,rows,observations));
+    setContent("report-content",unifiedReport(selection,rows,observations));
+    setContent("figure-content",unifiedFigures(selection,rows));
+    bind(null);
   }
 
   function render(data) {
@@ -630,7 +853,8 @@
     const view = prepareView(data);
     setContent("data-banner", renderBanner(view, data));
     if (!view) {
-      const empty = `<div class="empty-state"><h3>${te("awaitingOutput")}</h3><p>${te("awaitingOutputDesc")}</p></div>`;
+      const baselineOnly=data?.configured?.baselineOnly === true;
+      const empty = `<div class="empty-state"><h3>${te(baselineOnly?"noAssertionSummary":"awaitingOutput")}</h3><p>${te(baselineOnly?"baselineOnlyEmpty":"awaitingOutputDesc")}</p>${baselineOnly?`<a href="#method-comparison">${te("methodComparisonLink")} →</a>`:""}</div>`;
       for (const id of ["results-content", "conclusion-content", "report-content"]) setContent(id, empty);
       const figure = !data?.configured?.partialRunId && (data?.configured?.figures || []).find((item) => item.id === "languages" && (item.data || item.available));
       const partial = partialFigures(data);
@@ -648,6 +872,7 @@
   window.renderRQ1Results = function renderRQ1Results(data, language = "en") {
     locale = Object.hasOwn({ en: true, th: true, "zh-CN": true }, language) ? language : "en";
     currentData = data || null;
+    if (typeof window.RQ1_ACTIVE_SELECTION === "function") { renderUnified(currentData, window.RQ1_ACTIVE_SELECTION()); return; }
     const nextDefault = currentData?.selectedId || null;
     if (!state.pinned && nextDefault && state.defaultId !== nextDefault) {
       state.datasetId = nextDefault;

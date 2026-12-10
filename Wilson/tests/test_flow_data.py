@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -123,13 +124,54 @@ class FlowDataTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         snippets = update_flow_data._snippets(root)
         self.assertEqual(set(snippets), {"language", "pattern", "syntaxContext", "syntaxTest", "syntaxAssert", "union",
-                                         "scope", "readAssertions", "matchDecision", "origin", "timing", "aggregate"})
+                                         "scope", "breeze", "runner", "readAssertions", "matchDecision", "origin", "timing", "prTiming",
+                                         "prAcquisition", "prTrace", "aggregate"})
         for name, excerpt in snippets.items():
             self.assertTrue(excerpt["available"], name)
             lines = (root / excerpt["path"]).read_text(encoding="utf-8").splitlines()
             self.assertTrue(any(line["highlight"] for line in excerpt["lines"]), name)
             for line in excerpt["lines"]:
                 self.assertEqual(line["text"], lines[line["number"] - 1])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js required for Flow Explorer rendering.")
+    def test_planned_repositories_offer_samples_without_saved_aggregates(self):
+        harness = r"""
+const assert=require('node:assert/strict'), fs=require('node:fs'), vm=require('node:vm');
+const repoControl={addEventListener(event,handler){this.change=handler}};
+const root={innerHTML:'',querySelector:s=>s==='#flow-repository'?repoControl:null,querySelectorAll:()=>[]};
+global.document={getElementById:id=>id==='flow-explorer-content'?root:null};
+const dataset={id:'old',rows:[{repo:'measured-A'},{repo:'measured-B'}]};
+global.window={RQ1_ACTIVE_SELECTION:()=>({dataset,repos:['measured-A'],mode:'automatic',methods:['primary','baseline']})};
+vm.runInThisContext(fs.readFileSync('Wilson/web/flow_i18n.js','utf8'));
+vm.runInThisContext(fs.readFileSync('Wilson/web/flow_explorer.js','utf8'));
+const data={configured:{repositories:['measured-A','measured-B','new-plan']}};
+const flow={configuredLanguages:['python'],repos:['measured-A','measured-B','new-plan'].map(name=>({name,pin:'a'.repeat(40),patterns:['test_*.py'],testFolders:['tests'],samples:[{path:'tests/test_example.py',language:'python',languageAllowed:true,fileStatus:'test_candidates'}]}))};
+for(const [language,index] of [['en',0],['th',1],['zh-CN',2]]) {
+  window.renderRQ1Flow(data,flow,language);
+  assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N.plannedSampleOnly[index]));
+  assert.match(root.innerHTML,/value="new-plan"/);
+  assert.doesNotMatch(root.innerHTML,/value="measured-B"/);
+  repoControl.change({target:{value:'new-plan'}});
+  window.setRQ1FlowStep(0);
+  assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N.runnerAutomaticV3[index]));
+  assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N.noExclusionsReplay[index]));
+  window.setRQ1FlowStep('pr');
+  assert.equal((root.innerHTML.match(/data-flow-step="/g)||[]).length,9);
+  assert.match(root.innerHTML,/data-flow-pr-steps/);
+  assert.match(root.innerHTML,/data-flow-pr-example/);
+  for(const key of ['stage8','prEligibleBody','prAcquireBody','prProofBody','prTraceBody','prExampleTitle','prExampleResult','prAcquisitionCode','prTraceCode']) {
+    assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N[key][index].replaceAll('&','&amp;')),language+' '+key);
+  }
+  assert.doesNotMatch(root.innerHTML,/class="flow-stat-grid"/);
+  window.setRQ1FlowStep('aggregate');
+  assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N.stage9[index].replaceAll('&','&amp;')));
+  assert.ok(root.innerHTML.includes(window.RQ1_FLOW_I18N.noAggregate[index]));
+  assert.doesNotMatch(root.innerHTML,/class="flow-stat-grid"/);
+}
+"""
+        result = subprocess.run(["node", "-e", harness], cwd=Path(__file__).resolve().parents[2],
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
 
 if __name__ == "__main__":

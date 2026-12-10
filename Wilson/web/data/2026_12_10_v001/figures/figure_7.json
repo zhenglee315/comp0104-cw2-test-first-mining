@@ -1,0 +1,241 @@
+{
+  "categories": [
+    "Before",
+    "Same",
+    "After",
+    "Unclear",
+    "Unresolved"
+  ],
+  "id": "baseline_timing",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2446,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 2046,
+      "values": {
+        "After": 368,
+        "Before": 118,
+        "Same": 1157,
+        "Unclear": 0,
+        "Unresolved": 403
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2348,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 2006,
+      "values": {
+        "After": 364,
+        "Before": 115,
+        "Same": 1139,
+        "Unclear": 0,
+        "Unresolved": 388
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2414,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 2046,
+      "values": {
+        "After": 368,
+        "Before": 118,
+        "Same": 1157,
+        "Unclear": 0,
+        "Unresolved": 403
+      }
+    },
+    {
+      "available": true,
+      "candidates": 145,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "After": 48,
+        "Before": 2,
+        "Same": 67,
+        "Unclear": 0,
+        "Unresolved": 16
+      }
+    },
+    {
+      "available": true,
+      "candidates": 143,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "After": 48,
+        "Before": 2,
+        "Same": 67,
+        "Unclear": 0,
+        "Unresolved": 16
+      }
+    },
+    {
+      "available": true,
+      "candidates": 140,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "After": 48,
+        "Before": 2,
+        "Same": 67,
+        "Unclear": 0,
+        "Unresolved": 16
+      }
+    },
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 121,
+      "values": {
+        "After": 31,
+        "Before": 2,
+        "Same": 50,
+        "Unclear": 0,
+        "Unresolved": 38
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "After": 24,
+        "Before": 1,
+        "Same": 49,
+        "Unclear": 0,
+        "Unresolved": 19
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "After": 24,
+        "Before": 1,
+        "Same": 49,
+        "Unclear": 0,
+        "Unresolved": 19
+      }
+    },
+    {
+      "available": true,
+      "candidates": 53,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-burr",
+      "total": 35,
+      "values": {
+        "After": 14,
+        "Before": 0,
+        "Same": 14,
+        "Unclear": 0,
+        "Unresolved": 7
+      }
+    },
+    {
+      "available": true,
+      "candidates": 46,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "total": 32,
+      "values": {
+        "After": 12,
+        "Before": 0,
+        "Same": 13,
+        "Unclear": 0,
+        "Unresolved": 7
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-burr",
+      "total": 33,
+      "values": {
+        "After": 12,
+        "Before": 0,
+        "Same": 14,
+        "Unclear": 0,
+        "Unresolved": 7
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1342,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 1325,
+      "values": {
+        "After": 395,
+        "Before": 6,
+        "Same": 315,
+        "Unclear": 0,
+        "Unresolved": 609
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1151,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 1134,
+      "values": {
+        "After": 390,
+        "Before": 6,
+        "Same": 308,
+        "Unclear": 0,
+        "Unresolved": 430
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1127,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 1110,
+      "values": {
+        "After": 367,
+        "Before": 6,
+        "Same": 308,
+        "Unclear": 0,
+        "Unresolved": 429
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "snapshot",
+  "unit": "files"
+}

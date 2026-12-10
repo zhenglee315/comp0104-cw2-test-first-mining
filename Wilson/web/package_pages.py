@@ -18,16 +18,28 @@ import shutil
 from urllib.parse import quote
 
 if __package__:
+    from .export_audit_data import AUDIT_KEYS
+    from .export_stage_audit import STAGE_AUDIT_KEYS
     from .update_data import (_archives, _legacy_census, _legacy_chart_data, _load_legacy_census,
-                              _read_summary)
+                              _measured_scope_settings, _read_summary, _summary_csv_download,
+                              _vic_discovery_reference, _load_vic_discovery_replay, _VIC_REPLAY_SOURCE,
+                             _same_json, flow_metrics_from_summary)
 else:
+    from export_audit_data import AUDIT_KEYS
+    from export_stage_audit import STAGE_AUDIT_KEYS
     from update_data import (_archives, _legacy_census, _legacy_chart_data, _load_legacy_census,
-                             _read_summary)
+                             _measured_scope_settings, _read_summary, _summary_csv_download,
+                             _vic_discovery_reference, _load_vic_discovery_replay, _VIC_REPLAY_SOURCE,
+                             _same_json, flow_metrics_from_summary)
 
 WILSON_DIR = Path(__file__).resolve().parents[1]
 _BOOTSTRAP_NOTICES = ("web/vendor/bootstrap/LICENSE", "web/vendor/bootstrap/VERSION.txt")
 _SOURCE_PATH = r"(?:\.agent|\.\./[^\s\"'<>?#]+\.(?:py|md)|(?:scripts|tests)/[^\s\"'<>?#]+\.py)"
-_SOURCE_LINK = re.compile(r'(?P<start>href="|\[")(?P<path>' + _SOURCE_PATH + r')(?P<end>")')
+# Authored link pairs use [relative_path, label]. A runner citation tuple
+# [upstream_path, start_line, end_line] refers to a different repository and
+# must remain untouched, even when the path happens to start with tests/.
+_SOURCE_LINK = re.compile(r'(?P<start>href="|\[")(?P<path>' + _SOURCE_PATH +
+                          r')(?P<end>")(?!\s*,\s*\d)')
 
 
 class _AssetParser(HTMLParser):
@@ -72,16 +84,64 @@ def _snapshot(path, assignment):
     return result
 
 
+def _without_audit(dataset):
+    """Validate local-only pointer metadata, then compare canonical archives.
+
+    Derived audit caches may be absent in a clean/CI checkout. Their content is
+    never copied to Pages; verify the canonical archive independently.
+    """
+    if AUDIT_KEYS & dataset.keys():
+        run_id = dataset.get("runId")
+        availability = dataset.get("auditAvailability")
+        provenance = dataset.get("auditProvenance")
+        pointer = dataset.get("auditSource")
+        expected = f"results/derived/{run_id}/audit_data.js"
+        if (not dataset.get("archive") or not isinstance(run_id, str)
+                or re.fullmatch(r"\d{4}_\d{2}_\d{2}_v\d{3,}", run_id) is None
+                or not isinstance(availability, dict) or set(availability) != {"discovery", "pairs", "timing"}
+                or not all(type(value) is bool for value in availability.values())
+                or not isinstance(provenance, dict) or set(provenance) != {"discovery", "pairs"}
+                or provenance["discovery"] not in {None, "derived-verified", "run-exported"}
+                or provenance["pairs"] not in {None, "run-exported"}
+                or availability["pairs"] != availability["timing"]
+                or availability["pairs"] != bool(provenance["pairs"])
+                or availability["discovery"] != bool(provenance["discovery"])
+                or pointer != (expected if any(availability.values()) else None)
+                or dataset.get("auditLocalOnly") is not None
+                or availability["pairs"] and not dataset.get("pairsSource")):
+            raise ValueError("Invalid private audit adapter metadata in data.js.")
+    if STAGE_AUDIT_KEYS & dataset.keys():
+        run_id = dataset.get("runId")
+        availability = dataset.get("stageAuditAvailability")
+        pointer = dataset.get("stageAuditSource")
+        native_sources = dataset.get("stageCsvSources", {})
+        if (not dataset.get("archive") or not isinstance(run_id, str)
+                or re.fullmatch(r"\d{4}_\d{2}_\d{2}_v\d{3,}", run_id) is None
+                or not isinstance(native_sources, dict)
+                or not isinstance(availability, dict)
+                or set(availability) not in ({"discovery", "pairing", "timing", "summary"},
+                                            {"discovery", "pairing", "timing", "summary", "pr_timing"})
+                or not all(type(value) is bool for value in availability.values())
+                or any(value and stage not in native_sources for stage, value in availability.items())
+                or pointer != (f"results/derived/{run_id}/stage_audit_data.js" if any(availability.values()) else None)):
+            raise ValueError("Invalid private native stage audit metadata in data.js.")
+    return {key: value for key, value in dataset.items() if key not in AUDIT_KEYS | STAGE_AUDIT_KEYS}
+
+
 def _reports(wilson, snapshot):
     """Follow the generated manifest; never copy all of results/ indiscriminately."""
     archives, partial, _, files = _archives(wilson, strict=True)
     accounted = set()
     datasets = snapshot["datasets"]
-    if archives != [dataset for dataset in datasets if dataset.get("archive")] or partial != snapshot.get("partialRuns", []):
+    legacy_baseline = [dataset for dataset in snapshot.get("partialRuns", [])
+                       if not dataset.get("archive") and dataset.get("status") == "baseline-complete"]
+    if (archives != [_without_audit(dataset) for dataset in datasets if dataset.get("archive")]
+            or partial != [_without_audit(dataset) for dataset in snapshot.get("partialRuns", []) if dataset.get("archive")]
+            or len(partial) + len(legacy_baseline) != len(snapshot.get("partialRuns", []))):
         raise ValueError("Archive index differs from data.js. Run python3 Wilson/web/update_data.py before committing.")
     census = _load_legacy_census(wilson)
     seen_sidecar = False
-    for dataset in datasets:
+    for dataset in [*datasets, *legacy_baseline]:
         if dataset.get("archive"):
             continue
         source = dataset["source"]
@@ -91,6 +151,17 @@ def _reports(wilson, snapshot):
         rows, basis, languages = _read_summary(_file(wilson, relative))
         if (rows != dataset["rows"] or basis != dataset["targetBasis"] or languages != dataset["languages"]):
             raise ValueError(f"{source} differs from data.js. Run python3 Wilson/web/update_data.py before committing.")
+        if dataset.get("summaryCsv") != _summary_csv_download(_file(wilson, relative)):
+            raise ValueError(f"Original CSV download {source} differs from data.js. Refresh the saved report before committing.")
+        if (not _same_json(dataset.get("flowMetrics"), flow_metrics_from_summary(rows))
+                or dataset.get("flowMetricsSourceKind") != "summary-derived" or dataset.get("flowMetricsSource") is not None):
+            raise ValueError("Historical flow metrics differ from the validated summary. Refresh the saved report before committing.")
+        if {"performanceMetrics", "performanceMetricsSource", "performanceMetricsSourceKind"} & dataset.keys():
+            raise ValueError("Historical unarchived data cannot claim native performance metrics.")
+        saved_settings = _measured_scope_settings(rows)
+        for key in ("testFolders", "patterns", "researchExclusions", "manualExcludeFolders", "manualConfigured"):
+            if dataset.get(key) != saved_settings.get(key):
+                raise ValueError(f"Saved scope settings {source} differ from data.js. Refresh the saved report before committing.")
         files.add(source)
         accounted.add(source)
         # Generated browser charts must still be the exact validated CSV
@@ -108,17 +179,15 @@ def _reports(wilson, snapshot):
                     seen_sidecar = True
             elif figure.get("data") != expected_data.get(figure["id"]):
                 raise ValueError("Summary chart data differs from data.js. Refresh the saved report before committing.")
-        if dataset.get("pairsSource"):
-            pair = _artifact_path(dataset["pairsSource"], "results", ".csv")
-            if pair.name != "pairs.csv" or pair.parent != relative.parent:
-                raise ValueError(f"Unexpected pair report path: {pair}.")
-            _file(wilson, pair)
-            # Detailed per-pair mining data stays in the private workspace.
+        if (dataset.get("pairsSource") or dataset.get("testFilesSource") or dataset.get("stageCsvSources")
+                or (AUDIT_KEYS | STAGE_AUDIT_KEYS) & dataset.keys()):
+            raise ValueError("Unverified mutable detailed report in data.js. Refresh the saved report before committing.")
     if seen_sidecar:
         files.add("web/data/legacy_census.json")
     for item in snapshot.get("duplicatedLegacyReports", []):
         relative = _artifact_path(item["source"], "results", ".csv")
-        archive = next((dataset for dataset in archives if dataset["runId"] == item.get("runId")), None)
+        archive = next((dataset for dataset in [*archives, *partial] if dataset.get("completedMethods")
+                        and dataset["runId"] == item.get("runId")), None)
         if relative.name != "summary.csv" or archive is None:
             raise ValueError("Invalid legacy report archive alias.")
         # The conventional results copy is replaceable and is not a published
@@ -132,7 +201,7 @@ def _reports(wilson, snapshot):
         if relative not in accounted:
             raise ValueError(f"{relative} is not recorded in data.js. Refresh the saved report before committing.")
 
-    for manifest in [*datasets, *partial, snapshot["configured"]]:
+    for manifest in [*datasets, *partial, *legacy_baseline, snapshot["configured"]]:
         for figure in manifest["figures"]:
             if not figure.get("available"):
                 continue
@@ -146,7 +215,10 @@ def _reports(wilson, snapshot):
             path = _file(wilson, relative)
             if relative.name not in {"repository_language_composition.png", "test_file_counts.png",
                                       "folder_exclusion_counts.png", "test_file_exclusion_counts.png",
-                                      "rq1_matching_by_exclusion_mode.png", "rq1_timing_by_exclusion_mode.png"}:
+                                      "rq1_matching_by_exclusion_mode.png", "rq1_timing_by_exclusion_mode.png",
+                                      "rq1_baseline_matching_by_exclusion_mode.png",
+                                      "rq1_baseline_timing_by_exclusion_mode.png",
+                                      "rq1_pair_git_timing.png", "rq1_pair_pr_adjusted_timing.png"}:
                 raise ValueError(f"Unexpected figure: {relative}.")
             if path.stat().st_size != figure["size"]:
                 raise ValueError(f"{relative} differs from data.js. Refresh the saved report before committing.")
@@ -163,6 +235,22 @@ def _public_data_projection(data):
         if "pairsSource" in dataset:
             del dataset["pairsSource"]
             dataset["pairsLocalOnly"] = True
+            changed = True
+        if "testFilesSource" in dataset:
+            del dataset["testFilesSource"]
+            changed = True
+        if "stageCsvSources" in dataset or STAGE_AUDIT_KEYS & dataset.keys():
+            dataset.pop("stageCsvSources", None)
+            for key in STAGE_AUDIT_KEYS:
+                dataset.pop(key, None)
+            changed = True
+        if AUDIT_KEYS & dataset.keys():
+            had_detail = bool(dataset.get("auditSource"))
+            dataset.pop("auditSource", None)
+            dataset["auditAvailability"] = {"discovery": False, "pairs": False, "timing": False}
+            dataset["auditProvenance"] = {"discovery": None, "pairs": None}
+            if had_detail:
+                dataset["auditLocalOnly"] = True
             changed = True
     if not changed:
         return None
@@ -213,6 +301,22 @@ def package_pages(output_dir, *, repository, revision, wilson_dir=WILSON_DIR):
     data = _snapshot(_file(wilson, "web/data.js"), "RQ1_DATA")
     _snapshot(_file(wilson, "web/flow_data.js"), "RQ1_FLOW_DATA")
     reports = _reports(wilson, data)
+    # Publish the narrow aggregate projection, not any native Vic CSV files.
+    # Reconcile its committed source bytes and exact pinned counts on build.
+    if not _same_json(data.get("vicDiscoveryReference"), _vic_discovery_reference(wilson)):
+        raise ValueError("Native Vic discovery reference differs from data.js. Refresh the saved report before committing.")
+
+    # Independently measured Vic-style runner replays are not native Vic CSV
+    # results or Wilson run artifacts. Only their validated aggregate JSON may
+    # enter Pages. Reject malformed or stale projections before publishing.
+    try:
+        replay = _load_vic_discovery_replay(wilson)
+    except (ValueError, OSError, UnicodeError, KeyError, TypeError) as exc:
+        raise ValueError(f"Invalid Vic-style discovery replay: {exc}") from exc
+    if not _same_json(data.get("vicDiscoveryReplay"), replay):
+        raise ValueError("Vic-style discovery replay differs from data.js. Refresh the saved report before committing.")
+    if replay is not None:
+        reports.add(_VIC_REPLAY_SOURCE)
 
     # Validate and rewrite all authored link references before creating an output.
     rewritten = {"index.html": _rewrite_source_links(index, wilson, repository, revision)}

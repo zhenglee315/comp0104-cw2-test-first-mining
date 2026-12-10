@@ -1,6 +1,7 @@
 """Regression tests for the standard-library offline report exporter (no Git scans)."""
 
 import csv
+import base64
 import hashlib
 import json
 import os
@@ -14,7 +15,9 @@ from Wilson.web import update_data
 
 
 def archive_fixture(wilson, run_id, *, summary=None, complete=True, chart=True,
-                    basis="origin", languages=None, pairs=False):
+                    basis="origin", languages=None, pairs=False,
+                    requested_methods=None, completed_methods=None, policy=None,
+                    research_exclusions=None, discovery_settings=None):
     """Minimal independent on-disk archive fixture (no backend analysis)."""
     data = wilson / "web/data"
     directory = data / run_id
@@ -40,6 +43,12 @@ def archive_fixture(wilson, run_id, *, summary=None, complete=True, chart=True,
     run = {"schemaVersion": 1, "runId": run_id, "createdAt": timestamp, "completedAt": timestamp,
            "targetBasis": basis, "languages": languages, "rq1Complete": complete, "repositories": repos,
            "source": "summary.csv" if summary else None, "rows": rows, "figures": figures}
+    if requested_methods is not None:
+        run.update(requestedMethods=requested_methods, completedMethods=completed_methods or [])
+    if policy is not None:
+        run["automaticScopePolicy"] = policy
+    if research_exclusions is not None:
+        run["researchExclusions"] = research_exclusions
     if pairs:
         (directory / "pairs.csv").write_text("test,module\nsecret_test,secret_module\n", encoding="utf-8")
         (directory / "pairs.json").write_text('[{"test":"secret_test","module":"secret_module"}]', encoding="utf-8")
@@ -50,10 +59,30 @@ def archive_fixture(wilson, run_id, *, summary=None, complete=True, chart=True,
                     {"path": path.relative_to(directory).as_posix(), "size": path.stat().st_size,
                      "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                     for path in sorted(directory.rglob("*")) if path.is_file()]}
+    if requested_methods is not None:
+        manifest["catalog"] = {key: run[key] for key in
+                               ("targetBasis", "languages", "rq1Complete", "requestedMethods", "completedMethods")}
+        if "baseline" in requested_methods:
+            schema = next((row["rq1_name_baseline"]["schemaVersion"] for row in rows
+                           if row.get("rq1_name_baseline")), 1)
+            manifest["metadata"]["nameBaseline"] = {"schemaVersion": schema, "enabled": True,
+                                                      "method": update_data.NAME_BASELINE_POLICIES[schema]}
+    for key in ("automaticScopePolicy", "researchExclusions"):
+        if key in run:
+            manifest.setdefault("catalog", {name: run[name] for name in
+                                            ("targetBasis", "languages", "rq1Complete")})[key] = run[key]
+            manifest["metadata"][key] = run[key]
+    if discovery_settings:
+        manifest["metadata"].update(discovery_settings)
     (directory / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     index_path = data / "index.json"
     index = json.loads(index_path.read_text()) if index_path.exists() else {"schemaVersion": 1, "runs": []}
     new = {key: run[key] for key in ("runId", "createdAt", "completedAt", "targetBasis", "languages", "rq1Complete")}
+    if requested_methods is not None:
+        new.update(requestedMethods=run["requestedMethods"], completedMethods=run["completedMethods"])
+    for key in ("automaticScopePolicy", "researchExclusions"):
+        if key in run:
+            new[key] = run[key]
     new.update(manifest=f"{run_id}/manifest.json", source=f"{run_id}/run.json")
     index["runs"].insert(0, new)
     index["latestId"] = run_id
@@ -74,6 +103,19 @@ class WebDataTests(unittest.TestCase):
             f"analysis = RepositoryAnalysis(repo=['sample'], languages={languages!r}, target_basis={basis!r}, "
             f"name_baseline={name_baseline!r})\n"
             "raise AssertionError('Do not execute this analysis')\n", encoding="utf-8")
+
+    def test_original_csv_download_is_byte_exact_for_archived_and_legacy_sources(self):
+        self.configure()
+        report = self.summary("origin")
+        expected = report.read_bytes()
+        legacy = self.refresh()["datasets"][0]["summaryCsv"]
+        self.assertEqual(base64.b64decode(legacy["content"]), expected)
+        self.assertEqual(legacy["sha256"], hashlib.sha256(expected).hexdigest())
+        self.assertEqual(legacy["size"], len(expected))
+        archived = archive_fixture(self.wilson, "2026_12_09_v001", summary=report)
+        version = self.refresh()["datasets"][0]["summaryCsv"]
+        self.assertEqual(base64.b64decode(version["content"]), (archived/"summary.csv").read_bytes())
+        self.assertEqual(version, legacy)
 
     @staticmethod
     def row(mode, *, basis="origin", languages=None):
@@ -182,13 +224,73 @@ class WebDataTests(unittest.TestCase):
         self.assertTrue(all("data" not in f for f in unmeasured))
 
     @staticmethod
-    def naming_baseline():
+    def naming_baseline(schema=1):
         return {
-            "schemaVersion": 1, "selected": 1, "linked": 1, "ambiguous": 0, "unmatched": 0,
+            "schemaVersion": schema, "selected": 1, "linked": 1, "ambiguous": 0, "unmatched": 0,
             "unsupported": 0, "before": 0, "same": 1, "after": 0, "unclear": 0, "history_unresolved": 0,
-            "rule_counts": {"same_name": 1, "test_init": 0, "name_as_path": 0, "drop_last_word": 0},
+            "rule_counts": {"same_name": 1, "test_init": 0, "name_as_path": 0, "drop_last_word": 0,
+                            **({"similar_name": 0} if schema == 2 else {})},
             "pr": {"before": 0, "same": 0, "after": 0, "unclear": 0, "unavailable": 1},
         }
+
+    @classmethod
+    def baseline_only_rows(cls, rows, schema=1):
+        for row in rows:
+            for field in (*update_data._MATCH_FIELDS, *update_data._SINGLE_TIMING,
+                          *update_data._FILE_TIMING, *update_data._PAIR_TIMING,
+                          "rq1_timing_by_match", "rq1_snapshot_baseline"):
+                if field in row:
+                    row[field] = ""
+            row.update(rq1_status="baseline_compared", rq1_target_basis="snapshot",
+                       rq1_name_baseline=json.dumps(cls.naming_baseline(schema)))
+
+    def test_baseline_only_completed_method_preserves_assertion_fallback(self):
+        (self.wilson / "scripts/main.py").write_text(
+            "analysis = RepositoryAnalysis(repo=['sample'], languages=['python'], methods=['baseline'], target_basis='origin')\n")
+        self.summary("origin")
+        report = self.summary("baseline/python", basis="snapshot", languages=["python"],
+                              modify=lambda rows: self.baseline_only_rows(rows, schema=2))
+        archive_fixture(self.wilson, "2026_12_09_v001", summary=report, complete=False, basis="snapshot",
+                        languages=["python"], requested_methods=["baseline"], completed_methods=["baseline"])
+        data = self.refresh()
+        config = data["configured"]
+        self.assertTrue(config["methodReady"])
+        self.assertTrue(config["baselineOnly"])
+        self.assertFalse(config["ready"])
+        self.assertEqual(config["methodRunId"], "2026_12_09_v001")
+        self.assertEqual(config["expectedSummary"], "results/baseline/python/summary.csv")
+        self.assertEqual(config["targetBasis"], "snapshot")
+        self.assertEqual(data["selectedId"], "origin")
+        self.assertEqual(data["latestRunCompletedMethods"], ["baseline"])
+        run = data["partialRuns"][0]
+        self.assertEqual(run["status"], "baseline-complete")
+        self.assertEqual(run["completedMethods"], ["baseline"])
+        self.assertIsNone(run["rows"][0]["rq1_matched"])
+        self.assertEqual(data["duplicatedLegacyReports"], [
+            {"source": "results/baseline/python/summary.csv", "runId": run["id"]}])
+        figs = {f["id"]: f for f in run["figures"]}
+        self.assertNotIn("data", figs["rq1_matching"])
+        self.assertEqual(figs["baseline_matching"]["data"]["rows"][0]["values"]["Linked"], 1)
+        self.assertEqual(figs["baseline_timing"]["data"]["rows"][0]["values"]["Same"], 1)
+        self.assertFalse(figs["baseline_matching"]["available"])  # derived, no invented original PNG
+
+    def test_baseline_only_cannot_claim_unmeasured_assertion_counts(self):
+        def bad(rows):
+            self.baseline_only_rows(rows)
+            rows[0]["rq1_matched"] = 0
+        self.configure(["python"], basis="snapshot")
+        invalid = self.summary("baseline/python", basis="snapshot", languages=["python"], modify=bad)
+        with self.assertRaisesRegex(ValueError, "Inconsistent|inconsistent"):
+            update_data._read_summary(invalid)
+
+    def test_explicit_assertion_only_has_separate_output_directory(self):
+        (self.wilson / "scripts/main.py").write_text(
+            "analysis = RepositoryAnalysis(repo=['sample'], languages=['python'], methods=['assertion'], target_basis='origin')\n")
+        self.summary("assertion/origin/python", languages=["python"])
+        data = self.refresh()
+        self.assertEqual(data["configured"]["expectedSummary"], "results/assertion/origin/python/summary.csv")
+        self.assertTrue(data["configured"]["ready"])
+        self.assertEqual(data["configured"]["requestedMethods"], ["assertion"])
 
     def test_naming_comparator_must_exist_for_configured_two_method_run(self):
         self.configure(["python"], name_baseline=True)
@@ -198,15 +300,156 @@ class WebDataTests(unittest.TestCase):
         self.assertTrue(old["configured"]["nameBaseline"])
         self.assertEqual(old["configured"]["repositories"], ["sample"])
         self.assertEqual(len(old["datasets"]), 1)
-        def add(rows):
+        def add(rows, schema):
             for row in rows:
-                row["rq1_name_baseline"] = json.dumps(self.naming_baseline())
-        report = self.summary("origin/python", languages=["python"], modify=add)
+                row["rq1_name_baseline"] = json.dumps(self.naming_baseline(schema))
+        report = self.summary("origin/python", languages=["python"], modify=lambda rows: add(rows, 1))
         archive_fixture(self.wilson, "2026_12_09_v001", summary=report, languages=["python"])
+        historical = self.refresh()
+        self.assertFalse(historical["configured"]["ready"])
+        archived = next(d for d in historical["datasets"] if d.get("archive"))
+        self.assertEqual(archived["nameBaselineSchemaVersion"], 1)
+        self.assertEqual(archived["nameBaselinePolicy"], "vic-naming-adapted")
+        self.assertNotIn("similar_name", archived["rows"][0]["rq1_name_baseline"]["rule_counts"])
+        report = self.summary("origin/python", languages=["python"], modify=lambda rows: add(rows, 2))
+        archive_fixture(self.wilson, "2026_12_09_v002", summary=report, languages=["python"],
+                        requested_methods=["assertion", "baseline"], completed_methods=["assertion", "baseline"])
         data = self.refresh()
         self.assertTrue(data["configured"]["ready"])
+        self.assertEqual(data["configured"]["nameBaselineSchemaVersion"], 2)
         selected = next(dataset for dataset in data["datasets"] if dataset["id"] == data["selectedId"])
-        self.assertEqual(selected["rows"][0]["rq1_name_baseline"], self.naming_baseline())
+        self.assertEqual(selected["nameBaselineSchemaVersion"], 2)
+        self.assertEqual(selected["nameBaselinePolicy"], "vic-name-code-v2")
+        self.assertEqual(selected["rows"][0]["rq1_name_baseline"], self.naming_baseline(2))
+
+    def test_measured_baseline_schema_cannot_be_relabelled(self):
+        def add(rows):
+            for row in rows:
+                row["rq1_name_baseline"] = json.dumps(self.naming_baseline(2))
+        report = self.summary("origin", modify=add)
+        folder = archive_fixture(self.wilson, "2026_12_09_v001", summary=report,
+                                 requested_methods=["assertion", "baseline"], completed_methods=["assertion", "baseline"])
+        entry = json.loads((folder.parent / "index.json").read_text())["runs"][0]
+        path = folder / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["metadata"]["nameBaseline"].update(schemaVersion=1, method="vic-naming-adapted")
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "archive schema differs"):
+            update_data._archive_run(self.wilson.resolve(), entry)
+
+    def test_summary_cannot_mix_baseline_schemas_or_invent_rule_counts(self):
+        def add(rows):
+            for row in rows:
+                row["rq1_name_baseline"] = json.dumps(self.naming_baseline(2))
+            rows[-1]["rq1_name_baseline"] = json.dumps(self.naming_baseline(1))
+        report = self.summary("origin", modify=add)
+        with self.assertRaisesRegex(ValueError, "Mixed naming Baseline schema"):
+            update_data._read_summary(report)
+        row = {"rq1_selected": 1, "rq1_name_baseline": self.naming_baseline(2)}
+        row["rq1_name_baseline"]["rule_counts"].pop("similar_name")
+        self.assertFalse(update_data._validate_name_baseline(row))
+
+    def test_airflow_old_scope_is_historical_not_current(self):
+        (self.wilson / "scripts/main.py").write_text(
+            "analysis = RepositoryAnalysis(repo=['apache-airflow'], languages=['python'], "
+            "methods=['assertion'], target_basis='origin')\n")
+        report = self.summary("assertion/origin/python", languages=["python"],
+                              modify=lambda rows: [row.update(repo="apache-airflow") for row in rows])
+        data = self.refresh()
+        self.assertFalse(data["configured"]["ready"])
+        self.assertEqual(data["configured"]["automaticScopePolicy"], update_data.AUTOMATIC_SCOPE_POLICY)
+        self.assertEqual(len(data["datasets"]), 1)
+        self.assertEqual(data["datasets"][0]["rows"][0]["repo"], "apache-airflow")
+        self.assertNotIn("automaticScopePolicy", data["datasets"][0])
+
+    def test_current_scope_reconciles_saved_settings_and_historical_policy(self):
+        rule = {"path": "dev/tests", "kind": "folder", "reason": "developer_tooling"}
+        planned = {"sample": [rule]}
+        main = self.wilson / "scripts/main.py"
+        main.write_text(
+            "analysis = RepositoryAnalysis(repo=['sample'], target_basis='origin', "
+            "methods=['assertion'], test_folders={'sample':['tests','dev/tests']}, "
+            "patterns={'sample':['test_*.py']}, research_exclusions=" + repr(planned) + ")\n"
+            "analysis.run(manual_exclude_folders={'sample':['tests/integration']})\n", encoding="utf-8")
+        historical = self.summary("older")
+        archive_fixture(self.wilson, "2026_12_09_v001", summary=historical, policy="airflow-breeze-v1")
+        data = self.refresh()
+        self.assertFalse(data["configured"]["methodReady"])
+        self.assertEqual(data["configured"]["researchExclusions"], planned)
+        self.assertEqual(data["configured"]["patterns"], {"sample": ["test_*.py"]})
+        self.assertEqual(data["configured"]["testFolders"], {"sample": ["tests", "dev/tests"]})
+        self.assertEqual(data["configured"]["manualExcludeFolders"], {"sample": ["tests/integration"]})
+        old = data["datasets"][0]
+        self.assertEqual(old["automaticScopePolicy"], "airflow-breeze-v1")
+        self.assertNotIn("researchExclusions", old)
+        self.assertNotIn("testFolders", old)
+
+        def measured(rows):
+            for row in rows:
+                row.update(test_candidates=2, other_parsed=1, rq1_scope_excluded_files=1,
+                           research_scope_excluded_files=1,
+                           research_scope_rules=json.dumps([{**rule, "excluded_files": 1}]),
+                           patterns=json.dumps(["test_*.py"]),
+                           test_folders=json.dumps(["tests", "dev/tests"]),
+                           both_detectors=2, tree_sitter_only=0, pattern_only=0)
+        current = self.summary("current", modify=measured)
+        # Even with identical settings, a v2 archive did not evaluate the
+        # new tox/CI runner ignores. Preserve it, but do not mark v3 ready.
+        discovery_settings = {"repositories": [{"repo": "sample", "sha": "a" * 40,
+                                                "patterns": ["test_*.py"],
+                                                "testFolders": ["tests", "dev/tests"]}],
+                              "manualExcludeFolders": {"sample": ["tests/integration"]},
+                              "manualConfigured": {"sample": True}}
+        archive_fixture(self.wilson, "2026_12_09_v002", summary=current,
+                        policy="airflow-breeze-pytest-v2", research_exclusions=planned,
+                        discovery_settings=discovery_settings)
+        old_v2 = self.refresh()
+        self.assertFalse(old_v2["configured"]["methodReady"])
+        self.assertTrue(any(item["id"] == "2026_12_09_v002"
+                            and item["automaticScopePolicy"] == "airflow-breeze-pytest-v2"
+                            for item in old_v2["datasets"]))
+        directory = archive_fixture(
+            self.wilson, "2026_12_09_v003", summary=current,
+            policy=update_data.AUTOMATIC_SCOPE_POLICY, research_exclusions=planned,
+            discovery_settings={"repositories": [{"repo": "sample", "sha": "a" * 40,
+                                                     "patterns": ["test_*.py"],
+                                                     "testFolders": ["tests", "dev/tests"]}],
+                                "manualExcludeFolders": {"sample": ["tests/integration"]},
+                                "manualConfigured": {"sample": True}})
+        data = self.refresh()
+        self.assertTrue(data["configured"]["methodReady"])
+        dataset = data["datasets"][0]
+        self.assertEqual(dataset["id"], "2026_12_09_v003")
+        self.assertEqual(dataset["researchExclusions"], planned)
+        self.assertEqual(dataset["rows"][0]["research_scope_rules"], [{**rule, "excluded_files": 1}])
+        self.assertEqual(dataset["testFolders"], data["configured"]["testFolders"])
+        self.assertEqual(dataset["manualExcludeFolders"], data["configured"]["manualExcludeFolders"])
+        main.write_text(main.read_text().replace("dev/tests', 'kind'", "dev/other', 'kind'"))
+        self.assertFalse(self.refresh()["configured"]["ready"])
+        # Tampering only with un-hashed manifest metadata must not silently
+        # revise this run's evidence, even when the underlying artifacts match.
+        manifest_path = directory / "manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        manifest["metadata"]["researchExclusions"] = {"sample": []}
+        manifest_path.write_text(json.dumps(manifest))
+        data = self.refresh()
+        self.assertNotIn("2026_12_09_v003", [item["id"] for item in data["datasets"]])
+        self.assertTrue(any("Research exclusion settings differ" in item["reason"]
+                            for item in data["ignoredReports"]))
+
+    def test_research_scope_counts_cannot_exceed_the_selected_partition(self):
+        rule = {"path": "tests", "kind": "folder", "reason": "fixture_only", "excluded_files": 2}
+        report = self.summary("invalid", modify=lambda rows: [row.update(
+            research_scope_excluded_files=2, research_scope_rules=json.dumps([rule]),
+            rq1_scope_excluded_files=0) for row in rows])
+        with self.assertRaisesRegex(ValueError, "Research scope exclusions"):
+            update_data._read_summary(report)
+
+    def test_mutable_legacy_pair_file_does_not_claim_same_run_detail(self):
+        self.configure()
+        report = self.summary("origin")
+        (report.parent / "pairs.csv").write_text("test_path\nprivate_test.py\n")
+        self.assertNotIn("pairsSource", self.refresh()["datasets"][0])
 
     def test_name_baseline_rejects_inconsistent_denominators_and_partial_modes(self):
         self.configure(["python"], name_baseline=True)
@@ -235,12 +478,12 @@ class WebDataTests(unittest.TestCase):
         config("src")
         def add(rows):
             for row in rows:
-                row["rq1_name_baseline"] = json.dumps(self.naming_baseline())
+                row["rq1_name_baseline"] = json.dumps(self.naming_baseline(2))
         report = self.summary("origin/python", languages=["python"], modify=add)
         folder = archive_fixture(self.wilson, "2026_12_09_v001", summary=report, languages=["python"])
         path = folder / "manifest.json"
         manifest = json.loads(path.read_text())
-        manifest["metadata"]["nameBaseline"] = {"schemaVersion": 1, "enabled": True, "sourceFolders": ["src"]}
+        manifest["metadata"]["nameBaseline"] = {"schemaVersion": 2, "method": "vic-name-code-v2", "enabled": True, "sourceFolders": ["src"]}
         path.write_text(json.dumps(manifest))
         self.assertTrue(self.refresh()["configured"]["ready"])
         config("library")

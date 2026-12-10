@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "sourceKind": "vic-style-runner-replay",
+  "source": "web/data/vic_discovery_replay.json",
+  "repositories": {
+    "apache-airflow": {
+      "name": "Airflow",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "scope": {
+        "folders": [
+          "airflow-core/tests/unit",
+          "task-sdk/tests",
+          "airflow-ctl/tests",
+          "providers/*/tests",
+          "providers/*/*/tests"
+        ],
+        "exclusions": [
+          {
+            "kind": "folder",
+            "path": "providers/*/tests/system",
+            "reason": "system"
+          },
+          {
+            "kind": "folder",
+            "path": "providers/*/*/tests/system",
+            "reason": "system"
+          },
+          {
+            "kind": "folder",
+            "path": "providers/*/tests/integration",
+            "reason": "integration"
+          },
+          {
+            "kind": "folder",
+            "path": "providers/*/*/tests/integration",
+            "reason": "integration"
+          },
+          {
+            "kind": "folder",
+            "path": "airflow-core/tests/unit/_internals",
+            "reason": "fixture"
+          },
+          {
+            "kind": "folder",
+            "path": "airflow-core/tests/unit/dags",
+            "reason": "fixture"
+          },
+          {
+            "kind": "folder",
+            "path": "airflow-core/tests/unit/dags_corrupted",
+            "reason": "fixture"
+          },
+          {
+            "kind": "folder",
+            "path": "airflow-core/tests/unit/dags_with_system_exit",
+            "reason": "fixture"
+          }
+        ],
+        "patterns": [
+          "test_*.py"
+        ],
+        "evidence": [
+          {
+            "path": "dev/breeze/src/airflow_breeze/utils/run_tests.py",
+            "start": 338,
+            "end": 366,
+            "description": "Breeze provider test roots and distinct test groups: core, providers, task SDK, CTL, integration, Helm and API client."
+          },
+          {
+            "path": "dev/breeze/src/airflow_breeze/utils/run_tests.py",
+            "start": 609,
+            "end": 616,
+            "description": "Non-system and non-integration pytest groups ignore system and integration paths."
+          },
+          {
+            "path": "dev/breeze/src/airflow_breeze/utils/run_tests.py",
+            "start": 369,
+            "end": 377,
+            "description": "NO_RECURSE_DIRS identifies fixture/DAG paths outside ordinary test collection."
+          },
+          {
+            "path": "pyproject.toml",
+            "start": 1025,
+            "end": 1034,
+            "description": "Root pytest norecursedirs repeats the fixture exclusions."
+          },
+          {
+            "path": "pyproject.toml",
+            "start": 1061,
+            "end": 1064,
+            "description": "Root pytest filename patterns include test_*.py and example_*.py; the original Vic unit-census basename rule is test_*.py."
+          },
+          {
+            "path": "airflow-ctl/pyproject.toml",
+            "start": 208,
+            "end": 213,
+            "description": "CTL pytest configuration."
+          },
+          {
+            "path": "task-sdk/pyproject.toml",
+            "start": 305,
+            "end": 310,
+            "description": "Task SDK pytest configuration."
+          }
+        ],
+        "note": "vic_airflow_original_scope"
+      },
+      "counts": {
+        "folderFiles": 4312,
+        "nonPython": 235,
+        "excludedPython": 1057,
+        "pythonKept": 3020,
+        "nonTestName": 1033,
+        "detectedTests": 1987
+      }
+    },
+    "apache-libcloud": {
+      "name": "Libcloud",
+      "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+      "scope": {
+        "folders": [
+          "libcloud/test"
+        ],
+        "exclusions": [
+          {
+            "kind": "folder",
+            "path": "libcloud/test/benchmarks",
+            "reason": "benchmark"
+          },
+          {
+            "kind": "file",
+            "path": "libcloud/test/benchmarks/test_list_objects_filtering_performance.py",
+            "reason": "benchmark"
+          }
+        ],
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "evidence": [
+          {
+            "path": ".github/workflows/main.yml",
+            "start": 25,
+            "end": 28,
+            "description": "Regular unit-test CI job."
+          },
+          {
+            "path": ".github/workflows/main.yml",
+            "start": 73,
+            "end": 74,
+            "description": "CI invokes the corresponding tox Python environment."
+          },
+          {
+            "path": "pyproject.toml",
+            "start": 203,
+            "end": 210,
+            "description": "Pytest testpaths = libcloud/test; no custom python_files."
+          },
+          {
+            "path": "tox.ini",
+            "start": 36,
+            "end": 44,
+            "description": "Both serial and non-serial ordinary suites ignore the benchmark folder and the performance filename glob; the matched file is inside that folder."
+          },
+          {
+            "path": ".github/workflows/main.yml",
+            "start": 386,
+            "end": 387,
+            "description": "Micro-benchmarks run separately."
+          },
+          {
+            "path": "tox.ini",
+            "start": 310,
+            "end": 331,
+            "description": "Compute/storage integration runs use separate commands outside the ordinary test root."
+          }
+        ],
+        "note": "libcloud_ordinary_unit_scope"
+      },
+      "counts": {
+        "folderFiles": 2395,
+        "nonPython": 2246,
+        "excludedPython": 2,
+        "pythonKept": 147,
+        "nonTestName": 11,
+        "detectedTests": 136
+      }
+    },
+    "apache-iceberg-python": {
+      "name": "PyIceberg",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "scope": {
+        "folders": [
+          "tests"
+        ],
+        "exclusions": [
+          {
+            "kind": "folder",
+            "path": "tests/integration",
+            "reason": "integration"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/benchmark",
+            "reason": "benchmark"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/notebooks",
+            "reason": "notebook"
+          }
+        ],
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "evidence": [
+          {
+            "path": "Makefile",
+            "start": 110,
+            "end": 111,
+            "description": "make test invokes pytest tests/ -m unit and explicitly ignores tests/integration."
+          },
+          {
+            "path": "Makefile",
+            "start": 122,
+            "end": 123,
+            "description": "Integration tests have a separate marker-specific command."
+          },
+          {
+            "path": "pyproject.toml",
+            "start": 233,
+            "end": 244,
+            "description": "Pytest testpaths and distinct unit, integration, benchmark and notebook markers; original Vic also excludes benchmark and notebooks folders."
+          }
+        ],
+        "note": "vic_pyiceberg_original_scope"
+      },
+      "counts": {
+        "folderFiles": 138,
+        "nonPython": 14,
+        "excludedPython": 29,
+        "pythonKept": 95,
+        "nonTestName": 5,
+        "detectedTests": 90
+      }
+    },
+    "apache-burr": {
+      "name": "Burr",
+      "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+      "scope": {
+        "folders": [
+          "tests"
+        ],
+        "exclusions": [
+          {
+            "kind": "folder",
+            "path": "tests/integrations/persisters",
+            "reason": "runner-ignore"
+          },
+          {
+            "kind": "file",
+            "path": "tests/integrations/test_bip0042_bedrock.py",
+            "reason": "runner-ignore"
+          }
+        ],
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "evidence": [
+          {
+            "path": ".github/workflows/python-package.yml",
+            "start": 50,
+            "end": 76,
+            "description": "Ordinary Python CI runs pytest tests with two explicit ignores: persisters and the Bedrock file."
+          },
+          {
+            "path": "tests/pytest.ini",
+            "start": 18,
+            "end": 19,
+            "description": "Only asyncio_mode=auto is configured; default pytest basename patterns apply."
+          },
+          {
+            "path": ".github/workflows/python-package.yml",
+            "start": 97,
+            "end": 99,
+            "description": "Dedicated S3 test job; that file is not explicitly excluded by the ordinary runner."
+          },
+          {
+            "path": ".github/workflows/python-package.yml",
+            "start": 120,
+            "end": 142,
+            "description": "Dedicated Bedrock job and example-validation jobs outside the ordinary tests root."
+          },
+          {
+            "path": ".github/workflows/python-package.yml",
+            "start": 144,
+            "end": 186,
+            "description": "Dedicated database persister job supplies service containers and BURR_CI_INTEGRATION_TESTS."
+          },
+          {
+            "path": "tests/test_end_to_end.py",
+            "start": 18,
+            "end": 21,
+            "description": "Ordinary CI retains this explicitly integration-like smoke test."
+          },
+          {
+            "path": "tests/integration_tests/test_app.py",
+            "start": 56,
+            "end": 83,
+            "description": "Ordinary CI retains this cross-component integration application test."
+          },
+          {
+            "path": "tests/core/test_streaming_early_stop_example.py",
+            "start": 18,
+            "end": 35,
+            "description": "Ordinary CI also retains a test of an educational example."
+          }
+        ],
+        "note": "burr_ordinary_ci_mixed_scope"
+      },
+      "counts": {
+        "folderFiles": 52,
+        "nonPython": 1,
+        "excludedPython": 7,
+        "pythonKept": 44,
+        "nonTestName": 2,
+        "detectedTests": 42
+      }
+    },
+    "apache-superset": {
+      "name": "Superset",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "scope": {
+        "folders": [
+          "tests",
+          "superset-core/tests",
+          "superset-extensions-cli/tests"
+        ],
+        "exclusions": [
+          {
+            "kind": "folder",
+            "path": "tests/integration_tests",
+            "reason": "integration"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/testcontainers",
+            "reason": "integration"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/e2e_extensions",
+            "reason": "system"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/example_data",
+            "reason": "example"
+          },
+          {
+            "kind": "folder",
+            "path": "tests/mypy_fixtures",
+            "reason": "fixture"
+          }
+        ],
+        "patterns": [
+          "test_*.py",
+          "*_test.py",
+          "*_tests.py"
+        ],
+        "evidence": [
+          {
+            "path": "pytest.ini",
+            "start": 18,
+            "end": 28,
+            "description": "Root pytest includes three ordinary basename globs and a viz/utils.py path glob; testcontainers marker excluded by default."
+          },
+          {
+            "path": ".github/workflows/superset-python-unittest.yml",
+            "start": 76,
+            "end": 81,
+            "description": "SDK tests run under superset-core/tests."
+          },
+          {
+            "path": ".github/workflows/superset-python-unittest.yml",
+            "start": 100,
+            "end": 105,
+            "description": "Ordinary Python unit CI runs tests/common and tests/unit_tests."
+          },
+          {
+            "path": ".github/workflows/superset-extensions-cli.yml",
+            "start": 30,
+            "end": 32,
+            "description": "Extension CLI pytest runs in its own project directory."
+          },
+          {
+            "path": ".github/workflows/superset-extensions-cli.yml",
+            "start": 53,
+            "end": 56,
+            "description": "The CLI workflow executes pytest."
+          },
+          {
+            "path": "superset-extensions-cli/pyproject.toml",
+            "start": 86,
+            "end": 103,
+            "description": "CLI has its own tests root, default basename globs and item markers."
+          },
+          {
+            "path": "scripts/python_tests.sh",
+            "start": 34,
+            "end": 36,
+            "description": "Integration tests have a separate runner."
+          },
+          {
+            "path": ".github/workflows/testcontainers.yml",
+            "start": 193,
+            "end": 195,
+            "description": "Dedicated testcontainers suite."
+          },
+          {
+            "path": ".github/workflows/superset-e2e.yml",
+            "start": 275,
+            "end": 279,
+            "description": "End-to-end runner loads a test-only provider from tests/e2e_extensions."
+          },
+          {
+            "path": ".github/workflows/pre-commit.yml",
+            "start": 270,
+            "end": 279,
+            "description": "mypy fixtures run separately as static typing guards."
+          },
+          {
+            "path": "tests/conftest.py",
+            "start": 55,
+            "end": 55,
+            "description": "Shared fixture plugin is retained as a non-test-named Python file."
+          }
+        ],
+        "note": "superset_unit_ci_scope"
+      },
+      "counts": {
+        "folderFiles": 1653,
+        "nonPython": 12,
+        "excludedPython": 325,
+        "pythonKept": 1316,
+        "nonTestName": 191,
+        "detectedTests": 1125
+      }
+    }
+  }
+}

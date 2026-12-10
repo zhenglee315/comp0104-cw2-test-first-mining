@@ -1,27 +1,29 @@
-"""Vic-derived single-target Python filename Baseline for the Wilson RQ1 cohort.
+"""Vic-derived single-target Python naming/code Baseline for the Wilson RQ1 cohort.
 
 Candidate modules and selected tests come from the existing pinned analysis;
 this module neither changes discovery nor promotes a filename guess to a
 verified assertion target. The rules adapt Vic/scripts/mine.py's ordered
 matching (including its relative-layout tie break), with an import guard on
-the final truncation rule. The shared history tracer supplies Git timing.
+the final truncation rule and a static imported-module similarity fallback.
+The shared history tracer supplies Git timing. No project code is executed.
 """
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
+from difflib import SequenceMatcher
 from pathlib import PurePosixPath
-import ast
 import json
-import re
-import subprocess
 
-from .git_remote import git_object_env
-from .tools_history import GitFileHistory
+from tree_sitter_language_pack import get_parser
+
+from .performance_metrics import timed
+from .rq1_pr_timing import PRTimingSummary, PR_OUTCOMES
 
 
 class NameBaseline:
     """Name-first Baseline: at most one heuristic module per selected Python file."""
 
-    RULES = ("same_name", "test_init", "name_as_path", "drop_last_word")
+    NAME_RULES = ("same_name", "test_init", "name_as_path", "drop_last_word")
+    RULES = (*NAME_RULES, "similar_name")
     TIMINGS = ("before", "same", "after", "unclear", "history_unresolved")
     LINK_STATUSES = ("linked", "ambiguous", "unmatched", "unsupported")
     _TEST_DIRS = {"tests", "test", "__tests__", "spec", "specs"}
@@ -37,6 +39,21 @@ class NameBaseline:
         self.test_roots = self._roots(test_folders)
         self.source_roots = self._roots(source_folders)
         self.import_modules = import_modules or {}
+        self._parser = None
+        # A real src/ boundary is evidence of an independent physical project.
+        # A directory named tests alone is not: Spark's colocated Python tests,
+        # for example, live in packages without a corresponding src/ boundary.
+        self._source_projects = set()
+        self._module_projects = {}
+        for path in self.modules:
+            project, boundary = self._physical_project(PurePosixPath(path).parent.parts)
+            self._module_projects[path] = project
+            if project and boundary == "src":
+                self._source_projects.add(project)
+        for root in self.source_roots:
+            project, boundary = self._physical_project(root)
+            if project and boundary == "src":
+                self._source_projects.add(project)
         self._names = defaultdict(set)
         self._paths = defaultdict(set)
         self._places = {}
@@ -83,6 +100,22 @@ class NameBaseline:
             if directory[:len(root)] == root:
                 return directory[len(root):]
         return None
+
+    @staticmethod
+    def _physical_project(parts):
+        for index, part in enumerate(parts):
+            if part in {"src", "tests"}:
+                return parts[:index], part
+        return (), None
+
+    def _allowed(self, test, candidates):
+        project, _ = self._physical_project(PurePosixPath(test).parent.parts)
+        if project not in self._source_projects:
+            return set(candidates)
+        # Restrict both filename and code candidates to the same physical
+        # project; the repository-wide import index and helper counts remain
+        # unchanged. A global namesake is not an eligible candidate here.
+        return {path for path in candidates if self._module_projects.get(path) == project}
 
     def _test_place(self, test):
         directory = PurePosixPath(test).parent.parts
@@ -200,12 +233,12 @@ class NameBaseline:
             return self._result("unmatched", reason="The test has no test_*.py or *_test.py Baseline name.")
         place = self._test_place(test)
         layouts = self._project_layouts(test)
-        match = self._choose(self._names.get(name, ()), place, "same_name", layouts)
+        match = self._choose(self._allowed(test, self._names.get(name, ())), place, "same_name", layouts)
         if match:
             return match
         if name == "init":
             match = self._choose(
-                {module for module in self._initializers if place in self._places[module][1]
+                {module for module in self._allowed(test, self._initializers) if place in self._places[module][1]
                  or self._project_rank(layouts, module, inside=True) >= 0},
                 place, "test_init", layouts)
             if match:
@@ -216,87 +249,179 @@ class NameBaseline:
             if not all(words[:i]):
                 continue
             candidates.update(self._paths.get((*words[:i], "_".join(words[i:])), ()))
-        return self._choose(candidates, place, "name_as_path", layouts)
+        return self._choose(self._allowed(test, candidates), place, "name_as_path", layouts)
 
-    def _imported_modules(self, test, source):
-        """Collect only uniquely resolved, explicitly named imports (not checked behavior)."""
-        if not source:
-            return set()
-        try:
-            tree = ast.parse(source, filename=test)
-        except (SyntaxError, ValueError, RecursionError, UnicodeError):
-            return set()
-        imported = set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                for alias in node.names:
-                    paths = self.import_modules.get(alias.name, ())
+    def _import_paths(self, test, module, name=None, level=0):
+        """Resolve exact explicit imports uniquely; never choose an arbitrary prefix."""
+        if level:
+            parents = PurePosixPath(test).parents
+            if level > len(parents):
+                return set()
+            base = parents[level - 1] / module.replace(".", "/")
+
+            def candidates(member):
+                path = base / member if member else base
+                return self._module_set.intersection({str(path) + ".py", str(path / "__init__.py")})
+        else:
+            def candidates(member):
+                qualified = ".".join(part for part in (module, member) if part)
+                # Test/namespace package markers in the index can also make
+                # this name ambiguous. Do not drop them before checking unique.
+                return set(self.import_modules.get(qualified, ()))
+
+        return (candidates(name) or candidates("")) if name is not None else candidates("")
+
+    def _code_facts(self, test, source):
+        """Read static imports and calls without importing or executing target code.
+
+        As in Vic, a call is attributed to its longest imported dotted-name
+        prefix; this is lexical evidence, not a resolved Python call graph.
+        Only complete import nodes supply evidence, even if another part of
+        the test has a parse error; wildcard imports remain unsupported.
+        """
+        facts = {"imports": set(), "calls": Counter(), "parse_has_error": None}
+        if source is None:
+            return facts
+        if isinstance(source, str):
+            # RepoControl decodes Git blobs with surrogateescape. Recover their
+            # original bytes, including a non-UTF-8 source or comment byte.
+            source = source.encode("utf-8", errors="surrogateescape")
+        if self._parser is None:
+            self._parser = get_parser("python")
+        root = self._parser.parse(source).root_node
+        facts["parse_has_error"] = root.has_error
+
+        def text(node):
+            return "".join(source[node.start_byte:node.end_byte].decode("utf-8", "replace").split()) if node else ""
+
+        def called(node):
+            parts = []
+            while node is not None and node.type == "attribute":
+                parts.append(text(node.child_by_field_name("attribute")))
+                node = node.child_by_field_name("object")
+            return ".".join([text(node), *reversed(parts)]) if node is not None and node.type == "identifier" else None
+
+        bindings = defaultdict(set)
+        calls = Counter()
+        stack = [root]
+        while stack:
+            node = stack.pop()
+            if node.type in {"import_statement", "import_from_statement"}:
+                if node.has_error:
+                    continue
+                from_import = node.type == "import_from_statement"
+                module = text(node.child_by_field_name("module_name")) if from_import else ""
+                level = len(module) - len(module.lstrip("."))
+                module = module.lstrip(".")
+                for item in node.children_by_field_name("name"):
+                    name = text(item.child_by_field_name("name")) if item.type == "aliased_import" else text(item)
+                    local = text(item.child_by_field_name("alias")) if item.type == "aliased_import" else name
+                    if not name or name == "*":
+                        continue
+                    paths = self._import_paths(test, module, name, level) if from_import else self._import_paths(test, name)
+                    if len(paths) == 1 and paths <= self._module_set:
+                        facts["imports"].update(paths)
+                        bindings[local].update(paths)
+                continue
+            if node.type == "call" and not node.has_error:
+                name = called(node.child_by_field_name("function"))
+                if name:
+                    calls[name] += 1
+            stack.extend(reversed(node.named_children))
+
+        for call, count in calls.items():
+            parts = call.split(".")
+            for i in range(len(parts), 0, -1):
+                local = ".".join(parts[:i])
+                if local in bindings:
+                    # An ambiguous alias is not a reason to guess its target.
+                    paths = bindings[local]
                     if len(paths) == 1:
-                        imported.add(paths[0])
-            elif isinstance(node, ast.ImportFrom):
-                # Prefer an exactly indexed imported submodule, otherwise the
-                # explicitly named base. Do not resolve to an arbitrary shorter
-                # package prefix if the named base is itself unavailable.
-                if node.level:
-                    parents = PurePosixPath(test).parents
-                    if node.level > len(parents):
-                        continue
-                    directory = parents[node.level - 1]
-                    base = directory / (node.module or "").replace(".", "/")
+                        facts["calls"][next(iter(paths))] += count
+                    break
+        return facts
 
-                    def candidates(name):
-                        path = base / name if name else base
-                        return self._module_set.intersection({str(path) + ".py", str(path / "__init__.py")})
-                else:
-                    def candidates(name):
-                        qualified = ".".join(part for part in (node.module, name) if part)
-                        return self.import_modules.get(qualified, ())
-
-                for alias in node.names:
-                    if alias.name == "*":
-                        continue
-                    matches = candidates(alias.name) or candidates("")
-                    if len(matches) == 1:
-                        imported.update(matches)
-        return imported
-
-    def _truncated(self, test, source):
+    def _truncated(self, test, imports):
         name = self._test_name(test)
         place = self._test_place(test)
         layouts = self._project_layouts(test)
-        imports = self._imported_modules(test, source)
         shorter = name
         while "_" in shorter:
             shorter = shorter.rsplit("_", 1)[0]
             if not shorter:
                 break
-            # A truncation candidate must pass the explicit import guard.
-            match = self._choose(set(self._names.get(shorter, ())) & imports, place, "drop_last_word", layouts)
+            # Like Vic, choose by name/layout FIRST. If the first truncation
+            # with any candidates is ambiguous or fails the import guard,
+            # stop the name rules rather than skip to a shorter name.
+            match = self._choose(self._allowed(test, self._names.get(shorter, ())), place, "drop_last_word", layouts)
             if match:
+                if match["link_status"] == "linked" and match["module_path"] not in imports:
+                    return self._result("unmatched", rule="drop_last_word", candidates=match["candidate_paths"],
+                                        reason=f"Truncation found {match['module_path']}, but no unique explicit import of it.")
                 return match
         return self._result("unmatched", reason="No ordered filename rule with sufficient layout/import evidence.")
 
-    def match(self, test: str, source: str | bytes | None = None):
-        """Return the first successful ordered name rule, an ambiguity, or no link."""
-        match = self._first_three(test)
-        return match if match is not None else self._truncated(test, source)
+    @staticmethod
+    def _similarity(test_name, path):
+        module = PurePosixPath(path)
+        name = module.parent.name if module.name == "__init__.py" else module.stem
+        return round(SequenceMatcher(None, test_name, name).ratio(), 2)
 
-    def collect(self, analysis, selections):
+    def _match_facts(self, test, facts, helpers):
+        imports = facts["imports"]
+        first = self._first_three(test)
+        if first is None:
+            first = self._truncated(test, imports)
+        result = first.copy()
+        candidates = []
+        removed_helpers = []
+        name = self._test_name(test)
+        if first["link_status"] != "linked" and name:
+            allowed = self._allowed(test, imports)
+            removed_helpers = sorted(allowed & helpers)
+            candidates = [{"module_path": path, "calls": facts["calls"][path],
+                           "name_similarity": self._similarity(name, path)}
+                          for path in sorted(allowed - helpers)]
+            # Path sort is deterministic and max keeps the first equal key.
+            best = max(candidates, key=lambda item: (item["name_similarity"], item["calls"]), default=None)
+            if best and best["name_similarity"] >= .60:
+                result = self._result("linked", rule="similar_name", module=best["module_path"],
+                                      candidates=[item["module_path"] for item in candidates],
+                                      reason="Most similar explicitly imported non-helper module; not an assertion-verified target.")
+            elif best:
+                result["reason"] += f" Code fallback: no similar name (best {best['module_path']} {best['name_similarity']:.2f})."
+            elif removed_helpers:
+                result["reason"] += " Code fallback: all eligible imports are common helpers."
+            elif facts["parse_has_error"] is None:
+                result["reason"] += " Code fallback: test source is unavailable."
+            else:
+                result["reason"] += " Code fallback: no uniquely resolved eligible imported module."
+        module = result["module_path"]
+        result.update(
+            imports_module=(module in imports) if module and facts["parse_has_error"] is not None else None,
+            candidates=candidates, former_name_status=first["link_status"], former_name_rule=first["link_rule"],
+            former_name_reason=first["reason"], former_name_candidates=first["candidate_paths"],
+            excluded_helper_paths=removed_helpers, parse_has_error=facts["parse_has_error"],
+        )
+        return result
+
+    def match(self, test: str, source: str | bytes | None = None):
+        """Match one test in isolation, without estimating a cohort helper share."""
+        facts = self._code_facts(test, source if PurePosixPath(test).suffix == ".py" else None)
+        return self._match_facts(test, facts, set())
+
+    def collect(self, analysis, selections, *, pr_timing=None):
         """Resolve and time one link per pinned test; aggregate each mode separately."""
         selected = sorted({p for files in selections.values() for p in files})
-        links = {}
-        pending = []
-        for test in selected:
-            match = self._first_three(test)
-            if match is not None:
-                links[test] = match
-            elif "_" in self._test_name(test):
-                pending.append(test)
-            else:
-                links[test] = self._result("unmatched", reason="No filename candidate.")
-        sources = dict(analysis._read_sources(pending, analysis._test_blobs))
-        for test in pending:
-            links[test] = self._truncated(test, sources.get(test))
+        python = [test for test in selected if PurePosixPath(test).suffix == ".py"]
+        # Read the union once and aggregate helper counts across this repository,
+        # never per mode. Even tests linked by name inform the helper threshold.
+        facts = {test: self._code_facts(test, source)
+                 for test, source in analysis._read_sources(python, analysis._test_blobs)}
+        empty = {"imports": set(), "calls": Counter(), "parse_has_error": None}
+        imported_by = Counter(path for evidence in facts.values() for path in evidence["imports"])
+        helpers = {path for path, count in imported_by.items() if count * 10 > len(python)}
+        links = {test: self._match_facts(test, facts.get(test, empty), helpers) for test in selected}
         paths = {path for test, link in links.items() if link["link_status"] == "linked"
                  for path in (test, link["module_path"])}
         history = analysis._control.trace_files(sorted(paths)) if paths else {}
@@ -304,14 +429,19 @@ class NameBaseline:
             if link["link_status"] == "linked":
                 module = link["module_path"]
                 link.update(analysis._module_timing(history[test], history[module], test, module))
-        same = {test: link for test, link in links.items() if link.get("timing") == "Same"}
-        if same:
-            LocalPRTiming(analysis._control.repo_path).annotate(same, history)
-        return {mode: self._summary(links[p] for p in paths) for mode, paths in selections.items()}, links
+        if pr_timing is not None:
+            pr_timing.annotate(link for link in links.values() if link["link_status"] == "linked")
+            for link in links.values():
+                timing = link.get("pr_adjusted_timing")
+                link["pr_adjusted_file_timing"] = (
+                    timing if timing in {"Before", "Same", "After", "Unclear"} else "Unresolved")
+        return {mode: self._summary((links[p] for p in paths), include_pr_timing=pr_timing is not None)
+                for mode, paths in selections.items()}, links
 
     @classmethod
-    def _summary(cls, links):
+    def _summary(cls, links, *, include_pr_timing=False):
         count, timing, rules, pr = Counter(), Counter(), Counter(), Counter()
+        adjusted = PRTimingSummary() if include_pr_timing else None
         for link in links:
             count[link["link_status"]] += 1
             if link["link_status"] == "linked":
@@ -320,112 +450,26 @@ class NameBaseline:
                 timing[label] += 1
                 if label == "same":
                     pr[link.get("pr", {}).get("timing", "unavailable")] += 1
-        return {"schemaVersion": 1, "selected": sum(count.values()),
-                **{k: count[k] for k in cls.LINK_STATUSES},
-                **{k: timing[k] for k in cls.TIMINGS},
-                "rule_counts": {k: rules[k] for k in cls.RULES},
-                "pr": {k: pr[k] for k in LocalPRTiming.OUTCOMES}}
+                if adjusted is not None:
+                    adjusted.add_pair(link)
+            if adjusted is not None:
+                adjusted.add_file(link["pr_adjusted_file_timing"])
+        summary = {"schemaVersion": 2, "selected": sum(count.values()),
+                   **{k: count[k] for k in cls.LINK_STATUSES},
+                   **{k: timing[k] for k in cls.TIMINGS},
+                   "rule_counts": {k: rules[k] for k in cls.RULES},
+                   "pr": {k: pr[k] for k in PR_OUTCOMES}}
+        if adjusted is not None:
+            summary["pr_timing"] = adjusted.as_dict()
+        return summary
 
 
-class LocalPRTiming:
-    """Supplemental timing for locally available squash PRs; never fetch or rewrite Same.
-
-    A local PR ref is not itself evidence that it corresponds to a squash.
-    Require one unambiguous ref, ancestor base, and identical final tree before
-    tracing both paths from the shared history helper. Inconclusive refs remain
-    unavailable. PR-level timing is never substituted for Git-level timing.
-    """
-
-    OUTCOMES = ("before", "same", "after", "unclear", "unavailable")
-    _PR_NUMBER = re.compile(r"\(#([0-9]+)\)\s*$")
-    _LOCAL_REF = re.compile(r"refs/(?:pr/([0-9]+)|pull/([0-9]+)/head)")
-
-    def __init__(self, repo_path):
-        self.repo_path = str(repo_path)
-        self.refs = defaultdict(set)
-        try:
-            for line in self._git("for-each-ref", "--format=%(refname) %(objectname)", "refs/pr", "refs/pull").splitlines():
-                name, _, sha = line.partition(" ")
-                found = self._LOCAL_REF.fullmatch(name)
-                if found:
-                    self.refs[found[1] or found[2]].add(sha)
-        except (RuntimeError, subprocess.SubprocessError):
-            pass
-
-    def _git(self, *args):
-        result = subprocess.run(["git", "-C", self.repo_path, *args], capture_output=True,
-                                env=git_object_env(False))
-        if result.returncode:
-            raise RuntimeError(result.stderr.decode("utf-8", errors="replace").strip())
-        return result.stdout.decode("utf-8", errors="replace").strip()
-
-    def _ancestor(self, earlier, later):
-        result = subprocess.run(["git", "-C", self.repo_path, "merge-base", "--is-ancestor", earlier, later],
-                                capture_output=True, env=git_object_env(False))
-        if result.returncode not in (0, 1):
-            raise RuntimeError("Local PR ancestry is unavailable.")
-        return result.returncode == 0
-
-    def _head(self, squash):
-        line = self._git("show", "-s", "--format=%s%n%P", squash).splitlines()
-        parents = line[1].split() if len(line) == 2 else ()
-        number = self._PR_NUMBER.search(line[0]) if line else None
-        if len(parents) != 1 or not number:
-            return None, None, "No uniquely identifiable single-parent squash PR."
-        refs = self.refs.get(number[1], ())
-        if len(refs) != 1:
-            return None, None, "No unique matching local PR head ref."
-        head, = refs
-        base, = parents
-        if head == squash or self._git("rev-parse", head + "^{tree}") != self._git("rev-parse", squash + "^{tree}"):
-            return None, None, "Local PR final tree does not match the squash commit."
-        if not self._ancestor(base, head) or self._ancestor(squash, head):
-            return None, None, "Local PR head does not prove a distinct history from the squash parent."
-        return head, base, ""
-
-    def annotate(self, same, history):
-        grouped = defaultdict(list)
-        for test, link in same.items():
-            link["pr"] = {"timing": "unavailable", "reason": "No local PR refs."}
-            if self.refs:
-                grouped[link["test_add_commit"]].append((test, link))
-        for squash, pairs in grouped.items():
-            try:
-                head, base, reason = self._head(squash)
-                if not head:
-                    for _, link in pairs:
-                        link["pr"]["reason"] = reason
-                    continue
-                pairs = [(test, link, history[test]["origin_path"], history[link["module_path"]]["origin_path"])
-                         for test, link in pairs]
-                paths = sorted({path for _, _, t, m in pairs for path in (t, m) if path})
-                trace = GitFileHistory(self.repo_path, head, allow_fetch=False)
-                pr_history = trace.trace_files(paths)
-                for _, link, t_path, m_path in pairs:
-                    t = pr_history.get(t_path, {}).get("sha")
-                    m = pr_history.get(m_path, {}).get("sha")
-                    if not t or not m or not all(trace._is_ancestor(base, tip) and base != tip
-                                                  and trace._is_ancestor(tip, head) for tip in (t, m)):
-                        link["pr"]["reason"] = "Both introductions inside the verified local PR could not be established."
-                        continue
-                    link["pr"] = {"timing": trace.compare_additions(t, m).lower(),
-                                  "test_add_commit": t, "module_add_commit": m,
-                                  "head": head, "base": base,
-                                  "reason": "Verified local PR head tree and both introductions within PR history."}
-            except (ValueError, RuntimeError, subprocess.SubprocessError):
-                # Missing local objects, unverifiable history or invalid refs
-                # are not evidence of an ordering. Leave the main result Same.
-                for item in pairs:
-                    link = item[1]
-                    if link.get("pr", {}).get("timing") == "unavailable":
-                        link["pr"]["reason"] = "Local PR history could not be verified."
-
-
-def attach_name_baseline(analysis, selections, summaries, rows, *, test_folders=(), source_folders=()):
+@timed("baseline")
+def attach_name_baseline(analysis, selections, summaries, rows, *, test_folders=(), source_folders=(), pr_timing=None):
     """Attach a separate method's counts/audit rows without changing assertion results."""
     baseline = NameBaseline(analysis._module_blobs, import_modules=analysis.modules,
                             test_folders=test_folders, source_folders=source_folders)
-    results, links = baseline.collect(analysis, selections)
+    results, links = baseline.collect(analysis, selections, pr_timing=pr_timing)
     for mode, summary in summaries.items():
         summary["rq1_name_baseline"] = results[mode]
     for row in rows:

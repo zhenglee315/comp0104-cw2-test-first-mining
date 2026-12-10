@@ -1,0 +1,161 @@
+{
+  "categories": [
+    "retained"
+  ],
+  "id": "exclusions",
+  "kind": "grouped",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 8842,
+      "values": {
+        "retained": 8842
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 7962,
+      "values": {
+        "retained": 7962
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 8768,
+      "values": {
+        "retained": 8768
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-beam",
+      "total": 1701,
+      "values": {
+        "retained": 1701
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-beam",
+      "total": 1701,
+      "values": {
+        "retained": 1701
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-beam",
+      "total": 1701,
+      "values": {
+        "retained": 1701
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 232,
+      "values": {
+        "retained": 232
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 211,
+      "values": {
+        "retained": 211
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 203,
+      "values": {
+        "retained": 203
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-spark",
+      "total": 1530,
+      "values": {
+        "retained": 1530
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-spark",
+      "total": 1530,
+      "values": {
+        "retained": 1530
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-spark",
+      "total": 1530,
+      "values": {
+        "retained": 1530
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 3464,
+      "values": {
+        "retained": 3464
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 3192,
+      "values": {
+        "retained": 3192
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 3162,
+      "values": {
+        "retained": 3162
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

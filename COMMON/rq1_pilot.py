@@ -54,8 +54,10 @@ def _analyze(job):
         selected = {os.fsencode(p) for p in paths}
         counts = Counter(p for p in log.split(b"\0") if p in selected)
         paths = sorted(paths, key=lambda p: (-counts[os.fsencode(p)], p))[:limit]
+    # Keep the historical pilot CSV contract; the full Wilson runner owns the
+    # versioned two-view PR analysis and its dedicated evidence ledger.
     summary, pairs = analysis.compare({"included": dict.fromkeys(paths, frozenset())}, include_pairs=True,
-                                      target_basis=target_basis)
+                                      target_basis=target_basis, pr_mode="off")
     return {"repo": name, "sha": analysis.revision, "mode": "included", **summary["included"]}, pairs
 
 

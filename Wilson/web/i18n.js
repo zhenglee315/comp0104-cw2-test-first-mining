@@ -64,6 +64,11 @@
     "เขียนรายงาน",
     "撰写报告"
   ],
+  "navInteractive": [
+    "INTERACTIVE TOOL",
+    "เครื่องมือแบบโต้ตอบ",
+    "交互工具"
+  ],
   "nav_overview": [
     "Overview",
     "ภาพรวม",
@@ -93,6 +98,11 @@
     "Results Explorer",
     "สำรวจผลลัพธ์",
     "结果探索器"
+  ],
+  "nav_measured_flow": [
+    "Measured repository flow",
+    "ผังข้อมูลจริงรายคลังโค้ด",
+    "仓库实测数据流"
   ],
   "nav_figures": [
     "Figures",
@@ -155,9 +165,9 @@
     "语言"
   ],
   "course": [
-    "COMP0104 SOFTWARE DEVELOPMENT PRACTICE",
-    "COMP0104 การปฏิบัติด้านการพัฒนาซอฟต์แวร์",
-    "COMP0104 软件开发实践"
+    "07 · COMP0104 SOFTWARE DEVELOPMENT PRACTICE",
+    "07 · COMP0104 การปฏิบัติด้านการพัฒนาซอฟต์แวร์",
+    "07 · COMP0104 软件开发实践"
   ],
   "heroTitleA": [
     "Test-first evidence,",
@@ -171,7 +181,7 @@
   ],
   "heroQuestion": [
     "When was a test file introduced relative to the production module(s) checked by its first committed version?",
-    "ไฟล์ทดสอบถูกเพิ่มก่อน พร้อมกัน หรือหลังโมดูลโค้ดจริงที่เวอร์ชันแรกของไฟล์นั้นตรวจสอบ เมื่อดูจาก commit แรก?",
+    "ไฟล์ทดสอบถูกเพิ่มก่อน ใน commit เดียวกัน หรือหลังโมดูลโค้ดจริงที่เวอร์ชันแรกของไฟล์นั้นตรวจสอบ เมื่อดูจาก commit แรก?",
     "与测试文件首次提交版本所验证的生产模块相比，该测试文件何时被引入？"
   ],
   "heroDescription": [
@@ -226,8 +236,8 @@
   ],
   "same": [
     "Same",
-    "พร้อมกัน",
-    "同时"
+    "commit เดียวกัน",
+    "同一提交"
   ],
   "after": [
     "After",
@@ -285,14 +295,14 @@
     "每个测试文件只计一次。已验证的测试—模块配对单独统计，不把多个目标模块算成多个测试文件。"
   ],
   "originSnapshot": [
-    "Origin + Baseline",
-    "Origin + Baseline",
-    "Origin + Baseline"
+    "Assertion + Vic Baseline",
+    "Assertion + Vic Baseline",
+    "断言 + Vic Baseline"
   ],
   "comparisonDescription": [
-    "Origin verifies the first committed test source. Snapshot is its observation-point comparator; Baseline (Vic) separately proposes one name-based module at the pin for each selected test.",
-    "Origin ตรวจสอบซอร์สทดสอบจาก commit แรก ส่วน Snapshot เปรียบเทียบจุดสังเกต และ Baseline (Vic) เสนอโมดูลหนึ่งไฟล์จากชื่อ ณ pin แยกต่างหากสำหรับเทสต์แต่ละไฟล์ที่คัดเลือก",
-    "Origin 验证首次提交的测试源代码。Snapshot 用于对照观察时点；Baseline（Vic）则独立地按固定版本的文件名为每个入选测试推断一个模块。"
+    "Origin verifies the first committed test source. Snapshot is its observation-point comparator; Baseline (Vic) separately proposes at most one heuristic module at the pin, using name rules and (v2) a static-code fallback.",
+    "Origin ตรวจสอบซอร์สทดสอบจาก commit แรก ส่วน Snapshot เปรียบเทียบจุดสังเกต และ Baseline (Vic) เสนอโมดูลได้ไม่เกินหนึ่งไฟล์ด้วย heuristic ณ pin โดยใช้กฎชื่อและ (v2) การอ่านโค้ดแบบสถิตเมื่อยังจับคู่ไม่ได้",
+    "Origin 验证首次提交的测试源代码。Snapshot 用于对照观察时点；Baseline（Vic）则独立使用固定版本的命名规则及（v2）静态代码后备，为每个入选测试推断最多一个模块。"
   ],
   "evidenceTitle": [
     "What counts as evidence?",
@@ -310,9 +320,9 @@
     "研究总体"
   ],
   "populationDescription": [
-    "Five explicitly configured Apache repositories (Airflow, Beam, Iceberg Python, Spark and Superset), each pinned to a commit SHA; older saved runs may differ. Compare No exclusions, Automatic and Manual scope policies.",
-    "คลังโค้ด Apache ห้าแห่งที่กำหนดชัดเจน (Airflow, Beam, Iceberg Python, Spark และ Superset) ตรึง commit SHA แยกกัน ผลที่บันทึกไว้ก่อนหน้าอาจมีขอบเขตต่างกัน เปรียบเทียบ No exclusions, Automatic และ Manual",
-    "当前明确配置五个 Apache 仓库（Airflow、Beam、Iceberg Python、Spark 和 Superset），各自固定到提交 SHA；历史保存结果可能采用不同范围。对比 No exclusions、Automatic 和 Manual 三种范围策略。"
+    "Current plan: Airflow, Iceberg Python, Superset, Libcloud and Burr, each pinned to a commit SHA. Beam and Spark remain in earlier saved runs. The current cohort requires its own completed run; saved results retain their original pins and scope.",
+    "แผนปัจจุบัน: Airflow, Iceberg Python, Superset, Libcloud และ Burr แต่ละคลังตรึง commit SHA ส่วน Beam และ Spark อยู่ในผลการรันรุ่นก่อน กลุ่มปัจจุบันต้องมีการรันใหม่ที่เสร็จสมบูรณ์ ผลที่บันทึกไว้ยังคง pin และขอบเขตเดิม",
+    "当前计划：Airflow、Iceberg Python、Superset、Libcloud 和 Burr，各自固定到提交 SHA。Beam 和 Spark 保留在历史归档中。当前母体需要独立的完整运行；保存结果仍保留原有固定提交和范围。"
   ],
   "discoveryMatching": [
     "Discovery ≠ matching",
@@ -350,9 +360,9 @@
     "报告 · 研究问题与操作性定义"
   ],
   "architectureKicker": [
-    "01 · Method architecture",
-    "01 · โครงสร้างวิธีการ",
-    "01 · 方法架构"
+    "08 · Method architecture",
+    "08 · โครงสร้างวิธีการ",
+    "08 · 方法架构"
   ],
   "architectureTitle": [
     "Architecture & execution flow",
@@ -360,19 +370,24 @@
     "架构与执行流程"
   ],
   "architectureDescription": [
-    "Three research stages and six logical layers for assertion-verified matching, with a separate name-based Baseline branch sharing discovery and Git timing.",
-    "สามขั้นตอนวิจัยและหกชั้นตรรกะสำหรับการจับคู่ที่ยืนยันด้วย assertion โดยมีเส้นทาง Baseline ตามชื่อแยกต่างหากที่ใช้การตรวจหาเทสต์และลำดับ Git ร่วมกัน",
-    "断言验证方法包含三个研究阶段、六个逻辑层；独立的命名 Baseline 分支共享测试发现与 Git 先后判定。"
+    "Eight logical layers across discovery, independent Assertion and Vic matching, shared Git and PR timing, and validated reporting. The measured repository flow is under Evidence and uses the selected run’s recorded stage counts.",
+    "แปดชั้นตรรกะครอบคลุมการค้นหา การจับคู่ Assertion และ Vic แยกกัน ลำดับ Git และ PR ร่วม และรายงานที่ตรวจสอบแล้ว ผังข้อมูลจริงรายคลังโค้ดอยู่ในส่วนหลักฐานและใช้จำนวนแต่ละขั้นจากการรันที่เลือก",
+    "八个逻辑层涵盖发现、独立 Assertion 与 Vic 匹配、共享 Git 及 PR 时序，以及已验证报告。仓库实测数据流位于证据章节，并使用所选运行记录的各阶段计数。"
   ],
   "architectureChip": [
     "STRUCTURE",
     "โครงสร้าง",
     "结构"
   ],
+  "measuredFlowJump": [
+    "View measured repository flow ↑",
+    "ดูผังข้อมูลจริงรายคลังโค้ด ↑",
+    "查看仓库实测数据流 ↑"
+  ],
   "stepsKicker": [
-    "02 · Methodology",
-    "02 · ระเบียบวิธี",
-    "02 · 研究方法"
+    "09 · Methodology",
+    "09 · ระเบียบวิธี",
+    "09 · 研究方法"
   ],
   "stepsTitle": [
     "Step-by-step methods",
@@ -390,9 +405,9 @@
     "方法"
   ],
   "rulesKicker": [
-    "03 · Deterministic decisions",
-    "03 · การตัดสินใจแบบกำหนดแน่นอน",
-    "03 · 确定性决策"
+    "10 · Deterministic decisions",
+    "10 · การตัดสินใจแบบกำหนดแน่นอน",
+    "10 · 确定性决策"
   ],
   "rulesTitle": [
     "Rule-based logic library",
@@ -400,9 +415,9 @@
     "规则逻辑库"
   ],
   "rulesDescription": [
-    "Explicit detection, association and timing rules that distinguish verified evidence from candidate hints.",
-    "ระบุกฎการตรวจจับ การเชื่อมโยง และการพิจารณาลำดับเวลาอย่างชัดเจน แยกหลักฐานที่ยืนยันแล้วออกจากเบาะแสของตัวเลือก",
-    "明确列出发现、关联和时间顺序规则，区分已验证证据与候选线索。"
+    "Explicit detection, association, Git ordering and PR verification rules distinguish verified evidence from candidate hints and preserve both timing views.",
+    "ระบุกฎการตรวจจับ การเชื่อมโยง ลำดับ Git และการยืนยัน PR แยกหลักฐานที่ยืนยันแล้วจากเบาะแส และเก็บผลเวลาทั้งสองแบบ",
+    "明确列出发现、关联、Git 顺序与 PR 验证规则，区分已验证证据及候选线索，并保留两种时序视图。"
   ],
   "rulesChip": [
     "RULES",
@@ -410,9 +425,9 @@
     "规则"
   ],
   "resultsKicker": [
-    "04 · Results Explorer",
-    "04 · สำรวจผลลัพธ์",
-    "04 · 结果探索"
+    "01 · Results Explorer",
+    "01 · สำรวจผลลัพธ์",
+    "01 · 结果探索"
   ],
   "resultsTitle": [
     "Explore the latest completed analysis",
@@ -429,10 +444,30 @@
     "อิง CSV",
     "基于 CSV"
   ],
+  "measuredFlowKicker": [
+    "02 · Measured evidence",
+    "02 · หลักฐานที่วัดได้จริง",
+    "02 · 实测证据"
+  ],
+  "measuredFlowTitle": [
+    "Repository flow evidence",
+    "หลักฐานการไหลของข้อมูลรายคลังโค้ด",
+    "仓库数据流证据"
+  ],
+  "measuredFlowDescription": [
+    "Trace the selected repository from its full pinned inventory through discovery, matching and Git or PR-adjusted timing. Each stage is derived from the selected saved run, not an illustrative sample.",
+    "ติดตามคลังโค้ดที่เลือกตั้งแต่รายการไฟล์ทั้งหมด ณ รุ่นที่ตรึงไว้ ผ่านการค้นหา การจับคู่ และลำดับเวลา Git หรือหลังปรับด้วย PR ทุกขั้นมาจากผลการรันที่บันทึกไว้ที่เลือก ไม่ใช่เพียงตัวอย่าง",
+    "从固定版本的完整文件清单开始，追踪所选仓库的发现、匹配以及 Git 或 PR 调整后时序。每个阶段均来自所选已保存运行，而不是示例。"
+  ],
+  "measuredFlowChip": [
+    "DATA FLOW",
+    "การไหลของข้อมูล",
+    "数据流"
+  ],
   "figuresKicker": [
-    "05 · Figures",
-    "05 · แผนภาพ",
-    "05 · 图表"
+    "03 · Figures",
+    "03 · แผนภาพ",
+    "03 · 图表"
   ],
   "figuresTitle": [
     "Figures & interpretation",
@@ -440,9 +475,9 @@
     "图表与解读"
   ],
   "figuresDescription": [
-    "Explore interactive charts rendered from saved JSON data. Figure 0 covers the full repository; Figures 1–5 describe the research cohort. Missing data is reported explicitly; original PNGs are optional evidence downloads only.",
-    "สำรวจกราฟแบบโต้ตอบที่สร้างจากข้อมูล JSON ที่บันทึกไว้ รูปที่ 0 แสดงคลังโค้ดทั้งหมด ส่วนรูปที่ 1–5 แสดงกลุ่มข้อมูลวิจัย หากขาดข้อมูลจะแจ้งอย่างชัดเจน ส่วน PNG ต้นฉบับมีไว้ดาวน์โหลดเป็นหลักฐานเท่านั้น",
-    "使用已保存的 JSON 数据绘制交互图表。图 0 展示完整仓库；图 1–5 描述研究样本。缺失数据会明确标记，原始 PNG 仅供下载作为证据。"
+    "Explore interactive charts rendered from saved JSON data. Figure 0 covers the full repository; Figures 1–3 show shared discovery; Figures 4–7 show the independent methods’ selected-file outcomes; Figures 8–9 compare original Git and PR-adjusted order over each method’s actual pairs. Missing data is explicit; original PNGs are evidence downloads only.",
+    "สำรวจกราฟแบบโต้ตอบจาก JSON ที่บันทึก รูป 0 แสดงคลังทั้งหมด รูป 1–3 แสดงการค้นหาร่วม รูป 4–7 แสดงผลระดับไฟล์ที่คัดเลือกของแต่ละวิธี รูป 8–9 เปรียบเทียบลำดับ Git เดิมและที่ปรับด้วย PR บนคู่จริงของแต่ละวิธี ระบุข้อมูลที่ขาดอย่างชัดเจน PNG ต้นฉบับดาวน์โหลดเพื่อเป็นหลักฐานเท่านั้น",
+    "使用已保存的 JSON 绘制交互图表。图 0 展示完整仓库；图 1–3 展示共享发现；图 4–7 展示独立方法的入选文件结果；图 8–9 按各方法实际配对比较原始 Git 与 PR 调整顺序。缺失数据明确标记，原始 PNG 仅供证据下载。"
   ],
   "figuresChip": [
     "EVIDENCE",
@@ -450,9 +485,9 @@
     "证据"
   ],
   "conclusionKicker": [
-    "06 · Synthesis",
-    "06 · สังเคราะห์ผล",
-    "06 · 结果综合"
+    "04 · Synthesis",
+    "04 · สังเคราะห์ผล",
+    "04 · 结果综合"
   ],
   "conclusionTitle": [
     "Current conclusion",
@@ -470,9 +505,9 @@
     "结果"
   ],
   "reportKicker": [
-    "07 · Write with evidence",
-    "07 · เขียนโดยใช้หลักฐาน",
-    "07 · 依据证据撰写"
+    "05 · Write with evidence",
+    "05 · เขียนโดยใช้หลักฐาน",
+    "05 · 依据证据撰写"
   ],
   "reportTitle": [
     "Report toolkit",
@@ -490,9 +525,9 @@
     "写作指南"
   ],
   "validityKicker": [
-    "08 · Research quality",
-    "08 · คุณภาพการวิจัย",
-    "08 · 研究质量"
+    "06 · Research quality",
+    "06 · คุณภาพการวิจัย",
+    "06 · 研究质量"
   ],
   "validityTitle": [
     "Threats to validity & limitations",
@@ -510,9 +545,9 @@
     "局限"
   ],
   "maintenanceKicker": [
-    "09 · Local workflow",
-    "09 · ขั้นตอนการทำงานบนเครื่อง",
-    "09 · 本地工作流"
+    "11 · Local workflow",
+    "11 · ขั้นตอนการทำงานบนเครื่อง",
+    "11 · 本地工作流"
   ],
   "maintenanceTitle": [
     "Data & maintenance",
@@ -520,9 +555,9 @@
     "数据与维护"
   ],
   "maintenanceDescription": [
-    "Each successful execution creates a date/version archive. The charts, CSV copies and report data remain available for future comparison without repeating mining.",
-    "การรันที่สำเร็จแต่ละครั้งสร้างคลังตามวันที่และรุ่น เก็บกราฟ สำเนา CSV และข้อมูลรายงานสำหรับเปรียบเทียบในอนาคตโดยไม่ต้องทำเหมืองข้อมูลซ้ำ",
-    "每次成功运行都创建日期与版本归档，保留图表、CSV 副本和报告数据供未来比较，无需重复挖掘。"
+    "Each successful execution creates an immutable date/version archive with charts, exact CSVs and typed aggregate flow_metrics.json when enabled. Future comparison and visualization require no repeated mining.",
+    "การรันที่สำเร็จแต่ละครั้งสร้างคลังตามวันที่และรุ่นที่แก้ไม่ได้ พร้อมกราฟ CSV ตรงต้นฉบับและ flow_metrics.json รวมที่มีชนิดข้อมูลเมื่อเปิดใช้ การเปรียบเทียบและแสดงผลภายหลังไม่ต้องขุดข้อมูลซ้ำ",
+    "每次成功运行创建不可变日期版本归档，包含图表、精确 CSV 及启用时的类型化汇总 flow_metrics.json。未来比较和可视化无需重复挖掘。"
   ],
   "maintenanceChip": [
     "AUTO-REFRESH",
@@ -585,9 +620,9 @@
     "讨论"
   ],
   "roadmap4Description": [
-    "Compare exclusions, Origin versus Snapshot and the independent Vic-derived name Baseline on the same selected files. Retain Unresolved cases and avoid generalising from low coverage.",
-    "เปรียบเทียบนโยบายตัดออก Origin กับ Snapshot และ Baseline ตามชื่อที่ดัดแปลงจาก Vic บนไฟล์ที่คัดเลือกชุดเดียวกัน คงกรณี Unresolved ไว้ และไม่สรุปภาพรวมจากความครอบคลุมต่ำ",
-    "比较排除策略、Origin 与 Snapshot，并在同一组入选测试上比较源自 Vic 的独立命名 Baseline。保留 Unresolved，避免从低覆盖率推断整体行为。"
+    "Compare exclusions, Origin versus Snapshot and the independent Vic Baseline on the same selected files. Cite the saved Baseline version (v1 names only; v2 names + static code fallback). Retain Unresolved cases and avoid generalising from low coverage.",
+    "เปรียบเทียบนโยบายตัดออก Origin กับ Snapshot และ Vic Baseline บนไฟล์ที่คัดเลือกชุดเดียวกัน ระบุรุ่น Baseline ที่บันทึกไว้ด้วย (v1 ใช้ชื่อเท่านั้น; v2 เพิ่มการอ่านโค้ดแบบสถิต) คงกรณี Unresolved ไว้ และไม่สรุปภาพรวมจากความครอบคลุมต่ำ",
+    "比较排除策略、Origin 与 Snapshot，并在同一组入选测试上比较独立的 Vic Baseline。注明归档中的 Baseline 版本（v1 仅命名；v2 增加静态代码后备）。保留 Unresolved，避免从低覆盖率推断整体行为。"
   ],
   "roadmap4Link": [
     "Threats to validity →",
@@ -645,9 +680,9 @@
     "敏感性："
   ],
   "check_sensitivityDescription": [
-    " Compare all three exclusion modes and Origin versus Snapshot at the same pins. Compare Baseline only within the same run, repository and mode, and do not sum the same tests across modes.",
-    " เปรียบเทียบโหมดการตัดออกทั้งสามและ Origin กับ Snapshot ที่ pin เดียวกัน เปรียบเทียบ Baseline เฉพาะการรัน คลังโค้ด และโหมดเดียวกัน และไม่รวมเทสต์เดิมซ้ำข้ามโหมด",
-    " 在相同固定版本下比较三种排除模式以及 Origin 与 Snapshot。只在同一次运行、相同仓库及模式下比较 Baseline，不跨模式重复累加同一测试。"
+    " Compare all three exclusion modes and Origin versus Snapshot at the same pins. Compare Baseline only within the same run, repository and mode; record its method version, and do not sum the same tests across modes.",
+    " เปรียบเทียบโหมดการตัดออกทั้งสามและ Origin กับ Snapshot ที่ pin เดียวกัน เปรียบเทียบ Baseline เฉพาะการรัน คลังโค้ด และโหมดเดียวกัน บันทึกรุ่นวิธี และไม่รวมเทสต์เดิมซ้ำข้ามโหมด",
+    " 在相同固定版本下比较三种排除模式以及 Origin 与 Snapshot。只在同一次运行、相同仓库及模式下比较 Baseline，记录方法版本，不跨模式重复累加同一测试。"
   ],
   "check_interpretation": [
     "Interpretation:",
@@ -690,14 +725,14 @@
     "。"
   ],
   "runMain": [
-    "Run the main analysis from the repository root. Wait until all CSVs and figures are complete.",
-    "รันการวิเคราะห์หลักจากโฟลเดอร์รากของ repository และรอให้ CSV กับภาพทั้งหมดเสร็จสมบูรณ์",
-    "从仓库根目录运行主分析，等待所有 CSV 与图表生成完成。"
+    "Run the main analysis from the repository root. With json_flow_metrics=True, wait for all CSVs, figures and flow_metrics.json to complete.",
+    "รันการวิเคราะห์จากราก repository เมื่อ json_flow_metrics=True รอให้ CSV รูป และ flow_metrics.json เสร็จ",
+    "从仓库根目录运行主分析。启用 json_flow_metrics=True 后，等待所有 CSV、图表及 flow_metrics.json 生成。"
   ],
   "autoData": [
-    "After the run, a new folder in web/data contains normalized JSON plus exact saved PNG/CSV copies. Reopen this page or select Refresh data.",
-    "เมื่อรันเสร็จ โฟลเดอร์ใหม่ใน web/data จะมี JSON ที่จัดรูปแบบและสำเนา PNG/CSV ตรงกับต้นฉบับ เปิดหน้านี้ใหม่หรือกดรีเฟรชข้อมูล",
-    "运行结束后，web/data 新版本文件夹保存正则化 JSON 及原始 PNG/CSV 副本。重新打开本页或点击刷新数据。"
+    "After the run, web/data contains a new validated archive with summary JSON, flow_metrics.json (if enabled), and exact saved PNG/CSV copies. The website adapter and Flow Explorer samples are regenerated. Reopen or select Refresh data.",
+    "เมื่อรันเสร็จ web/data มีคลังใหม่ที่ตรวจสอบแล้ว พร้อม JSON สรุป flow_metrics.json (เมื่อเปิดใช้) และ PNG/CSV ตรงต้นฉบับ สร้างตัวแปลงเว็บไซต์และตัวอย่าง Flow Explorer ใหม่ เปิดหน้าใหม่หรือรีเฟรชข้อมูล",
+    "运行结束后，web/data 包含已验证的新归档：汇总 JSON、flow_metrics.json（启用时）及原始 PNG/CSV 副本。网站适配器和 Flow Explorer 样本重新生成。重新打开本页或刷新数据。"
   ],
   "manualRefresh": [
     "Rebuild the offline website adapter after copying or committing existing run archives. This does not repeat analysis or modify archived evidence:",
@@ -705,9 +740,9 @@
     "复制或提交已有运行归档后，可以重新生成离线网站数据适配器；不会重复分析或修改归档证据："
   ],
   "offlineData": [
-    "Canonical data lives in JSON; a generated JavaScript adapter supports opening index.html directly without a server or network.",
-    "ข้อมูลหลักอยู่ใน JSON และตัวเชื่อม JavaScript ที่สร้างขึ้นช่วยเปิด index.html โดยตรงโดยไม่ต้องใช้เซิร์ฟเวอร์หรือเครือข่าย",
-    "标准数据保存在 JSON 中，生成的 JavaScript 适配器支持直接离线打开 index.html，无需服务器与联网。"
+    "Canonical data lives in JSON. The JavaScript adapter validates native flow_metrics.json or clearly labels a validated summary-derived projection for older runs; it never repeats mining. Open index.html offline without a server or network.",
+    "ข้อมูลหลักอยู่ใน JSON ตัวแปลง JavaScript ตรวจสอบ flow_metrics.json ต้นฉบับ หรือทำป้ายผลจากสรุปที่ตรวจสอบแล้วสำหรับคลังเก่า ไม่ขุดข้อมูลซ้ำ เปิด index.html ออฟไลน์โดยไม่ใช้เซิร์ฟเวอร์หรือเครือข่าย",
+    "标准数据保存在 JSON 中。JavaScript 适配器验证原生 flow_metrics.json，或为历史运行明确标注已验证的汇总派生投影，不重新挖掘。无需服务器或网络即可离线打开 index.html。"
   ],
   "archiveUploadTitle": ["Share saved versions", "แชร์รุ่นที่บันทึก", "共享已保存版本"],
   "archiveUploadDesc": ["Commit the new archive directory and the generated website adapter together. The GitHub Actions build validates the archive and packages approved website assets; Pages publication still requires an eligible, enabled repository.", "คอมมิตโฟลเดอร์คลังรุ่นใหม่พร้อมตัวเชื่อมเว็บไซต์ที่สร้างขึ้น GitHub Actions ตรวจสอบคลังและบรรจุไฟล์เว็บไซต์ที่อนุมัติ การเผยแพร่ Pages ยังต้องใช้ที่เก็บที่รองรับและเปิดใช้งาน", "将新版本归档目录与生成的网站适配器一起提交。GitHub Actions 验证归档并打包批准的网站素材；发布 Pages 仍需符合条件并已启用。"],
@@ -717,9 +752,9 @@
     "维护规范"
   ],
   "maintenanceNote": [
-    "When analysis code, matching rules, exclusion policy, CSV schema or chart semantics change, update the website explanation and data generator together. Do not refresh numbers while retaining outdated methodology.",
-    "เมื่อโค้ดวิเคราะห์ กฎจับคู่ นโยบายตัดออก โครงสร้าง CSV หรือความหมายของแผนภาพเปลี่ยน ให้แก้คำอธิบายเว็บไซต์และตัวสร้างข้อมูลพร้อมกัน อย่าอัปเดตเฉพาะตัวเลขโดยคงวิธีการเดิมที่ล้าสมัย",
-    "分析代码、匹配规则、排除策略、CSV 结构或图表含义发生变更时，必须同步更新网站说明与数据生成器。不要只更新数字而保留过时的方法描述。"
+    "When analysis code, matching or PR verification, exclusion policy, CSV / flow_metrics.json schema or chart semantics change, update website explanations and data validators in all three languages. Historical evidence must never be silently rewritten.",
+    "เมื่อโค้ดวิเคราะห์ การจับคู่หรือยืนยัน PR นโยบายยกเว้น schema CSV / flow_metrics.json หรือความหมายกราฟเปลี่ยน อัปเดตคำอธิบายและตัวตรวจข้อมูลทั้งสามภาษา ห้ามเขียนทับหลักฐานย้อนหลังโดยไม่แจ้ง",
+    "分析代码、匹配或 PR 验证、排除策略、CSV／flow_metrics.json 结构或图表语义变更时，同步更新三语网站说明与数据验证器。不得静默重写历史证据。"
   ],
   "fileAgent": [
     ".agent · Maintenance log",

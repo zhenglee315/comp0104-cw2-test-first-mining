@@ -1,0 +1,1061 @@
+{
+  "artifacts": [
+    {
+      "path": "discovery.csv",
+      "sha256": "e54e67a010e4f24d9734f4d17dc2e5a551731db4207254acb96e693d9df510c5",
+      "size": 14418753
+    },
+    {
+      "path": "figures/figure_0.json",
+      "sha256": "5e0e81ae8dbe89e5df355cff16ad6aae73fb03ae47e4f6fcd45f01f5f078b62f",
+      "size": 1832
+    },
+    {
+      "path": "figures/figure_0.png",
+      "sha256": "17f03147eb73d359386c462754ac295c1ffaaac61d644271046a0fe4bb4b172a",
+      "size": 229002
+    },
+    {
+      "path": "figures/figure_1.json",
+      "sha256": "20765bf68ac8379468199cfcf4d2f74fc6e47fd045070ed2db24cef04e93ece9",
+      "size": 1869
+    },
+    {
+      "path": "figures/figure_1.png",
+      "sha256": "2465c87b115cb37bd8f56c1950825b6db410538b3745272a8bcf27da8cd12814",
+      "size": 161006
+    },
+    {
+      "path": "figures/figure_2.json",
+      "sha256": "84a26d4a91494b4003236375a4ed0494c97c44771b1efa5d0951b45683c51597",
+      "size": 3136
+    },
+    {
+      "path": "figures/figure_2.png",
+      "sha256": "973939f474a94c989228f0bd40382a272a109a3d19921ede632b0a50e6fa54a6",
+      "size": 116390
+    },
+    {
+      "path": "figures/figure_3.json",
+      "sha256": "24c31b4c2e1b0187bf9912c478245459cb1cbd0d68c21a546dd049bee3cc6933",
+      "size": 5972
+    },
+    {
+      "path": "figures/figure_3.png",
+      "sha256": "b2ced4e9846add12d96ab477a5268bad83253c4c56db98ba57cce46cd0661e6e",
+      "size": 261943
+    },
+    {
+      "path": "figures/figure_4.json",
+      "sha256": "c3e203733926ee6f17893693e319d1d27388e76e764df223b9ae31ef6357c40d",
+      "size": 5131
+    },
+    {
+      "path": "figures/figure_4.png",
+      "sha256": "564eaf5c249380bf35275bf648591b79bcb538e934e3c990d1b1818ea76d9523",
+      "size": 332904
+    },
+    {
+      "path": "figures/figure_5.json",
+      "sha256": "c1c85f6cf24a3d769f8a88bee4e2d49475bc6eeaf8490628d9c3ed9b2ea6e99c",
+      "size": 25410
+    },
+    {
+      "path": "figures/figure_5.png",
+      "sha256": "d3c018ca6dff6c6d3b39377c41e1de3ac79e487cd1da984057b1ff015098b71e",
+      "size": 1024364
+    },
+    {
+      "path": "figures/figure_6.json",
+      "sha256": "01fe594cfda28be65b71677167d101c3d93aff30ca8d2852dd04f013d092c460",
+      "size": 4684
+    },
+    {
+      "path": "figures/figure_6.png",
+      "sha256": "d32aa5b93f490977f9b02225357f97fed3d113c78dd549fd2cf326aa3456a81f",
+      "size": 319330
+    },
+    {
+      "path": "figures/figure_7.json",
+      "sha256": "2cda6a34ec8b4231dbd263b77dd5f0402b2ff23a4193c8d8c965cd8366d878c1",
+      "size": 4891
+    },
+    {
+      "path": "figures/figure_7.png",
+      "sha256": "eb7c34f0439219e957af9dea6348aaea913fdc9726b4d8c2460a0b68932a9a6b",
+      "size": 354877
+    },
+    {
+      "path": "figures/figure_8.json",
+      "sha256": "b17720e991a9ea24a4b3e6ec63bafa2183388bf08ebc557f867bfec8cc1ec1d9",
+      "size": 16127
+    },
+    {
+      "path": "figures/figure_8.png",
+      "sha256": "9edc557979520df786abb296b44086ba4076cf03d59d51d7e272e19103bec53c",
+      "size": 709732
+    },
+    {
+      "path": "figures/figure_9.json",
+      "sha256": "b2c477ae4615d13977ad2e1517a827a113c5ac19131aeac5c7aed5140bd5b6d9",
+      "size": 16135
+    },
+    {
+      "path": "figures/figure_9.png",
+      "sha256": "03ea19d61d9c9a4fe3945a955ab9bc2388ce3661bea5fe447dc8a568b508ff1f",
+      "size": 722124
+    },
+    {
+      "path": "flow_metrics.json",
+      "sha256": "116ad9400194e499a05a5248c00f71255248f6c50dd218257471d1352cf38c60",
+      "size": 73819
+    },
+    {
+      "path": "method_summary.csv",
+      "sha256": "5ba3c0e95c5c66e72594ede79648b0b2734ef2e48b31a5e80914aca4da08fdaf",
+      "size": 46995
+    },
+    {
+      "path": "pairing.csv",
+      "sha256": "f4e01299b2be8642790b8a036273e09c5f17e7cd9a8eaedf8a1e1497e5bf5d6d",
+      "size": 84185011
+    },
+    {
+      "path": "pairs.csv",
+      "sha256": "4d24bbb31e3420f440ad15e1abe65fed8d14586aa7bbc49866884f7e172d7021",
+      "size": 65140004
+    },
+    {
+      "path": "pairs.json",
+      "sha256": "be6cff26a816b0f2da28a12e4a14ec8a1edad91034fec5afec2977f0581af2f1",
+      "size": 80568927
+    },
+    {
+      "path": "pr_timing.csv",
+      "sha256": "4cc47a5ba73de47f34094217c40f3d496cf0d2a7ee08fc4fca9adcb9c9c9470d",
+      "size": 34666008
+    },
+    {
+      "path": "run.json",
+      "sha256": "dfe6e0ef56272447463d517e5d09876532de220d9237dda302ce57408766e496",
+      "size": 274655
+    },
+    {
+      "path": "summary.csv",
+      "sha256": "c895f5ab84a1cb086d7578fcb1deb32d556e41d96020867344b58958effbfcf2",
+      "size": 89746
+    },
+    {
+      "path": "summary.json",
+      "sha256": "c8559e6e17029468c127241dbb6a304f10c35d587d47146240c334590a91488e",
+      "size": 143015
+    },
+    {
+      "path": "test_files.csv",
+      "sha256": "0773136d5f617c62125b7913eaf4850d7d301624d16a6b08e56fb3fe4ad4f0e7",
+      "size": 13379235
+    },
+    {
+      "path": "timing.csv",
+      "sha256": "60dbcfd17c56db79c62c814916da6ccede5a2837614d8abb11eaebecbfb7fcf3",
+      "size": 61433503
+    }
+  ],
+  "catalog": {
+    "automaticScopePolicy": "airflow-breeze-pytest-v2",
+    "completedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "languages": [
+      "python"
+    ],
+    "prTimingPolicy": {
+      "mode": "fetch",
+      "schemaVersion": 1
+    },
+    "requestedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "researchExclusions": {
+      "apache-airflow": [
+        {
+          "kind": "folder",
+          "path": "dev/breeze/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/registry/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/mypy/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "devel-common/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "scripts/tests",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "performance/tests",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags_corrupted",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags_with_system_exit",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "providers/openlineage/tests/unit/openlineage/dags",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-e2e-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "task-sdk-integration-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-ctl-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "docker-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "kubernetes-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "clients/python/test_python_client.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "chart/tests",
+          "reason": "non_python_target"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/always/test_project_structure.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/always/test_provider_yaml_schema.py",
+          "reason": "non_python_target"
+        },
+        {
+          "kind": "file",
+          "path": "task-sdk/tests/task_sdk/docs/test_docs_inventory.py",
+          "reason": "documentation"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/core/test_example_dags_system.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "providers/amazon/tests/unit/amazon/aws/system/utils/test_helpers.py",
+          "reason": "developer_tooling"
+        }
+      ],
+      "apache-beam": [
+        {
+          "kind": "folder",
+          "path": ".test-infra",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "infra/enforcement",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "infra/iam/roles",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "learning/katas/python",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "folder",
+          "path": "playground/infrastructure",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "sdks/python/apache_beam/tools/microbenchmarks_test.py",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "file",
+          "path": "sdks/python/apache_beam/testing/load_tests/microbenchmarks_test.py",
+          "reason": "performance_harness"
+        }
+      ],
+      "apache-burr": [
+        {
+          "kind": "folder",
+          "path": "examples",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/core/test_streaming_early_stop_example.py",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_apache_release.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_apache_release_email.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_verify_apache_artifacts.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_check_asf_headers.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_release_config.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_ci_smoke_server.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_milestone_management_preview.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_end_to_end.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "tests/integration_tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_aerospike.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_mongodb.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_redis.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_postgresql.py",
+          "reason": "integration_e2e"
+        }
+      ],
+      "apache-iceberg-python": [],
+      "apache-libcloud": [
+        {
+          "kind": "folder",
+          "path": "integration",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "libcloud/test/benchmarks",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "file",
+          "path": "contrib/utils_test.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_gandi.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_gandi_live.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_ovh.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/backup/__init__.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/compute/__init__.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/container/__init__.py",
+          "reason": "fixture_only"
+        }
+      ],
+      "apache-spark": [
+        {
+          "kind": "folder",
+          "path": "dev/prmerge/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/sparktestsupport/tests",
+          "reason": "developer_tooling"
+        }
+      ],
+      "apache-superset": [
+        {
+          "kind": "folder",
+          "path": "tests/unit_tests/scripts",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "tests/example_data/data_generator/tests",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/unit_tests/docker_ci_entrypoint_test.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/unit_tests/frontend_bundle_size_workflow_test.py",
+          "reason": "ci_infrastructure"
+        }
+      ]
+    },
+    "rq1Complete": true,
+    "targetBasis": "origin"
+  },
+  "completedAt": "2026-12-10T01:51:53.303471+00:00",
+  "createdAt": "2026-12-09T23:53:35.836804+00:00",
+  "metadata": {
+    "activeExcludeFolders": null,
+    "automaticScopePolicy": "airflow-breeze-pytest-v2",
+    "completedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "languages": [
+      "python"
+    ],
+    "manualConfigured": {
+      "apache-airflow": true,
+      "apache-burr": true,
+      "apache-iceberg-python": true,
+      "apache-libcloud": true,
+      "apache-superset": true
+    },
+    "manualExcludeFolders": {
+      "apache-airflow": [
+        "airflow-core/tests/system",
+        "dev/breeze/tests/integration_tests",
+        "airflow-e2e-tests/tests",
+        "task-sdk-integration-tests/tests"
+      ],
+      "apache-beam": [
+        "learning/tour-of-beam/backend/integration_tests"
+      ],
+      "apache-burr": [
+        "examples",
+        "tests/integration_tests",
+        "tests/integrations/persisters"
+      ],
+      "apache-iceberg-python": [
+        "tests/integration",
+        "tests/benchmark",
+        "tests/notebooks"
+      ],
+      "apache-libcloud": [
+        "integration",
+        "libcloud/test/benchmarks"
+      ],
+      "apache-spark": [
+        "connector/credential-aws-integration-tests/src/test",
+        "connector/docker-integration-tests/src/test",
+        "resource-managers/kubernetes/integration-tests/src/test"
+      ],
+      "apache-superset": [
+        "tests/integration_tests",
+        "tests/testcontainers",
+        "superset-frontend/playwright/tests"
+      ]
+    },
+    "nameBaseline": {
+      "cohort": "same-selected-test-files-and-pinned-production-index",
+      "enabled": true,
+      "method": "vic-name-code-v2",
+      "prPolicy": "shared verified PR refinement; original Git timing preserved",
+      "schemaVersion": 2,
+      "sourceFolders": {
+        "apache-airflow": [
+          "airflow-core/src/airflow",
+          "task-sdk/src/airflow",
+          "airflow-ctl/src/airflowctl",
+          "providers",
+          "shared",
+          "dev/breeze/src/airflow_breeze",
+          "devel-common/src",
+          "clients/python",
+          "dev/registry",
+          "dev/registry/registry_tools",
+          "dev/mypy/src/airflow_mypy"
+        ],
+        "apache-beam": [
+          "sdks/python/apache_beam"
+        ],
+        "apache-burr": [
+          "burr"
+        ],
+        "apache-iceberg-python": [
+          "pyiceberg"
+        ],
+        "apache-libcloud": [
+          "libcloud"
+        ],
+        "apache-spark": [
+          "python/pyspark"
+        ],
+        "apache-superset": [
+          "superset",
+          "superset-core/src/superset_core",
+          "superset-extensions-cli/src/superset_extensions_cli"
+        ]
+      },
+      "testFolders": {
+        "apache-airflow": [
+          "airflow-core/tests",
+          "task-sdk/tests",
+          "airflow-ctl/tests",
+          "chart/tests",
+          "providers",
+          "shared",
+          "dev/breeze/tests",
+          "devel-common/tests",
+          "scripts",
+          "clients/python",
+          "airflow-core/tests/unit",
+          "dev/registry/tests",
+          "dev/mypy/tests"
+        ],
+        "apache-beam": [
+          "sdks/python/apache_beam",
+          "sdks/python"
+        ],
+        "apache-burr": [
+          "tests"
+        ],
+        "apache-iceberg-python": [
+          "tests"
+        ],
+        "apache-libcloud": [
+          "libcloud/test"
+        ],
+        "apache-spark": [
+          "python/pyspark"
+        ],
+        "apache-superset": [
+          "tests",
+          "tests/unit_tests",
+          "tests/integration_tests",
+          "superset-core/tests",
+          "superset-extensions-cli/tests"
+        ]
+      }
+    },
+    "outputs": {
+      "csv_RQ1": true,
+      "csv_discovery": true,
+      "csv_method_summary": true,
+      "csv_pairing": true,
+      "csv_pairs": true,
+      "csv_pr_timing": true,
+      "csv_summary": true,
+      "csv_test_files": true,
+      "csv_timing": true,
+      "draw_baseline_matching": true,
+      "draw_baseline_timing": true,
+      "draw_exclusions": true,
+      "draw_files": true,
+      "draw_languages": true,
+      "draw_pair_git_timing": true,
+      "draw_pair_pr_adjusted_timing": true,
+      "draw_rq1_matching": true,
+      "draw_rq1_timing": true,
+      "draw_test_exclusions": true,
+      "json_flow_metrics": true
+    },
+    "prTimingPolicy": {
+      "mode": "fetch",
+      "schemaVersion": 1
+    },
+    "repositories": [
+      {
+        "patterns": [
+          "test_*.py"
+        ],
+        "repo": "apache-airflow",
+        "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+        "testFolders": [
+          "airflow-core/tests",
+          "providers",
+          "task-sdk/tests",
+          "airflow-ctl/tests",
+          "chart/tests",
+          "dev/breeze/tests",
+          "devel-common/tests",
+          "shared",
+          "scripts",
+          "clients/python",
+          "dev/registry/tests",
+          "dev/mypy/tests"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "repo": "apache-libcloud",
+        "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+        "testFolders": [
+          "libcloud/test",
+          "integration/storage"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "repo": "apache-iceberg-python",
+        "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+        "testFolders": [
+          "tests"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py",
+          "validate_examples.py"
+        ],
+        "repo": "apache-burr",
+        "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+        "testFolders": [
+          "tests",
+          "examples"
+        ]
+      },
+      {
+        "patterns": [
+          "test_*.py",
+          "*_test.py",
+          "*_tests.py",
+          "*.test.[jt]s",
+          "*.test.[jt]sx",
+          "*_spec.[jt]s",
+          "*_spec.[jt]sx"
+        ],
+        "repo": "apache-superset",
+        "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+        "testFolders": [
+          "tests",
+          "superset-core/tests",
+          "superset-extensions-cli/tests",
+          "superset-frontend/src",
+          "superset-frontend/spec",
+          "superset-frontend/plugins",
+          "superset-frontend/packages",
+          "superset-frontend/tools",
+          "superset-frontend/playwright",
+          "superset-embedded-sdk/src",
+          "superset-websocket/spec"
+        ]
+      }
+    ],
+    "requestedMethods": [
+      "assertion",
+      "baseline"
+    ],
+    "researchExclusions": {
+      "apache-airflow": [
+        {
+          "kind": "folder",
+          "path": "dev/breeze/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/registry/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/mypy/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "devel-common/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "scripts/tests",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "performance/tests",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags_corrupted",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-core/tests/unit/dags_with_system_exit",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "providers/openlineage/tests/unit/openlineage/dags",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-e2e-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "task-sdk-integration-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "airflow-ctl-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "docker-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "kubernetes-tests/tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "clients/python/test_python_client.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "chart/tests",
+          "reason": "non_python_target"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/always/test_project_structure.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/always/test_provider_yaml_schema.py",
+          "reason": "non_python_target"
+        },
+        {
+          "kind": "file",
+          "path": "task-sdk/tests/task_sdk/docs/test_docs_inventory.py",
+          "reason": "documentation"
+        },
+        {
+          "kind": "file",
+          "path": "airflow-core/tests/unit/core/test_example_dags_system.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "providers/amazon/tests/unit/amazon/aws/system/utils/test_helpers.py",
+          "reason": "developer_tooling"
+        }
+      ],
+      "apache-beam": [
+        {
+          "kind": "folder",
+          "path": ".test-infra",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "infra/enforcement",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "infra/iam/roles",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "learning/katas/python",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "folder",
+          "path": "playground/infrastructure",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "sdks/python/apache_beam/tools/microbenchmarks_test.py",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "file",
+          "path": "sdks/python/apache_beam/testing/load_tests/microbenchmarks_test.py",
+          "reason": "performance_harness"
+        }
+      ],
+      "apache-burr": [
+        {
+          "kind": "folder",
+          "path": "examples",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/core/test_streaming_early_stop_example.py",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_apache_release.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_apache_release_email.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_verify_apache_artifacts.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_check_asf_headers.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_release_config.py",
+          "reason": "repository_policy"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_ci_smoke_server.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_milestone_management_preview.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/test_end_to_end.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "tests/integration_tests",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_aerospike.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_mongodb.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_b_redis.py",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "file",
+          "path": "tests/integrations/persisters/test_postgresql.py",
+          "reason": "integration_e2e"
+        }
+      ],
+      "apache-iceberg-python": [],
+      "apache-libcloud": [
+        {
+          "kind": "folder",
+          "path": "integration",
+          "reason": "integration_e2e"
+        },
+        {
+          "kind": "folder",
+          "path": "libcloud/test/benchmarks",
+          "reason": "performance_harness"
+        },
+        {
+          "kind": "file",
+          "path": "contrib/utils_test.py",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_gandi.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_gandi_live.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/common/test_ovh.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/backup/__init__.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/compute/__init__.py",
+          "reason": "fixture_only"
+        },
+        {
+          "kind": "file",
+          "path": "libcloud/test/container/__init__.py",
+          "reason": "fixture_only"
+        }
+      ],
+      "apache-spark": [
+        {
+          "kind": "folder",
+          "path": "dev/prmerge/tests",
+          "reason": "developer_tooling"
+        },
+        {
+          "kind": "folder",
+          "path": "dev/sparktestsupport/tests",
+          "reason": "developer_tooling"
+        }
+      ],
+      "apache-superset": [
+        {
+          "kind": "folder",
+          "path": "tests/unit_tests/scripts",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "folder",
+          "path": "tests/example_data/data_generator/tests",
+          "reason": "educational_example"
+        },
+        {
+          "kind": "file",
+          "path": "tests/unit_tests/docker_ci_entrypoint_test.py",
+          "reason": "ci_infrastructure"
+        },
+        {
+          "kind": "file",
+          "path": "tests/unit_tests/frontend_bundle_size_workflow_test.py",
+          "reason": "ci_infrastructure"
+        }
+      ]
+    },
+    "rq1Complete": true,
+    "targetBasis": "origin"
+  },
+  "run": "run.json",
+  "runId": "2026_12_09_v007",
+  "schemaVersion": 1
+}

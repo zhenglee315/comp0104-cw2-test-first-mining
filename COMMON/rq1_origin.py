@@ -2,16 +2,19 @@
 
 from collections import OrderedDict, defaultdict
 from copy import copy
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from functools import cache
 from pathlib import PurePosixPath
 import ast
+import hashlib
+import json
 import os
 import posixpath
 import subprocess
 import sys
 
 from .rq1_python import index_python_modules, module_symbol_head, production_bindings
+from .performance_metrics import counter
 from .tools_match import MatchTreeSitter
 from .tools_repo import RepoTestAnalysis, _MissingLocalBlobs, _TestModuleMatch
 
@@ -426,7 +429,7 @@ def _exclude_test_dependencies(assertions, origin, pin, scanner, trace, test_lin
         origin._modules_by_stem[stem] = [p for p in origin._modules_by_stem[stem] if p not in excluded]
 
 
-def _group(analysis, checks, trace, sha, group, include_timing, test_lineages):
+def _group(analysis, checks, trace, sha, group, include_timing, test_lineages, cache_status=None):
     historical_paths = {old for old, _, _ in group}
     origin = _OriginAnalysis(analysis.repo_name, analysis._control.repo_path, sha, test_paths=historical_paths,
                              remote=analysis._control.remote, allow_fetch=analysis._control.allow_fetch,
@@ -447,6 +450,8 @@ def _group(analysis, checks, trace, sha, group, include_timing, test_lineages):
                 future = _future_checks(origin, analysis, checks, assertions, family, trace)
             except (_MissingSource, subprocess.CalledProcessError):
                 # Later evidence is optional. The original snapshot evidence is still available.
+                if cache_status is not None:
+                    cache_status["complete_read"] = False
                 future = {}
             _exclude_test_dependencies(assertions, origin, analysis, checks.scanner, trace, test_lineages)
             for methods in assertions.values():
@@ -462,14 +467,98 @@ def _group(analysis, checks, trace, sha, group, include_timing, test_lineages):
             edges = _edges(sha, targets, trace, future) if include_timing else {}
             for old, test, excluded in files:
                 match = matches[test, excluded]
-                results[test, excluded] = OriginResult(old, sha, match, [edges[p] for p in match.targets] if include_timing else [])
+                # A shared module can be checked by multiple tests introduced
+                # in the same commit. Preserve each historical test path on a
+                # separate edge for PR-level timing and audit evidence.
+                results[test, excluded] = OriginResult(
+                    old, sha, match,
+                    [{**edges[p], "test_origin_path": old} for p in match.targets] if include_timing else [])
         except (RuntimeError, subprocess.CalledProcessError) as exc:
+            if cache_status is not None:
+                cache_status["complete_read"] = False
             for old, test, excluded in files:
                 results[test, excluded] = _unresolved(old, sha, str(exc))
     return results
 
 
-def collect_origin_results(analysis, selections, history, *, include_timing=True):
+def _origin_cache_key(analysis, selections, history, include_timing):
+    """Key the *whole* selected and production context, not just a birth SHA.
+
+    Forward evidence and test dependency classification also depend on the
+    pinned snapshot, all retained paths, configuration and test lineages.
+    Hash once so every per-commit cache lookup does not hash the large index.
+    """
+    from .tools_json import normalize_json
+    value = {
+        "repo": analysis.repo_name, "pin": analysis.revision,
+        "remote": analysis._control.remote, "allowFetch": analysis._control.allow_fetch,
+        "productionIncludes": analysis.production_include_folders,
+        "autoDetectProduction": analysis.auto_detect_production_modules,
+        "tests": analysis.tests, "testBlobs": analysis._test_blobs,
+        "productionBlobs": analysis._module_blobs, "modules": analysis.modules,
+        "fixtureBlobs": analysis._fixture_blobs, "packagingBlobs": analysis._packaging_blobs,
+        "gradleBlobs": analysis._gradle_blobs, "selections": selections,
+        "history": history, "includeTiming": include_timing,
+    }
+    return hashlib.sha256(json.dumps(normalize_json(value), sort_keys=True, ensure_ascii=True,
+                                    separators=(",", ":")).encode()).hexdigest()
+
+
+def _origin_complete(result, include_timing):
+    """Cache only successful, fully evidenced replay results, never review/error states."""
+    if (result.match.complete is not True or result.match.status not in {"Matched", "Multiple modules"}
+            or not result.match.targets or not all(isinstance(p, str) for p in result.match.targets)):
+        return False
+    if include_timing:
+        return (sorted(edge.get("module_path", "") for edge in result.modules) == sorted(result.match.targets)
+                and all(edge.get("timing") in {"Before", "Same", "After", "Unclear"}
+                        for edge in result.modules))
+    return not result.modules
+
+
+def _encode_origin_group(results, include_timing):
+    if not results or not all(_origin_complete(result, include_timing) for result in results.values()):
+        return None
+    from .evidence_cache import contains_retryable_evidence
+    payload = [{"test": test, "excluded": sorted(excluded), "result": asdict(result)}
+               for (test, excluded), result in sorted(results.items(), key=lambda item: (item[0][0], sorted(item[0][1])))]
+    return None if contains_retryable_evidence(payload) else payload
+
+
+def _decode_origin_group(payload, sha, group, include_timing):
+    """Reject unexpected keys, shapes, pins, paths or incomplete evidence."""
+    expected = {(test, frozenset(excluded)): old for old, test, excluded in group}
+    if not isinstance(payload, list) or len(payload) != len(expected):
+        return None
+    results = {}
+    try:
+        for item in payload:
+            if set(item) != {"test", "excluded", "result"} or not isinstance(item["excluded"], list):
+                return None
+            key = (item["test"], frozenset(item["excluded"]))
+            value = item["result"]
+            if (key not in expected or key in results or set(value) != {"test_path", "test_sha", "match", "modules"}
+                    or value["test_sha"] != sha or value["test_path"] != expected[key]):
+                return None
+            match = value["match"]
+            if (set(match) != {"status", "targets", "candidates", "evidence", "complete", "reason"}
+                    or not isinstance(match["reason"], str)
+                    or not all(isinstance(match[name], list) for name in ("targets", "candidates", "evidence"))
+                    or not all(isinstance(row, dict) for row in match["evidence"])
+                    or not all(isinstance(path, str) for path in match["candidates"])
+                    or not isinstance(value["modules"], list)
+                    or not all(isinstance(edge, dict) for edge in value["modules"])):
+                return None
+            result = OriginResult(value["test_path"], value["test_sha"], _TestModuleMatch(**match), value["modules"])
+            if not _origin_complete(result, include_timing):
+                return None
+            results[key] = result
+    except (KeyError, TypeError, ValueError):
+        return None
+    return results if set(results) == set(expected) else None
+
+
+def collect_origin_results(analysis, selections, history, *, include_timing=True, cache_dir=None):
     """Replay introductions of files in the pinned cohort, applying the supplied method exclusions.
 
     Later declarations are evidence from the pin, not a complete inventory of
@@ -490,11 +579,54 @@ def collect_origin_results(analysis, selections, history, *, include_timing=True
             results[test, excluded] = _unresolved(old_path or "", sha or "", reason.strip())
     checks = _OriginChecks()
     trace = analysis._control.file_history
-    for sha, group in by_commit.items():
+    cache = None
+    context = None
+    if cache_dir is not None and not analysis._control.allow_fetch:
+        # Offline replay is deterministic only for this exact object/ref
+        # inventory and analysis implementation; no cache for fetch-capable
+        # origin replay or unsupported Git storage.
+        from .evidence_cache import DiskEvidenceCache
         try:
-            results.update(_group(analysis, checks, trace, sha, group, include_timing, test_lineages))
+            cache = DiskEvidenceCache.create(analysis._control.repo_path, cache_dir, "origin")
+            if cache is not None:
+                context = _origin_cache_key(analysis, selections, history, include_timing)
+        except (OSError, RuntimeError, TypeError, ValueError):
+            cache = None
+    pending = []
+    loaded = False
+    for sha, group in by_commit.items():
+        inputs = {"context": context, "sha": sha,
+                  "group": [(old, test, sorted(excluded)) for old, test, excluded in group]}
+        if cache is not None:
+            cached = _decode_origin_group(cache.load(inputs), sha, group, include_timing)
+            if cached is not None:
+                results.update(cached)
+                loaded = True
+                counter("origin_cache_hits")
+                continue
+            counter("origin_cache_misses")
+        status = {"complete_read": True}
+        try:
+            computed = _group(analysis, checks, trace, sha, group, include_timing, test_lineages,
+                              cache_status=status if cache is not None else None)
+            results.update(computed)
+            if cache is not None and status["complete_read"]:
+                encoded = _encode_origin_group(computed, include_timing)
+                if encoded is not None:
+                    pending.append((inputs, encoded))
         except (RuntimeError, subprocess.CalledProcessError) as exc:
             for old, test, excluded in group:
                 results[test, excluded] = _unresolved(old, sha, str(exc))
         checks.release_old_declarations()
+    if cache is not None:
+        if not cache.still_current():
+            # Repository evidence changed during replay. Do not return a mixture
+            # of cached and newly observed states or write mixed-state results.
+            if loaded:
+                counter("origin_cache_invalidations")
+                return collect_origin_results(analysis, selections, history, include_timing=include_timing)
+        else:
+            for inputs, payload in pending:
+                if cache.store(inputs, payload):
+                    counter("origin_cache_writes")
     return results

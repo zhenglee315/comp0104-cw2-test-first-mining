@@ -1,0 +1,4127 @@
+{
+  "automaticScopePolicy": "airflow-breeze-v1",
+  "completedAt": "2026-12-09T20:20:02.745641+00:00",
+  "completedMethods": [
+    "baseline"
+  ],
+  "createdAt": "2026-12-09T20:06:58.820447+00:00",
+  "figures": [
+    {
+      "data": {
+        "categories": [
+          "python",
+          "java",
+          "scala",
+          "javascript",
+          "typescript",
+          "go",
+          "c",
+          "rust",
+          "dart",
+          "kotlin",
+          "other"
+        ],
+        "id": "languages",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "repo": "apache-airflow",
+            "total": 15817,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 139,
+              "java": 17,
+              "javascript": 50,
+              "kotlin": 87,
+              "other": 5179,
+              "python": 8842,
+              "rust": 0,
+              "scala": 1,
+              "typescript": 1502
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-beam",
+            "total": 16032,
+            "values": {
+              "c": 0,
+              "dart": 536,
+              "go": 1148,
+              "java": 7156,
+              "javascript": 45,
+              "kotlin": 106,
+              "other": 5132,
+              "python": 1701,
+              "rust": 32,
+              "scala": 1,
+              "typescript": 175
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-iceberg-python",
+            "total": 320,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 0,
+              "kotlin": 0,
+              "other": 87,
+              "python": 232,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-spark",
+            "total": 27796,
+            "values": {
+              "c": 1,
+              "dart": 0,
+              "go": 0,
+              "java": 1398,
+              "javascript": 52,
+              "kotlin": 0,
+              "other": 18117,
+              "python": 1530,
+              "rust": 18,
+              "scala": 6680,
+              "typescript": 0
+            }
+          },
+          {
+            "available": true,
+            "repo": "apache-superset",
+            "total": 12304,
+            "values": {
+              "c": 0,
+              "dart": 0,
+              "go": 0,
+              "java": 0,
+              "javascript": 74,
+              "kotlin": 0,
+              "other": 4139,
+              "python": 3464,
+              "rust": 0,
+              "scala": 0,
+              "typescript": 4627
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "selectedLanguages": [
+          "python"
+        ],
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_0.json",
+      "id": "languages",
+      "src": "figures/figure_0.png"
+    },
+    {
+      "data": {
+        "categories": [
+          "other_parsed",
+          "both_detectors",
+          "tree_sitter_only",
+          "pattern_only",
+          "parse_errors",
+          "incomplete_artifacts"
+        ],
+        "id": "files",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "candidates": 2406,
+            "repo": "apache-airflow",
+            "total": 7834,
+            "values": {
+              "both_detectors": 2281,
+              "incomplete_artifacts": 0,
+              "other_parsed": 5428,
+              "parse_errors": 0,
+              "pattern_only": 82,
+              "tree_sitter_only": 43
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "both_detectors": 444,
+              "incomplete_artifacts": 0,
+              "other_parsed": 1109,
+              "parse_errors": 0,
+              "pattern_only": 103,
+              "tree_sitter_only": 45
+            }
+          },
+          {
+            "available": true,
+            "candidates": 101,
+            "repo": "apache-iceberg-python",
+            "total": 211,
+            "values": {
+              "both_detectors": 96,
+              "incomplete_artifacts": 0,
+              "other_parsed": 110,
+              "parse_errors": 0,
+              "pattern_only": 2,
+              "tree_sitter_only": 3
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "both_detectors": 455,
+              "incomplete_artifacts": 0,
+              "other_parsed": 679,
+              "parse_errors": 0,
+              "pattern_only": 396,
+              "tree_sitter_only": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1151,
+            "repo": "apache-superset",
+            "total": 3192,
+            "values": {
+              "both_detectors": 1137,
+              "incomplete_artifacts": 0,
+              "other_parsed": 2041,
+              "parse_errors": 0,
+              "pattern_only": 13,
+              "tree_sitter_only": 1
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_1.json",
+      "id": "files",
+      "src": "figures/figure_1.png"
+    },
+    {
+      "data": {
+        "categories": [
+          "retained"
+        ],
+        "id": "exclusions",
+        "kind": "grouped",
+        "rows": [
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-airflow",
+            "total": 8842,
+            "values": {
+              "retained": 8842
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-airflow",
+            "total": 7834,
+            "values": {
+              "retained": 7834
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-airflow",
+            "total": 8768,
+            "values": {
+              "retained": 8768
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "retained": 1701
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "retained": 1701
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "retained": 1701
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-iceberg-python",
+            "total": 232,
+            "values": {
+              "retained": 232
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-iceberg-python",
+            "total": 211,
+            "values": {
+              "retained": 211
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-iceberg-python",
+            "total": 203,
+            "values": {
+              "retained": 203
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "retained": 1530
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "retained": 1530
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "retained": 1530
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-superset",
+            "total": 3464,
+            "values": {
+              "retained": 3464
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-superset",
+            "total": 3192,
+            "values": {
+              "retained": 3192
+            }
+          },
+          {
+            "available": true,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-superset",
+            "total": 3162,
+            "values": {
+              "retained": 3162
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_2.json",
+      "id": "exclusions",
+      "src": "figures/figure_2.png"
+    },
+    {
+      "data": {
+        "categories": [
+          "other_parsed",
+          "both_detectors",
+          "tree_sitter_only",
+          "pattern_only",
+          "parse_errors",
+          "incomplete_artifacts"
+        ],
+        "id": "test_exclusions",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "candidates": 2446,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-airflow",
+            "total": 8842,
+            "values": {
+              "both_detectors": 2319,
+              "incomplete_artifacts": 0,
+              "other_parsed": 6396,
+              "parse_errors": 0,
+              "pattern_only": 84,
+              "tree_sitter_only": 43
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2406,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-airflow",
+            "total": 7834,
+            "values": {
+              "both_detectors": 2281,
+              "incomplete_artifacts": 0,
+              "other_parsed": 5428,
+              "parse_errors": 0,
+              "pattern_only": 82,
+              "tree_sitter_only": 43
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2414,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-airflow",
+            "total": 8768,
+            "values": {
+              "both_detectors": 2318,
+              "incomplete_artifacts": 0,
+              "other_parsed": 6354,
+              "parse_errors": 0,
+              "pattern_only": 84,
+              "tree_sitter_only": 12
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "both_detectors": 444,
+              "incomplete_artifacts": 0,
+              "other_parsed": 1109,
+              "parse_errors": 0,
+              "pattern_only": 103,
+              "tree_sitter_only": 45
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "both_detectors": 444,
+              "incomplete_artifacts": 0,
+              "other_parsed": 1109,
+              "parse_errors": 0,
+              "pattern_only": 103,
+              "tree_sitter_only": 45
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-beam",
+            "total": 1701,
+            "values": {
+              "both_detectors": 444,
+              "incomplete_artifacts": 0,
+              "other_parsed": 1109,
+              "parse_errors": 0,
+              "pattern_only": 103,
+              "tree_sitter_only": 45
+            }
+          },
+          {
+            "available": true,
+            "candidates": 121,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-iceberg-python",
+            "total": 232,
+            "values": {
+              "both_detectors": 116,
+              "incomplete_artifacts": 0,
+              "other_parsed": 111,
+              "parse_errors": 0,
+              "pattern_only": 2,
+              "tree_sitter_only": 3
+            }
+          },
+          {
+            "available": true,
+            "candidates": 101,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-iceberg-python",
+            "total": 211,
+            "values": {
+              "both_detectors": 96,
+              "incomplete_artifacts": 0,
+              "other_parsed": 110,
+              "parse_errors": 0,
+              "pattern_only": 2,
+              "tree_sitter_only": 3
+            }
+          },
+          {
+            "available": true,
+            "candidates": 93,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-iceberg-python",
+            "total": 203,
+            "values": {
+              "both_detectors": 89,
+              "incomplete_artifacts": 0,
+              "other_parsed": 110,
+              "parse_errors": 0,
+              "pattern_only": 1,
+              "tree_sitter_only": 3
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "both_detectors": 455,
+              "incomplete_artifacts": 0,
+              "other_parsed": 679,
+              "parse_errors": 0,
+              "pattern_only": 396,
+              "tree_sitter_only": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "both_detectors": 455,
+              "incomplete_artifacts": 0,
+              "other_parsed": 679,
+              "parse_errors": 0,
+              "pattern_only": 396,
+              "tree_sitter_only": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-spark",
+            "total": 1530,
+            "values": {
+              "both_detectors": 455,
+              "incomplete_artifacts": 0,
+              "other_parsed": 679,
+              "parse_errors": 0,
+              "pattern_only": 396,
+              "tree_sitter_only": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1342,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-superset",
+            "total": 3464,
+            "values": {
+              "both_detectors": 1324,
+              "incomplete_artifacts": 0,
+              "other_parsed": 2122,
+              "parse_errors": 0,
+              "pattern_only": 17,
+              "tree_sitter_only": 1
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1151,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-superset",
+            "total": 3192,
+            "values": {
+              "both_detectors": 1137,
+              "incomplete_artifacts": 0,
+              "other_parsed": 2041,
+              "parse_errors": 0,
+              "pattern_only": 13,
+              "tree_sitter_only": 1
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1127,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-superset",
+            "total": 3162,
+            "values": {
+              "both_detectors": 1113,
+              "incomplete_artifacts": 0,
+              "other_parsed": 2035,
+              "parse_errors": 0,
+              "pattern_only": 13,
+              "tree_sitter_only": 1
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_3.json",
+      "id": "test_exclusions",
+      "src": "figures/figure_3.png"
+    },
+    {
+      "data": {
+        "categories": [
+          "Linked",
+          "Ambiguous",
+          "Unmatched",
+          "Unsupported"
+        ],
+        "id": "baseline_matching",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "candidates": 2446,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-airflow",
+            "total": 2446,
+            "values": {
+              "Ambiguous": 156,
+              "Linked": 1978,
+              "Unmatched": 312,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2406,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-airflow",
+            "total": 2406,
+            "values": {
+              "Ambiguous": 156,
+              "Linked": 1946,
+              "Unmatched": 304,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2414,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-airflow",
+            "total": 2414,
+            "values": {
+              "Ambiguous": 156,
+              "Linked": 1977,
+              "Unmatched": 281,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "Ambiguous": 11,
+              "Linked": 400,
+              "Unmatched": 181,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "Ambiguous": 11,
+              "Linked": 400,
+              "Unmatched": 181,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "Ambiguous": 11,
+              "Linked": 400,
+              "Unmatched": 181,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 121,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-iceberg-python",
+            "total": 121,
+            "values": {
+              "Ambiguous": 0,
+              "Linked": 81,
+              "Unmatched": 40,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 101,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-iceberg-python",
+            "total": 93,
+            "values": {
+              "Ambiguous": 0,
+              "Linked": 74,
+              "Unmatched": 19,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 93,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-iceberg-python",
+            "total": 93,
+            "values": {
+              "Ambiguous": 0,
+              "Linked": 74,
+              "Unmatched": 19,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "Ambiguous": 18,
+              "Linked": 140,
+              "Unmatched": 693,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "Ambiguous": 18,
+              "Linked": 140,
+              "Unmatched": 693,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "Ambiguous": 18,
+              "Linked": 140,
+              "Unmatched": 693,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1342,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-superset",
+            "total": 1342,
+            "values": {
+              "Ambiguous": 63,
+              "Linked": 659,
+              "Unmatched": 620,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1151,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-superset",
+            "total": 1151,
+            "values": {
+              "Ambiguous": 61,
+              "Linked": 647,
+              "Unmatched": 443,
+              "Unsupported": 0
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1127,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-superset",
+            "total": 1127,
+            "values": {
+              "Ambiguous": 57,
+              "Linked": 628,
+              "Unmatched": 442,
+              "Unsupported": 0
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "targetBasis": "snapshot",
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_6.json",
+      "id": "baseline_matching",
+      "src": "figures/figure_6.png"
+    },
+    {
+      "data": {
+        "categories": [
+          "Before",
+          "Same",
+          "After",
+          "Unclear",
+          "Unresolved"
+        ],
+        "id": "baseline_timing",
+        "kind": "stacked",
+        "rows": [
+          {
+            "available": true,
+            "candidates": 2446,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-airflow",
+            "total": 2446,
+            "values": {
+              "After": 400,
+              "Before": 120,
+              "Same": 1189,
+              "Unclear": 0,
+              "Unresolved": 737
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2406,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-airflow",
+            "total": 2406,
+            "values": {
+              "After": 395,
+              "Before": 116,
+              "Same": 1174,
+              "Unclear": 0,
+              "Unresolved": 721
+            }
+          },
+          {
+            "available": true,
+            "candidates": 2414,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-airflow",
+            "total": 2414,
+            "values": {
+              "After": 400,
+              "Before": 120,
+              "Same": 1189,
+              "Unclear": 0,
+              "Unresolved": 705
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "After": 86,
+              "Before": 10,
+              "Same": 266,
+              "Unclear": 0,
+              "Unresolved": 230
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "After": 86,
+              "Before": 10,
+              "Same": 266,
+              "Unclear": 0,
+              "Unresolved": 230
+            }
+          },
+          {
+            "available": true,
+            "candidates": 592,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-beam",
+            "total": 592,
+            "values": {
+              "After": 86,
+              "Before": 10,
+              "Same": 266,
+              "Unclear": 0,
+              "Unresolved": 230
+            }
+          },
+          {
+            "available": true,
+            "candidates": 121,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-iceberg-python",
+            "total": 121,
+            "values": {
+              "After": 29,
+              "Before": 1,
+              "Same": 49,
+              "Unclear": 0,
+              "Unresolved": 42
+            }
+          },
+          {
+            "available": true,
+            "candidates": 101,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-iceberg-python",
+            "total": 93,
+            "values": {
+              "After": 23,
+              "Before": 1,
+              "Same": 48,
+              "Unclear": 0,
+              "Unresolved": 21
+            }
+          },
+          {
+            "available": true,
+            "candidates": 93,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-iceberg-python",
+            "total": 93,
+            "values": {
+              "After": 23,
+              "Before": 1,
+              "Same": 48,
+              "Unclear": 0,
+              "Unresolved": 21
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "After": 87,
+              "Before": 4,
+              "Same": 35,
+              "Unclear": 0,
+              "Unresolved": 725
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "After": 87,
+              "Before": 4,
+              "Same": 35,
+              "Unclear": 0,
+              "Unresolved": 725
+            }
+          },
+          {
+            "available": true,
+            "candidates": 851,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-spark",
+            "total": 851,
+            "values": {
+              "After": 87,
+              "Before": 4,
+              "Same": 35,
+              "Unclear": 0,
+              "Unresolved": 725
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1342,
+            "manualConfigured": true,
+            "mode": "included",
+            "repo": "apache-superset",
+            "total": 1342,
+            "values": {
+              "After": 353,
+              "Before": 5,
+              "Same": 292,
+              "Unclear": 0,
+              "Unresolved": 692
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1151,
+            "manualConfigured": true,
+            "mode": "automatic",
+            "repo": "apache-superset",
+            "total": 1151,
+            "values": {
+              "After": 348,
+              "Before": 5,
+              "Same": 285,
+              "Unclear": 0,
+              "Unresolved": 513
+            }
+          },
+          {
+            "available": true,
+            "candidates": 1127,
+            "manualConfigured": true,
+            "mode": "manual",
+            "repo": "apache-superset",
+            "total": 1127,
+            "values": {
+              "After": 329,
+              "Before": 5,
+              "Same": 285,
+              "Unclear": 0,
+              "Unresolved": 508
+            }
+          }
+        ],
+        "schemaVersion": 1,
+        "targetBasis": "snapshot",
+        "unit": "files"
+      },
+      "dataSource": "figures/figure_7.json",
+      "id": "baseline_timing",
+      "src": "figures/figure_7.png"
+    }
+  ],
+  "languages": [
+    "python"
+  ],
+  "pairsSource": "pairs.csv",
+  "repositories": [
+    {
+      "repo": "apache-airflow",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2"
+    },
+    {
+      "repo": "apache-beam",
+      "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0"
+    },
+    {
+      "repo": "apache-iceberg-python",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257"
+    },
+    {
+      "repo": "apache-spark",
+      "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d"
+    },
+    {
+      "repo": "apache-superset",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b"
+    }
+  ],
+  "requestedMethods": [
+    "baseline"
+  ],
+  "rows": [
+    {
+      "active": false,
+      "both_detectors": 2319,
+      "excluded_files": 0,
+      "excluded_in_both": null,
+      "excluded_only_in_mode": null,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "included",
+      "other_parsed": 6396,
+      "parse_errors": 0,
+      "pattern_only": 84,
+      "patterns": [
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-airflow",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 400,
+        "ambiguous": 156,
+        "before": 120,
+        "history_unresolved": 269,
+        "linked": 1978,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 1189,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 101,
+          "name_as_path": 7,
+          "same_name": 1869,
+          "test_init": 1
+        },
+        "same": 1189,
+        "schemaVersion": 1,
+        "selected": 2446,
+        "unclear": 0,
+        "unmatched": 312,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 2446,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [],
+      "scope_status": "baseline",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_candidates": 2446,
+      "test_folders": [
+        "airflow-core/tests",
+        "providers",
+        "task-sdk/tests",
+        "airflow-ctl/tests",
+        "chart/tests",
+        "dev/breeze/tests",
+        "devel-common/tests",
+        "shared",
+        "scripts",
+        "clients/python",
+        "dev/registry/tests",
+        "dev/mypy/tests"
+      ],
+      "test_functions": 42159,
+      "total": 8842,
+      "tree_sitter_only": 43
+    },
+    {
+      "active": true,
+      "both_detectors": 2281,
+      "excluded_files": 1008,
+      "excluded_in_both": 4,
+      "excluded_only_in_mode": 1004,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "automatic",
+      "other_parsed": 5428,
+      "parse_errors": 0,
+      "pattern_only": 82,
+      "patterns": [
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-airflow",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 395,
+        "ambiguous": 156,
+        "before": 116,
+        "history_unresolved": 261,
+        "linked": 1946,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 1174,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 99,
+          "name_as_path": 7,
+          "same_name": 1839,
+          "test_init": 1
+        },
+        "same": 1174,
+        "schemaVersion": 1,
+        "selected": 2406,
+        "unclear": 0,
+        "unmatched": 304,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 2406,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [
+        "Only evidenced exclusions applied; retained uncertain paths."
+      ],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Breeze INTEGRATION_CORE: ordinary/non-integration test groups explicitly add pytest --ignore-glob",
+          "source": "dev/breeze/src/airflow_breeze/utils/run_tests.py:611-613",
+          "targets": [
+            {
+              "eligible": 19,
+              "path": "airflow-core/tests/integration"
+            }
+          ]
+        },
+        {
+          "kind": "folder",
+          "reason": "pytest addopts --ignore-glob=**/tests/system/*",
+          "source": "pyproject.toml:1021",
+          "targets": [
+            {
+              "eligible": 4,
+              "path": "airflow-core/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/airbyte/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/akeyless/tests/system"
+            },
+            {
+              "eligible": 7,
+              "path": "providers/alibaba/tests/system"
+            },
+            {
+              "eligible": 101,
+              "path": "providers/amazon/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/anthropic/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/arrow/tests/system"
+            },
+            {
+              "eligible": 13,
+              "path": "providers/apache/beam/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/cassandra/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/drill/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/druid/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/hive/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/iceberg/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/impala/tests/system"
+            },
+            {
+              "eligible": 7,
+              "path": "providers/apache/kafka/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/kylin/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/livy/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/pig/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/pinot/tests/system"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/apache/polaris/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/spark/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/apache/tinkerpop/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/asana/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/clickhousedb/tests/system"
+            },
+            {
+              "eligible": 12,
+              "path": "providers/cncf/kubernetes/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/cohere/tests/system"
+            },
+            {
+              "eligible": 9,
+              "path": "providers/common/ai/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/common/dataquality/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/common/io/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/common/messaging/tests/system"
+            },
+            {
+              "eligible": 11,
+              "path": "providers/common/sql/tests/system"
+            },
+            {
+              "eligible": 16,
+              "path": "providers/databricks/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/dbt/cloud/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/dingding/tests/system"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/docker/tests/system"
+            },
+            {
+              "eligible": 2,
+              "path": "providers/duckdb/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/elasticsearch/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/exasol/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/ftp/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/github/tests/system"
+            },
+            {
+              "eligible": 303,
+              "path": "providers/google/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/http/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/huggingface/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/ibm/db2/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/ibm/mq/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/influxdb/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/jdbc/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/jenkins/tests/system"
+            },
+            {
+              "eligible": 2,
+              "path": "providers/keycloak/tests/system"
+            },
+            {
+              "eligible": 31,
+              "path": "providers/microsoft/azure/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/microsoft/mssql/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/microsoft/winrm/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/modal/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/mysql/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/neo4j/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/odbc/tests/system"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/openai/tests/system"
+            },
+            {
+              "eligible": 67,
+              "path": "providers/openlineage/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/opensearch/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/opsgenie/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/oracle/tests/system"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/papermill/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/pgvector/tests/system"
+            },
+            {
+              "eligible": 7,
+              "path": "providers/pinecone/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/postgres/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/presto/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/qdrant/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/redis/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/salesforce/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/samba/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/sftp/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/singularity/tests/system"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/slack/tests/system"
+            },
+            {
+              "eligible": 9,
+              "path": "providers/snowflake/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/sqlite/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/tableau/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/telegram/tests/system"
+            },
+            {
+              "eligible": 13,
+              "path": "providers/teradata/tests/system"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/trino/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/vertica/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/vespa/tests/system"
+            },
+            {
+              "eligible": 9,
+              "path": "providers/weaviate/tests/system"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/yandex/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/ydb/tests/system"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/zendesk/tests/system"
+            }
+          ]
+        },
+        {
+          "kind": "folder",
+          "reason": "Breeze INTEGRATION_PROVIDERS: ordinary/non-integration test groups explicitly add pytest --ignore-glob",
+          "source": "dev/breeze/src/airflow_breeze/utils/run_tests.py:614-616",
+          "targets": [
+            {
+              "eligible": 5,
+              "path": "providers/apache/cassandra/tests/integration"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/apache/drill/tests/integration"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/hive/tests/integration"
+            },
+            {
+              "eligible": 18,
+              "path": "providers/apache/kafka/tests/integration"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/pinot/tests/integration"
+            },
+            {
+              "eligible": 9,
+              "path": "providers/apache/polaris/tests/integration"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/apache/tinkerpop/tests/integration"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/celery/tests/integration"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/elasticsearch/tests/integration"
+            },
+            {
+              "eligible": 7,
+              "path": "providers/google/tests/integration"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/microsoft/mssql/tests/integration"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/mongo/tests/integration"
+            },
+            {
+              "eligible": 3,
+              "path": "providers/openlineage/tests/integration"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/opensearch/tests/integration"
+            },
+            {
+              "eligible": 6,
+              "path": "providers/qdrant/tests/integration"
+            },
+            {
+              "eligible": 11,
+              "path": "providers/redis/tests/integration"
+            },
+            {
+              "eligible": 4,
+              "path": "providers/trino/tests/integration"
+            },
+            {
+              "eligible": 5,
+              "path": "providers/ydb/tests/integration"
+            }
+          ]
+        }
+      ],
+      "scope_status": "applied",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_candidates": 2406,
+      "test_folders": [
+        "airflow-core/tests",
+        "providers",
+        "task-sdk/tests",
+        "airflow-ctl/tests",
+        "chart/tests",
+        "dev/breeze/tests",
+        "devel-common/tests",
+        "shared",
+        "scripts",
+        "clients/python",
+        "dev/registry/tests",
+        "dev/mypy/tests"
+      ],
+      "test_functions": 42058,
+      "total": 7834,
+      "tree_sitter_only": 43
+    },
+    {
+      "active": false,
+      "both_detectors": 2318,
+      "excluded_files": 74,
+      "excluded_in_both": 4,
+      "excluded_only_in_mode": 70,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "manual",
+      "other_parsed": 6354,
+      "parse_errors": 0,
+      "pattern_only": 84,
+      "patterns": [
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-airflow",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 400,
+        "ambiguous": 156,
+        "before": 120,
+        "history_unresolved": 268,
+        "linked": 1977,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 1189,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 100,
+          "name_as_path": 7,
+          "same_name": 1869,
+          "test_init": 1
+        },
+        "same": 1189,
+        "schemaVersion": 1,
+        "selected": 2414,
+        "unclear": 0,
+        "unmatched": 281,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 2414,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Manual folder exclusion",
+          "source": "exclude_folders",
+          "targets": [
+            {
+              "eligible": 4,
+              "path": "airflow-core/tests/system"
+            },
+            {
+              "eligible": 1,
+              "path": "dev/breeze/tests/integration_tests"
+            },
+            {
+              "eligible": 57,
+              "path": "airflow-e2e-tests/tests"
+            },
+            {
+              "eligible": 12,
+              "path": "task-sdk-integration-tests/tests"
+            }
+          ]
+        }
+      ],
+      "scope_status": "applied",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_candidates": 2414,
+      "test_folders": [
+        "airflow-core/tests",
+        "providers",
+        "task-sdk/tests",
+        "airflow-ctl/tests",
+        "chart/tests",
+        "dev/breeze/tests",
+        "devel-common/tests",
+        "shared",
+        "scripts",
+        "clients/python",
+        "dev/registry/tests",
+        "dev/mypy/tests"
+      ],
+      "test_functions": 41986,
+      "total": 8768,
+      "tree_sitter_only": 12
+    },
+    {
+      "active": false,
+      "both_detectors": 444,
+      "excluded_files": 0,
+      "excluded_in_both": null,
+      "excluded_only_in_mode": null,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "included",
+      "other_parsed": 1109,
+      "parse_errors": 0,
+      "pattern_only": 103,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_test_py3*.py",
+        "*_test_it.py",
+        "*_test.go",
+        "*Test.java"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-beam",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 86,
+        "ambiguous": 11,
+        "before": 10,
+        "history_unresolved": 38,
+        "linked": 400,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 266,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 51,
+          "name_as_path": 0,
+          "same_name": 349,
+          "test_init": 0
+        },
+        "same": 266,
+        "schemaVersion": 1,
+        "selected": 592,
+        "unclear": 0,
+        "unmatched": 181,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 592,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [],
+      "scope_status": "baseline",
+      "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0",
+      "test_candidates": 592,
+      "test_folders": [
+        "sdks/python",
+        "sdks/go",
+        "sdks/java/core/src/test",
+        "runners/core-java/src/test"
+      ],
+      "test_functions": 6388,
+      "total": 1701,
+      "tree_sitter_only": 45
+    },
+    {
+      "active": true,
+      "both_detectors": 444,
+      "excluded_files": 0,
+      "excluded_in_both": 0,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "automatic",
+      "other_parsed": 1109,
+      "parse_errors": 0,
+      "pattern_only": 103,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_test_py3*.py",
+        "*_test_it.py",
+        "*_test.go",
+        "*Test.java"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-beam",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 86,
+        "ambiguous": 11,
+        "before": 10,
+        "history_unresolved": 38,
+        "linked": 400,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 266,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 51,
+          "name_as_path": 0,
+          "same_name": 349,
+          "test_init": 0
+        },
+        "same": 266,
+        "schemaVersion": 1,
+        "selected": 592,
+        "unclear": 0,
+        "unmatched": 181,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 592,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [
+        "JVM scope follows literal source roots and class-name filters. Dynamic tasks, tags and conditional rules require review.",
+        "Unit pytest target sdks/python/apache_beam/runners/dask/dask_runner_test.py in .github/workflows/dask_runner_tests.yml [python_unit_tests, step 7].",
+        "Only evidenced exclusions applied; retained uncertain paths."
+      ],
+      "scope_rules": [
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "examples/java/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/WindowedWordCountIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/WordCountIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/complete/AutoCompleteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/complete/TfIdfIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/complete/TopWikipediaSessionsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/complete/TrafficMaxLaneFlowIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/complete/TrafficRoutesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/BigQueryTornadoesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/CombinePerKeyExamplesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/DistinctExampleIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/FilterExamplesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/JoinExamplesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/cookbook/MaxPerKeyExamplesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "examples/java/src/test/java/org/apache/beam/examples/snippets/transforms/io/gcp/bigquery/BigQuerySamplesIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/extensions/google-cloud-platform-core/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/google-cloud-platform-core/src/test/java/org/apache/beam/sdk/extensions/gcp/options/GcpOptionsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/google-cloud-platform-core/src/test/java/org/apache/beam/sdk/extensions/gcp/transforms/GcpGroupByKeyIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/google-cloud-platform-core/src/test/java/org/apache/beam/sdk/extensions/gcp/util/GcsUtilIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/extensions/ml/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/AnnotateTextIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/CloudVisionIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/DLPTextOperationsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/RecommendationAICatalogItemIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/RecommendationAIPredictIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/RecommendationAIUserEventIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/ml/src/test/java/org/apache/beam/sdk/extensions/ml/VideoIntelligenceIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/extensions/sql/perf-tests/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/sql/perf-tests/src/test/java/org/apache/beam/sdk/extensions/sql/meta/provider/bigquery/BigQueryIOPushDownIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/extensions/zetasketch/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/extensions/zetasketch/src/test/java/org/apache/beam/sdk/extensions/zetasketch/BigQueryHllSketchCompatibilityIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/amazon-web-services2/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/amazon-web-services2/src/test/java/org/apache/beam/sdk/io/aws2/dynamodb/testing/DynamoDBIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/amazon-web-services2/src/test/java/org/apache/beam/sdk/io/aws2/kinesis/testing/KinesisIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/amazon-web-services2/src/test/java/org/apache/beam/sdk/io/aws2/s3/testing/S3FileSystemIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/amazon-web-services2/src/test/java/org/apache/beam/sdk/io/aws2/sns/testing/SnsIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/amazon-web-services2/src/test/java/org/apache/beam/sdk/io/aws2/sqs/testing/SqsIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/bigquery-io-perf-tests/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/bigquery-io-perf-tests/src/test/java/org/apache/beam/sdk/bigqueryioperftests/BigQueryIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/cassandra/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/cassandra/src/test/java/org/apache/beam/sdk/io/cassandra/CassandraIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/cdap/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/cdap/src/test/java/org/apache/beam/sdk/io/cdap/CdapIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/clickhouse/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/clickhouse/src/test/java/org/apache/beam/sdk/io/clickhouse/ClickHouseIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/clickhouse/src/test/java/org/apache/beam/sdk/io/clickhouse/ClickHouseReadClientIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/clickhouse/src/test/java/org/apache/beam/sdk/io/clickhouse/ClickHouseReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/clickhouse/src/test/java/org/apache/beam/sdk/io/clickhouse/ClickHouseReadSqlIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/clickhouse/src/test/java/org/apache/beam/sdk/io/clickhouse/ClickHouseTableReadIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/couchbase/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/couchbase/src/test/java/org/apache/beam/sdk/io/couchbase/CouchbaseIOReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/couchbase/src/test/java/org/apache/beam/sdk/io/couchbase/CouchbaseIOWriteIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/debezium/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/debezium/src/test/java/org/apache/beam/io/debezium/DebeziumIOMySqlConnectorIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/debezium/src/test/java/org/apache/beam/io/debezium/DebeziumIOPostgresSqlConnectorIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/delta/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/delta/src/test/java/org/apache/beam/sdk/io/delta/DeltaIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/delta/src/test/java/org/apache/beam/sdk/io/delta/DeltaIOS3IT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-7/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-7/src/test/java/org/apache/beam/sdk/io/elasticsearch/ElasticsearchIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-8/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-8/src/test/java/org/apache/beam/sdk/io/elasticsearch/ElasticsearchIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-9/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/elasticsearch-tests/elasticsearch-tests-9/src/test/java/org/apache/beam/sdk/io/elasticsearch/ElasticsearchIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/file-based-io-tests/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/file-based-io-tests/src/test/java/org/apache/beam/sdk/io/avro/AvroIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/file-based-io-tests/src/test/java/org/apache/beam/sdk/io/parquet/ParquetIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/file-based-io-tests/src/test/java/org/apache/beam/sdk/io/text/TextIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/file-based-io-tests/src/test/java/org/apache/beam/sdk/io/tfrecord/TFRecordIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/file-based-io-tests/src/test/java/org/apache/beam/sdk/io/xml/XmlIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/google-cloud-platform/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryClusteringIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIODynamicQueryIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIODynamicReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIODynamicReadTableRowIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOIcebergManagedTableIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOJsonIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOStorageQueryIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOStorageReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOStorageReadTableRowIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIOStorageWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryKmsKeyIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryNestedRecordsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQuerySchemaUpdateOptionsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryTimePartitioningClusteringIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryTimestampPicosIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryToTableIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/FileLoadsStreamingIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiDataTriggeredSchemaUpdateIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiDirectWriteProtosIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkCreateIfNeededIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkDefaultValuesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkFailedRowsIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkRowUpdateIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkSchemaUpdateWithInputSchemaIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/StorageApiSinkSchemaUpdateWithoutInputSchemaIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/TableRowToStorageApiProtoIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigquery/providers/BigQueryManagedIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/BigtableReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/BigtableReadSchemaTransformProviderIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/BigtableSimpleWriteSchemaTransformProviderIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/BigtableWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/BigtableWriteSchemaTransformProviderIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/bigtable/changestreams/it/BigtableChangeStreamIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/datastore/SplitQueryFnIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/datastore/V1ReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/datastore/V1WriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/firestore/it/BaseFirestoreIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/firestore/it/FirestoreV1IT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/DicomIOReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/FhirIOLROIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/FhirIOPatientEverythingIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/FhirIOReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/FhirIOSearchIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/FhirIOWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/HL7v2IOReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/HL7v2IOReadWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/healthcare/HL7v2IOWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/pubsub/PubsubReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/pubsub/PubsubSchemaIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/pubsub/PubsubWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/SpannerReadIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/SpannerWriteIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamOrderedByTimestampAndTransactionIdIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamOrderedWithinKeyGloballyIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamOrderedWithinKeyIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamPlacementTableIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamPlacementTablePostgresIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamPostgresIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamTransactionBoundariesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/spanner/changestreams/it/SpannerChangeStreamsSchemaTransformIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/storage/GcsKmsKeyIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/google-cloud-platform/src/test/java/org/apache/beam/sdk/io/gcp/storage/GcsMatchIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/hadoop-format/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/hadoop-format/src/test/java/org/apache/beam/sdk/io/hadoop/format/HadoopFormatIOCassandraIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/hadoop-format/src/test/java/org/apache/beam/sdk/io/hadoop/format/HadoopFormatIOElasticIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/hadoop-format/src/test/java/org/apache/beam/sdk/io/hadoop/format/HadoopFormatIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/hbase/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/hbase/src/test/java/org/apache/beam/sdk/io/hbase/HBaseIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/influxdb/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/influxdb/src/test/java/org/apache/beam/sdk/io/influxdb/InfluxDbIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/jdbc/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/jdbc/src/test/java/org/apache/beam/sdk/io/jdbc/JdbcIOAutoPartitioningIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/jdbc/src/test/java/org/apache/beam/sdk/io/jdbc/JdbcIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/jdbc/src/test/java/org/apache/beam/sdk/io/jdbc/JdbcIOPostgresIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/jdbc/src/test/java/org/apache/beam/sdk/io/jdbc/OtherJdbcTypesIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/jms/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/jms/src/test/java/org/apache/beam/sdk/io/jms/JmsIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/kafka/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/kafka/src/test/java/org/apache/beam/sdk/io/kafka/KafkaIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/kudu/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/kudu/src/test/java/org/apache/beam/sdk/io/kudu/KuduIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/mongodb/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/mongodb/src/test/java/org/apache/beam/sdk/io/mongodb/MongoDBIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/neo4j/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/neo4j/src/test/java/org/apache/beam/sdk/io/neo4j/Neo4jIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/pulsar/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/pulsar/src/test/java/org/apache/beam/sdk/io/pulsar/PulsarIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/rrio/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/rrio/src/test/java/org/apache/beam/io/requestresponse/CacheIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/rrio/src/test/java/org/apache/beam/io/requestresponse/EchoGRPCCallerWithSetupTeardownIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/rrio/src/test/java/org/apache/beam/io/requestresponse/EchoHTTPCallerIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/rrio/src/test/java/org/apache/beam/io/requestresponse/RedisClientIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/rrio/src/test/java/org/apache/beam/io/requestresponse/RequestResponseIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/singlestore/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/singlestore/src/test/java/org/apache/beam/sdk/io/singlestore/SingleStoreIOConnectionAttributesIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/singlestore/src/test/java/org/apache/beam/sdk/io/singlestore/SingleStoreIODefaultMapperIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/singlestore/src/test/java/org/apache/beam/sdk/io/singlestore/SingleStoreIOPerformanceIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/singlestore/src/test/java/org/apache/beam/sdk/io/singlestore/SingleStoreIOSchemaTransformIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/snowflake/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/snowflake/src/test/java/org/apache/beam/sdk/io/snowflake/test/BatchSnowflakeIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/snowflake/src/test/java/org/apache/beam/sdk/io/snowflake/test/StreamingSnowflakeIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/solace/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/solace/src/test/java/org/apache/beam/sdk/io/solace/it/SolaceIOCustomSessionServiceFactoryIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/solace/src/test/java/org/apache/beam/sdk/io/solace/it/SolaceIOIT.java"
+            },
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/solace/src/test/java/org/apache/beam/sdk/io/solace/it/SolaceIOMultipleSempIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/io/sparkreceiver/3/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/io/sparkreceiver/3/src/test/java/org/apache/beam/sdk/io/sparkreceiver/SparkReceiverIOIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/ml/inference/gemini/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/ml/inference/gemini/src/test/java/org/apache/beam/sdk/ml/inference/gemini/GeminiModelHandlerIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/ml/inference/openai/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/ml/inference/openai/src/test/java/org/apache/beam/sdk/ml/inference/openai/OpenAIModelHandlerIT.java"
+            }
+          ]
+        },
+        {
+          "kind": "file",
+          "reason": "Java basename fits integration task class filters outside default test includes in buildSrc/src/main/groovy/org/apache/beam/gradle/BeamModulePlugin.groovy",
+          "source": "sdks/java/testing/jpms-tests/build.gradle",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "sdks/java/testing/jpms-tests/src/test/java/org/apache/beam/sdk/jpmstests/JpmsIT.java"
+            }
+          ]
+        }
+      ],
+      "scope_status": "no_eligible_match",
+      "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0",
+      "test_candidates": 592,
+      "test_folders": [
+        "sdks/python",
+        "sdks/go",
+        "sdks/java/core/src/test",
+        "runners/core-java/src/test"
+      ],
+      "test_functions": 6388,
+      "total": 1701,
+      "tree_sitter_only": 45
+    },
+    {
+      "active": false,
+      "both_detectors": 444,
+      "excluded_files": 0,
+      "excluded_in_both": 0,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "manual",
+      "other_parsed": 1109,
+      "parse_errors": 0,
+      "pattern_only": 103,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_test_py3*.py",
+        "*_test_it.py",
+        "*_test.go",
+        "*Test.java"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-beam",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 86,
+        "ambiguous": 11,
+        "before": 10,
+        "history_unresolved": 38,
+        "linked": 400,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 266,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 51,
+          "name_as_path": 0,
+          "same_name": 349,
+          "test_init": 0
+        },
+        "same": 266,
+        "schemaVersion": 1,
+        "selected": 592,
+        "unclear": 0,
+        "unmatched": 181,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 592,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Manual folder exclusion",
+          "source": "exclude_folders",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "learning/tour-of-beam/backend/integration_tests"
+            }
+          ]
+        }
+      ],
+      "scope_status": "no_eligible_match",
+      "sha": "dfa76d747fa258ed4b343b3630007be32cb768e0",
+      "test_candidates": 592,
+      "test_folders": [
+        "sdks/python",
+        "sdks/go",
+        "sdks/java/core/src/test",
+        "runners/core-java/src/test"
+      ],
+      "test_functions": 6388,
+      "total": 1701,
+      "tree_sitter_only": 45
+    },
+    {
+      "active": false,
+      "both_detectors": 116,
+      "excluded_files": 0,
+      "excluded_in_both": null,
+      "excluded_only_in_mode": null,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "included",
+      "other_parsed": 111,
+      "parse_errors": 0,
+      "pattern_only": 2,
+      "patterns": [
+        "test_*.py",
+        "*_test.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-iceberg-python",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 29,
+        "ambiguous": 0,
+        "before": 1,
+        "history_unresolved": 2,
+        "linked": 81,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 49,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 11,
+          "name_as_path": 3,
+          "same_name": 66,
+          "test_init": 1
+        },
+        "same": 49,
+        "schemaVersion": 1,
+        "selected": 121,
+        "unclear": 0,
+        "unmatched": 40,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 121,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [],
+      "scope_status": "baseline",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "test_candidates": 121,
+      "test_folders": [
+        "tests"
+      ],
+      "test_functions": 3337,
+      "total": 232,
+      "tree_sitter_only": 3
+    },
+    {
+      "active": true,
+      "both_detectors": 96,
+      "excluded_files": 21,
+      "excluded_in_both": 21,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "automatic",
+      "other_parsed": 110,
+      "parse_errors": 0,
+      "pattern_only": 2,
+      "patterns": [
+        "test_*.py",
+        "*_test.py"
+      ],
+      "pytest_mixed_files": 3,
+      "pytest_non_unit_items": 83,
+      "pytest_unit_items": 2653,
+      "pytest_unknown_items": 187,
+      "repo": "apache-iceberg-python",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 23,
+        "ambiguous": 0,
+        "before": 1,
+        "history_unresolved": 2,
+        "linked": 74,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 48,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 6,
+          "name_as_path": 3,
+          "same_name": 64,
+          "test_init": 1
+        },
+        "same": 48,
+        "schemaVersion": 1,
+        "selected": 93,
+        "unclear": 0,
+        "unmatched": 19,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 8,
+      "rq1_selected": 93,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [
+        ".github/workflows/python-ci.yml [windows-unit-test, step 5]: pytest target could not be resolved; retained uncertain paths.",
+        "Unit pytest target . in .github/workflows/python-ci.yml [windows-unit-test, step 5].",
+        "Only evidenced exclusions applied; retained uncertain paths."
+      ],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Explicit pytest --ignore in test target",
+          "source": "Makefile:111",
+          "targets": [
+            {
+              "eligible": 21,
+              "path": "tests/integration"
+            }
+          ]
+        }
+      ],
+      "scope_status": "applied",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "test_candidates": 101,
+      "test_folders": [
+        "tests"
+      ],
+      "test_functions": 2914,
+      "total": 211,
+      "tree_sitter_only": 3
+    },
+    {
+      "active": false,
+      "both_detectors": 89,
+      "excluded_files": 29,
+      "excluded_in_both": 21,
+      "excluded_only_in_mode": 8,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "manual",
+      "other_parsed": 110,
+      "parse_errors": 0,
+      "pattern_only": 1,
+      "patterns": [
+        "test_*.py",
+        "*_test.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-iceberg-python",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 23,
+        "ambiguous": 0,
+        "before": 1,
+        "history_unresolved": 2,
+        "linked": 74,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 48,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 6,
+          "name_as_path": 3,
+          "same_name": 64,
+          "test_init": 1
+        },
+        "same": 48,
+        "schemaVersion": 1,
+        "selected": 93,
+        "unclear": 0,
+        "unmatched": 19,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 93,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Manual folder exclusion",
+          "source": "exclude_folders",
+          "targets": [
+            {
+              "eligible": 21,
+              "path": "tests/integration"
+            },
+            {
+              "eligible": 6,
+              "path": "tests/benchmark"
+            },
+            {
+              "eligible": 2,
+              "path": "tests/notebooks"
+            }
+          ]
+        }
+      ],
+      "scope_status": "applied",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "test_candidates": 93,
+      "test_folders": [
+        "tests"
+      ],
+      "test_functions": 2886,
+      "total": 203,
+      "tree_sitter_only": 3
+    },
+    {
+      "active": false,
+      "both_detectors": 455,
+      "excluded_files": 0,
+      "excluded_in_both": null,
+      "excluded_only_in_mode": null,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "included",
+      "other_parsed": 679,
+      "parse_errors": 0,
+      "pattern_only": 396,
+      "patterns": [
+        "Test*.java",
+        "*Test.java",
+        "*TestCase.java",
+        "*Suite.java",
+        "*Suite.scala",
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-spark",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 87,
+        "ambiguous": 18,
+        "before": 4,
+        "history_unresolved": 14,
+        "linked": 140,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 35,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 13,
+          "name_as_path": 16,
+          "same_name": 111,
+          "test_init": 0
+        },
+        "same": 35,
+        "schemaVersion": 1,
+        "selected": 851,
+        "unclear": 0,
+        "unmatched": 693,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 851,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [],
+      "scope_status": "baseline",
+      "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_candidates": 851,
+      "test_folders": [
+        "."
+      ],
+      "test_functions": 5638,
+      "total": 1530,
+      "tree_sitter_only": 0
+    },
+    {
+      "active": true,
+      "both_detectors": 455,
+      "excluded_files": 0,
+      "excluded_in_both": 0,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "automatic",
+      "other_parsed": 679,
+      "parse_errors": 0,
+      "pattern_only": 396,
+      "patterns": [
+        "Test*.java",
+        "*Test.java",
+        "*TestCase.java",
+        "*Suite.java",
+        "*Suite.scala",
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-spark",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 87,
+        "ambiguous": 18,
+        "before": 4,
+        "history_unresolved": 14,
+        "linked": 140,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 35,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 13,
+          "name_as_path": 16,
+          "same_name": 111,
+          "test_init": 0
+        },
+        "same": 35,
+        "schemaVersion": 1,
+        "selected": 851,
+        "unclear": 0,
+        "unmatched": 693,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 851,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [
+        "JVM scope follows literal source roots and class-name filters. Dynamic tasks, tags and conditional rules require review.",
+        "Only evidenced exclusions applied; retained uncertain paths."
+      ],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Maven profile oidc-e2e, test module declared in connector/credential-aws-integration-tests/pom.xml",
+          "source": "pom.xml",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "connector/credential-aws-integration-tests/src/test"
+            }
+          ]
+        },
+        {
+          "kind": "folder",
+          "reason": "Maven profile docker-integration-tests, test module declared in connector/docker-integration-tests/pom.xml",
+          "source": "pom.xml",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "connector/docker-integration-tests/src/test"
+            }
+          ]
+        },
+        {
+          "kind": "folder",
+          "reason": "Maven profile kubernetes-integration-tests, test module declared in resource-managers/kubernetes/integration-tests/pom.xml",
+          "source": "pom.xml",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "resource-managers/kubernetes/integration-tests/src/test"
+            }
+          ]
+        }
+      ],
+      "scope_status": "no_eligible_match",
+      "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_candidates": 851,
+      "test_folders": [
+        "."
+      ],
+      "test_functions": 5638,
+      "total": 1530,
+      "tree_sitter_only": 0
+    },
+    {
+      "active": false,
+      "both_detectors": 455,
+      "excluded_files": 0,
+      "excluded_in_both": 0,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "manual",
+      "other_parsed": 679,
+      "parse_errors": 0,
+      "pattern_only": 396,
+      "patterns": [
+        "Test*.java",
+        "*Test.java",
+        "*TestCase.java",
+        "*Suite.java",
+        "*Suite.scala",
+        "test_*.py"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-spark",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 87,
+        "ambiguous": 18,
+        "before": 4,
+        "history_unresolved": 14,
+        "linked": 140,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 35,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 13,
+          "name_as_path": 16,
+          "same_name": 111,
+          "test_init": 0
+        },
+        "same": 35,
+        "schemaVersion": 1,
+        "selected": 851,
+        "unclear": 0,
+        "unmatched": 693,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 851,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Manual folder exclusion",
+          "source": "exclude_folders",
+          "targets": [
+            {
+              "eligible": 0,
+              "path": "connector/credential-aws-integration-tests/src/test"
+            },
+            {
+              "eligible": 0,
+              "path": "connector/docker-integration-tests/src/test"
+            },
+            {
+              "eligible": 0,
+              "path": "resource-managers/kubernetes/integration-tests/src/test"
+            }
+          ]
+        }
+      ],
+      "scope_status": "no_eligible_match",
+      "sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_candidates": 851,
+      "test_folders": [
+        "."
+      ],
+      "test_functions": 5638,
+      "total": 1530,
+      "tree_sitter_only": 0
+    },
+    {
+      "active": false,
+      "both_detectors": 1324,
+      "excluded_files": 0,
+      "excluded_in_both": null,
+      "excluded_only_in_mode": null,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "included",
+      "other_parsed": 2122,
+      "parse_errors": 0,
+      "pattern_only": 17,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_tests.py",
+        "*.test.[jt]s",
+        "*.test.[jt]sx",
+        "*_spec.[jt]s",
+        "*_spec.[jt]sx"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-superset",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 353,
+        "ambiguous": 63,
+        "before": 5,
+        "history_unresolved": 9,
+        "linked": 659,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 292,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 114,
+          "name_as_path": 13,
+          "same_name": 531,
+          "test_init": 1
+        },
+        "same": 292,
+        "schemaVersion": 1,
+        "selected": 1342,
+        "unclear": 0,
+        "unmatched": 620,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 1342,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [],
+      "scope_status": "baseline",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_candidates": 1342,
+      "test_folders": [
+        "tests",
+        "superset-core/tests",
+        "superset-extensions-cli/tests",
+        "superset-frontend/src",
+        "superset-frontend/spec",
+        "superset-frontend/plugins",
+        "superset-frontend/packages",
+        "superset-frontend/tools",
+        "superset-frontend/playwright",
+        "superset-embedded-sdk/src",
+        "superset-websocket/spec"
+      ],
+      "test_functions": 24524,
+      "total": 3464,
+      "tree_sitter_only": 1
+    },
+    {
+      "active": true,
+      "both_detectors": 1137,
+      "excluded_files": 272,
+      "excluded_in_both": 272,
+      "excluded_only_in_mode": 0,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "automatic",
+      "other_parsed": 2041,
+      "parse_errors": 0,
+      "pattern_only": 13,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_tests.py",
+        "*.test.[jt]s",
+        "*.test.[jt]sx",
+        "*_spec.[jt]s",
+        "*_spec.[jt]sx"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-superset",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 348,
+        "ambiguous": 61,
+        "before": 5,
+        "history_unresolved": 9,
+        "linked": 647,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 285,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 112,
+          "name_as_path": 13,
+          "same_name": 521,
+          "test_init": 1
+        },
+        "same": 285,
+        "schemaVersion": 1,
+        "selected": 1151,
+        "unclear": 0,
+        "unmatched": 443,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 1151,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [
+        "Unit pytest target superset-core/tests in .github/workflows/superset-python-unittest.yml [unit-tests, step 5].",
+        "Unit pytest target tests/common in .github/workflows/python-nightly-canary.yml [unit-tests, step 5].",
+        "Unit pytest target tests/unit_tests in .github/workflows/python-nightly-canary.yml [unit-tests, step 5].",
+        "Unit pytest target tests/unit_tests/semantic_layers in .github/workflows/superset-python-unittest.yml [unit-tests, step 8].",
+        "Unit pytest target tests/unit_tests/sql in .github/workflows/superset-python-unittest.yml [unit-tests, step 8].",
+        "Only evidenced exclusions applied; retained uncertain paths."
+      ],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Dedicated integration pytest root, disjoint from declared unit roots in its test tree",
+          "source": ".github/workflows/superset-python-integrationtest.yml [test-mysql, step 5] -> scripts/python_tests.sh; .github/workflows/python-nightly-canary.yml [unit-tests, step 5]",
+          "targets": [
+            {
+              "eligible": 272,
+              "path": "tests/integration_tests"
+            }
+          ]
+        }
+      ],
+      "scope_status": "applied",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_candidates": 1151,
+      "test_folders": [
+        "tests",
+        "superset-core/tests",
+        "superset-extensions-cli/tests",
+        "superset-frontend/src",
+        "superset-frontend/spec",
+        "superset-frontend/plugins",
+        "superset-frontend/packages",
+        "superset-frontend/tools",
+        "superset-frontend/playwright",
+        "superset-embedded-sdk/src",
+        "superset-websocket/spec"
+      ],
+      "test_functions": 21387,
+      "total": 3192,
+      "tree_sitter_only": 1
+    },
+    {
+      "active": false,
+      "both_detectors": 1113,
+      "excluded_files": 302,
+      "excluded_in_both": 272,
+      "excluded_only_in_mode": 30,
+      "incomplete_artifacts": 0,
+      "languages": [
+        "python"
+      ],
+      "mode": "manual",
+      "other_parsed": 2035,
+      "parse_errors": 0,
+      "pattern_only": 13,
+      "patterns": [
+        "test_*.py",
+        "*_test.py",
+        "*_tests.py",
+        "*.test.[jt]s",
+        "*.test.[jt]sx",
+        "*_spec.[jt]s",
+        "*_spec.[jt]sx"
+      ],
+      "pytest_mixed_files": null,
+      "pytest_non_unit_items": null,
+      "pytest_unit_items": null,
+      "pytest_unknown_items": null,
+      "repo": "apache-superset",
+      "rq1_after": null,
+      "rq1_ambiguous": null,
+      "rq1_before": null,
+      "rq1_cohort": "retained_test_paths",
+      "rq1_file_after": null,
+      "rq1_file_before": null,
+      "rq1_file_mixed": null,
+      "rq1_file_same": null,
+      "rq1_file_unclear": null,
+      "rq1_file_unresolved": null,
+      "rq1_git_evidence_files": null,
+      "rq1_git_incomplete_files": null,
+      "rq1_history_unresolved": null,
+      "rq1_known_origins": null,
+      "rq1_matched": null,
+      "rq1_multiple_modules": null,
+      "rq1_name_baseline": {
+        "after": 329,
+        "ambiguous": 57,
+        "before": 5,
+        "history_unresolved": 9,
+        "linked": 628,
+        "pr": {
+          "after": 0,
+          "before": 0,
+          "same": 0,
+          "unavailable": 285,
+          "unclear": 0
+        },
+        "rule_counts": {
+          "drop_last_word": 112,
+          "name_as_path": 13,
+          "same_name": 502,
+          "test_init": 1
+        },
+        "same": 285,
+        "schemaVersion": 1,
+        "selected": 1127,
+        "unclear": 0,
+        "unmatched": 442,
+        "unsupported": 0
+      },
+      "rq1_pair_after": null,
+      "rq1_pair_before": null,
+      "rq1_pair_history_unresolved": null,
+      "rq1_pair_same": null,
+      "rq1_pair_unclear": null,
+      "rq1_review_required": null,
+      "rq1_same": null,
+      "rq1_scope_excluded_files": 0,
+      "rq1_selected": 1127,
+      "rq1_snapshot_baseline": null,
+      "rq1_status": "baseline_compared",
+      "rq1_target_basis": "snapshot",
+      "rq1_timing_by_match": null,
+      "rq1_unclear": null,
+      "rq1_unmatched": null,
+      "rq1_unsupported_language": null,
+      "scope_notes": [],
+      "scope_rules": [
+        {
+          "kind": "folder",
+          "reason": "Manual folder exclusion",
+          "source": "exclude_folders",
+          "targets": [
+            {
+              "eligible": 272,
+              "path": "tests/integration_tests"
+            },
+            {
+              "eligible": 30,
+              "path": "tests/testcontainers"
+            },
+            {
+              "eligible": 0,
+              "path": "superset-frontend/playwright/tests"
+            }
+          ]
+        }
+      ],
+      "scope_status": "partial_match",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_candidates": 1127,
+      "test_folders": [
+        "tests",
+        "superset-core/tests",
+        "superset-extensions-cli/tests",
+        "superset-frontend/src",
+        "superset-frontend/spec",
+        "superset-frontend/plugins",
+        "superset-frontend/packages",
+        "superset-frontend/tools",
+        "superset-frontend/playwright",
+        "superset-embedded-sdk/src",
+        "superset-websocket/spec"
+      ],
+      "test_functions": 21308,
+      "total": 3162,
+      "tree_sitter_only": 1
+    }
+  ],
+  "rq1Complete": false,
+  "runId": "2026_12_09_v005",
+  "schemaVersion": 1,
+  "source": "summary.csv",
+  "targetBasis": "snapshot"
+}

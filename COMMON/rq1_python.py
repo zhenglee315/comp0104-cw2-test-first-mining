@@ -1,17 +1,100 @@
 """Infer Python import namespaces from production paths at a Git snapshot."""
 
-from collections import defaultdict
+from collections import OrderedDict, defaultdict
 from collections.abc import Iterable, Mapping
 from configparser import ConfigParser, Error as ConfigError
 import ast
 import keyword
+import os
 from pathlib import PurePosixPath
 import re
+import sys
+from threading import RLock
 import tomllib
+
+from .performance_metrics import counter, span
 
 
 _PROJECT_MARKERS = {"pyproject.toml", "setup.py", "setup.cfg"}
 _IMPORT_ROOTS = {"src", "python", "lib"}
+
+# Identical Python source blobs (especially conftest and production modules)
+# recur across many Origin groups. Cache only immutable, derived syntax facts,
+# never share mutable AST nodes or path-dependent resolutions between callers.
+# Source itself is part of the key, so cache hits require exact content.
+_FACT_CACHE = OrderedDict()
+_FACT_CACHE_BYTES = 0
+_FACT_CACHE_LOCK = RLock()
+_FACT_CACHE_MAX_ENTRIES = 2048
+_FACT_CACHE_MAX_BYTES = 32 * 1024 * 1024
+_FACT_CACHE_MAX_SOURCE_BYTES = 256 * 1024
+
+
+def _immutable_size(value, seen=None):
+    """Account for both exact-source keys and immutable fact objects."""
+    seen = set() if seen is None else seen
+    if id(value) in seen:
+        return 0
+    seen.add(id(value))
+    size = sys.getsizeof(value)
+    if isinstance(value, (tuple, frozenset)):
+        size += sum(_immutable_size(item, seen) for item in value)
+    return size
+
+
+def clear_python_facts_cache():
+    """Discard optional process-local acceleration; never affect evidence."""
+    global _FACT_CACHE_BYTES
+    with _FACT_CACHE_LOCK:
+        _FACT_CACHE.clear()
+        _FACT_CACHE_BYTES = 0
+
+
+def _reset_python_facts_after_fork():
+    global _FACT_CACHE_LOCK, _FACT_CACHE_BYTES
+    _FACT_CACHE_LOCK = RLock()
+    _FACT_CACHE.clear()
+    _FACT_CACHE_BYTES = 0
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_reset_python_facts_after_fork)
+
+
+def _memoized_facts(kind, args, compute):
+    """Reuse exact-source facts, retaining errors/large files on the normal path."""
+    global _FACT_CACHE_BYTES
+    if any(type(arg) not in (str, bytes) or sys.getsizeof(arg) > _FACT_CACHE_MAX_SOURCE_BYTES
+           for arg in args):
+        counter("python_ast_fact_cache_bypassed")
+        return compute(*args)
+    key = (kind, *args)
+    with _FACT_CACHE_LOCK:
+        if key in _FACT_CACHE:
+            result, _ = _FACT_CACHE[key]
+            _FACT_CACHE.move_to_end(key)
+            counter("python_ast_fact_cache_hits")
+            return result
+    counter("python_ast_fact_cache_misses")
+    # An exception is deliberately never inserted (including a parse error).
+    result = compute(*args)
+    size = _immutable_size((key, result)) + 128  # OrderedDict/entry overhead
+    if size > _FACT_CACHE_MAX_BYTES:
+        return result
+    with _FACT_CACHE_LOCK:
+        if key not in _FACT_CACHE:
+            _FACT_CACHE[key] = result, size
+            _FACT_CACHE_BYTES += size
+            while (len(_FACT_CACHE) > _FACT_CACHE_MAX_ENTRIES or
+                   _FACT_CACHE_BYTES > _FACT_CACHE_MAX_BYTES):
+                _, (_, removed_size) = _FACT_CACHE.popitem(last=False)
+                _FACT_CACHE_BYTES -= removed_size
+                counter("python_ast_fact_cache_evictions")
+    return result
+
+
+class _PythonParseFailure(Exception):
+    """An uncached parse failure; preserve the caller's existing fallback."""
 
 
 def setuptools_find_root(config_path, source):
@@ -33,23 +116,28 @@ def setuptools_find_root(config_path, source):
     return PurePosixPath(config_path).parent / location
 
 
+def _setuptools_facts(setup, pyproject):
+    project = tomllib.loads(pyproject)
+    backend = project.get("build-system", {}).get("build-backend", "setuptools.build_meta")
+    if backend not in {"setuptools.build_meta", "setuptools.build_meta:__legacy__"} or (
+            "setuptools" in project.get("tool", {})):
+        return False
+    if setup:
+        with span("python_ast_parse"):
+            tree = ast.parse(setup)
+        calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and
+                 ((isinstance(n.func, ast.Name) and n.func.id == "setup") or
+                  (isinstance(n.func, ast.Attribute) and n.func.attr == "setup"))]
+        return len(calls) == 1 and not (calls[0].args or calls[0].keywords)
+    return True
+
+
 def uses_configured_setuptools(setup, pyproject):
     """Allow the static declaration only with a compatible backend and plain setup()."""
     try:
-        project = tomllib.loads(pyproject)
-        backend = project.get("build-system", {}).get("build-backend", "setuptools.build_meta")
-        if backend not in {"setuptools.build_meta", "setuptools.build_meta:__legacy__"} or (
-                "setuptools" in project.get("tool", {})):
-            return False
-        if setup:
-            tree = ast.parse(setup)
-            calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and
-                     ((isinstance(n.func, ast.Name) and n.func.id == "setup") or
-                      (isinstance(n.func, ast.Attribute) and n.func.attr == "setup"))]
-            return len(calls) == 1 and not (calls[0].args or calls[0].keywords)
+        return _memoized_facts("setuptools", (setup, pyproject), _setuptools_facts)
     except (ValueError, SyntaxError, RecursionError, AttributeError, TypeError):
         return False
-    return True
 
 
 def add_setuptools_packages(modules, module_paths, roots):
@@ -271,25 +359,33 @@ def fixture_scope(body, source_path, aliases):
     return scope
 
 
+def _fixture_facts(source, path):
+    try:
+        with span("python_ast_parse"):
+            nodes = ast.parse(source).body
+    except (SyntaxError, UnicodeError, TypeError, ValueError, RecursionError) as exc:
+        raise _PythonParseFailure from exc
+    return tuple(fixture_scope(nodes, path, static_imports(nodes, path)).items())
+
+
 def pinned_fixture_scopes(sources):
     """Read conftest layers once. Unavailable or invalid layers mask inherited fixtures."""
     scopes = {}
     for path, source in sources.items():
         try:
-            nodes = ast.parse(source).body
-        except (SyntaxError, UnicodeError, TypeError, ValueError, RecursionError):
+            # The mapping is fresh for callers that update/mask inherited scopes.
+            scopes[path] = dict(_memoized_facts("fixture", (source, path), _fixture_facts))
+        except _PythonParseFailure:
             scopes[path] = {"*": None}
-            continue
-        scopes[path] = fixture_scope(nodes, path, static_imports(nodes, path))
     return scopes
 
 
-def production_bindings(source, path):
-    """Return local definitions, direct class methods and explicit import bindings."""
+def _production_facts(source, path):
     try:
-        body = ast.parse(source).body
-    except (SyntaxError, UnicodeError, ValueError, RecursionError):
-        return set(), {}, {}
+        with span("python_ast_parse"):
+            body = ast.parse(source).body
+    except (SyntaxError, UnicodeError, ValueError, RecursionError) as exc:
+        raise _PythonParseFailure from exc
 
     def definitions(nodes):
         bound = {}
@@ -310,4 +406,15 @@ def production_bindings(source, path):
             members = definitions(node.body)
             if "__new__" not in members:
                 methods[name] = set(members)
-    return set(local), methods, static_imports(body, path)
+    return (frozenset(local), tuple((name, frozenset(members)) for name, members in methods.items()),
+            tuple(static_imports(body, path).items()))
+
+
+def production_bindings(source, path):
+    """Return local definitions, direct class methods and explicit import bindings."""
+    try:
+        local, methods, aliases = _memoized_facts("production", (source, path), _production_facts)
+    except _PythonParseFailure:
+        return set(), {}, {}
+    # Neither mutable AST objects nor mutable result containers enter the cache.
+    return set(local), {name: set(members) for name, members in methods}, dict(aliases)

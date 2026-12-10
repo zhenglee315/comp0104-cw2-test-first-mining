@@ -1,0 +1,13 @@
+{
+  "kind": "derived-scope-audit",
+  "sourceRunId": "2026_12_09_v004",
+  "sourceLedger": "Wilson/results/derived/2026_12_09_v004/test_files.csv",
+  "sourceLedgerSha256": "efb70b219090aefc45872dba73720429986ffab172a140f0dfe828837f4eb59c",
+  "pinnedRunnerSha256": "3078e43ef0fc87355b3053b56143c70822198f545be6dec676fecf59a0db56c8",
+  "snapshotSha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+  "automaticScopePolicy": "airflow-breeze-v1",
+  "createdAt": "2026-12-09T20:17:44.945250+00:00",
+  "excludedSelectedFiles": 38,
+  "csvSha256": "282d7201c0f94cc520b633702574bca2cce3c79acec13118272092e8a01d06bc",
+  "note": "Old Automatic selected tests whose paths fall under statically verified Breeze integration exclusions. Discovery-scope audit only, not matching or timing results."
+}

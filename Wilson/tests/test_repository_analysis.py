@@ -182,7 +182,8 @@ class RepositoryAnalysisTest(unittest.TestCase):
                     compare.assert_called_once()
                 opened = [plt.figure(n) for n in plt.get_fignums() if n not in existing_figures]
                 self.assertEqual(len(opened), 5)
-                self.assertEqual(opened[3].axes[0].get_title(), "Test-to-module matching by exclusion mode")
+                self.assertEqual(opened[3].axes[0].get_title(),
+                                 "Assertion · Test-to-module matching by exclusion mode (Snapshot targets)")
                 charts = {"test_file_counts.png", "folder_exclusion_counts.png",
                           "test_file_exclusion_counts.png", "rq1_timing_by_exclusion_mode.png",
                           "rq1_matching_by_exclusion_mode.png"}
@@ -197,6 +198,13 @@ class RepositoryAnalysisTest(unittest.TestCase):
                     analysis.run(draw_rq1_matching=True, output_dir=matching_only)
                     compare.assert_called_once()
                 self.assertEqual({p.name for p in matching_only.iterdir()}, {"rq1_matching_by_exclusion_mode.png"})
+                discovery_with_matching = root / "discovery-with-matching"
+                with patch.object(analysis, "_compare_rq1", wraps=analysis._compare_rq1) as compare:
+                    analysis.run(draw_rq1_matching=True, csv_discovery=True, output_dir=discovery_with_matching)
+                    compare.assert_called_once()
+                    self.assertFalse(compare.call_args.kwargs["include_timing"])
+                self.assertEqual({p.name for p in discovery_with_matching.iterdir()},
+                                 {"discovery.csv", "rq1_matching_by_exclusion_mode.png"})
                 timing_with_csv = root / "timing-with-csv"
                 with patch.object(analysis, "_compare_rq1", wraps=analysis._compare_rq1) as compare:
                     analysis.run(draw_rq1_timing=True, csv_summary=True, output_dir=timing_with_csv)
@@ -211,7 +219,7 @@ class RepositoryAnalysisTest(unittest.TestCase):
             summary_only = (root / "summary.csv").read_bytes()
             csv_only = root / "csv-only"
             analysis.run(csv_summary=True, csv_pairs=True, output_dir=csv_only)
-            self.assertEqual({p.name for p in csv_only.iterdir()}, {"summary.csv", "pairs.csv"})
+            self.assertEqual({p.name for p in csv_only.iterdir()}, {"summary.csv", "pairs.csv", "test_files.csv"})
             self.assertEqual((csv_only / "summary.csv").read_bytes(), summary_only)
             with (csv_only / "summary.csv").open() as stream:
                 totals = {row["mode"]: row for row in csv.DictReader(stream)}
@@ -344,7 +352,7 @@ class RepositoryAnalysisTest(unittest.TestCase):
 
             def assert_chart(figure, heights):
                 ax = figure.axes[0]
-                self.assertEqual(ax.get_title(), "Folder exclusion results by repository")
+                self.assertEqual(ax.get_title(), "Scan exclusion results by repository")
                 self.assertEqual([tick.get_text() for tick in ax.get_xticklabels()], ["repo"])
                 self.assertEqual([item.get_text() for item in ax.get_legend().get_texts()],
                                  ["No exclusions", "Automatic exclusions", "Manual exclusions"])
@@ -725,6 +733,25 @@ class RepositoryAnalysisTest(unittest.TestCase):
             finally:
                 for number in set(plt.get_fignums()) - existing_figures:
                     plt.close(number)
+
+    def test_stage_discovery_only_uses_cached_scans_without_rq1(self):
+        analysis = RepositoryAnalysis(repo="example", contents=[
+            ("tests/test_ok.py", "def test_ok(): assert True\n"),
+            ("src/main.py", "def main(): return True\n"),
+        ], patterns=["test_*.py"], test_folders=["tests"])
+        with TemporaryDirectory() as directory, patch.object(analysis, "_compare_rq1") as compare:
+            root = Path(directory)
+            analysis.run(csv_discovery=True, output_dir=root)
+            self.assertEqual({path.name for path in root.iterdir()}, {"discovery.csv"})
+            compare.assert_not_called()
+            with (root / "discovery.csv").open(encoding="utf-8-sig", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            self.assertEqual(len(rows), 3)
+            self.assertEqual({row["test_path"] for row in rows}, {"tests/test_ok.py"})
+            for flag in ("csv_pairing", "csv_timing", "csv_method_summary"):
+                with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "pinned Git"):
+                    analysis.run(**{flag: True}, output_dir=root)
+            compare.assert_not_called()
 
     def test_import_extraction_is_opt_in_for_active_and_comparison_scans(self):
         sources = [

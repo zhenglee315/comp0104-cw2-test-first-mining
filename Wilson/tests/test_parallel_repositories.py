@@ -244,7 +244,8 @@ class ParallelRepositoriesTest(unittest.TestCase):
                                       "parse_errors", "incomplete_artifacts", "test_functions", "excluded_files",
                                       "scope_status", "scope_rules", "scope_notes", "excluded_in_both",
                                       "excluded_only_in_mode", "pytest_unit_items", "pytest_non_unit_items",
-                                      "pytest_unknown_items", "pytest_mixed_files"])
+                                      "pytest_unknown_items", "pytest_mixed_files",
+                                      "research_scope_excluded_files", "research_scope_rules"])
             self.assertEqual([(row["repo"], row["mode"]) for row in rows], [
                 (name, mode) for name in ("beta", "alpha") for mode in ("included", "automatic", "manual")
             ])

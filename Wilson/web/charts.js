@@ -3,7 +3,8 @@
 (() => {
   "use strict";
 
-  const FIGURES = ["languages", "files", "exclusions", "test_exclusions", "rq1_matching", "rq1_timing"];
+  const PAIR_FIGURES = ["pair_git_timing", "pair_pr_adjusted_timing"];
+  const FIGURES = ["languages", "files", "exclusions", "test_exclusions", "rq1_matching", "rq1_timing", "baseline_matching", "baseline_timing", ...PAIR_FIGURES];
   const MODES = ["included", "automatic", "manual", "active"];
   const MATCH_FIELDS = {
     Single: "rq1_matched", Multiple: "rq1_multiple_modules", Ambiguous: "rq1_ambiguous",
@@ -33,8 +34,21 @@
     pinnedDerived: ["Recounted from exact pinned tree", "นับใหม่จากโครงสร้าง Git ที่กำหนดคอมมิตไว้", "从精确固定版本树重新统计"],
     derived: ["Reconstructed from saved CSV", "สร้างใหม่จาก CSV ที่บันทึกไว้", "根据已保存的 CSV 重建"],
     axesCount: ["File count", "จำนวนไฟล์", "文件数量"],
+    axesPairCount: ["Pair count", "จำนวนคู่", "配对数量"],
+    assertionMethod: ["Assertion", "Assertion", "断言"],
+    baselineMethod: ["Vic Baseline", "Vic Baseline", "Vic 基线"],
+    originBasis: ["Origin", "Origin", "Origin（起源）"],
+    snapshotBasis: ["Snapshot", "Snapshot", "Snapshot（快照）"],
+    pairGitNote: ["Each bar partitions the measured test–module pairs of this method and observation point. Unlinked files are excluded; unresolved histories remain included.", "แต่ละแท่งแบ่งคู่เทสต์–โมดูลที่วัดได้ของวิธีและจุดสังเกตนี้ ไม่รวมไฟล์ที่ไม่มีลิงก์ แต่ยังนับประวัติที่ไม่ชัดเจน", "每条柱形划分该方法和观察点的已测量测试–模块配对。不包括未链接文件，但保留未解析历史。"],
+    pairPrNote: ["The pair denominator is identical to Figure 8. Only verified PR Before or After evidence reclassifies original Same pairs; missing evidence retains Same. Unmeasured PR results are unavailable.", "ตัวหารจำนวนคู่เหมือนรูป 8 มีเฉพาะหลักฐาน PR Before หรือ After ที่ยืนยันได้เท่านั้นที่จัดประเภทคู่ Same ใหม่ หลักฐานที่ขาดหายคง Same ไว้ ผล PR ที่ไม่ได้วัดไม่พร้อมใช้", "配对分母与图 8 相同。仅经验证的 PR Before 或 After 证据重新划分原始 Same；缺失证据保留 Same。未测量的 PR 结果不可用。"],
     axesShare: ["Share of this row (%)", "สัดส่วนของแถวนี้ (%)", "本行占比 (%)"],
     selected: ["Selected language", "ภาษาที่เลือก", "选定语言"],
+    discoveryLanguageFilter: ["Discovery language filter", "ตัวกรองภาษาสำหรับการค้นหา", "测试发现语言筛选"],
+    fullTrackedFiles: ["Full tracked files", "ไฟล์ที่ Git ติดตามทั้งหมด", "全部跟踪文件"],
+    languageSelectedFiles: ["Language-selected files", "ไฟล์ในภาษาที่เลือก", "选定语言文件"],
+    unrestrictedLanguages: ["All languages (unrestricted)", "ทุกภาษา (ไม่จำกัด)", "所有语言（不限制）"],
+    fullInventoryNote: ["Figure 0 is not restricted by that filter. Stripes mark the selected-language subset before test or folder/file scan exclusions.", "รูป 0 ไม่ถูกจำกัดด้วยตัวกรองนี้ ลายเส้นแสดงไฟล์ภาษาที่เลือกก่อนยกเว้นเทสต์หรือไฟล์/โฟลเดอร์จากการสแกน", "图 0 不受此筛选限制。斜线标出测试及目录／文件扫描排除前的选定语言子集。"],
+    fullInventoryUnrestrictedNote: ["The unrestricted language inventory includes every tracked regular file. This is before test or folder/file scan exclusions.", "เมื่อไม่จำกัดภาษา จะนับไฟล์ปกติทั้งหมดที่ Git ติดตาม ก่อนยกเว้นเทสต์หรือไฟล์/โฟลเดอร์จากการสแกน", "不限语言时包含全部 Git 跟踪普通文件，尚未应用测试及目录／文件扫描排除。"],
     highlighted: ["Highlighted scope", "ขอบเขตที่เน้น", "突出显示的范围"],
     unset: ["Manual scope unset", "ยังไม่ได้ตั้งค่าขอบเขตด้วยตนเอง", "未配置手动范围"],
     candidates: ["Discovered candidates", "ไฟล์ทดสอบที่ตรวจพบ", "候选测试文件"],
@@ -49,6 +63,8 @@
     scopesNote: ["Alternative scopes are overlapping cohorts; the selected scope is highlighted and others remain visible for comparison.", "ขอบเขตทางเลือกเป็นกลุ่มข้อมูลที่ทับซ้อนกัน เน้นขอบเขตที่เลือกและคงขอบเขตอื่นไว้เพื่อเปรียบเทียบ", "各备选范围相互重叠；突出显示选中范围，并保留其他范围以便比较。"],
     matchingNote: ["Each bar partitions the RQ1-selected files of that repository and scope into five matching outcomes.", "แต่ละแท่งแบ่งไฟล์ที่คัดเลือกสำหรับ RQ1 ของที่เก็บโค้ดและขอบเขตนั้นเป็นห้าผลลัพธ์การจับคู่", "每条柱形将相应仓库及范围的 RQ1 入选文件划分为五类匹配结果。"],
     timingNote: ["Each bar uses the matching-status file count as its denominator. Unresolved and Mixed outcomes remain in the counts.", "แต่ละแท่งใช้จำนวนไฟล์ของสถานะการจับคู่เป็นตัวหาร โดยคง Unresolved และ Mixed ไว้ในการนับ", "每条柱形以相应匹配状态的文件数为分母，并保留 Unresolved 和 Mixed 结果。"],
+    baselineMatchingNote: ["Single (heuristic) is the archived Linked category. Each bar partitions all selected files; Multiple targets is not applicable to the single-target Baseline. Heuristic links are not verified assertions.", "เป้าหมายเดี่ยว (ฮิวริสติก) คือหมวด Linked ที่บันทึกไว้ แต่ละแท่งแบ่งไฟล์ที่คัดเลือกทั้งหมด หลายเป้าหมายไม่เกี่ยวข้องกับ Baseline แบบเป้าหมายเดียว ลิงก์ฮิวริสติกไม่ใช่ assertion ที่ยืนยันแล้ว", "单一目标（启发式）即归档中的 Linked 类别。每条柱形划分全部入选文件；多个目标不适用于单目标基线。启发式关联并非已验证断言。"],
+    baselineTimingNote: ["Recorded Vic Baseline at the pinned snapshot: the denominator is all selected test files. Unresolved includes files with no usable link or unresolved Git history; each file has at most one linked module.", "Vic Baseline ที่บันทึก ณ snapshot ที่ตรึงไว้: ใช้ไฟล์ทดสอบที่คัดเลือกทั้งหมดเป็นตัวหาร Unresolved รวมไฟล์ที่ไม่มีลิงก์ที่ใช้ได้หรือประวัติ Git ที่ยังไม่ชัดเจน แต่ละไฟล์มีโมดูลที่เชื่อมโยงได้ไม่เกินหนึ่งไฟล์", "已记录的固定快照 Vic 基线：以全部入选测试文件为分母。Unresolved 包括无可用关联或 Git 历史未解析的文件；每个文件最多关联一个模块。"],
     aggregateFile: ["Legacy aggregate timing: shares are of the timing outcomes actually reported, not a matching-status breakdown or all selected files.", "ลำดับเวลารวมจากข้อมูลเดิม: สัดส่วนเทียบกับผลลัพธ์เวลาที่รายงานจริง ไม่ใช่การแจกแจงสถานะการจับคู่หรือไฟล์ที่เลือกทั้งหมด", "旧版汇总时序：比例以实际报告的时序结果为分母，并非匹配状态交叉细分或全部入选文件。"],
     aggregateSingle: ["Legacy aggregate timing: shares are of the Single-module timing outcomes actually reported; unavailable outcomes are not inferred.", "ลำดับเวลารวมจากข้อมูลเดิม: สัดส่วนเทียบกับผลลัพธ์เวลาของโมดูลเดียวที่รายงานจริง ไม่อนุมานผลลัพธ์ที่ไม่มีข้อมูล", "旧版汇总时序：比例以实际报告的 Single 模块时序结果为分母，不推断缺失结果。"],
     comparatorNote: ["Interactive view of the paired Snapshot comparator; the original PNG retains the archived primary observation basis.", "กราฟแบบโต้ตอบของผลเปรียบเทียบ Snapshot ในกลุ่มเดียวกัน รูป PNG ต้นฉบับยังใช้ฐานการสังเกตหลักของการรันที่จัดเก็บไว้", "此互动图显示同组 Snapshot 对照结果；原始 PNG 保留归档运行的主要观察基准。"],
@@ -87,10 +103,14 @@
     Single: "#9ed5b7", Multiple: "#b1c9ec", Ambiguous: "#ecd4a2",
     Unmatched: "#c6d0d9", "Review required": "#dec1dd",
   };
+  const BASELINE_MATCH_COLORS = {
+    Linked: "#c8b5e6", Ambiguous: "#f0d4a0", Unmatched: "#bacbd5", Unsupported: "#e2e7ec",
+  };
   const TIMING_COLORS = {
     Before: "#a2d2f2", Same: "#b8dfa7", After: "#f1b9a8",
     Mixed: "#ebcf92", Unclear: "#cfbde7", Unresolved: "#e1e5e9",
   };
+  const PAIR_TIMING_COLORS = {Before:"#98c9b4", Same:"#aac8e8", After:"#eed0a3", Unclear:"#bfcbd7", "History unresolved":"#e2e7ec"};
   const MODE_COLORS = { included: "#b6c8e8", automatic: "#9cd9c2", manual: "#e7c6a1", active: "#cfb8e4" };
   const FALLBACK_COLORS = ["#b3c8e6", "#b8ded0", "#f0d9a4", "#d0c4e5", "#eac0c2", "#b8dadb", "#dbe4c8"];
 
@@ -136,6 +156,8 @@
     const labels = [];
     if (showRepo || !row.mode) labels.push(row.repo);
     if (row.mode) labels.push(labelFor(row.mode, locale));
+    if (row.method) labels.push(translate(row.method==="assertion"?"assertionMethod":"baselineMethod",locale));
+    if (row.targetBasis) labels.push(translate(row.targetBasis==="origin"?"originBasis":"snapshotBasis",locale));
     if (row.matchStatus) labels.push(labelFor(row.matchStatus, locale));
     return labels.join(" · ");
   }
@@ -199,17 +221,49 @@
     return { ...row, values, total, valid };
   }
 
+  // Figure 0 always has a full-tree denominator. Derive the language-gate
+  // subtotal from the archived chart's own selectedLanguages and values,
+  // never from the current main.py configuration or the test candidate count.
+  function selectedLanguageKeys(payload) {
+    if (payload.selectedLanguages === null) return [];
+    return Array.isArray(payload.selectedLanguages) &&
+      payload.selectedLanguages.every(key=>typeof key==="string")
+      ? [...new Set(payload.selectedLanguages)] : null;
+  }
+  function selectedLanguageLabel(payload, locale) {
+    const keys=selectedLanguageKeys(payload);
+    return keys===null?translate("missing",locale):
+      keys.length?keys.map(key=>labelFor(key,locale)).join(" + "):translate("unrestrictedLanguages",locale);
+  }
+  function selectedLanguageCount(payload, row) {
+    const keys=selectedLanguageKeys(payload);
+    if (!row.valid || keys===null) return null;
+    if (!keys.length) return row.total;
+    // For an unsupported/missing category, the subset is not measurable.
+    return sum(keys.map(key=>integer(row.values[key])));
+  }
+  function languageMetrics(payload,row,locale) {
+    const selectedCount=selectedLanguageCount(payload,row);
+    const selectedLabel=selectedLanguageLabel(payload,locale);
+    const total=row.valid?row.total:null;
+    return `<div class="rq1-viz-total rq1-viz-language-metrics" aria-label="${esc(translate("discoveryLanguageFilter",locale))}">
+      <span class="rq1-viz-language-metric" data-viz-full-file-total="${esc(total ?? "")}"><span>${esc(translate("fullTrackedFiles",locale))}</span> <b>${esc(format(total,locale))}</b></span>
+      <span class="rq1-viz-language-metric rq1-viz-language-selected" data-viz-selected-language-count="${esc(selectedCount ?? "")}"><span>${esc(translate("languageSelectedFiles",locale))} · ${esc(selectedLabel)}</span> <b>${esc(format(selectedCount,locale))}</b></span></div>`;
+  }
+
   function selectColor(payload, key, index) {
     const palette = payload.id === "languages" ? LANGUAGE_COLORS
       : payload.id === "exclusions" ? MODE_COLORS
       : payload.id === "rq1_matching" ? MATCH_COLORS
-      : payload.id === "rq1_timing" ? TIMING_COLORS : SOURCE_COLORS;
+      : payload.id === "baseline_matching" ? BASELINE_MATCH_COLORS
+      : PAIR_FIGURES.includes(payload.id) ? PAIR_TIMING_COLORS
+      : ["rq1_timing","baseline_timing"].includes(payload.id) ? TIMING_COLORS : SOURCE_COLORS;
     return palette[key] || FALLBACK_COLORS[index % FALLBACK_COLORS.length];
   }
 
   function categoriesFor(payload, rows) {
     if (payload.id !== "exclusions") return payload.categories;
-    // Folder exclusions are grouped by mode; an unset manual scope is still
+    // Scan exclusions are grouped by mode; an unset manual scope is still
     // shown as the repeated no-exclusion count recorded by the analysis.
     const modes = [...new Set(rows.map(row => row.mode || "active"))];
     return [...MODES.filter(mode => modes.includes(mode)), ...modes.filter(mode => !MODES.includes(mode))];
@@ -241,7 +295,8 @@
   function markHatch(payload, row, category) {
     return (payload.id === "languages" && Array.isArray(payload.selectedLanguages) && payload.selectedLanguages.includes(category))
       || (payload.id === "exclusions" && row.mode === "manual" && row.manualConfigured === false)
-      || (payload.id === "rq1_timing" && category === "Unresolved");
+      || (PAIR_FIGURES.includes(payload.id) && category === "History unresolved")
+      || (["rq1_timing","baseline_timing"].includes(payload.id) && category === "Unresolved");
   }
 
   function markFlow(payload, row, key, options) {
@@ -250,7 +305,8 @@
     // distinct stripe pattern and use the same Bootstrap animation.
     if (row.mode && options.mode && row.mode !== options.mode) return false;
     if (payload.id === "rq1_matching") return key === "Single";
-    if (payload.id === "rq1_timing") return key === "Before";
+    if (payload.id === "baseline_matching") return key === "Linked";
+    if (["rq1_timing","baseline_timing",...PAIR_FIGURES].includes(payload.id)) return key === "Before";
     if (payload.id === "files" || payload.id === "test_exclusions") return key === "both_detectors" || key === "test_candidates";
     return false;
   }
@@ -290,7 +346,7 @@
       return [`<span tabindex="0" role="img" title="${esc(tip)}" aria-label="${esc(tip)}" data-viz-tip="${esc(tip)}" data-viz-segment="${esc(legendKey)}"
           class="progress-bar rq1-viz-segment${hatch ? " is-hatched" : ""}${striped ? " progress-bar-striped progress-bar-animated" : ""}${flow ? " rq1-viz-flow" : ""}${countWidth < 14 ? " compact-label" : ""}"
           data-viz-count="${countWidth.toFixed(8)}" data-viz-share="${shareWidth.toFixed(8)}" style="--viz-color:${color};width:${countWidth.toFixed(8)}%">
-          <span aria-hidden="true" class="rq1-viz-value">${esc(format(value, locale))}</span>
+          <span aria-hidden="true" class="rq1-viz-value" data-viz-value-count="${esc(format(value,locale))}" data-viz-value-share="${esc((shareWidth > 0 && shareWidth < 0.05 ? "<0.1" : shareWidth.toFixed(1)) + "%")}">${esc(format(value, locale))}</span>
         </span>`];
     }).join("");
     return `<div class="progress rq1-viz-track" role="group" aria-label="${esc(rowTitle(row, locale))}">${segments}</div>`;
@@ -302,11 +358,11 @@
     const unset = row.mode === "manual" && row.manualConfigured === false;
     // Unavailable values may coexist with denominator metadata; show N/A on
     // the bar to avoid presenting an incomplete stack as a measured total.
-    return `<div class="rq1-viz-row${highlighted ? " is-highlighted" : ""}" data-repo="${esc(row.repo)}" data-mode="${esc(row.mode || "")}"${row.matchStatus ? ` data-match-status="${esc(row.matchStatus)}"` : ""}>
+    return `<div class="rq1-viz-row${highlighted ? " is-highlighted" : ""}" data-repo="${esc(row.repo)}" data-mode="${esc(row.mode || "")}"${row.matchStatus ? ` data-match-status="${esc(row.matchStatus)}"` : ""}${row.method ? ` data-method="${esc(row.method)}" data-target-basis="${esc(row.targetBasis)}"` : ""}>
       <span class="rq1-viz-row-label">${esc(groupTitle(row, !hasGroupHeading, locale))}${highlighted ? `<span title="${esc(translate("highlighted", locale))}" class="rq1-viz-mode-mark" aria-label="${esc(translate("highlighted", locale))}">●</span>` : ""}
       ${unset ? `<span class="badge rounded-pill rq1-viz-unset">${esc(translate("unset", locale))}</span>` : ""}</span>
       ${renderTrack(payload, row, scale, legendKeys, options)}
-      <strong class="rq1-viz-total">${esc(format(row.valid ? row.total : null, locale))}</strong>
+      ${payload.id==="languages"?languageMetrics(payload,row,locale):`<strong class="rq1-viz-total">${esc(format(row.valid ? row.total : null, locale))}</strong>`}
     </div>`;
   }
 
@@ -330,14 +386,18 @@
     const includeCandidates = (payload.id === "rq1_matching" || payload.id === "rq1_timing")
       && rows.some(row => integer(row.candidates) !== null);
     const candidatesHeading = includeCandidates ? `<th scope="col">${esc(translate("candidates", locale))}</th>` : "";
+    const languageFigure=payload.id==="languages";
+    const languageHeading=languageFigure?`<th scope="col">${esc(translate("languageSelectedFiles",locale))} · ${esc(selectedLanguageLabel(payload,locale))}</th>`:"";
     // Keep partially measured values visible for audit, but the chart refuses
     // to draw a stack whose components cannot be reconciled with its total.
-    const body = rows.map(row => `<tr${row.valid ? "" : ' class="rq1-viz-invalid-row"'}><th scope="row">${esc(rowTitle(row, locale))}</th>${payload.categories.map(key => `<td>${esc(format(row.values[key], locale))}</td>`).join("")}<td class="rq1-viz-table-total">${esc(format(row.total, locale))}</td>${includeCandidates ? `<td>${esc(format(integer(row.candidates), locale))}</td>` : ""}</tr>`).join("");
-    return `<details class="rq1-viz-details"><summary>${esc(translate("dataTable", locale))}</summary><div class="table-responsive rq1-viz-table-scroll" tabindex="0"><table class="table table-sm table-striped align-middle rq1-viz-table"><thead><tr><th scope="col">${esc(translate("row", locale))}</th>${heading}<th scope="col">${esc(translate("total", locale))}</th>${candidatesHeading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
+    const body = rows.map(row => `<tr${row.valid ? "" : ' class="rq1-viz-invalid-row"'}><th scope="row">${esc(rowTitle(row, locale))}</th>${payload.categories.map(key => `<td>${esc(format(row.values[key], locale))}</td>`).join("")}<td class="rq1-viz-table-total">${esc(format(row.total, locale))}</td>${includeCandidates ? `<td>${esc(format(integer(row.candidates), locale))}</td>` : ""}${languageFigure?`<td>${esc(format(selectedLanguageCount(payload,row),locale))}</td>`:""}</tr>`).join("");
+    return `<details class="rq1-viz-details"><summary>${esc(translate("dataTable", locale))}</summary><div class="table-responsive rq1-viz-table-scroll" tabindex="0"><table class="table table-sm table-striped align-middle rq1-viz-table"><thead><tr><th scope="col">${esc(translate("row", locale))}</th>${heading}<th scope="col">${esc(translate(languageFigure?"fullTrackedFiles":"total", locale))}</th>${candidatesHeading}${languageHeading}</tr></thead><tbody>${body}</tbody></table></div></details>`;
   }
 
   function noteFor(payload, locale) {
-    const notes = { languages: "languagesNote", files: "activeNote", exclusions: "scopesNote", test_exclusions: "scopesNote", rq1_matching: "matchingNote" };
+    const notes = { languages: "languagesNote", files: "activeNote", exclusions: "scopesNote", test_exclusions: "scopesNote", rq1_matching: "matchingNote",
+      baseline_matching: "baselineMatchingNote", baseline_timing: "baselineTimingNote",
+      pair_git_timing:"pairGitNote",pair_pr_adjusted_timing:"pairPrNote" };
     if (payload.id === "rq1_timing") {
       return translate(payload.kind === "aggregate" ? payload.timingScope === "single" ? "aggregateSingle" : "aggregateFile" : "timingNote", locale);
     }
@@ -359,12 +419,20 @@
     const { locale } = options;
     const payload = { ...figure.data, id: figure.id };
     const comparator = options.basis === "baseline" && (payload.id === "rq1_matching" || payload.id === "rq1_timing");
+    const pairFigure=PAIR_FIGURES.includes(payload.id);
+    const selectedBasis=options.basis==="baseline"?"snapshot":options.dataset?.targetBasis;
+    const selectedMethods=Array.isArray(options.methods)?options.methods.map(m=>m==="primary"?"assertion":m):null;
     const baseRows = comparator ? comparatorRows(payload, options.dataset) : payload.rows;
-    const rows = baseRows.filter(row => options.repo === "*" || !options.repo || row.repo === options.repo)
+    const rows = baseRows.filter(row => (Array.isArray(options.repos) ? options.repos.includes(row.repo) :
+        options.repo === "*" || !options.repo || row.repo === options.repo)
+        && (!options.selectionLocked || !row.mode || row.mode === options.mode)
+        && (!pairFigure || ((!selectedMethods || selectedMethods.includes(row.method)) &&
+          (row.method!=="assertion"||!selectedBasis||row.targetBasis===selectedBasis))))
       .map(row => normalizeRow(row, payload.categories));
     const legendKeys = categoriesFor(payload, rows);
     const scale = scaleFor(rows);
     const shareEnabled = payload.id !== "exclusions";
+    const initialScale = shareEnabled && options.scale === "share" ? "share" : "count";
     const sourceKind = figure.sourceKind || payload.sourceKind;
     const note = translate(payload.id === "exclusions" ? "inspectCount" : "inspect", locale);
     const allMissing = comparator && rows.length > 0 && rows.every(row => !row.valid);
@@ -375,15 +443,16 @@
     if (allMissing) notes.push(translate("comparatorMissing", locale));
     else if (rows.some(row => !row.valid)) notes.push(translate("missingRows", locale));
 
-    return `<section class="rq1-viz card${options.large ? " rq1-viz-large" : ""}" data-rq1-viz="${esc(payload.id)}" style="--viz-grid-size:${100 / Math.max(1,scale.ticks.length - 1)}%" aria-label="${esc(titleFor(payload.id, locale))}">
+    return `<section class="rq1-viz card${options.large ? " rq1-viz-large" : ""}" data-rq1-viz="${esc(payload.id)}" data-viz-initial-scale="${initialScale}" style="--viz-grid-size:${100 / Math.max(1,scale.ticks.length - 1)}%" aria-label="${esc(titleFor(payload.id, locale))}">
       <div class="rq1-viz-header">
         <span class="badge rounded-pill rq1-viz-source">${esc(translate(sourceKind === "summary-derived" ? "derived" : sourceKind === "pinned-tree-derived" ? "pinnedDerived" : "stored", locale))}</span>
-        ${shareEnabled ? `<div class="btn-group btn-group-sm rq1-viz-scale" role="group" aria-label="${esc(translate("modeScale", locale))}"><button type="button" class="btn rq1-viz-scale-btn is-active" data-viz-scale="count" aria-pressed="true">${esc(translate("count", locale))}</button><button type="button" class="btn rq1-viz-scale-btn" data-viz-scale="share" aria-pressed="false">${esc(translate("share", locale))}</button></div>` : ""}
+        ${shareEnabled && !options.selectionLocked ? `<div class="btn-group btn-group-sm rq1-viz-scale" role="group" aria-label="${esc(translate("modeScale", locale))}"><button type="button" class="btn rq1-viz-scale-btn is-active" data-viz-scale="count" aria-pressed="true">${esc(translate("count", locale))}</button><button type="button" class="btn rq1-viz-scale-btn" data-viz-scale="share" aria-pressed="false">${esc(translate("share", locale))}</button></div>` : ""}
       </div>
+      ${payload.id==="languages"?`<p class="rq1-viz-language-context"><strong>${esc(translate("discoveryLanguageFilter",locale))}: ${esc(selectedLanguageLabel(payload,locale))}</strong><br>${esc(translate(selectedLanguageKeys(payload)?.length===0?"fullInventoryUnrestrictedNote":"fullInventoryNote",locale))}</p>`:""}
       <div class="rq1-viz-legend" role="group" aria-label="${esc(translate("chartLegend", locale))}">${legendMarkup(payload, legendKeys, options)}</div>
       <p class="rq1-viz-toggle-note">${esc(translate("toggleNote", locale))}</p>
       <div class="rq1-viz-axes">
-        <span class="rq1-viz-axis-title" data-viz-axis-title="count">${esc(translate("axesCount", locale))}</span>
+        <span class="rq1-viz-axis-title" data-viz-axis-title="count">${esc(translate(pairFigure?"axesPairCount":"axesCount", locale))}</span>
         <span class="rq1-viz-axis-title" data-viz-axis-title="share" hidden>${esc(translate("axesShare", locale))}</span>
         <div class="rq1-viz-axis" data-viz-axis="count">${axis(scale.ticks, locale, false)}</div>
         <div class="rq1-viz-axis" data-viz-axis="share" hidden>${axis([0, 25, 50, 75, 100], locale, true)}</div>
@@ -411,6 +480,8 @@
       const width = Number(mode === "share" ? segment.dataset.vizShare : segment.dataset.vizCount);
       if (Number.isFinite(width)) {
         segment.style.width = `${Math.max(0, Math.min(100, width))}%`;
+        const value = segment.querySelector(".rq1-viz-value");
+        if (value) value.textContent = mode === "share" ? value.dataset.vizValueShare : value.dataset.vizValueCount;
         segment.classList.toggle("compact-label", width < 14);
       }
     });
@@ -436,6 +507,7 @@
     for (const chart of charts) {
       if (chart.dataset.vizBound === "true") continue;
       chart.dataset.vizBound = "true";
+      if (chart.dataset.vizInitialScale === "share") setScale(chart, "share");
       chart.addEventListener("click", event => {
         const button = event.target.closest?.("[data-viz-scale], [data-viz-category]");
         if (!button || !chart.contains(button)) return;

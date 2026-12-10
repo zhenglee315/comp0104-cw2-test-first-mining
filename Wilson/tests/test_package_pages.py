@@ -24,7 +24,8 @@ class PackagePagesTests(unittest.TestCase):
         self.write("Wilson/scripts/main.py", 'analysis = RepositoryAnalysis(repo=["sample"], target_basis="origin")\n')
         self.write("COMMON/tools_repo.py", "Source is not copied")
         self.write("Wilson/web/styles.css", "body { color: black; }")
-        self.write("Wilson/web/methodology.js", 'links([["../COMMON/tools_repo.py", "Source"]])')
+        self.write("Wilson/web/methodology.js", 'links([["../COMMON/tools_repo.py", "Source"]]);'
+                   'const evidence = [["tests/upstream_test.py", 12, 18]];')
         self.write("Wilson/web/flow_data.js", 'window.RQ1_FLOW_DATA = {"repos":[]};\n')
         for path in package_pages._BOOTSTRAP_NOTICES:
             self.write(f"Wilson/{path}", "Vendor notice")
@@ -65,6 +66,8 @@ class PackagePagesTests(unittest.TestCase):
         self.assertIn(f'{repo_url}/Wilson/.agent', html)
         self.assertIn(f'{repo_url}/COMMON/tools_repo.py',
                       (self.output / "web/methodology.js").read_text(encoding="utf-8"))
+        self.assertIn('["tests/upstream_test.py", 12, 18]',
+                      (self.output / "web/methodology.js").read_text(encoding="utf-8"))
         self.assertEqual((self.output / "web/data.js").read_bytes(), (self.wilson / "web/data.js").read_bytes())
 
     def test_replaced_summary_requires_regenerated_data(self):
@@ -73,6 +76,14 @@ class PackagePagesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differs from data.js"):
             self.package()
         self.assertFalse(self.output.exists())
+
+    def test_byte_changed_csv_download_rejects_even_equivalent_rows(self):
+        source = self.wilson / "results/origin/summary.csv"
+        original = source.read_bytes()
+        self.assertIn(b"\r\n", original)
+        source.write_bytes(original.replace(b"\r\n", b"\n"))
+        with self.assertRaisesRegex(ValueError, "Original CSV download"):
+            self.package()
 
     def test_replaced_available_figure_requires_regenerated_data(self):
         self.write("Wilson/results/origin/test_file_counts.png", "Different chart")
@@ -117,6 +128,30 @@ class PackagePagesTests(unittest.TestCase):
         self.assertTrue(hosted["datasets"][0]["pairsLocalOnly"])
         self.assertIn("pairsSource", local["datasets"][0])  # Private source is unchanged.
         self.assertEqual(hosted["datasets"][0]["rows"], local["datasets"][0]["rows"])
+
+    def test_baseline_only_archive_is_shareable_without_private_pair_details(self):
+        source = self.wilson / "results/baseline/python/summary.csv"
+        source.parent.mkdir(parents=True)
+        rows = [test_web_data.WebDataTests.row(mode, basis="snapshot", languages=["python"])
+                for mode in ("included", "automatic", "manual")]
+        test_web_data.WebDataTests.baseline_only_rows(rows)
+        with source.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+            writer.writeheader()
+            writer.writerows(rows)
+        archived = test_web_data.archive_fixture(
+            self.wilson, "2026_12_09_v001", summary=source, basis="snapshot", languages=["python"],
+            complete=False, requested_methods=["baseline"], completed_methods=["baseline"], pairs=True)
+        local = update_data.refresh_report(wilson_dir=self.wilson)
+        self.assertEqual(local["partialRuns"][0]["status"], "baseline-complete")
+        files = self.package()
+        prefix = archived.relative_to(self.wilson).as_posix()
+        self.assertIn(f"{prefix}/summary.json", files)
+        self.assertNotIn("results/baseline/python/summary.csv", files)
+        self.assertFalse(any(path.endswith(("pairs.csv","pairs.json")) for path in files))
+        hosted = package_pages._snapshot(self.output / "web/data.js", "RQ1_DATA")
+        self.assertEqual(hosted["partialRuns"][0]["completedMethods"], ["baseline"])
+        self.assertTrue(hosted["partialRuns"][0]["pairsLocalOnly"])
 
     def test_changed_archive_index_requires_a_new_adapter(self):
         source = self.wilson / "results/origin/summary.csv"

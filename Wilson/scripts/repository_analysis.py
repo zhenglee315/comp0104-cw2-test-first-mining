@@ -9,17 +9,29 @@ from datetime import datetime, timezone
 from functools import partial
 from pathlib import Path, PurePosixPath
 from tempfile import NamedTemporaryFile, TemporaryDirectory
-from time import perf_counter
+from time import perf_counter, process_time
+import json
 import os
 import shutil
 
 # ◆—< Pack >—————————————————————————————————◆ Common
 from COMMON.tools_match import FileScanInfo, MatchTreeSitter, ScanStatistics, SourceContents
 from COMMON.tools_pattern import MatchPattern
-from COMMON.tools_repo import RepoControl, RepoTestAnalysis
+from COMMON.tools_repo import RepoControl, RepoTestAnalysis, normalize_rq1_methods
+from COMMON.evidence_cache import DiskEvidenceCache, RQ1_CACHE_DIR, contains_retryable_evidence
 from COMMON.tools_json import JsonRunArchive
+from COMMON.performance_metrics import record_metrics, span, counter
+from Wilson.scripts.performance_outputs import (PERFORMANCE_FILE, PerformanceRun, write_performance_metrics)
+from COMMON.research_scope import normalize_research_exclusions, research_rule_for
+from Wilson.scripts.discovery_outputs import write_test_files_csv
+from Wilson.scripts.flow_metrics import flow_metrics_from_summary, write_flow_metrics
+from Wilson.scripts.stage_outputs import (
+    STAGE_FILES, write_discovery_csv, write_pairing_csv, write_timing_csv,
+    write_method_summary_csv, write_pr_timing_csv,
+)
 from Wilson.scripts.analysis_outputs import (
     FIGURE_OUTPUTS, capture_test_file_chart, discovery_source, plot_exclusion_comparison,
+    plot_baseline_matching_comparison, plot_baseline_timing_comparison, plot_pair_timing_comparison,
     plot_language_composition, plot_rq1_matching_comparison, plot_rq1_timing_comparison,
     plot_stacked_exclusion_comparison, read_pairs_json_rows, write_pairs_csv, write_summary_csv,
 )
@@ -39,6 +51,8 @@ class RepositoryResult:
     patterns: tuple[str, ...] = ()
     test_folders: tuple[str, ...] = ()
     languages: tuple[str, ...] | None = None
+    research_exclusions: tuple[dict, ...] = ()
+    performance: dict | None = None  # Worker-only executed-work telemetry; not a scientific result.
 
 
 # ■—< FUNC >----------------------------------------------------------■ Worker Tools
@@ -80,13 +94,81 @@ def _parallel_map(worker, jobs, max_workers):
         return [future.result() for future in futures]
 
 
-def _compare_rq1_repository(args, test_roots, source_roots, *, target_basis, allow_fetch, name_baseline):
-    """Keep the optional naming comparator in the same worker and pinned cohort."""
-    options = {"target_basis": target_basis, "allow_fetch": allow_fetch}
-    if name_baseline:
-        options.update(name_baseline=True, name_baseline_test_folders=test_roots,
+def _valid_cached_comparison(payload, args, methods):
+    """A memoized result must cover the exact measured cohort and methods."""
+    if not isinstance(payload, (list, tuple)) or len(payload) != 2:
+        return False
+    summaries, rows = payload
+    if not isinstance(summaries, dict) or not isinstance(rows, list):
+        return False
+    repo, _, revision, selections, include_pairs = args[:5]
+    if not include_pairs or list(summaries) != list(selections):
+        return False
+    expected = [(mode, path) for mode, paths in selections.items() for path in sorted(paths)]
+    actual = []
+    for row in rows:
+        if (not isinstance(row, dict) or row.get("repo") != repo or row.get("snapshot_sha") != revision
+                or ("assertion" in methods and ("match_status" not in row or "module_results" not in row))
+                or ("baseline" in methods and "name_baseline" not in row)):
+            return False
+        actual.append((row.get("mode"), row.get("test_path")))
+    if actual != expected:
+        return False
+    for mode, summary in summaries.items():
+        if (not isinstance(summary, dict) or summary.get("rq1_selected") != len(selections[mode])
+                or summary.get("rq1_status") not in ("compared", "baseline_compared", "no_tests_retained")
+                or ("baseline" in methods and not isinstance(summary.get("rq1_name_baseline"), dict))):
+            return False
+    return not contains_retryable_evidence(payload)
+
+
+def _compare_rq1_repository(args, test_roots, source_roots, research_test_paths=(), *, target_basis, allow_fetch,
+                            methods, pr_mode='local', rq1_cache_dir=None, performance_metrics=False):
+    """Run selected methods, with optional validated private memoization."""
+    options = {"target_basis": target_basis, "allow_fetch": allow_fetch, "methods": methods, "pr_mode": pr_mode}
+    if "baseline" in methods:
+        options.update(name_baseline_test_folders=test_roots,
                        name_baseline_source_folders=source_roots)
-    return RepoTestAnalysis.compare_modes(*args, **options)
+    if research_test_paths:
+        options["known_test_paths"] = research_test_paths
+    # Include the exact mode order as well as the selection/item filters. The
+    # cache is independent of output archives, which are always generated afresh.
+    inputs = {"args": args, "mode_order": list(args[3]), "options": options}
+    with record_metrics(performance_metrics, label=args[0]) as recorder, span("rq1_total"):
+        cache = None
+        cached = None
+        if rq1_cache_dir is not None and args[4]:
+            with span("rq1_cache_lookup"):
+                cache = DiskEvidenceCache.create(args[1], rq1_cache_dir, "comparison")
+                if cache is not None:
+                    loaded = cache.load(inputs)
+                    if _valid_cached_comparison(loaded, args, methods) and cache.still_current():
+                        cached = tuple(loaded)
+            if cached is not None:
+                counter("cache_hits")
+                print(f"[RepositoryAnalysis] {args[0]}: validated RQ1 cache hit", flush=True)
+            else:
+                counter("cache_misses")
+        if cached is None:
+            compute_options = dict(options)
+            if rq1_cache_dir is not None:
+                # The expensive Origin groups have their own independently
+                # validated cache, even if the final PR result is unavailable.
+                compute_options["rq1_cache_dir"] = rq1_cache_dir
+            result = RepoTestAnalysis.compare_modes(*args, **compute_options)
+            if cache is not None:
+                with span("rq1_cache_write"):
+                    # A run that downloaded an object or ref may have observed
+                    # incomplete earlier evidence. Do not relabel it by the
+                    # new inventory; require a subsequent unchanged run.
+                    if _valid_cached_comparison(result, args, methods) and cache.still_current():
+                        if cache.store(inputs, result):
+                            counter("cache_writes")
+                    else:
+                        counter("cache_rejected")
+        else:
+            result = cached
+    return (*result, recorder.snapshot()) if performance_metrics else result
 
 
 def _source_tools(repo, repo_path, revision, batch, contents=None, exclude_folders=None, remote=None,
@@ -113,14 +195,17 @@ def _source_tools(repo, repo_path, revision, batch, contents=None, exclude_folde
 
 
 def _scan(controller, matcher, *, custom_source=False, include_imports=False,
-          report_name=None, languages: tuple[str, ...] | None = None) -> RepositoryResult:
+          report_name=None, languages: tuple[str, ...] | None = None,
+          performance_metrics=False) -> RepositoryResult:
     start = perf_counter()
-    revision = controller.revision if custom_source else controller.pin_revision()
-    pattern = controller if isinstance(controller, MatchPattern) else None
-    match_filename = pattern.matches_name if pattern is not None else None
-    records = list(matcher.scan_files(include_imports=include_imports, match_pattern=match_filename,
-                                      classify_items=partial(controller.pytest_items, match_filename=match_filename)))
-    statistics = MatchTreeSitter.summarize_records(records)
+    with record_metrics(performance_metrics) as recorder, span("scan_total"):
+        revision = controller.revision if custom_source else controller.pin_revision()
+        pattern = controller if isinstance(controller, MatchPattern) else None
+        match_filename = pattern.matches_name if pattern is not None else None
+        records = list(matcher.scan_files(include_imports=include_imports, match_pattern=match_filename,
+                                          classify_items=partial(controller.pytest_items, match_filename=match_filename)))
+        statistics = MatchTreeSitter.summarize_records(records)
+        counter("source_files", len(records))
     files = statistics["files"]
     name = report_name or controller.repo_name
     print(f"[PID {os.getpid()}] {name}: {sum(files.values()):,} files, "
@@ -136,23 +221,27 @@ def _scan(controller, matcher, *, custom_source=False, include_imports=False,
         patterns=pattern.patterns if pattern is not None else (),
         test_folders=pattern.test_folders if pattern is not None else (),
         languages=languages,
+        performance=recorder.snapshot() if recorder is not None else None,
     )
 
 
 def _scan_repository(repo, repo_path, revision, batch, exclude_folders=None, include_imports=False,
                      remote=None, report_name=None, patterns=(), test_folders=(".",), *, allow_fetch: bool = True,
-                     languages: tuple[str, ...] | None = None):
+                     languages: tuple[str, ...] | None = None, performance_metrics=False):
     return _scan(*_source_tools(repo, repo_path, revision, batch, exclude_folders=exclude_folders, remote=remote,
                                 patterns=patterns, test_folders=test_folders, allow_fetch=allow_fetch,
                                 languages=languages),
-                 include_imports=include_imports, report_name=report_name, languages=languages)
+                 include_imports=include_imports, report_name=report_name, languages=languages,
+                 performance_metrics=performance_metrics)
 
 
 def _rq1_paths(result: RepositoryResult) -> dict[str, frozenset[str]]:
-    """Map retained test candidates to the qualified methods excluded in this mode."""
+    """Apply shared research scope, then map test paths to excluded pytest methods."""
     paths = {}
     for record in result.records:
         if MatchTreeSitter._file_status(record) != "test_candidates":
+            continue
+        if research_rule_for(record["path"], result.research_exclusions) is not None:
             continue
         items = record.get("pytest_items", {})
         if items and set(items.values()) == {"non_unit"}:
@@ -182,13 +271,17 @@ class RepositoryAnalysis:
         exclude_folders: Iterable[str] | Mapping[str, Iterable[str] | None] | None = None,
         patterns: Iterable[str] | Mapping[str, Iterable[str]] = (),
         test_folders: Iterable[str] | Mapping[str, Iterable[str]] = (".",),
+        research_exclusions: Mapping[str, list[dict]] | None = None,
         production_include_folders: Iterable[str] | Mapping[str, Iterable[str]] = (),
         auto_detect_production_modules: bool = False,
         target_basis: str = "snapshot",
         languages: Iterable[str] | None = None,
-        name_baseline: bool = False,
+        name_baseline: bool | None = None,
         name_baseline_source_folders: Iterable[str] | Mapping[str, Iterable[str]] = (".",),
         name_baseline_test_folders: Iterable[str] | Mapping[str, Iterable[str]] | None = None,
+        methods: Iterable[str] | None = None,
+        pr_mode: str = "local",
+        rq1_cache: bool = False,
     ):
         if isinstance(repo, Mapping):
             if repo_path:
@@ -224,16 +317,27 @@ class RepositoryAnalysis:
         self._revision = dict(revision) if isinstance(revision, Mapping) else revision
         self._remote = dict(remote) if isinstance(remote, Mapping) else remote
         self._allow_fetch = allow_fetch
+        if pr_mode not in ("off", "local", "fetch"):
+            raise ValueError("pr_mode must be off, local or fetch.")
+        self.pr_mode = pr_mode
         self._custom_source = contents is not None
+        if type(rq1_cache) is not bool:
+            raise ValueError("rq1_cache must be a boolean.")
+        # The cache never consumes or invents data from externally supplied
+        # source content; only the pinned local-Git RQ1 backend can use it.
+        self._rq1_cache_dir = str(RQ1_CACHE_DIR) if rq1_cache and not self._custom_source else None
         self._contents = contents
         self._exclude_folders = self._normalize_folders(exclude_folders)
         self._patterns = self._normalize_settings(patterns, MatchPattern.normalize_patterns)
         self._test_folders = self._normalize_settings(test_folders, MatchPattern.normalize_test_folders)
+        self._research_exclusions = normalize_research_exclusions(research_exclusions)
         self._languages = _normalize_languages(languages)
         self._production_include = self._normalize_folders(production_include_folders)
         self.auto_detect_production_modules = auto_detect_production_modules
-        self.target_basis = target_basis
-        self.name_baseline = bool(name_baseline)
+        self._explicit_methods = methods is not None
+        self.methods = normalize_rq1_methods(methods, name_baseline=name_baseline)
+        self.target_basis = target_basis if "assertion" in self.methods else "snapshot"
+        self.name_baseline = "baseline" in self.methods
         self._name_baseline_source_folders = self._normalize_settings(
             name_baseline_source_folders, MatchPattern.normalize_test_folders)
         self._name_baseline_test_folders = (self._test_folders if name_baseline_test_folders is None
@@ -307,6 +411,15 @@ class RepositoryAnalysis:
         return self._languages
 
     @property
+    def output_basis(self) -> str:
+        """Keep explicit standalone outputs separate from combined and legacy reports."""
+        if self.methods == ("baseline",):
+            return "baseline"
+        if self._explicit_methods and self.methods == ("assertion",):
+            return f"assertion/{self.target_basis}"
+        return self.target_basis
+
+    @property
     def revision(self):
         if self.repo_control is not None:
             return self.repo_control.revision
@@ -352,11 +465,13 @@ class RepositoryAnalysis:
             if self._cache_source is not None:
                 self._custom_scan_contents = None
             # Keep result objects in the parent, not live Git or parser instances.
+            performance_run = getattr(self, "_performance_run", None)
+            perf_options = {"performance_metrics": True} if performance_run is not None else {}
             if self.repo_control is not None:
                 report_name = self.repo_names[0] if self._repo_paths else None
                 results = [_scan(self.repo_control, self.matcher, custom_source=self._custom_source,
                                  include_imports=self._include_imports, report_name=report_name,
-                                 languages=self.languages)]
+                                 languages=self.languages, **perf_options)]
             else:
                 jobs = [
                     (repo, self._repo_paths.get(repo, RepoControl.DATA_DIR / repo / "upstream.git"),
@@ -365,8 +480,16 @@ class RepositoryAnalysis:
                      *self._pattern_settings(repo))
                     for repo in self.repo_names
                 ]
-                worker = partial(_scan_repository, allow_fetch=self._allow_fetch, languages=self.languages)
+                worker = partial(_scan_repository, allow_fetch=self._allow_fetch, languages=self.languages, **perf_options)
                 results = _parallel_map(worker, jobs, self.max_workers)
+            for index, result in enumerate(results):
+                configured_name = self.repo_names[index] if self.repo_names else result.repo
+                result.research_exclusions = tuple(
+                    self._repo_setting(self._research_exclusions, configured_name, result.repo_path) or ())
+                if performance_run is not None:
+                    policy = (self.repo_control.exclude_folders if self.repo_control is not None
+                              else self._folders_for(configured_name, result.repo_path))
+                    performance_run.scan(result, "initial", policy)
             collected = {result.repo: result for result in results}
             if len(collected) != len(results):
                 raise ValueError("The selected repositories must have distinct report names.")
@@ -417,29 +540,82 @@ class RepositoryAnalysis:
 
     def run(
         self, *, csv_summary: bool = False, csv_RQ1: bool = False, csv_pairs: bool = False,
+        csv_discovery: bool = False, csv_pairing: bool = False,
+        csv_timing: bool = False, csv_method_summary: bool = False, csv_pr_timing: bool = False,
+        json_flow_metrics: bool = False, json_performance_metrics: bool = False,
         draw_files: bool = False, draw_exclusions: bool = False,
         draw_test_exclusions: bool = False, draw_rq1_matching: bool = False, draw_rq1_timing: bool = False,
         draw_languages: bool = False,
+        draw_pair_git_timing: bool = False, draw_pair_pr_adjusted_timing: bool = False,
         manual_exclude_folders: Iterable[str] | Mapping[str, Iterable[str] | None] | None = None,
         output_dir: str | Path | None = None,
         json_output_dir: str | Path | None = None,
     ) -> dict[str, ScanStatistics]:
-        """Collect each repository once per policy and optionally archive the same outputs."""
+        """Collect each repository once per policy and optionally archive the same outputs.
+
+        The five stage CSV flags independently export discovery, pair-level,
+        file-level timing, PR timing and method-summary evidence from this execution.
+        Discovery alone requires only the cached scans. Matching stages reuse
+        the same RQ1 comparison as any requested canonical CSVs and figures;
+        detailed rows need not be published as the legacy pairs.csv artifact.
+        The optional flow JSON projects the native typed summary counters from
+        this same execution; it never starts a second scan or matching pass.
+        """
+        with record_metrics(json_performance_metrics, label="run") as recorder:
+            self._performance_run = PerformanceRun(recorder) if recorder is not None else None
+            try:
+                return self._run_with_outputs(
+                    csv_summary=csv_summary, csv_RQ1=csv_RQ1, csv_pairs=csv_pairs,
+                    csv_discovery=csv_discovery, csv_pairing=csv_pairing, csv_timing=csv_timing,
+                    csv_method_summary=csv_method_summary, csv_pr_timing=csv_pr_timing,
+                    json_flow_metrics=json_flow_metrics, json_performance_metrics=json_performance_metrics,
+                    draw_files=draw_files, draw_exclusions=draw_exclusions, draw_test_exclusions=draw_test_exclusions,
+                    draw_rq1_matching=draw_rq1_matching, draw_rq1_timing=draw_rq1_timing,
+                    draw_languages=draw_languages, draw_pair_git_timing=draw_pair_git_timing,
+                    draw_pair_pr_adjusted_timing=draw_pair_pr_adjusted_timing,
+                    manual_exclude_folders=manual_exclude_folders, output_dir=output_dir,
+                    json_output_dir=json_output_dir)
+            finally:
+                self._performance_run = None
+
+    def _run_with_outputs(
+        self, *, csv_summary, csv_RQ1, csv_pairs, csv_discovery, csv_pairing, csv_timing,
+        csv_method_summary, csv_pr_timing, json_flow_metrics, json_performance_metrics,
+        draw_files, draw_exclusions, draw_test_exclusions, draw_rq1_matching, draw_rq1_timing,
+        draw_languages, draw_pair_git_timing, draw_pair_pr_adjusted_timing,
+        manual_exclude_folders, output_dir, json_output_dir,
+    ):
         started = datetime.now(timezone.utc)
         self.last_run_archive = None
+        if json_flow_metrics and not (csv_summary and csv_RQ1):
+            raise ValueError("json_flow_metrics requires csv_summary=True and csv_RQ1=True for same-run reconciliation.")
         drawing = {
             "draw_languages": draw_languages, "draw_files": draw_files,
             "draw_exclusions": draw_exclusions, "draw_test_exclusions": draw_test_exclusions,
             "draw_rq1_matching": draw_rq1_matching, "draw_rq1_timing": draw_rq1_timing,
+            "draw_pair_git_timing": draw_pair_git_timing,
+            "draw_pair_pr_adjusted_timing": draw_pair_pr_adjusted_timing,
         }
         draw_any = any(drawing.values())
-        needs_rq1 = (csv_summary and csv_RQ1) or csv_pairs or draw_rq1_timing or draw_rq1_matching
+        stage_flags = {"discovery": csv_discovery, "pairing": csv_pairing,
+                       "timing": csv_timing, "summary": csv_method_summary, "pr_timing": csv_pr_timing}
+        stage_any = any(stage_flags.values())
+        needs_csv = csv_summary or csv_pairs or stage_any
+        needs_pair_rows = csv_pairs or csv_pairing or csv_timing or csv_pr_timing
+        needs_rq1 = ((csv_summary and csv_RQ1) or needs_pair_rows or csv_method_summary
+                     or draw_rq1_timing or draw_rq1_matching or draw_pair_git_timing or draw_pair_pr_adjusted_timing)
         if needs_rq1 and self._custom_source:
             raise ValueError("RQ1 comparisons require pinned Git sources.")
-        results = self._collect_results()
+        with span("initial_discovery_wait"):
+            results = self._collect_results()
         rq1 = None
         reports_directory = Path(output_dir) if output_dir is not None else Path(__file__).resolve().parents[1] / "results"
-        if csv_summary or csv_pairs or draw_any or json_output_dir is not None:
+        separate_method_output = self.output_basis != self.target_basis
+        if output_dir is None and separate_method_output:
+            reports_directory /= self.output_basis
+            if self.languages:
+                reports_directory /= "-".join(sorted(self.languages))
+        if needs_csv or draw_any or json_output_dir is not None:
             manual_exclude_folders = self._normalize_folders(manual_exclude_folders)
         # An archive gets its own working directory. Concurrent calls targeting
         # the same latest-results paths cannot accidentally archive each other's files.
@@ -448,45 +624,102 @@ class RepositoryAnalysis:
             scratch = Path(scratch_path) if scratch_path is not None else None
             csv_directory = scratch if scratch is not None else reports_directory
             charts = {} if scratch is not None else None
-            if csv_summary or csv_pairs:
-                comparison = self.compare_exclusions(manual_exclude_folders=manual_exclude_folders)
+            if needs_csv:
+                with span("comparison_discovery_wait"):
+                    comparison = self.compare_exclusions(manual_exclude_folders=manual_exclude_folders)
                 if needs_rq1:
-                    rq1, pairs = self._compare_rq1(results, comparison, csv_pairs)
-                if csv_summary:
-                    write_summary_csv(results, comparison, csv_directory / "summary.csv",
-                                      manual_configured=self.manual_configured, rq1=rq1)
-                if csv_pairs:
-                    write_pairs_csv(pairs, csv_directory / "pairs.csv",
-                                    include_discovery=any(result.patterns for result in results.values()))
+                    # Pairing and timing exports consume detailed rows, but do
+                    # not force the legacy raw-pair/discovery artifacts.
+                    # A discovery CSV alongside a matching-only chart should
+                    # not turn that chart into a full timing measurement.
+                    include_timing = (csv_summary or needs_pair_rows or csv_method_summary or draw_rq1_timing
+                                      or draw_pair_git_timing or draw_pair_pr_adjusted_timing)
+                    with span("rq1_workers_wait"):
+                        rq1, pairs = self._compare_rq1(results, comparison, needs_pair_rows,
+                                                       include_timing=include_timing)
+                with span("csv_exports"):
+                    if csv_summary:
+                        flow_rows = [] if json_flow_metrics else None
+                        write_summary_csv(results, comparison, csv_directory / "summary.csv",
+                                          manual_configured=self.manual_configured, rq1=rq1, row_sink=flow_rows)
+                        if json_flow_metrics:
+                            write_flow_metrics(flow_rows, csv_directory / "flow_metrics.json")
+                    if csv_pairs:
+                        write_pairs_csv(pairs, csv_directory / "pairs.csv",
+                                        include_discovery=any(result.patterns for result in results.values()))
+                        write_test_files_csv(results, comparison, csv_directory / "test_files.csv",
+                                             select_paths=_rq1_paths)
+                    if csv_discovery:
+                        write_discovery_csv(results, comparison, csv_directory / STAGE_FILES["discovery"],
+                                            select_paths=_rq1_paths)
+                    if csv_pairing:
+                        write_pairing_csv(pairs, rq1, csv_directory / STAGE_FILES["pairing"],
+                                          methods=self.methods)
+                    if csv_timing:
+                        write_timing_csv(pairs, rq1, csv_directory / STAGE_FILES["timing"],
+                                         methods=self.methods)
+                    if csv_pr_timing:
+                        write_pr_timing_csv(pairs, rq1, csv_directory / STAGE_FILES["pr_timing"],
+                                            methods=self.methods)
+                    if csv_method_summary:
+                        write_method_summary_csv(results, comparison, rq1, csv_directory / STAGE_FILES["summary"],
+                                                 methods=self.methods)
             if draw_any:
-                self.graph_results(**drawing, rq1=rq1, manual_exclude_folders=manual_exclude_folders,
-                                   output_dir=scratch if scratch is not None else output_dir,
-                                   charts=charts)
+                with span("figure_exports"):
+                    self.graph_results(**drawing, rq1=rq1, manual_exclude_folders=manual_exclude_folders,
+                                       output_dir=scratch if scratch is not None else (
+                                           reports_directory if separate_method_output else output_dir),
+                                       charts=charts)
             if scratch is not None:
+                actual_drawing = {
+                    **drawing,
+                    "draw_rq1_matching": draw_rq1_matching and "assertion" in self.methods,
+                    "draw_rq1_timing": draw_rq1_timing and "assertion" in self.methods,
+                    "draw_baseline_matching": draw_rq1_matching and self.name_baseline,
+                    "draw_baseline_timing": draw_rq1_timing and self.name_baseline,
+                }
                 self.last_run_archive = self._archive_run(
                     json_output_dir, scratch, results, charts, started,
                     csv_summary=csv_summary, csv_RQ1=csv_RQ1, csv_pairs=csv_pairs,
-                    rq1_complete=csv_summary and needs_rq1, drawing=drawing,
+                    json_flow_metrics=json_flow_metrics,
+                    json_performance_metrics=json_performance_metrics,
+                    stage_flags=stage_flags,
+                    completed_methods=self.methods if csv_summary and needs_rq1 else (),
+                    drawing=actual_drawing,
                     manual_exclude_folders=manual_exclude_folders,
-                    reports_directory=reports_directory, publish_figures=output_dir is not None,
+                    reports_directory=reports_directory,
+                    publish_figures=output_dir is not None or separate_method_output,
                 )
+        if json_performance_metrics and json_output_dir is None:
+            repositories = [{"repo": name, "sha": result.revision} for name, result in results.items()]
+            value = self._performance_run.document(repositories, "finished_without_archive")
+            write_performance_metrics(value, reports_directory / PERFORMANCE_FILE)
         return {
             name: {"files": result.statistics["files"].copy(), "test_functions": result.statistics["test_functions"]}
             for name, result in results.items()
         }
 
     def _archive_run(self, json_output_dir, scratch, results, charts, started, *, csv_summary, csv_RQ1,
-                     csv_pairs, rq1_complete, drawing, manual_exclude_folders, reports_directory,
+                     csv_pairs, json_flow_metrics, json_performance_metrics, stage_flags, completed_methods, drawing, manual_exclude_folders, reports_directory,
                      publish_figures):
         """Archive the typed CSV and chart inputs captured during this execution."""
-        from Wilson.web.update_data import _read_summary_rows, _validate_summary_rows
+        prepare_wall, prepare_cpu = perf_counter(), process_time()
+        from Wilson.web.update_data import (AUTOMATIC_SCOPE_POLICY, NAME_BASELINE_POLICIES,
+                                            _measured_baseline_schema, _read_summary_rows, _validate_summary_rows,
+                                            _same_json)
 
         languages = sorted(self.languages) if self.languages else None
         repositories = [{"repo": name, "sha": result.revision} for name, result in results.items()]
-        catalog = {"targetBasis": self.target_basis, "languages": languages, "rq1Complete": rq1_complete}
+        catalog = {"targetBasis": self.target_basis, "languages": languages,
+                   "rq1Complete": "assertion" in completed_methods,
+                   "requestedMethods": list(self.methods), "completedMethods": list(completed_methods),
+                   "automaticScopePolicy": AUTOMATIC_SCOPE_POLICY,
+                   "researchExclusions": self._research_exclusions,
+                   "prTimingPolicy": {"schemaVersion": 1, "mode": self.pr_mode}}
         payload = {**catalog, "repositories": repositories, "rows": [], "source": None, "figures": []}
-        compared = csv_summary or csv_pairs or any(drawing[key] for key in (
-            "draw_exclusions", "draw_test_exclusions", "draw_rq1_matching", "draw_rq1_timing"))
+        compared = csv_summary or csv_pairs or any(stage_flags.values()) or any(drawing[key] for key in (
+            "draw_exclusions", "draw_test_exclusions", "draw_rq1_matching", "draw_rq1_timing",
+            "draw_baseline_matching", "draw_baseline_timing", "draw_pair_git_timing", "draw_pair_pr_adjusted_timing"))
         metadata = {**catalog, "repositories": [
             {**repository, "patterns": results[repository["repo"]].patterns,
              "testFolders": results[repository["repo"]].test_folders}
@@ -494,35 +727,60 @@ class RepositoryAnalysis:
         ], "manualConfigured": dict(self.manual_configured) if compared else {},
             "manualExcludeFolders": manual_exclude_folders,
             "activeExcludeFolders": self._exclude_folders,
-            "outputs": {**drawing, "csv_summary": csv_summary, "csv_RQ1": csv_RQ1, "csv_pairs": csv_pairs}}
+            "outputs": {**drawing, "csv_summary": csv_summary, "csv_RQ1": csv_RQ1, "csv_pairs": csv_pairs,
+                        "csv_test_files": csv_pairs,
+                        "csv_discovery": stage_flags["discovery"],
+                        "csv_pairing": stage_flags["pairing"],
+                        "csv_timing": stage_flags["timing"],
+                        "csv_method_summary": stage_flags["summary"],
+                        "csv_pr_timing": stage_flags["pr_timing"], "json_flow_metrics": json_flow_metrics}}
+        if json_performance_metrics:
+            metadata["outputs"]["json_performance_metrics"] = True
         if self.name_baseline:
             metadata["nameBaseline"] = {
-                "schemaVersion": 1, "enabled": True,
-                "method": "vic-naming-adapted",
+                "enabled": True,
                 "cohort": "same-selected-test-files-and-pinned-production-index",
                 "sourceFolders": self._name_baseline_source_folders,
                 "testFolders": self._name_baseline_test_folders,
-                "prPolicy": "local-refs-only; supplementary; never changes Git timing",
+                "prPolicy": "shared verified PR refinement; original Git timing preserved",
             }
         files, documents = {}, {}
         latest_files = []
         if csv_summary:
             rows = _read_summary_rows(scratch / "summary.csv")
-            if rq1_complete:
+            if completed_methods:
                 _, basis, scope = _validate_summary_rows(rows)
                 if basis != self.target_basis or scope != languages:
                     raise ValueError("Archived RQ1 summary disagrees with the configured research scope.")
                 if self.name_baseline and any(row.get("rq1_name_baseline") is None for row in rows):
                     raise ValueError("The configured naming comparator was not measured for every repo/mode.")
+                schema = _measured_baseline_schema(rows)
+                if schema is not None:
+                    metadata["nameBaseline"].update(schemaVersion=schema, method=NAME_BASELINE_POLICIES[schema])
             payload.update(rows=rows, source="summary.csv")
             files["summary.csv"] = scratch / "summary.csv"
             documents["summary.json"] = rows
             latest_files.append("summary.csv")
+            if json_flow_metrics:
+                flow_path = scratch / "flow_metrics.json"
+                if not _same_json(json.loads(flow_path.read_text(encoding="utf-8")), flow_metrics_from_summary(rows)):
+                    raise ValueError("Native flow metrics differ from the same-run summary.")
+                payload["flowMetricsSource"] = "flow_metrics.json"
+                files["flow_metrics.json"] = flow_path
+                latest_files.append("flow_metrics.json")
         if csv_pairs:
             files["pairs.csv"] = scratch / "pairs.csv"
             documents["pairs.json"] = read_pairs_json_rows(scratch / "pairs.csv")
             payload["pairsSource"] = "pairs.csv"
-            latest_files.append("pairs.csv")
+            payload["testFilesSource"] = "test_files.csv"
+            files["test_files.csv"] = scratch / "test_files.csv"
+            latest_files.extend(("pairs.csv", "test_files.csv"))
+        stage_sources = {stage: STAGE_FILES[stage] for stage, enabled in stage_flags.items() if enabled}
+        if stage_sources:
+            payload["stageCsvSources"] = stage_sources
+            for filename in stage_sources.values():
+                files[filename] = scratch / filename
+                latest_files.append(filename)
         expected = {key for key in FIGURE_OUTPUTS if drawing[f"draw_{key}"]}
         if set(charts) != expected:
             raise ValueError("The archived chart data does not match the selected figures.")
@@ -549,11 +807,24 @@ class RepositoryAnalysis:
             finally:
                 temporary.unlink(missing_ok=True)
 
+        if json_performance_metrics:
+            self._performance_run.recorder.add("archive_prepare", perf_counter() - prepare_wall,
+                                                process_time() - prepare_cpu)
+            value = self._performance_run.document(repositories, "pre_archive_publish")
+            write_performance_metrics(value, scratch / PERFORMANCE_FILE)
+            write_performance_metrics(value, reports_directory / PERFORMANCE_FILE)
+            files[PERFORMANCE_FILE] = scratch / PERFORMANCE_FILE
+            payload["performanceMetricsSource"] = PERFORMANCE_FILE
+        publish_started = perf_counter()
         archived = JsonRunArchive(json_output_dir).publish(
             payload=payload, documents=documents, files=files, metadata=metadata, catalog=catalog,
             created_at=started,
         )
         print(f"[RepositoryAnalysis] Versioned JSON archive exported: {archived}", flush=True)
+        if json_performance_metrics:
+            print(f"[Performance] Archive publish: {perf_counter() - publish_started:.3f}s; "
+                  f"run wall incl. publication: {perf_counter() - self._performance_run.wall_start:.3f}s",
+                  flush=True)
         return archived
 
     def _compare_rq1(self, results, comparison, include_pairs, include_timing=True):
@@ -570,12 +841,31 @@ class RepositoryAnalysis:
             source_roots = self._repo_setting(self._name_baseline_source_folders, configured_name, selected.repo_path) or ()
             args = (name, selected.repo_path, selected.revision, retained, include_pairs, include_timing,
                     selected.remote, includes, self.auto_detect_production_modules)
-            jobs.append((args, test_roots, source_roots))
+            # Excluded syntax-only test files must remain identified as tests
+            # in the matcher index, never become accidental production targets.
+            research_test_paths = tuple(sorted({
+                record["path"] for result in [*modes.values(), selected]
+                for record in result.records
+                if result.research_exclusions
+                and MatchTreeSitter._file_status(record) == "test_candidates"
+                and research_rule_for(record["path"], result.research_exclusions) is not None
+            }))
+            jobs.append((args, test_roots, source_roots, research_test_paths))
+        performance_run = getattr(self, "_performance_run", None)
+        worker_options = {"performance_metrics": True} if performance_run is not None else {}
+        if cache_dir := getattr(self, "_rq1_cache_dir", None):
+            worker_options["rq1_cache_dir"] = cache_dir
         worker = partial(_compare_rq1_repository, target_basis=self.target_basis,
-                         allow_fetch=self._allow_fetch, name_baseline=self.name_baseline)
+                         allow_fetch=self._allow_fetch, methods=self.methods, pr_mode=self.pr_mode,
+                         **worker_options)
         responses = _parallel_map(worker, jobs, self.max_workers)
-        for job, (counts, details) in zip(jobs, responses):
+        for job, response in zip(jobs, responses):
             name = job[0][0]
+            if performance_run is not None:
+                counts, details, metrics = response
+                performance_run.comparison(name, job[0][2], metrics)
+            else:
+                counts, details = response
             summaries[name] = counts
             if details and any(result.patterns for result in results.values()):
                 # Each mode selects from this same discovery snapshot, including origin-based RQ1.
@@ -610,19 +900,26 @@ class RepositoryAnalysis:
                                  result.remote, name, result.patterns, result.test_folders)
 
         if jobs:
+            performance_run = getattr(self, "_performance_run", None)
+            perf_options = {"performance_metrics": True} if performance_run is not None else {}
             if self._custom_source:
                 scanned = [
                     _scan(*_source_tools(name, path, revision, batch, self._snapshot_contents(), policy, remote,
                                          patterns, test_folders, allow_fetch=self._allow_fetch,
                                          languages=self.languages),
                           custom_source=True, include_imports=include_imports, report_name=name,
-                          languages=self.languages)
+                          languages=self.languages, **perf_options)
                     for name, path, revision, batch, policy, include_imports, remote, _, patterns, test_folders
                     in jobs.values()
                 ]
             else:
-                worker = partial(_scan_repository, allow_fetch=self._allow_fetch, languages=self.languages)
+                worker = partial(_scan_repository, allow_fetch=self._allow_fetch, languages=self.languages, **perf_options)
                 scanned = _parallel_map(worker, list(jobs.values()), self.max_workers)
+            for (name, policy), result in zip(jobs, scanned):
+                # Same test-only research rules for every repository suite policy.
+                result.research_exclusions = active[name].research_exclusions
+                if performance_run is not None:
+                    performance_run.scan(result, "comparison", policy)
             self._comparison_cache.update(zip(jobs, scanned))
 
         self.exclusion_comparison_results = {
@@ -635,12 +932,13 @@ class RepositoryAnalysis:
         self, *, draw_files: bool = True, draw_exclusions: bool = True, draw_test_exclusions: bool = True,
         draw_rq1_matching: bool = False, draw_rq1_timing: bool = False, rq1: Mapping | None = None,
         draw_languages: bool = False,
+        draw_pair_git_timing: bool = False, draw_pair_pr_adjusted_timing: bool = False,
         manual_exclude_folders: Iterable[str] | Mapping[str, Iterable[str] | None] | None = None,
         output_dir: str | Path | None = None,
         charts: dict | None = None,
     ):
         """Draw the selected charts, optionally reusing RQ1 counts from the same modes and snapshot."""
-        needs_rq1 = draw_rq1_timing or draw_rq1_matching
+        needs_rq1 = draw_rq1_timing or draw_rq1_matching or draw_pair_git_timing or draw_pair_pr_adjusted_timing
         if needs_rq1 and rq1 is None and self._custom_source:
             raise ValueError("RQ1 comparisons require pinned Git sources.")
         figures = {}
@@ -676,13 +974,28 @@ class RepositoryAnalysis:
                 )
             if needs_rq1 and rq1 is None:
                 rq1, _ = self._compare_rq1(self._collect_results(), comparison, include_pairs=False,
-                                           include_timing=draw_rq1_timing)
-            if draw_rq1_matching:
+                                           include_timing=draw_rq1_timing or draw_pair_git_timing or draw_pair_pr_adjusted_timing)
+            if draw_rq1_matching and "assertion" in self.methods:
                 figures["rq1_matching"] = plot_rq1_matching_comparison(
                     comparison, rq1, path("rq1_matching_by_exclusion_mode.png"), self.manual_configured, charts=charts
                 )
-            if draw_rq1_timing:
+            if draw_rq1_timing and "assertion" in self.methods:
                 figures["rq1_timing"] = plot_rq1_timing_comparison(
                     comparison, rq1, path("rq1_timing_by_exclusion_mode.png"), self.manual_configured, charts=charts
                 )
+            if draw_rq1_matching and self.name_baseline:
+                figures["baseline_matching"] = plot_baseline_matching_comparison(
+                    comparison, rq1, path(FIGURE_OUTPUTS["baseline_matching"][1]),
+                    self.manual_configured, charts=charts)
+            if draw_rq1_timing and self.name_baseline:
+                figures["baseline_timing"] = plot_baseline_timing_comparison(
+                    comparison, rq1, path(FIGURE_OUTPUTS["baseline_timing"][1]),
+                    self.manual_configured, charts=charts)
+            for figure_id, enabled, adjusted in (
+                    ("pair_git_timing", draw_pair_git_timing, False),
+                    ("pair_pr_adjusted_timing", draw_pair_pr_adjusted_timing, True)):
+                if enabled:
+                    figures[figure_id] = plot_pair_timing_comparison(
+                        comparison, rq1, path(FIGURE_OUTPUTS[figure_id][1]), self.manual_configured,
+                        methods=self.methods, adjusted=adjusted, charts=charts)
         return figures

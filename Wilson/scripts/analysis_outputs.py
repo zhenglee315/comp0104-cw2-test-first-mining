@@ -10,10 +10,12 @@ from tempfile import NamedTemporaryFile
 
 from COMMON.tools_match import MatchTreeSitter
 from COMMON.tools_repo import RepoTestAnalysis
+from COMMON.research_scope import research_rule_counts
 
 
 SCOPE_FIELDS = ("scope_status", "scope_rules", "scope_notes", "excluded_in_both", "excluded_only_in_mode",
-                "pytest_unit_items", "pytest_non_unit_items", "pytest_unknown_items", "pytest_mixed_files")
+                "pytest_unit_items", "pytest_non_unit_items", "pytest_unknown_items", "pytest_mixed_files",
+                "research_scope_excluded_files", "research_scope_rules")
 
 
 FIGURE_OUTPUTS = {
@@ -23,6 +25,10 @@ FIGURE_OUTPUTS = {
     "test_exclusions": ("figure_3", "test_file_exclusion_counts.png"),
     "rq1_matching": ("figure_4", "rq1_matching_by_exclusion_mode.png"),
     "rq1_timing": ("figure_5", "rq1_timing_by_exclusion_mode.png"),
+    "baseline_matching": ("figure_6", "rq1_baseline_matching_by_exclusion_mode.png"),
+    "baseline_timing": ("figure_7", "rq1_baseline_timing_by_exclusion_mode.png"),
+    "pair_git_timing": ("figure_8", "rq1_pair_git_timing.png"),
+    "pair_pr_adjusted_timing": ("figure_9", "rq1_pair_pr_adjusted_timing.png"),
 }
 
 
@@ -96,8 +102,18 @@ def _scope_summary(result, mode, configured, include_discovery):
         items = record.get("pytest_items", {})
         item_counts.update(value for name, value in items.items() if "<" not in name)
         mixed += {"unit", "non_unit"}.issubset(items.values())
+    # Test-only research selection is orthogonal to discovered source-file counts.
+    # It is evaluated first; candidates already removed by the folder policy are not
+    # counted again. Rules with no candidates are still recorded for provenance.
+    research = research_rule_counts(
+        (record["path"] for record in result.records
+         if MatchTreeSitter._file_status(record) == "test_candidates"),
+        getattr(result, "research_exclusions", ()),
+    )
     data = {"scope_status": status, "scope_rules": json.dumps(list(groups.values()), ensure_ascii=True),
-            "scope_notes": json.dumps(report.get("notes", []), ensure_ascii=True)}
+            "scope_notes": json.dumps(report.get("notes", []), ensure_ascii=True),
+            "research_scope_excluded_files": sum(rule["excluded_files"] for rule in research),
+            "research_scope_rules": json.dumps(research, ensure_ascii=True)}
     if item_counts:
         data.update({f"pytest_{kind}_items": item_counts[kind] for kind in ("unit", "non_unit", "unknown")})
         data["pytest_mixed_files"] = mixed
@@ -133,8 +149,8 @@ def rq1_csv_values(summary):
     }
 
 
-def write_summary_csv(active, comparison, output_path, *, manual_configured=None, rq1=None):
-    """Write all repository/mode summaries to one file, using the cached scans."""
+def write_summary_csv(active, comparison, output_path, *, manual_configured=None, rq1=None, row_sink=None):
+    """Write cached summaries; optionally retain their original typed RQ1 metrics for JSON."""
     path = Path(output_path)
     fields = ("repo", "sha", "mode", "active", "total", "test_candidates", "other_parsed",
               "parse_errors", "incomplete_artifacts", "test_functions", "excluded_files", *SCOPE_FIELDS)
@@ -150,6 +166,8 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
             fields += ("rq1_recovered_modules",)
         if any("rq1_name_baseline" in row for modes in rq1.values() for row in modes.values()):
             fields += ("rq1_name_baseline",)
+        if any("rq1_pr_timing" in row for modes in rq1.values() for row in modes.values()):
+            fields += ("rq1_pr_timing",)
     with _csv_writer(path, fields) as writer:
         for name, modes in comparison.items():
             baseline = sum(modes["included"].statistics["files"].values())
@@ -172,14 +190,20 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
                     extra["languages"] = json.dumps(result.languages)
                 if mode in excluded:
                     extra.update(excluded_in_both=both, excluded_only_in_mode=len(excluded[mode]) - both)
+                original_rq1 = rq1[name].get(mode, {"rq1_status": "not_compared"}) if rq1 else {}
                 if rq1:
-                    extra.update(rq1_csv_values(rq1[name].get(mode, {"rq1_status": "not_compared"})))
+                    extra.update(rq1_csv_values(original_rq1))
                     if extra.get("rq1_selected") is not None:
                         extra["rq1_scope_excluded_files"] = files["test_candidates"] - int(extra["rq1_selected"])
-                writer.writerow({"repo": name, "sha": result.revision, "mode": mode,
-                                 "active": result is selected, "total": total, **files,
-                                 "test_functions": result.statistics["test_functions"],
-                                 "excluded_files": baseline - total, **extra})
+                row = {"repo": name, "sha": result.revision, "mode": mode,
+                       "active": result is selected, "total": total, **files,
+                       "test_functions": result.statistics["test_functions"],
+                       "excluded_files": baseline - total, **extra}
+                writer.writerow(row)
+                if row_sink is not None:
+                    # No CSV round-trip or extra mining: preserve the actual nested
+                    # counters before their serialization for the same-run flow ledger.
+                    row_sink.append({**row, **original_rq1})
     print(f"[RepositoryAnalysis] Summary CSV exported: {path}", flush=True)
     return path
 
@@ -411,7 +435,7 @@ def plot_exclusion_comparison(results, output_path=None, manual_configured=None,
         missing = [i for i, name in enumerate(results) if (manual_configured or {}).get(name) is False]
         for index in missing:
             ax.containers[2][index].set_hatch("//")
-        ax.set_title("Folder exclusion results by repository", fontsize=15, fontweight="bold", pad=42)
+        ax.set_title("Scan exclusion results by repository", fontsize=15, fontweight="bold", pad=42)
         ax.set_ylabel("Analyzed source files")
         ax.set_xlabel("")
         ax.set_ylim(0, max(1, max(row["files"] for row in rows)) * 1.2)
@@ -429,7 +453,7 @@ def plot_exclusion_comparison(results, output_path=None, manual_configured=None,
         path = Path(output_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         figure.savefig(path, dpi=220, bbox_inches="tight")
-    print("[RepositoryAnalysis] Folder exclusion chart generated.", flush=True)
+    print("[RepositoryAnalysis] Scan exclusion chart generated.", flush=True)
     return figure
 
 
@@ -666,7 +690,7 @@ def _plot_aggregate_rq1_timing(results, rq1, output_path, manual_configured, *, 
         for x in unavailable:
             ax.annotate("N/A", (x, 0), xytext=(0, 5), textcoords="offset points",
                         ha="center", va="bottom", fontsize=9, color="#515B66")
-        ax.set_title(f"Git timing by exclusion mode ({_rq1_target_basis(rq1)} targets, aggregate)",
+        ax.set_title(f"Assertion · Git timing by exclusion mode ({_rq1_target_basis(rq1).title()} targets, aggregate)",
                      fontsize=15, fontweight="bold", pad=42)
         ax.set_ylabel("Test files with a Git timing outcome" if file_level else "Single-module pairs with timing evidence")
         ax.set_xlabel("")
@@ -809,7 +833,7 @@ def plot_rq1_timing_comparison(results, rq1, output_path=None, manual_configured
         figure, axes = plt.subplots(nrows, 1, squeeze=False, figsize=(width, height))
         figure.subplots_adjust(left=0.28, right=0.54, top=1 - 1.15 / height,
                                bottom=footer_height / height, hspace=panel_gap / panel_height)
-        figure.suptitle(f"Git timing by exclusion mode ({basis} targets)",
+        figure.suptitle(f"Assertion · Git timing by exclusion mode ({basis.title()} targets)",
                         fontsize=16, fontweight="bold", y=1 - 0.10 / height)
         handles = [Patch(facecolor=palette[t][0], label=t, **(unresolved_style if t == "Unresolved" else {}))
                    for t in timings]
@@ -954,8 +978,7 @@ def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configur
                         fontsize=9, fontweight="bold")
         ax.set(ylabel="RQ1-selected test files", xlabel="")
         basis = _rq1_target_basis(rq1)
-        title = ("Original test targets by exclusion mode" if basis == "origin"
-                 else "Test-to-module matching by exclusion mode")
+        title = f"Assertion · Test-to-module matching by exclusion mode ({basis.title()} targets)"
         ax.set_title(title, fontsize=15, fontweight="bold", pad=42)
         ax.set_ylim(0, max(1, max(bottoms, default=0)) * 1.12)
         ax.yaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
@@ -984,3 +1007,288 @@ def plot_rq1_matching_comparison(results, rq1, output_path=None, manual_configur
         path.parent.mkdir(parents=True, exist_ok=True)
         figure.savefig(path, dpi=220, bbox_inches="tight")
     return figure
+
+
+_BASELINE_MATCHING_LAYERS = (
+    ("Linked", "#D9CBE9"),
+    ("Ambiguous", "#E9CC91"),
+    ("Unmatched", "#F2B5A5"),
+    ("Unsupported", "#DCE4EA"),
+)
+_BASELINE_TIMING_LAYERS = (
+    ("Before", "#A8CFE8"),
+    ("Same", "#B5D98A"),
+    ("After", "#F2B5A5"),
+    ("Unclear", "#D9CBE9"),
+    ("Unresolved", "#E6E9EC"),
+)
+
+
+def _baseline_chart_counts(row, repo, mode, *, timing):
+    """Project the recorded Baseline heuristic onto the selected-file denominator."""
+    baseline = row.get("rq1_name_baseline")
+    if baseline in (None, ""):
+        return None
+    if isinstance(baseline, str):
+        baseline = json.loads(baseline)
+    from Wilson.web.update_data import NAME_BASELINE_RULES
+    error = f"Inconsistent Name Baseline counts for {repo} ({mode})."
+    matching = ("linked", "ambiguous", "unmatched", "unsupported")
+    timings = ("before", "same", "after", "unclear", "history_unresolved")
+    fields = ("selected", *matching, *timings)
+    if (not isinstance(baseline, dict) or type(baseline.get("schemaVersion")) is not int
+            or baseline["schemaVersion"] not in NAME_BASELINE_RULES
+            or any(isinstance(baseline.get(key), bool) or not isinstance(baseline.get(key), Integral)
+                   or baseline[key] < 0 for key in fields)):
+        raise ValueError(error)
+    rules = baseline.get("rule_counts")
+    expected_rules = NAME_BASELINE_RULES[baseline["schemaVersion"]]
+    if (not isinstance(rules, dict) or set(rules) != set(expected_rules)
+            or any(isinstance(value, bool) or not isinstance(value, Integral) or value < 0
+                   for value in rules.values()) or sum(rules.values()) != baseline["linked"]):
+        raise ValueError(error)
+    selected = row.get("rq1_selected")
+    if (isinstance(selected, bool) or not isinstance(selected, Integral)
+            or baseline["selected"] != selected
+            or sum(baseline[key] for key in matching) != selected
+            or sum(baseline[key] for key in timings) != baseline["linked"]):
+        raise ValueError(error)
+    if not timing:
+        return {key.title(): int(baseline[key]) for key in matching}
+    counts = {key.title(): int(baseline[key]) for key in timings[:-1]}
+    # Each heuristic links at most one module. A file without a heuristic
+    # link (or with missing history) has no observed Git order.
+    counts["Unresolved"] = int(sum(baseline[key] for key in
+                                   ("ambiguous", "unmatched", "unsupported", "history_unresolved")))
+    return counts
+
+
+def _plot_baseline_comparison(results, rq1, output_path, manual_configured, charts, *, timing):
+    """Draw the separate heuristic figures from precisely the archived chart rows."""
+    import seaborn as sns
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import MaxNLocator, StrMethodFormatter
+    from textwrap import fill
+
+    figure_id = "baseline_timing" if timing else "baseline_matching"
+    layers = _BASELINE_TIMING_LAYERS if timing else _BASELINE_MATCHING_LAYERS
+    categories = [label for label, _ in layers]
+    bars, centers = _rq1_bar_layout(results)
+    scope_notes = []
+    rows = []
+    versions = set()
+    for repo, mode in bars:
+        row = rq1.get(repo, {}).get(mode, {})
+        counts = _baseline_chart_counts(row, repo, mode, timing=timing)
+        candidates = results[repo][mode].statistics["files"]["test_candidates"]
+        if counts is not None:
+            baseline = row["rq1_name_baseline"]
+            if isinstance(baseline, str):
+                baseline = json.loads(baseline)
+            versions.add(baseline["schemaVersion"])
+            selected = row["rq1_selected"]
+            if selected > candidates:
+                raise ValueError(f"More Name Baseline-selected files than test candidates for {repo} ({mode}).")
+            if candidates > selected:
+                scope_notes.append(f"{repo} ({_RQ1_MODES[mode]}): {selected:,} of {candidates:,} candidates "
+                                   f"selected, {candidates - selected:,} outside RQ1 scope.")
+        rows.append(_chart_row(repo, categories, counts, mode=mode, candidates=candidates,
+                               manualConfigured=(manual_configured or {}).get(repo)))
+    if len(versions) > 1:
+        raise ValueError("Cannot combine different Vic Baseline policies in one figure.")
+    version = next(iter(versions), None)
+    _capture_chart(charts, figure_id, "stacked", categories, rows, targetBasis="snapshot")
+
+    measured = [(x, row) for x, row in zip(centers, rows) if row["available"]]
+    with sns.axes_style("whitegrid"), sns.plotting_context("notebook"):
+        figure, (ax, counts_ax) = plt.subplots(
+            2, sharex=True, height_ratios=(5, 1.2), figsize=(max(10, 3.6 * len(results)), 8.2),
+            layout="constrained")
+        positions = [x for x, _ in measured]
+        bottoms = [0] * len(positions)
+        for index, (label, color) in enumerate(layers):
+            values = [row["values"][label] for _, row in measured]
+            style = {"hatch": "//", "edgecolor": "#BDC4CA", "linewidth": 0.35} if label == "Unresolved" else {
+                "linewidth": 0}
+            ax.bar(positions, values, bottom=bottoms, width=0.68, color=color, label=label, **style)
+            bottoms = [base + value for base, value in zip(bottoms, values)]
+            # An aligned exact count for every category retains small and zero
+            # segments without visually exaggerating their width or height.
+            for x, value in zip(positions, values):
+                counts_ax.text(x, index, f"{value:,}", ha="center", va="center", fontsize=8,
+                               fontweight="bold" if label == "Before" else "normal",
+                               color="#1565C0" if label == "Before" else ("#283744" if value else "#6D7881"))
+        for x, row in zip(centers, rows):
+            ax.annotate(f"{row['total']:,}" if row["available"] else "N/A", (x, row["total"] or 0),
+                        xytext=(0, 4), textcoords="offset points", ha="center", va="bottom",
+                        fontsize=9, fontweight="bold")
+        ax.set(ylabel="RQ1-selected test files", xlabel="")
+        method_label = "Vic Baseline (v2: name + code)" if version == 2 else "Name Baseline (Vic)"
+        title = method_label + (" · Git introduction timing by exclusion mode" if timing
+                                else " · Heuristic matching by exclusion mode")
+        ax.set_title(title, fontsize=15, fontweight="bold", pad=42)
+        ax.set_ylim(0, max(1, max(bottoms, default=0)) * 1.12)
+        ax.yaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
+        ax.yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+        legend = ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.015), ncol=len(layers),
+                           frameon=False, fontsize=10)
+        if timing:
+            legend.get_texts()[0].set(color="#1565C0", fontweight="bold")
+        ax.tick_params(axis="x", bottom=False, labelbottom=False)
+        ax.grid(axis="x", visible=False)
+        counts_ax.set_yticks(range(len(layers)), categories)
+        counts_ax.set_ylim(len(layers) - 0.5, -0.5)
+        counts_ax.tick_params(axis="y", length=0, labelsize=8)
+        counts_ax.grid(visible=False)
+        _label_rq1_modes(counts_ax, bars, centers, manual_configured)
+        for axis in (ax, counts_ax):
+            sns.despine(ax=axis, left=True, bottom=True)
+            for i in range(3, len(centers), 3):
+                axis.axvline((centers[i] + centers[i - 1]) / 2, color="#D8D8D8", lw=0.8, zorder=0)
+        note = "Pinned Snapshot. Heuristic links are not assertion-verified."
+        if timing:
+            note += " Unresolved includes unlinked files and missing Git history."
+        if any(not row["available"] for row in rows):
+            note += " N/A = measurement unavailable."
+        note_width = max(72, 30 * len(results))
+        note = fill(note, width=note_width)
+        if scope_notes:
+            note += "\n" + fill("   ".join(scope_notes), width=note_width)
+        figure.supxlabel(note, fontsize=9, color="#515B66")
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(path, dpi=220, bbox_inches="tight")
+    return figure
+
+
+def plot_baseline_matching_comparison(results, rq1, output_path=None, manual_configured=None, *, charts=None):
+    """Render selected-file heuristic link status separately from verified assertions."""
+    return _plot_baseline_comparison(results, rq1, output_path, manual_configured, charts, timing=False)
+
+
+def plot_baseline_timing_comparison(results, rq1, output_path=None, manual_configured=None, *, charts=None):
+    """Render the heuristic Git order partition over all selected files."""
+    return _plot_baseline_comparison(results, rq1, output_path, manual_configured, charts, timing=True)
+
+
+PAIR_TIMING_KEYS = ("before", "same", "after", "unclear", "history_unresolved")
+PAIR_TIMING_LABELS = ("Before", "Same", "After", "Unclear", "History unresolved")
+
+
+def _pair_chart_counts(row, method, *, adjusted):
+    """Read measured pair counts, never substitute selected-file counts."""
+    if method == "baseline":
+        raw = row.get("rq1_name_baseline")
+        if not isinstance(raw, dict):
+            return None
+        pr = raw.get("pr_timing")
+        git = {k: raw.get(k) for k in PAIR_TIMING_KEYS}
+    else:
+        git = {k: row.get("rq1_pair_" + k) for k in PAIR_TIMING_KEYS}
+        pr = row.get("rq1_pr_timing")
+    if not all(type(n) is int and n >= 0 for n in git.values()):
+        return None
+    if method == "baseline" and sum(git.values()) != raw.get("linked"):
+        raise ValueError("Baseline pair counts do not partition the linked cohort.")
+    counts = git
+    if adjusted:
+        if not isinstance(pr, dict):
+            return None
+        counts, outcomes = pr.get("pair_counts"), pr.get("same_pair_outcomes")
+        if (pr.get("schemaVersion") != 1 or not isinstance(counts, dict)
+                or set(counts) != set(PAIR_TIMING_KEYS)
+                or not all(type(n) is int and n >= 0 for n in counts.values())
+                or not isinstance(outcomes, dict)
+                or set(outcomes) != {"before", "same", "after", "unclear", "unavailable"}
+                or not all(type(n) is int and n >= 0 for n in outcomes.values())
+                or sum(outcomes.values()) != git["same"]):
+            raise ValueError("Invalid pair-level PR evidence counts.")
+        expected = dict(git)
+        expected["before"] += outcomes["before"]
+        expected["after"] += outcomes["after"]
+        expected["same"] -= outcomes["before"] + outcomes["after"]
+        if expected != counts:
+            raise ValueError("PR-adjusted counts do not reconcile with Git Same pairs.")
+    return dict(zip(PAIR_TIMING_LABELS, (counts[k] for k in PAIR_TIMING_KEYS)))
+
+
+def pair_timing_chart_data(rq1, manual_configured=None, *, methods=("assertion", "baseline"), adjusted=False):
+    """Both methods and measured observation points, with their own pair denominators."""
+    rows = []
+    for repo, modes in rq1.items():
+        for mode, row in modes.items():
+            if mode not in _RQ1_MODES:
+                continue
+            observations = []
+            if "assertion" in methods:
+                basis = row.get("rq1_target_basis") or "snapshot"
+                observations.append(("assertion", basis, row))
+                snapshot = row.get("rq1_snapshot_baseline")
+                if basis == "origin" and isinstance(snapshot, dict):
+                    observations.append(("assertion", "snapshot", snapshot))
+            if "baseline" in methods:
+                observations.append(("baseline", "snapshot", row))
+            for method, basis, observation in observations:
+                rows.append(_chart_row(repo, PAIR_TIMING_LABELS,
+                                       _pair_chart_counts(observation, method, adjusted=adjusted),
+                                       mode=mode, method=method, targetBasis=basis,
+                                       manualConfigured=(manual_configured or {}).get(repo)))
+    figure_id = "pair_pr_adjusted_timing" if adjusted else "pair_git_timing"
+    return _chart_data(figure_id, "stacked", PAIR_TIMING_LABELS, rows,
+                       unit="pairs", timingScope="pair")
+
+
+def plot_pair_timing_comparison(results, rq1, output_path=None, manual_configured=None, *,
+                                methods=("assertion", "baseline"), adjusted=False, charts=None):
+    """Report-style pair-level distributions with exact pair counts and no imputation."""
+    from matplotlib import pyplot as plt
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import PercentFormatter
+
+    payload = pair_timing_chart_data(rq1, manual_configured, methods=methods, adjusted=adjusted)
+    if charts is not None:
+        charts[payload["id"]] = payload
+    rows = payload["rows"]
+    colors = ("#98c9b4", "#aac8e8", "#eed0a3", "#bfcbd7", "#e2e7ec")
+    fig, ax = plt.subplots(figsize=(10.8, max(3.4, 0.36 * len(rows) + 2.0)), layout="constrained")
+    labels = []
+    for index, row in enumerate(rows):
+        method = "Assertion" if row["method"] == "assertion" else "Vic Baseline"
+        labels.append(f"{row['repo']} · {_RQ1_MODES[row['mode']]} · {method} {row['targetBasis'].title()}")
+        total = row["total"]
+        if not row["available"] or not total:
+            ax.text(0.015, index, "N/A" if not row["available"] else "0 pairs", va="center", fontsize=8)
+            continue
+        left = 0
+        for key, color in zip(PAIR_TIMING_LABELS, colors):
+            count = row["values"][key]
+            width = count / total
+            ax.barh(index, width, left=left, height=0.72, color=color)
+            if width >= 0.075:
+                ax.text(left + width / 2, index, f"{count:,} · {width:.0%}",
+                        ha="center", va="center", fontsize=7.5, color="#263747")
+            left += width
+        ax.text(1.015, index, f"n={total:,}", va="center", fontsize=8)
+    ax.set_yticks(range(len(rows)), labels, fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.13)
+    ax.set_xticks((0, .25, .5, .75, 1))
+    ax.xaxis.set_major_formatter(PercentFormatter(1))
+    ax.set_xlabel("Share of test–module pairs (method-specific denominator)")
+    title = "PR-adjusted timing" if adjusted else "Git-level introduction timing"
+    method_title = ("both matching methods" if len(methods) == 2 else
+                    "Assertion" if "assertion" in methods else "Vic Baseline")
+    ax.set_title(title + " · " + method_title, fontsize=14, fontweight="bold")
+    ax.legend(handles=[Patch(color=color, label=label) for label, color in zip(PAIR_TIMING_LABELS, colors)],
+              loc="lower center", bbox_to_anchor=(0.5, 1.04), ncol=5, frameon=False, fontsize=8)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    if adjusted:
+        fig.supxlabel("Only verified PR Before/After changes Git-level Same; unavailable evidence retains Same.",
+                      fontsize=8, color="#515B66")
+    if output_path is not None:
+        path = Path(output_path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(path, dpi=220, bbox_inches="tight")
+    return fig

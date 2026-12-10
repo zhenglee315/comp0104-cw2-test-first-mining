@@ -150,7 +150,7 @@
   border-bottom: 1px solid #e5eeeb;
   padding: 6px 1px 9px;
 }
-.rq1-viz[data-rq1-viz="languages"] .rq1-viz-body,
+.rq1-viz[data-rq1-viz="languages"] .rq1-viz-body { max-height: 620px; }
 .rq1-viz[data-rq1-viz="files"] .rq1-viz-body { max-height: 430px; }
 .rq1-viz-row {
   display: grid;
@@ -283,6 +283,42 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.rq1-viz-language-context {
+  margin: 6px 0 10px;
+  color: #536d78;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.rq1-viz-language-context strong { color: #365563; }
+.rq1-viz[data-rq1-viz="languages"] .rq1-viz-row {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "label" "total" "bar";
+  gap: 5px;
+  margin-bottom: 9px;
+}
+.rq1-viz-language-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 8px;
+  text-align: start;
+}
+.rq1-viz-language-metric {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  padding: 3px 6px;
+  border: 1px solid #d7e3e2;
+  border-radius: 5px;
+  background: #f5f8f8;
+  font-size: .69rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.rq1-viz-language-metric b { color: #365563; font-size: .78rem; font-weight: 700; }
+.rq1-viz-language-selected { border-color: #b7d5e2; background: #eaf4f8; }
 .rq1-viz-repo-group {
   margin: 0 0 8px;
   padding: 6px 5px 4px;
@@ -381,6 +417,7 @@
   margin: 0;
 }
 .rq1-viz-large .rq1-viz-body { max-height: min(56vh,520px); }
+.rq1-viz-large[data-rq1-viz="languages"] .rq1-viz-body { max-height: min(56vh,620px); }
 .rq1-viz-large .rq1-viz-legend { max-height: 135px; }
 .rq1-viz-large .rq1-viz-legend-item,
 .rq1-viz-large .rq1-viz-value,
@@ -404,12 +441,14 @@
     margin-inline-start: calc(27% + 16px);
     margin-inline-end: 85px;
   }
+  .rq1-viz-large[data-rq1-viz="languages"] .rq1-viz-axes { margin-inline: 0; }
 }
 @media(max-width: 530px) {
   .rq1-viz, .rq1-viz-large { padding: 9px 8px; }
   .rq1-viz-legend { max-height: 122px; }
   .rq1-viz-body { max-height: 330px; }
-  .rq1-viz[data-rq1-viz="languages"] .rq1-viz-body,
+  .rq1-viz[data-rq1-viz="languages"] .rq1-viz-body { max-height: 560px; }
+  .rq1-viz-large[data-rq1-viz="languages"] .rq1-viz-body { max-height: min(56vh,560px); }
   .rq1-viz[data-rq1-viz="files"] .rq1-viz-body { max-height: 410px; }
 }
 @media(prefers-reduced-motion: reduce) {

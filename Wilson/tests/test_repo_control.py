@@ -294,6 +294,120 @@ class RepoControlTest(unittest.TestCase):
         self.assertEqual([row["folder"] for row in controller.exclusion_report["folders"]],
                          ["tests/integration"])
 
+    def test_tox_literal_ordinary_suite_excludes_only_pinned_test_paths(self):
+        from Wilson.scripts.analysis_outputs import _scope_summary
+        from Wilson.scripts.discovery_outputs import _scan_exclusion_rules
+        from Wilson.scripts.repository_analysis import _scan_repository
+        import json
+
+        sources = (
+            "libcloud/test/test_product.py", "libcloud/test/benchmarks/test_speed.py",
+            "libcloud/test/benchmarks/test_list_objects_filtering_performance.py",
+            "libcloud/test/benchmark_helpers/test_keep.py", "src/test_list_objects_filtering_performance.py",
+        )
+        for path in sources:
+            self.write(path, "def test_example(): assert True\n")
+        self.write("pyproject.toml", '[tool.pytest.ini_options]\ntestpaths = ["libcloud/test"]\n')
+        self.write("tox.ini", '[tox]\nenvlist = py312\n[testenv]\ncommands =\n'
+                   '    pytest --ignore libcloud/test/benchmarks/ --ignore-glob "*test_list_objects_filtering_performance*" -m "not serial"\n'
+                   '    pytest --ignore libcloud/test/benchmarks/ --ignore-glob "*test_list_objects_filtering_performance*" -m serial\n'
+                   '[testenv:integration]\ncommands = pytest libcloud/test/benchmarks\n')
+        revision = self.commit("Configure runner scope without executing upstream commands")
+        self.write("tox.ini", "[testenv]\ncommands = pytest libcloud/test\n")
+        self.commit("Later runner changes do not affect the pinned revision")
+
+        options = dict(repo=None, repo_path=self.repo, revision=revision, batch=True,
+                       allow_fetch=False, patterns=["test_*.py"], test_folders=["libcloud/test"],
+                       languages=("python",))
+        automatic = _scan_repository(**options)
+        self.assertEqual({record["path"] for record in automatic.records}, set(sources) - set(sources[1:3]))
+        self.assertEqual(automatic.exclusion_report["status"], "applied")
+        self.assertEqual(automatic.exclusion_report["skipped_files"], 2)
+        summary = _scope_summary(automatic, "automatic", True, True)
+        rules = json.loads(summary["scope_rules"])
+        self.assertTrue(any(group["kind"] == "folder" and "tox.ini" in group["source"] and
+                            {"path": "libcloud/test/benchmarks", "eligible": 2} in group["targets"]
+                            for group in rules))
+        self.assertTrue(any(group["kind"] == "file" and "tox.ini" in group["source"] and
+                            {"path": sources[2], "eligible": 1} in group["targets"]
+                            for group in rules))
+        # An overlapping folder + file rule retains both sources; the scan
+        # skips their union (2) rather than incorrectly summing hits (3).
+        evidence = _scan_exclusion_rules(sources[2], automatic)
+        self.assertEqual({rule["kind"] for rule in evidence}, {"folder", "file"})
+        self.assertTrue(all("tox.ini" in rule["source"] for rule in evidence))
+        included = _scan_repository(**options, exclude_folders=[])
+        self.assertEqual({record["path"] for record in included.records}, set(sources))
+        manual = _scan_repository(**options, exclude_folders=["libcloud/test/benchmark_helpers"])
+        self.assertEqual({record["path"] for record in manual.records}, set(sources) - {sources[3]})
+
+    def test_ci_runner_file_and_folder_exclusions_keep_exact_archive_provenance(self):
+        from Wilson.scripts.analysis_outputs import _scope_summary
+        from Wilson.scripts.discovery_outputs import _scan_exclusion_rules
+        from Wilson.scripts.repository_analysis import _scan_repository
+        import json
+
+        sources = ("tests/test_product.py", "tests/integrations/persisters/test_service.py",
+                   "tests/integrations/test_bedrock.py", "tests/integrations/test_bedrock_helper.py",
+                   "src/production.py")
+        for path in sources:
+            self.write(path, "def test_example(): assert True\n")
+        self.write(".github/workflows/python-package.yml", """name: Build package
+jobs:
+  test:
+    steps:
+      - name: Run tests
+        run: python -m pytest tests --ignore=tests/integrations/persisters --ignore=tests/integrations/test_bedrock.py
+  integration:
+    steps:
+      - name: Run integration tests
+        run: python -m pytest tests/integrations/test_bedrock.py
+""")
+        revision = self.commit("Add ordinary and separate integration commands")
+        result = _scan_repository(None, self.repo, revision, True, patterns=["test_*.py"],
+                                  test_folders=["tests"], allow_fetch=False, languages=("python",))
+        self.assertEqual({record["path"] for record in result.records}, set(sources) - set(sources[1:3]))
+        self.assertEqual(result.exclusion_report["skipped_files"], 2)
+        self.assertEqual(result.exclusion_report["status"], "applied")
+        self.assertEqual({row["folder"]: row["kind"] for row in result.exclusion_report["folders"]},
+                         {"tests/integrations/persisters": "folder", sources[2]: "file"})
+        rules = json.loads(_scope_summary(result, "automatic", True, True)["scope_rules"])
+        self.assertTrue(any(group["kind"] == "file" and "python-package.yml" in group["source"] and
+                            {"path": sources[2], "eligible": 1} in group["targets"] for group in rules))
+        evidence = _scan_exclusion_rules(sources[2], result)
+        self.assertEqual(len(evidence), 1)
+        self.assertEqual(evidence[0]["kind"], "file")
+        self.assertIn("python-package.yml", evidence[0]["source"])
+        self.assertEqual(_scan_exclusion_rules(sources[3], result), [])
+
+    def test_unresolved_or_conflicting_ci_ignore_does_not_exclude_paths(self):
+        sources = ("tests/test_product.py", "tests/integration/test_live.py")
+        for path in sources:
+            self.write(path, "def test_example(): assert True\n")
+        workflow = ".github/workflows/tests.yml"
+        self.write(workflow, """jobs:
+  test:
+    steps:
+      - run: pytest tests --ignore=${{ matrix.scope }}
+""")
+        self.commit("Ordinary CI contains unresolved scope expression")
+        controller = RepoControl(repo_path=self.repo, extensions={".py"}, allow_fetch=False)
+        self.assertEqual(set(controller.files_group_path()[".py"]), set(sources))
+        self.assertEqual(controller.exclusion_report["status"], "unresolved_rule")
+        self.assertEqual(controller.exclusion_report["skipped_files"], 0)
+
+        self.write(workflow, """jobs:
+  test:
+    steps:
+      - run: pytest tests --ignore=tests/integration
+      - run: pytest tests
+""")
+        self.commit("Ordinary test commands disagree on ignored scope")
+        controller.clear_cache()
+        self.assertEqual(set(controller.files_group_path()[".py"]), set(sources))
+        self.assertEqual(controller.exclusion_report["status"], "unresolved_rule")
+        self.assertEqual(controller.exclusion_report["skipped_files"], 0)
+
     def test_pytest_configuration_excludes_only_literals_within_explicit_test_roots(self):
         sources = (
             "tests/unit/test_app.py", "tests/integration/test_db.py", "tests/benchmark/test_speed.py",
@@ -313,6 +427,40 @@ class RepoControlTest(unittest.TestCase):
         self.assertEqual({row["folder"] for row in report["folders"]},
                          {"tests/integration", "tests/benchmark"})
         self.assertTrue(all("pyproject.toml" in row["source"] for row in report["folders"]))
+
+    def test_native_norecursedirs_without_testpaths_requires_exact_test_descendants(self):
+        sources = ("airflow-core/tests/unit/dags/test_input.py",
+                   "airflow-core/tests/unit/dags_corrupted/test_data.py",
+                   "airflow-core/tests/unit/test_actual.py",
+                   "airflow-core/tests/unit/fixtures/test_keep.py",
+                   "src/fixtures/test_util.py",
+                   "src/airflow/test_other.py")
+        for path in sources:
+            self.write(path, f"# {path}\n")
+        self.write("pyproject.toml", '[tool.pytest]\n'
+                   'norecursedirs = ["airflow-core/tests/unit/dags", '
+                   '"airflow-core/tests/unit/dags_corrupted", '
+                   '"fixtures", "src/airflow", "airflow-core/tests", "*/dags"]\n')
+        self.commit("Add native pytest fixture paths")
+        controller = RepoControl(repo_path=self.repo, extensions={".py"})
+        self.assertEqual(set(dict(controller.files_iter_contents())),
+                         set(sources) - set(sources[:2]))
+        report = controller.exclusion_report
+        self.assertEqual({row["folder"] for row in report["folders"]},
+                         {"airflow-core/tests/unit/dags", "airflow-core/tests/unit/dags_corrupted"})
+        # Airflow's root config declares a root that does not exist in the pin.
+        self.write("pyproject.toml", '[tool.pytest]\n'
+                   'testpaths = ["tests"]\n'
+                   'norecursedirs = ["airflow-core/tests/unit/dags", "airflow-core/tests/unit/dags_corrupted"]\n')
+        self.commit("Missing literal root does not negate concrete fixture exclusions")
+        controller.clear_cache()
+        self.assertEqual(set(dict(controller.files_iter_contents())), set(sources) - set(sources[:2]))
+        self.write(".github/workflows/test.yml", "jobs:\n  unit:\n    steps:\n"
+                   "      - run: pytest airflow-core/tests/unit/dags/test_input.py\n")
+        self.commit("Explicit unit target overrides recursion ignore")
+        controller.clear_cache()
+        self.assertIn(sources[0], dict(controller.files_iter_contents()))
+        self.assertNotIn(sources[1], dict(controller.files_iter_contents()))
 
     def test_pytest_ini_explicit_ignore_does_not_require_source_execution(self):
         sources = ("tests/unit/test_app.py", "tests/integration/test_db.py", "src/integration/module.py")

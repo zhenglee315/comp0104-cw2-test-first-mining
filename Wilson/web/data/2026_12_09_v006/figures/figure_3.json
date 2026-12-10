@@ -1,0 +1,160 @@
+{
+  "categories": [
+    "other_parsed",
+    "both_detectors",
+    "tree_sitter_only",
+    "pattern_only",
+    "parse_errors",
+    "incomplete_artifacts"
+  ],
+  "id": "test_exclusions",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2446,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 8842,
+      "values": {
+        "both_detectors": 2319,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6396,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2406,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 7834,
+      "values": {
+        "both_detectors": 2281,
+        "incomplete_artifacts": 0,
+        "other_parsed": 5428,
+        "parse_errors": 0,
+        "pattern_only": 82,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2414,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 8768,
+      "values": {
+        "both_detectors": 2318,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6354,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "tree_sitter_only": 12
+      }
+    },
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 232,
+      "values": {
+        "both_detectors": 116,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 211,
+      "values": {
+        "both_detectors": 96,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 203,
+      "values": {
+        "both_detectors": 89,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1342,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 3464,
+      "values": {
+        "both_detectors": 1324,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2122,
+        "parse_errors": 0,
+        "pattern_only": 17,
+        "tree_sitter_only": 1
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1151,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 3192,
+      "values": {
+        "both_detectors": 1137,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2041,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1127,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 3162,
+      "values": {
+        "both_detectors": 1113,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2035,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

@@ -21,13 +21,35 @@ if not __package__:
     __package__ = "COMMON"
 
 from .git_remote import fetch_blob_batches, git_object_env, resolve_remote
+from .git_object_reader import git_object_reader, invalidate_git_object_reader
+from .performance_metrics import span, timed, counter
+from .rq1_pr_timing import PRTiming, PRTimingSummary, normalize_pr_mode
 from .tools_history import FileHistoryInfo, GitFileHistory
 from .scope_jvm import inspect_jvm_scope
+from .scope_breeze import BREEZE_RUN_TESTS
 from .scope_python import classify_pytest_items, inspect_python_scope, pytest_item_policy, workflow_script_paths
 
 
 class _MissingLocalBlobs(RuntimeError):
     """Required Git objects are absent and downloading them was disabled."""
+
+
+def normalize_rq1_methods(methods: Iterable[str] | None = None, *, name_baseline: bool | None = None
+                          ) -> tuple[str, ...]:
+    """Select RQ1 methods in a stable order, retaining the legacy comparator flag."""
+    supported = ("assertion", "baseline")
+    if name_baseline is not None and type(name_baseline) is not bool:
+        raise ValueError("name_baseline must be True or False.")
+    if methods is None:
+        return supported if name_baseline else ("assertion",)
+    if isinstance(methods, (str, bytes, Mapping)) or not isinstance(methods, Iterable):
+        raise ValueError("Pass methods as a nonempty iterable of 'assertion' and/or 'baseline'.")
+    selected = tuple(methods)
+    if not selected or any(not isinstance(method, str) or method not in supported for method in selected):
+        raise ValueError("Pass methods as a nonempty iterable of 'assertion' and/or 'baseline'.")
+    if name_baseline is not None and name_baseline != ("baseline" in selected):
+        raise ValueError("methods and name_baseline select different naming comparators.")
+    return tuple(method for method in supported if method in selected)
 
 
 # ■—< CLS >———————————————————————————————————————————————————————————————————■ Repository Control
@@ -88,6 +110,7 @@ class RepoControl:
         self.exclude_folders = exclude_folders
 
     # ■—< FUNC >----------------------------------------------------------■ Git Control
+    @timed("repo_git_command")
     def _git_bytes(
         self, *args: str, input: bytes | None = None, env: dict[str, str] | None = None
     ) -> bytes:
@@ -213,7 +236,10 @@ class RepoControl:
                 if entries:
                     for index in range(1, len(parts) + 1):
                         item = entries.get("/".join(parts[:index]))
-                        if item and (index < len(parts) or item.get("kind") == "file"):
+                        if not item:
+                            continue
+                        file_rule = item.get("kind") == "file"
+                        if (file_rule and index == len(parts)) or (not file_rule and index < len(parts)):
                             item["skipped_files"] += 1
                             matched = True
                 if matched:
@@ -369,9 +395,11 @@ class RepoControl:
                  if all(folder in command for command in commands[1:])} if commands else {})
 
     def _pytest_rules(self, source: str, text: str, dirs: set[str]) -> dict:
-        """Expand literal norecursedirs values only within explicit testpaths."""
+        """Expand literal norecursedirs within explicit testpaths or exact test descendants."""
         if source.endswith(".toml"):
-            options = tomllib.loads(text).get("tool", {}).get("pytest", {}).get("ini_options", {})
+            table = tomllib.loads(text).get("tool", {}).get("pytest", {})
+            # Pytest supports both legacy ini_options and native TOML settings.
+            options = table.get("ini_options", table)
         else:
             config = ConfigParser(interpolation=None)
             config.read_string(text)
@@ -379,17 +407,28 @@ class RepoControl:
         def words(value):
             return shlex.split(value) if isinstance(value, str) else value if isinstance(value, list) else []
         base = PurePosixPath(source).parent
-        roots = {self._literal_folder(value, base) for value in words(options.get("testpaths", []))}
-        roots = {folder for folder in roots & dirs if self._is_test_root(folder)}
+        declared_roots = {self._literal_folder(value, base) for value in words(options.get("testpaths", []))}
+        roots = {folder for folder in declared_roots & dirs if self._is_test_root(folder)}
+        missing_roots = (not options.get("testpaths") or
+                         (declared_roots and None not in declared_roots and not declared_roots & dirs))
         result = {}
         for value in words(options.get("norecursedirs", [])):
             folder = self._literal_folder(value, base)
             if folder is None:
                 continue
             for candidate in dirs:
-                if any(self._inside(candidate, root) for root in roots) and (
+                under_testpaths = any(self._inside(candidate, root) for root in roots) and (
                     candidate == folder or ("/" not in value and PurePosixPath(candidate).name == value)
-                ):
+                )
+                # When testpaths is absent, or all its literal roots are absent
+                # at this pin (Airflow's monorepo config declares root "tests"),
+                # a qualified literal path can still identify a directory nested
+                # in a clearly test-only tree. Never guess bare names or globs;
+                # dynamic paths and existing non-test roots remain uncertain.
+                exact_test_path = (missing_roots and "/" in value
+                                   and candidate == folder
+                                   and self._is_test_root(PurePosixPath(folder).parent.as_posix()))
+                if under_testpaths or exact_test_path:
                     result[candidate] = {"source": source,
                                          "reason": f"Explicit pytest norecursedirs: {value}"}
         return result
@@ -494,7 +533,9 @@ class RepoControl:
             return False
         if "/src/test/resources/" in "/" + path:
             return False
-        if config.name in {"Makefile", "pytest.ini", ".pytest.ini", "pyproject.toml", "conftest.py",
+        if path == BREEZE_RUN_TESTS:
+            return True
+        if config.name in {"Makefile", "pytest.ini", ".pytest.ini", "pyproject.toml", "conftest.py", "tox.ini",
                            "pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts"}:
             return True
         if config.parent == PurePosixPath(".github/workflows"):
@@ -582,8 +623,25 @@ class RepoControl:
         rules, observations = inspect_python_scope(configs, paths, existing_rules=rules)
         notes.extend(observations)
         if not rules:
+            # Direct runner parsing retains uncertain or contradictory ignores
+            # rather than guessing, including unresolved workflow expressions.
+            runner_selectors = {path for path, content in configs.items()
+                                if (PurePosixPath(path).name == "tox.ini"
+                                    or PurePosixPath(path).parent == PurePosixPath(".github/workflows"))
+                                and re.search(r"--ignore(?:-glob)?(?:=|\s)", content)}
+            self._unresolved_rule = any(
+                ("ordinary pytest command could not be resolved" in note
+                 and any(note.startswith(path + ":") or note.startswith(path + " [")
+                         for path in runner_selectors))
+                or "literal pytest ignore target" in note
+                or "unsupported pytest ignore-glob" in note
+                or "unquoted shell pytest ignore-glob" in note
+                or ("pytest ignore-glob" in note and "exceeds the static path bound" in note)
+                or "did not establish its exclusion" in note
+                or "overlaps its runner ignore rule" in note
+                for note in observations)
             selectors = {path for path, content in configs.items()
-                         if PurePosixPath(path).name in names and re.search(
+                         if (PurePosixPath(path).name in names or path == BREEZE_RUN_TESTS) and re.search(
                              r"--ignore(?:-glob)?(?:=|\s)|\bnorecursedirs\s*=|<excludes>|\bintegrationTest\b", content)}
             if selectors:
                 self._unresolved_rule = True
@@ -685,11 +743,8 @@ class RepoControl:
         """Check object availability without triggering individual lazy fetches."""
         if not oids:
             return []
-        env = git_object_env(self.allow_fetch)
-        request = ("\n".join(oids) + "\n").encode("ascii")
-        response = self._git_bytes("cat-file", "--batch-check=%(objectname) %(objecttype)", input=request, env=env)
-        return [line.split()[0].decode("ascii") for line in response.splitlines()
-                if line.endswith(b" missing")]
+        with git_object_reader(self.repo_path) as reader:
+            return [oid for oid, kind in zip(oids, reader.check(oids), strict=True) if kind == "missing"]
 
     def _prefetch_missing(self, oids: Sequence[str]) -> None:
         """Add only missing selected blobs to a partial clone's local object store."""
@@ -706,7 +761,12 @@ class RepoControl:
             self._object_remote = resolve_remote(self.repo_path, self.remote)
         if self._object_remote is None:
             raise RuntimeError(f"No configured Git remote can supply {len(missing)} missing blobs in {self.repo_path}")
-        fetch_blob_batches(self.repo_path, self._object_remote, missing, check=True)
+        try:
+            fetch_blob_batches(self.repo_path, self._object_remote, missing, check=True)
+        finally:
+            # Git may have received a new pack (even on a partial failure).
+            # Reading is always offline and pack acquisition is explicit.
+            invalidate_git_object_reader(self.repo_path)
 
         remaining = self._missing_blobs(missing)
         if remaining:
@@ -735,28 +795,9 @@ class RepoControl:
         """Read known-present blobs, including configuration files outside source extensions."""
         if not selected:
             return
-        with subprocess.Popen(
-            ["git", "-C", str(self.repo_path), "cat-file", "--batch"],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            env=git_object_env(self.allow_fetch),
-        ) as batch:
-            assert batch.stdin is not None and batch.stdout is not None
-            try:
-                for path, oid in selected:
-                    batch.stdin.write((oid + "\n").encode("ascii"))
-                    batch.stdin.flush()
-                    header = batch.stdout.readline().split()
-                    if len(header) != 3 or header[1] != b"blob":
-                        raise RuntimeError(f"Unable to read Git blob {oid} at {path}")
-                    size = int(header[2])
-                    data = batch.stdout.read(size)
-                    if len(data) != size or batch.stdout.read(1) != b"\n":
-                        raise RuntimeError(f"Incomplete Git blob {oid} at {path}")
-                    yield path, data.decode("utf-8", errors="surrogateescape")
-            finally:
-                batch.stdin.close()
-            if batch.wait() != 0:
-                raise RuntimeError("git cat-file --batch failed")
+        with git_object_reader(self.repo_path) as reader:
+            for path, oid in selected:
+                yield path, reader.read_blob(oid, path).decode("utf-8", errors="surrogateescape")
 
     # ■—< FUNC >----------------------------------------------------------■ Git History
     @property
@@ -764,6 +805,7 @@ class RepoControl:
         """Return the cached history helper for the pinned snapshot, if initialized."""
         return self._file_history if self.snapshot_sha is not None else None
 
+    @timed("git_history")
     def trace_files(self, paths: Iterable[str]) -> dict[str, FileHistoryInfo]:
         """
             Trace repository files back to their identifiable introduction commits.
@@ -834,6 +876,7 @@ class RepoTestAnalysis:
         "match_reason", "target_evidence_complete", "module_results", "file_timing", "file_timing_reason",
         "target_basis", "origin_test_path", "origin_test_commit", "snapshot_match_status",
         "snapshot_module_paths", "snapshot_file_timing", "snapshot_module_results", "subsequent_target_evidence",
+        "pr_adjusted_file_timing", "snapshot_pr_adjusted_file_timing",
     )
     _NON_PRODUCTION_DIRS = {"test", "tests", "__tests__", "spec", "specs", "docs", "example", "examples",
                             "example_dags", "fixture", "fixtures", "test_data", "testdata",
@@ -1359,6 +1402,8 @@ class RepoTestAnalysis:
         test_sha = test_origin["sha"] or ""
         module_sha = module_origin["sha"] or ""
         edge = {"module_path": module_path, "test_add_commit": test_sha, "module_add_commit": module_sha,
+                "test_origin_path": test_origin.get("origin_path") or "",
+                "module_origin_path": module_origin.get("origin_path") or "",
                 "timing": "History unresolved", "history_note": f"Test: {test_origin['note']} Module: {module_origin['note']}"}
         if test_sha and module_sha:
             edge["timing"] = self._control.file_history.compare_additions(test_sha, module_sha)
@@ -1378,26 +1423,32 @@ class RepoTestAnalysis:
     def compare_modes(cls, repo_name, repo_path, revision, retained_paths, include_pairs=False,
                       include_timing=True, remote: str | None = None, production_include_folders: Iterable[str] = (),
                       auto_detect_production_modules: bool = False, target_basis: str = "snapshot",
-                      allow_fetch: bool = True, name_baseline: bool = False,
+                      allow_fetch: bool = True, name_baseline: bool | None = None,
                       name_baseline_test_folders: Iterable[str] = (),
-                      name_baseline_source_folders: Iterable[str] = ()):
-        """Analyze the supplied test-path dictionaries for every exclusion mode."""
+                      name_baseline_source_folders: Iterable[str] = (),
+                      methods: Iterable[str] | None = None, known_test_paths: Iterable[str] = (),
+                      pr_mode: str = "local", rq1_cache_dir=None):
+        """Analyze retained tests without treating known out-of-scope tests as production."""
         selections = {
             mode: paths if isinstance(paths, Mapping) else
             dict.fromkeys((path for path in paths if cls._test_stem(PurePosixPath(path))), ())
             for mode, paths in retained_paths.items()
         }
-        candidates = {path for paths in selections.values() for path in paths}
-        return cls(repo_name, repo_path, revision, test_paths=candidates, remote=remote, allow_fetch=allow_fetch,
-                   production_include_folders=production_include_folders,
-                   auto_detect_production_modules=auto_detect_production_modules).compare(
+        candidates = {path for paths in selections.values() for path in paths} | set(known_test_paths)
+        with span("snapshot_index"):
+            analysis = cls(repo_name, repo_path, revision, test_paths=candidates, remote=remote, allow_fetch=allow_fetch,
+                           production_include_folders=production_include_folders,
+                           auto_detect_production_modules=auto_detect_production_modules)
+        return analysis.compare(
             selections, include_pairs=include_pairs, include_timing=include_timing, target_basis=target_basis,
             name_baseline=name_baseline, name_baseline_test_folders=name_baseline_test_folders,
-            name_baseline_source_folders=name_baseline_source_folders)
+            name_baseline_source_folders=name_baseline_source_folders, methods=methods, pr_mode=pr_mode,
+            rq1_cache_dir=rq1_cache_dir)
 
     def compare(self, retained_paths: Mapping, *, include_pairs: bool = False, include_timing: bool = True,
-                target_basis: str = "snapshot", name_baseline: bool = False,
-                name_baseline_test_folders: Iterable[str] = (), name_baseline_source_folders: Iterable[str] = ()):
+                target_basis: str = "snapshot", name_baseline: bool | None = None,
+                name_baseline_test_folders: Iterable[str] = (), name_baseline_source_folders: Iterable[str] = (),
+                methods: Iterable[str] | None = None, pr_mode: str = "local", rq1_cache_dir=None):
         """
             Compare test files against the full production index at the pinned revision.
 
@@ -1410,59 +1461,100 @@ class RepoTestAnalysis:
             :param name_baseline: Also compare a Vic-derived pinned filename Baseline on exactly the
                                   selected cohort. Its heuristic links never modify assertion targets
                                   and it is reported only when Git timing is enabled.
+            :param methods: Select assertion, baseline, or both. Baseline alone observes the pinned
+                            snapshot and skips assertion analysis. The naming method computes the
+                            Git order of its own links.
             :param name_baseline_test_folders: Optional relative test roots for Baseline layout ties.
             :param name_baseline_source_folders: Optional relative source roots for Baseline layout ties.
+            :param pr_mode: "off" skips PR evidence; "local" checks existing refs only;
+                            "fetch" explicitly acquires missing candidate PR heads/rename blobs.
         """
-        from .rq1_git_detail import GitDetailEvidence
-
         if target_basis not in {"origin", "snapshot"}:
             raise ValueError("target_basis must be origin or snapshot.")
+        selected_methods = normalize_rq1_methods(methods, name_baseline=name_baseline)
+        name_baseline = "baseline" in selected_methods
         include_timing = include_timing or include_pairs
+        pr_mode = normalize_pr_mode(pr_mode)
+        pr_timing = (PRTiming(self._control.repo_path, mode=pr_mode, remote=self._control.remote,
+                              cache_dir=rq1_cache_dir)
+                     if pr_mode != "off" and (include_timing or name_baseline) else None)
         selections = {}
         for mode, paths in retained_paths.items():
             filters = paths if isinstance(paths, Mapping) else {}
             selections[mode] = {p: frozenset(filters.get(p) or ()) for p in paths if p in self.tests}
+        if "assertion" not in selected_methods:
+            # Do not synthesize assertion counters, evidence or module targets
+            # from filename links. Build just the common cohort and attach the
+            # naming method's own counts and audit rows.
+            from .rq1_baseline import attach_name_baseline
+            summaries = {
+                mode: {"rq1_cohort": self.cohort, "rq1_status": "baseline_compared",
+                       "rq1_selected": len(files), "rq1_target_basis": "snapshot"}
+                for mode, files in selections.items()
+            }
+            rows = [
+                {"repo": self.repo_name, "snapshot_sha": self.revision,
+                 "mode": mode, "test_path": test, "target_basis": "snapshot"}
+                for mode, files in selections.items() for test in sorted(files)
+            ] if include_pairs else []
+            attach_name_baseline(self, selections, summaries, rows,
+                                 test_folders=name_baseline_test_folders,
+                                 source_folders=name_baseline_source_folders, pr_timing=pr_timing)
+            return summaries, rows
+
+        from .rq1_git_detail import GitDetailEvidence
+
         selected = {test for files in selections.values() for test in files}
-        assertions = self._read_assertions(selected)
-        GitDetailEvidence(self._control.repo_path, self.revision, remote=self._control.remote,
-                          allow_fetch=self._control.allow_fetch).enrich(
-            assertions, self._test_blobs, self._module_blobs, python_modules=self.modules)
+        counter("snapshot_tests", len(selected))
+        with span("snapshot_assertions"):
+            assertions = self._read_assertions(selected)
+        with span("snapshot_enrich"):
+            GitDetailEvidence(self._control.repo_path, self.revision, remote=self._control.remote,
+                              allow_fetch=self._control.allow_fetch).enrich(
+                assertions, self._test_blobs, self._module_blobs, python_modules=self.modules)
         matches = {}
         # Origin matching also needs files whose pinned assertions have no verified target.
         history_paths = set(selected) if target_basis == "origin" else set()
-        for files in selections.values():
-            for test, excluded in files.items():
-                key = (test, excluded)
-                if key not in matches:
-                    match = self._match(test, assertions.get(test), excluded)
-                    matches[key] = match
-                    if include_timing and match.targets:
-                        history_paths.add(test)
-                        history_paths.update(match.targets)
+        with span("snapshot_matching"):
+            for files in selections.values():
+                for test, excluded in files.items():
+                    key = (test, excluded)
+                    if key not in matches:
+                        match = self._match(test, assertions.get(test), excluded)
+                        matches[key] = match
+                        if include_timing and match.targets:
+                            history_paths.add(test)
+                            history_paths.update(match.targets)
         del assertions
         history = self._control.trace_files(sorted(history_paths)) if history_paths else {}
 
         snapshot_edges = {}
-        snapshot_summary, snapshot_rows = self._summarize_matches(
-            selections, matches, history, include_pairs, include_timing, snapshot_edges)
+        with span("snapshot_summary"):
+            snapshot_summary, snapshot_rows = self._summarize_matches(
+                selections, matches, history, include_pairs, include_timing, snapshot_edges, pr_timing=pr_timing)
         if target_basis == "snapshot":
-            if name_baseline and include_timing:
+            if name_baseline and (include_timing or methods is not None):
                 from .rq1_baseline import attach_name_baseline
                 attach_name_baseline(self, selections, snapshot_summary, snapshot_rows,
-                                     test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders)
+                                     test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders,
+                                     pr_timing=pr_timing)
             return snapshot_summary, snapshot_rows
 
         from .rq1_origin import collect_origin_results
-        origins = collect_origin_results(self, selections, history, include_timing=include_timing)
-        summaries, rows = self._summarize_matches(
-            selections, {key: result.match for key, result in origins.items()}, history,
-            include_pairs, include_timing, snapshot_edges, origins=origins)
+        with span("origin_replay"):
+            origins = collect_origin_results(self, selections, history, include_timing=include_timing,
+                                             cache_dir=rq1_cache_dir)
+        with span("origin_summary"):
+            summaries, rows = self._summarize_matches(
+                selections, {key: result.match for key, result in origins.items()}, history,
+                include_pairs, include_timing, snapshot_edges, origins=origins, pr_timing=pr_timing)
         for mode, summary in summaries.items():
             summary["rq1_snapshot_baseline"] = snapshot_summary[mode]
         observations = {}
         if rows:
             from .rq1_observations import subsequent_observations
-            observations = subsequent_observations(self, origins, matches, snapshot_edges)
+            with span("subsequent_evidence"):
+                observations = subsequent_observations(self, origins, matches, snapshot_edges)
         for row, baseline in zip(rows, snapshot_rows, strict=True):
             key = (row["test_path"], selections[row["mode"]][row["test_path"]])
             origin = origins[key]
@@ -1472,18 +1564,33 @@ class RepoTestAnalysis:
                        snapshot_module_paths=baseline["module_paths"],
                        snapshot_file_timing=baseline["file_timing"],
                        snapshot_module_results=baseline["module_results"])
-        if name_baseline and include_timing:
+            if pr_timing is not None:
+                row["snapshot_pr_adjusted_file_timing"] = baseline["pr_adjusted_file_timing"]
+        if name_baseline and (include_timing or methods is not None):
             from .rq1_baseline import attach_name_baseline
             attach_name_baseline(self, selections, summaries, rows,
-                                 test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders)
+                                 test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders,
+                                 pr_timing=pr_timing)
         return summaries, rows
 
     def _summarize_matches(self, selections, matches, history, include_pairs, include_timing, snapshot_edges,
-                           *, origins=None):
+                           *, origins=None, pr_timing=None):
         """Apply the same per-file and per-pair counting rules to either observation point."""
+        if include_timing and pr_timing is not None:
+            if origins is None:
+                # Resolve the distinct edge union before acquiring any PR refs;
+                # exclusions can yield different target subsets in each mode.
+                for (test, _), match in matches.items():
+                    for target in match.targets:
+                        if (test, target) not in snapshot_edges:
+                            snapshot_edges[test, target] = self._module_timing(history[test], history[target], test, target)
+                pr_timing.annotate(snapshot_edges.values())
+            else:
+                pr_timing.annotate(edge for origin in origins.values() for edge in origin.modules)
         summaries, rows = {}, []
         for mode, files in selections.items():
             counts = Counter()
+            adjusted = PRTimingSummary() if include_timing and pr_timing is not None else None
             timing_by_match = {label: dict.fromkeys(self.FILE_TIMINGS, 0) for label in self.MATCH_LABELS.values()}
             for test, excluded in sorted(files.items()):
                 match = matches[test, excluded]
@@ -1524,9 +1631,17 @@ class RepoTestAnalysis:
                                     edge["test_add_commit"] if edge["test_add_commit"] in commits else "")}
                     modules.append(edge)
                     counts["rq1_pair_" + edge["timing"].lower().replace(" ", "_")] += 1
+                    if adjusted is not None:
+                        adjusted.add_pair(edge)
                 file_timing, file_reason = self._file_timing(match, modules)
                 counts["rq1_file_" + file_timing.lower()] += 1
                 timing_by_match[self.MATCH_LABELS[match.status]][file_timing] += 1
+                if adjusted is not None:
+                    # Re-evaluate every verified edge with the original match
+                    # completeness rules, never collapse multi-target files.
+                    adjusted_label, _ = self._file_timing(
+                        match, [{**edge, "timing": edge["pr_adjusted_timing"]} for edge in modules])
+                    adjusted.add_file(adjusted_label)
 
                 # The original timing columns describe only uniquely matched tests.
                 single = modules[0] if match.status == "Matched" else {}
@@ -1546,10 +1661,14 @@ class RepoTestAnalysis:
                         "match_reason": match.reason, "target_evidence_complete": match.complete,
                         "module_results": json.dumps(modules), "file_timing": file_timing, "file_timing_reason": file_reason,
                     })
+                    if adjusted is not None:
+                        rows[-1]["pr_adjusted_file_timing"] = adjusted_label
             summaries[mode] = {field: counts[field] for field in self.SUMMARY_FIELDS if field != "rq1_snapshot_baseline"}
             summaries[mode]["rq1_target_basis"] = "origin" if origins is not None else "snapshot"
             summaries[mode].update(rq1_selected=len(files), rq1_cohort=self.cohort, rq1_timing_by_match=timing_by_match,
                                    rq1_status="compared" if files else "no_tests_retained")
+            if adjusted is not None:
+                summaries[mode]["rq1_pr_timing"] = adjusted.as_dict()
             if self.auto_detect_production_modules and origins is None:
                 summaries[mode]["rq1_recovered_modules"] = self.recovered_production_modules
             if not include_timing:

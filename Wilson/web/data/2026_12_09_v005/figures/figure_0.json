@@ -1,0 +1,114 @@
+{
+  "categories": [
+    "python",
+    "java",
+    "scala",
+    "javascript",
+    "typescript",
+    "go",
+    "c",
+    "rust",
+    "dart",
+    "kotlin",
+    "other"
+  ],
+  "id": "languages",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "repo": "apache-airflow",
+      "total": 15817,
+      "values": {
+        "c": 0,
+        "dart": 0,
+        "go": 139,
+        "java": 17,
+        "javascript": 50,
+        "kotlin": 87,
+        "other": 5179,
+        "python": 8842,
+        "rust": 0,
+        "scala": 1,
+        "typescript": 1502
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-beam",
+      "total": 16032,
+      "values": {
+        "c": 0,
+        "dart": 536,
+        "go": 1148,
+        "java": 7156,
+        "javascript": 45,
+        "kotlin": 106,
+        "other": 5132,
+        "python": 1701,
+        "rust": 32,
+        "scala": 1,
+        "typescript": 175
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-iceberg-python",
+      "total": 320,
+      "values": {
+        "c": 1,
+        "dart": 0,
+        "go": 0,
+        "java": 0,
+        "javascript": 0,
+        "kotlin": 0,
+        "other": 87,
+        "python": 232,
+        "rust": 0,
+        "scala": 0,
+        "typescript": 0
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-spark",
+      "total": 27796,
+      "values": {
+        "c": 1,
+        "dart": 0,
+        "go": 0,
+        "java": 1398,
+        "javascript": 52,
+        "kotlin": 0,
+        "other": 18117,
+        "python": 1530,
+        "rust": 18,
+        "scala": 6680,
+        "typescript": 0
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-superset",
+      "total": 12304,
+      "values": {
+        "c": 0,
+        "dart": 0,
+        "go": 0,
+        "java": 0,
+        "javascript": 74,
+        "kotlin": 0,
+        "other": 4139,
+        "python": 3464,
+        "rust": 0,
+        "scala": 0,
+        "typescript": 4627
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "selectedLanguages": [
+    "python"
+  ],
+  "unit": "files"
+}

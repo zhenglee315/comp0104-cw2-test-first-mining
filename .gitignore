@@ -20,3 +20,18 @@ __pycache__/
 
 # Clones made by the Vic/README.md commands (full history; never commit them)
 /repos/
+
+# Rebuildable local audit-browser caches (may contain detailed per-file evidence).
+# Keep original versioned archive CSV/JSON artifacts trackable.
+/Wilson/results/derived/*/audit_data.js
+/Wilson/results/derived/*/audit_data_provenance.json
+
+# Native stage CSV local-browser adapter caches; original archive files remain trackable.
+/Wilson/results/derived/*/stage_audit_data.js
+/Wilson/results/derived/*/stage_audit_data_provenance.json
+
+# Rebuildable, local-only per-path runner replay; track its public aggregate JSON.
+/Wilson/results/derived/vic_discovery_replay_paths.csv
+
+# Private versioned RQ1 compute memoization (not immutable run archives).
+/Wilson/results/.cache/

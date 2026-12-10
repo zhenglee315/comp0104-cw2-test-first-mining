@@ -1,0 +1,225 @@
+{
+  "categories": [
+    "Linked",
+    "Ambiguous",
+    "Unmatched",
+    "Unsupported"
+  ],
+  "id": "baseline_matching",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2446,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 2046,
+      "values": {
+        "Ambiguous": 35,
+        "Linked": 1919,
+        "Unmatched": 92,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2348,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 2006,
+      "values": {
+        "Ambiguous": 35,
+        "Linked": 1886,
+        "Unmatched": 85,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2414,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 2046,
+      "values": {
+        "Ambiguous": 35,
+        "Linked": 1919,
+        "Unmatched": 92,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 145,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "Ambiguous": 3,
+        "Linked": 128,
+        "Unmatched": 2,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 145,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "Ambiguous": 3,
+        "Linked": 128,
+        "Unmatched": 2,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 140,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "total": 133,
+      "values": {
+        "Ambiguous": 3,
+        "Linked": 128,
+        "Unmatched": 2,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 121,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 85,
+        "Unmatched": 36,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 76,
+        "Unmatched": 17,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 93,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 76,
+        "Unmatched": 17,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 53,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-burr",
+      "total": 35,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 28,
+        "Unmatched": 7,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 53,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "total": 35,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 28,
+        "Unmatched": 7,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-burr",
+      "total": 33,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 26,
+        "Unmatched": 7,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1342,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 1325,
+      "values": {
+        "Ambiguous": 91,
+        "Linked": 725,
+        "Unmatched": 509,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1151,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 1134,
+      "values": {
+        "Ambiguous": 83,
+        "Linked": 713,
+        "Unmatched": 338,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1127,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 1110,
+      "values": {
+        "Ambiguous": 82,
+        "Linked": 690,
+        "Unmatched": 338,
+        "Unsupported": 0
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "snapshot",
+  "unit": "files"
+}

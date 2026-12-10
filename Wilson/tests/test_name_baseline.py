@@ -3,14 +3,29 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import Mock, patch
 
 from COMMON.rq1_baseline import NameBaseline
 from COMMON.rq1_python import index_python_modules
-from COMMON.tools_repo import RepoTestAnalysis
+from COMMON.tools_repo import RepoTestAnalysis, normalize_rq1_methods
 
 
 class NameRulesTest(unittest.TestCase):
+    def test_method_selection_normalization_and_legacy_flag(self):
+        self.assertEqual(normalize_rq1_methods(), ("assertion",))
+        self.assertEqual(normalize_rq1_methods(name_baseline=False), ("assertion",))
+        self.assertEqual(normalize_rq1_methods(name_baseline=True), ("assertion", "baseline"))
+        self.assertEqual(normalize_rq1_methods(["baseline"]), ("baseline",))
+        self.assertEqual(normalize_rq1_methods(["baseline", "assertion", "baseline"]),
+                         ("assertion", "baseline"))
+        for invalid in ([], "baseline", ["unknown"], [1], {"baseline": True}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                normalize_rq1_methods(invalid)
+        with self.assertRaises(ValueError):
+            normalize_rq1_methods(["assertion"], name_baseline=True)
+
     def test_four_rules_layout_and_import_guard(self):
         paths = [
             "src/pkg/table/__init__.py", "src/pkg/table/decoder.py",
@@ -48,6 +63,108 @@ class NameRulesTest(unittest.TestCase):
         self.assertEqual((result["link_status"], result["link_rule"], result["module_path"]),
                          ("ambiguous", "same_name", None))
         self.assertEqual(result["candidate_paths"], ["x/rest_auth.py", "y/rest_auth.py"])
+
+    def test_similarity_resolves_prior_ambiguity_and_accepts_zero_call_import(self):
+        paths = ["x/rest_auth.py", "y/rest_auth.py", "z/rest/auth.py", "pkg/reader.py"]
+        baseline = NameBaseline(paths, import_modules={"x.rest_auth": (paths[0],), "pkg.reader": (paths[-1],)})
+        link = baseline.match("tests/test_rest_auth.py", "from x import rest_auth\n")
+        self.assertEqual((link["link_status"], link["link_rule"], link["module_path"]),
+                         ("linked", "similar_name", paths[0]))
+        self.assertEqual((link["former_name_status"], link["former_name_rule"]), ("ambiguous", "same_name"))
+        self.assertEqual(link["former_name_candidates"], paths[:2])
+        self.assertTrue(link["imports_module"])
+        self.assertEqual(link["candidates"], [{"module_path": paths[0], "calls": 0, "name_similarity": 1.0}])
+
+        # A syntactically valid import can participate in fallback even when a
+        # different part of the file fails to parse. Calls are not required.
+        link = baseline.match("tests/test_reads.py", "import pkg.reader\nbroken(")
+        self.assertTrue(link["parse_has_error"])
+        self.assertEqual((link["link_rule"], link["module_path"]), ("similar_name", paths[-1]))
+        self.assertEqual(link["candidates"][0]["calls"], 0)
+        # Git's surrogateescaped blob decoding must not prevent import evidence
+        # from an otherwise readable file with a non-UTF-8 comment.
+        source = b"import pkg.reader\n# legacy encoding: \xff\n".decode("utf-8", errors="surrogateescape")
+        link = baseline.match("tests/test_reads.py", source)
+        self.assertEqual((link["link_rule"], link["module_path"]), ("similar_name", paths[-1]))
+
+    def test_truncation_chooses_name_before_import_guard(self):
+        paths = ["pkg/glue_profile.py", "pkg/glue.py", "x/service.py", "y/service.py"]
+        index = {path.removesuffix(".py").replace("/", "."): (path,) for path in paths}
+        baseline = NameBaseline(paths, import_modules=index)
+        result = baseline.match("tests/test_glue_profile_extra.py", "import pkg.glue\n")
+        self.assertEqual((result["link_status"], result["former_name_rule"], result["former_name_status"]),
+                         ("unmatched", "drop_last_word", "unmatched"))
+        self.assertEqual(result["former_name_candidates"], [paths[0]])
+        # An imported member of a duplicate truncation does not disambiguate
+        # the *name* stage; the separate code stage may choose it instead.
+        result = baseline.match("tests/test_service_extra.py", "import x.service\n")
+        self.assertEqual((result["link_rule"], result["former_name_status"], result["former_name_rule"]),
+                         ("similar_name", "ambiguous", "drop_last_word"))
+
+    def test_similarity_uses_rounded_score_then_calls_then_lexical_path(self):
+        paths = ["pkg/readera.py", "pkg/readerb.py"]
+        baseline = NameBaseline(reversed(paths), import_modules={"pkg.readera": (paths[0],), "pkg.readerb": (paths[1],)})
+        source = "import pkg.readera as a\nfrom pkg.readerb import run as b\n"
+        tied = baseline.match("tests/test_reader.py", source)
+        self.assertEqual(tied["module_path"], paths[0])
+        with_calls = baseline.match("tests/test_reader.py", source + "a.run()\nb()\nb()\n")
+        self.assertEqual(with_calls["module_path"], paths[1])
+        self.assertEqual(with_calls["candidates"], [
+            {"module_path": paths[0], "calls": 1, "name_similarity": .92},
+            {"module_path": paths[1], "calls": 2, "name_similarity": .92},
+        ])
+        self.assertEqual(baseline.match("tests/test_completely_unrelated.py", source + "b()\n")["link_status"], "unmatched")
+
+    def test_fallback_requires_unique_explicit_import(self):
+        paths = ["x/pkg/reader.py", "y/pkg/reader.py"]
+        baseline = NameBaseline(paths, import_modules={"pkg.reader": tuple(paths)})
+        for source in ("import pkg.reader", "from pkg.reader import run", "from pkg.reader import *"):
+            with self.subTest(source=source):
+                result = baseline.match("tests/test_reads.py", source)
+                self.assertEqual(result["link_status"], "unmatched")
+                self.assertEqual(result["candidates"], [])
+
+    def test_no_cross_package_name_or_code_link_in_explicit_src_tests_project(self):
+        paths = ["a/src/pkg_a/unrelated.py", "b/src/pkg_b/reader.py", "b/src/pkg_b/reads.py"]
+        baseline = NameBaseline(paths, import_modules={"pkg_b.reader": (paths[1],), "pkg_b.reads": (paths[2],)})
+        for test, source in (("a/tests/test_reader.py", None),
+                             ("a/tests/test_reads.py", "import pkg_b.reads"),
+                             ("a/tests/test_reading.py", "import pkg_b.reader")):
+            with self.subTest(test=test):
+                result = baseline.match(test, source)
+                self.assertEqual(result["link_status"], "unmatched")
+                self.assertEqual(result["candidate_paths"], [])
+                self.assertEqual(result["candidates"], [])
+
+    def test_helper_threshold_uses_union_and_all_python_name_links(self):
+        paths = ["pkg/reader.py", "pkg/filler.py"]
+        baseline = NameBaseline(paths, import_modules={"pkg.reader": (paths[0],)})
+        test = "tests/test_reads.py"
+        fillers = [f"tests/{i}/test_filler.py" for i in range(9)]
+        # Name-linked tests still supply helper evidence; all sources are read
+        # once from a sorted, deduplicated union across modes.
+        source = {test: b"import pkg.reader\n", **{p: b"" for p in fillers}}
+        selections = {"included": dict.fromkeys([test, *fillers]), "automatic": {test: ()}}
+        reader = Mock(side_effect=lambda selected, blobs: ((p, source[p]) for p in selected))
+        analysis = SimpleNamespace(_read_sources=reader, _test_blobs={},
+                                   _control=SimpleNamespace(trace_files=lambda paths: dict.fromkeys(paths, {})),
+                                   _module_timing=lambda *args: {"timing": "Before"})
+        summaries, links = baseline.collect(analysis, selections)
+        self.assertEqual(reader.call_args.args[0], sorted(source))
+        self.assertEqual(reader.call_count, 1)
+        self.assertEqual(summaries["automatic"]["rule_counts"]["similar_name"], 1)
+        self.assertEqual(summaries["included"]["rule_counts"]["similar_name"], 1)
+        self.assertEqual(summaries["automatic"]["schemaVersion"], 2)
+        self.assertEqual(links[test]["excluded_helper_paths"], [])
+
+        # Once a second name-linked file imports reader, it is above 10%,
+        # excluded identically in both modes. Name rule itself still wins.
+        source[fillers[0]] = b"import pkg.reader\n"
+        summaries, links = baseline.collect(analysis, selections)
+        self.assertEqual(summaries["automatic"]["linked"], 0)
+        self.assertEqual(summaries["included"]["linked"], len(fillers))
+        self.assertEqual(links[test]["excluded_helper_paths"], [paths[0]])
+        self.assertEqual(links[fillers[0]]["link_rule"], "same_name")
 
     def test_default_layout_uses_conventional_package_and_test_folders(self):
         baseline = NameBaseline(["src/pkg/__init__.py", "src/pkg/x/service.py", "src/pkg/y/service.py"])
@@ -107,6 +224,36 @@ class BaselineGitTest(unittest.TestCase):
                                               name_baseline_source_folders=["src/pkg"],
                                               **kwargs)
 
+    def test_explicit_methods_bypass_unselected_analysis(self):
+        self.commit("Test first", {"tests/test_reader.py": "def test_read(): assert True\n"})
+        self.commit("Namesake implementation", {"src/pkg/reader.py": "def read(): return True\n"})
+        modes = {"included": {"tests/test_reader.py": ()}, "automatic": {}, "manual": {}}
+
+        # A Baseline-only run must never replay historical assertion bodies.
+        with (patch.object(RepoTestAnalysis, "_read_assertions", side_effect=AssertionError("assertions")),
+              patch("COMMON.rq1_git_detail.GitDetailEvidence.enrich", side_effect=AssertionError("Git evidence")),
+              patch("COMMON.rq1_origin.collect_origin_results", side_effect=AssertionError("origin replay"))):
+            baseline, rows = self.compare(modes, methods=["baseline"], target_basis="origin",
+                                          include_pairs=True)
+        self.assertEqual(baseline["included"]["rq1_status"], "baseline_compared")
+        self.assertEqual(baseline["included"]["rq1_target_basis"], "snapshot")
+        self.assertEqual(baseline["included"]["rq1_name_baseline"]["before"], 1)
+        self.assertEqual(baseline["automatic"]["rq1_status"], "baseline_compared")
+        self.assertEqual(baseline["automatic"]["rq1_selected"], 0)
+        self.assertNotIn("rq1_matched", baseline["included"])
+        self.assertNotIn("rq1_snapshot_baseline", baseline["included"])
+        self.assertNotIn("match_status", rows[0])
+        self.assertEqual(rows[0]["target_basis"], "snapshot")
+        self.assertEqual(json.loads(rows[0]["name_baseline"])["link_status"], "linked")
+        with patch.object(NameBaseline, "collect", side_effect=AssertionError("Baseline collection")):
+            assertion, _ = self.compare(modes, methods=["assertion"], target_basis="snapshot")
+        self.assertIn("rq1_matched", assertion["included"])
+        self.assertNotIn("rq1_name_baseline", assertion["included"])
+        both, _ = self.compare(modes, methods=["assertion", "baseline"], target_basis="snapshot")
+        self.assertEqual(both["included"]["rq1_name_baseline"], baseline["included"]["rq1_name_baseline"])
+        self.assertEqual({k: v for k, v in both["included"].items() if k != "rq1_name_baseline"},
+                         assertion["included"])
+
     def test_baseline_independent_from_verified_matches_and_mode_totals(self):
         self.commit("Implementation before test", {"src/pkg/logic.py": "def action(): return True\n",
                                                    "src/pkg/__init__.py": ""})
@@ -127,7 +274,7 @@ class BaselineGitTest(unittest.TestCase):
         self.assertEqual((baseline["selected"], baseline["linked"], baseline["unmatched"],
                           baseline["unsupported"], baseline["before"]), (3, 1, 1, 1, 1))
         self.assertEqual(baseline["rule_counts"], {"same_name": 1, "test_init": 0,
-                                                   "name_as_path": 0, "drop_last_word": 0})
+                                                   "name_as_path": 0, "drop_last_word": 0, "similar_name": 0})
         self.assertEqual(stats["automatic"]["rq1_after"], 1)
         self.assertEqual(stats["automatic"]["rq1_name_baseline"]["selected"], 1)
         self.assertEqual(stats["manual"]["rq1_name_baseline"]["selected"], 0)
