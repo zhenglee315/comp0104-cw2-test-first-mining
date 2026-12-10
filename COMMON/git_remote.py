@@ -95,8 +95,15 @@ def fetch_pr_refs(repo_path: str | Path, remote: str, numbers: Sequence[int]) ->
             return True
         refspecs = "".join(f"refs/pull/{n}/head:refs/pr/{n}\n" for n in batch)
         try:
-            result = subprocess.run(args, input=refspecs.encode("ascii"), capture_output=True,
-                                    env={**git_object_env(True), "GIT_TERMINAL_PROMPT": "0"}, timeout=180)
+            result = subprocess.run(
+                args,
+                input=refspecs.encode("ascii"),
+                capture_output=True,
+                # Git translates this diagnostic. Keep the error wording stable
+                # so missing refs can be distinguished from transport failures.
+                env={**git_object_env(True), "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C", "LANG": "C"},
+                timeout=180,
+            )
         except subprocess.TimeoutExpired:
             return False
         if not result.returncode:

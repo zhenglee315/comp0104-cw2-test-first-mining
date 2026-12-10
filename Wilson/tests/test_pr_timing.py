@@ -442,6 +442,27 @@ class SharedPRTimingTest(unittest.TestCase):
         self.assertEqual(options["env"]["GIT_TERMINAL_PROMPT"], "0")
         self.assertEqual(options["timeout"], 180)
 
+    def test_pr_fetch_forces_c_locale_so_localized_missing_refs_split(self):
+        local_refs = set()
+
+        def run(args, **kwargs):
+            if "for-each-ref" in args:
+                output = "".join(f"{ref}\n" for ref in sorted(local_refs)).encode("ascii")
+                return subprocess.CompletedProcess(args, 0, output, b"")
+            request = kwargs["input"].decode("ascii")
+            if "refs/pull/102/head" in request:
+                if kwargs["env"].get("LC_ALL") == "C":
+                    error = b"fatal: couldn't find remote ref refs/pull/102/head"
+                else:
+                    error = "fatal: 无法找到远程引用 refs/pull/102/head".encode("utf-8")
+                return subprocess.CompletedProcess(args, 128, b"", error)
+            local_refs.add("refs/pr/101")
+            return subprocess.CompletedProcess(args, 0, b"", b"")
+
+        with patch("COMMON.git_remote.subprocess.run", side_effect=run):
+            self.assertTrue(fetch_pr_refs(self.repo, "origin", [101, 102]))
+        self.assertEqual(local_refs, {"refs/pr/101"})
+
 
 if __name__ == "__main__":
     unittest.main()
