@@ -310,9 +310,9 @@
     "研究总体"
   ],
   "populationDescription": [
-    "Five explicitly configured Apache repositories (Airflow, Beam, Iceberg Python, Spark and Superset), each pinned to a commit SHA; older saved runs may differ. Compare No exclusions, Automatic and Manual scope policies.",
-    "คลังโค้ด Apache ห้าแห่งที่กำหนดชัดเจน (Airflow, Beam, Iceberg Python, Spark และ Superset) ตรึง commit SHA แยกกัน ผลที่บันทึกไว้ก่อนหน้าอาจมีขอบเขตต่างกัน เปรียบเทียบ No exclusions, Automatic และ Manual",
-    "当前明确配置五个 Apache 仓库（Airflow、Beam、Iceberg Python、Spark 和 Superset），各自固定到提交 SHA；历史保存结果可能采用不同范围。对比 No exclusions、Automatic 和 Manual 三种范围策略。"
+    "Five explicitly configured Apache repositories (Airflow, Superset, Iceberg Python, Libcloud and Burr), each pinned to a commit SHA; older saved runs may differ. Compare No exclusions, Automatic and Manual scope policies.",
+    "คลังโค้ด Apache ห้าแห่งที่กำหนดชัดเจน (Airflow, Superset, Iceberg Python, Libcloud และ Burr) ตรึง commit SHA แยกกัน ผลที่บันทึกไว้ก่อนหน้าอาจมีขอบเขตต่างกัน เปรียบเทียบ No exclusions, Automatic และ Manual",
+    "当前明确配置五个 Apache 仓库（Airflow、Superset、Iceberg Python、Libcloud 和 Burr），各自固定到提交 SHA；历史保存结果可能采用不同范围。对比 No exclusions、Automatic 和 Manual 三种范围策略。"
   ],
   "discoveryMatching": [
     "Discovery ≠ matching",

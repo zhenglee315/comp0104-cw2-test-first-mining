@@ -198,6 +198,30 @@ class RepoControlTest(unittest.TestCase):
                 self.assertEqual({row["folder"]: row["skipped_files"] for row in report["folders"]},
                                  {"tests/integration": 2, "tests/integration/nested": 1})
 
+    def test_manual_exclusion_can_name_an_exact_file(self):
+        sources = {
+            "src/app.py": "APP = 1\n",
+            "tests/unit/test_app.py": "UNIT = 2\n",
+            "tests/integration/test_live.py": "LIVE = 3\n",
+            "tests/integration/test_offline.py": "OFFLINE = 4\n",
+        }
+        for path, content in sources.items():
+            self.write(path, content)
+        self.commit("Add exact-file exclusion case")
+        expected = {path for path in sources if path != "tests/integration/test_live.py"}
+        for batch in (False, True):
+            with self.subTest(batch=batch):
+                controller = RepoControl(
+                    repo_path=self.repo, batch=batch, extensions={".py"},
+                    exclude_folders=["tests/integration/test_live.py"],
+                )
+                self.assertEqual(set(dict(controller.files_iter_contents())), expected)
+                report = controller.exclusion_report
+                self.assertEqual(report["mode"], "manual")
+                self.assertEqual(report["skipped_files"], 1)
+                self.assertEqual(report["folders"][0]["kind"], "file")
+                self.assertEqual(report["folders"][0]["folder"], "tests/integration/test_live.py")
+
     def test_manual_exclusion_folders_must_be_relative_non_root_paths(self):
         for folder in ("", ".", "..", "../outside", "tests/../src", "/absolute/path"):
             with self.subTest(folder=folder), self.assertRaises(ValueError):

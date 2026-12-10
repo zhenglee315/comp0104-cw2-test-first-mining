@@ -169,7 +169,7 @@ A researcher can use `production_include_folders` to admit a repository-relative
 
 #### Automatic module recovery and Git timing
 
-We compared the optional Python module recovery switch off and on using the same snapshot and retained test methods within each repository and mode. The Manual cohort uses the six-repository folder list in the main script. Newly eligible modules go through the existing assertion and Git evidence checks before a pair can contribute to timing. The switch supplies no introduction date or ancestry evidence. [Matching rules, pinned revisions and results](MATCH.md#automatic-recovery-of-directory-filtered-python-modules)
+We compared the optional Python module recovery switch off and on using the same snapshot and retained test methods within each repository and mode. The Manual cohort uses the historical six-repository folder list from that experiment, not the final five-repository cohort. Newly eligible modules go through the existing assertion and Git evidence checks before a pair can contribute to timing. The switch supplies no introduction date or ancestry evidence. [Matching rules, pinned revisions and results](MATCH.md#automatic-recovery-of-directory-filtered-python-modules)
 
 | Selection | Test files | Before | Same | After | Unclear | Mixed | Unresolved |
 |---|---:|---:|---:|---:|---:|---:|---:|

@@ -14,29 +14,75 @@ from Wilson.web.update_flow_data import refresh_flow_data
 if __name__ == "__main__":
     from matplotlib import pyplot as plt
 
+    # Evidence-based unit-suite exclusions. Airflow, Iceberg Python and Superset
+    # keep automatic mode active; Libcloud and Burr have no supported automatic
+    # rules, so their reviewed manual lists also define the active scan.
+    final_exclusions = {
+        "apache-airflow": [
+            "airflow-core/tests/system",
+            "dev/breeze/tests/integration_tests",
+            # Separate Breeze E2E and SDK integration runners in the CI workflows.
+            "airflow-e2e-tests/tests",
+            "task-sdk-integration-tests/tests",
+        ],
+        "apache-burr": [
+            # Separate examples runner and non-Python UI/website trees.
+            "examples",
+            "website",
+            "telemetry",
+            # Dependencies and Bedrock cases run in dedicated CI jobs.
+            "tests/integrations/persisters",
+            "tests/integrations/test_bip0042_bedrock.py",
+        ],
+        "apache-iceberg-python": ["tests/integration", "tests/benchmark", "tests/notebooks"],
+        "apache-libcloud": [
+            # The tox unit target ignores benchmarks; integration and contributor
+            # checks use separate runners rather than the unit-test suite.
+            "libcloud/test/benchmarks",
+            "integration",
+            "contrib",
+            "docs",
+        ],
+        "apache-superset": [
+            "tests/integration_tests",
+            "tests/testcontainers",
+            "superset-frontend/playwright/tests",
+        ],
+    }
+
     analysis = RepositoryAnalysis(
         repo=[
-            "apache-airflow", "apache-beam", "apache-iceberg-python",
-            "apache-spark", "apache-superset",
-        ],  # Explicit Python study cohort; exclude the separate Java Iceberg repository.
-        revision="HEAD",
+            "apache-airflow", "apache-burr", "apache-iceberg-python",
+            "apache-libcloud", "apache-superset",
+        ],  # Final Python study cohort; exclude the separate Java Iceberg repository.
+        # Frozen pins from Wilson/results/frozen/manifest.csv (2026-12-09T21:54:00Z).
+        revision={
+            "apache-airflow": "a81680fb209240cf1882f96a9e41042b79e4d506",
+            "apache-burr": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+            "apache-iceberg-python": "b12638480d1c3b32f0c9366047e524e53c568ab2",
+            "apache-libcloud": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+            "apache-superset": "99ae807405d82c2e2d5719cd51b57129c8fec7b3",
+        },
         languages=["python"],  # Research cohort. None, [] or blank entries select all languages.
         remote=None,  # Use each repository's Git configuration.
-        allow_fetch=False,  # Analyze local Git objects. Set True to fetch missing objects as needed.
+        allow_fetch=True,  # Analyze local Git objects; fetch missing blobs from partial clones when needed.
         batch=True,
         max_workers=None,
         include_imports=False,
-        exclude_folders=None,
+        exclude_folders={
+            repository: final_exclusions[repository]
+            for repository in ("apache-burr", "apache-libcloud")
+        },
         # Basename globs add candidates alongside the repository-wide Tree-sitter scan.
         patterns={
             # Airflow also collects example_*.py in some suites. Providers ship example DAGs
             # in their source trees, so use the test_*.py convention across these roots.
             "apache-airflow": ["test_*.py"],
-            # Beam's Python SDK declares its globs in sdks/python/pytest.ini.
-            "apache-beam": ["test_*.py", "*_test.py", "*_test_py3*.py", "*_test_it.py", "*_test.go", "*Test.java"],
+            # Burr keeps its pytest suite under tests/.
+            "apache-burr": ["test_*.py"],
             "apache-iceberg-python": ["test_*.py", "*_test.py"],  # Vic's PyIceberg rules.
-            # Maven Surefire's Java includes, ScalaTest suites, and PySpark tests.
-            "apache-spark": ["Test*.java", "*Test.java", "*TestCase.java", "*Suite.java", "*Suite.scala", "test_*.py"],
+            # Libcloud's pytest suite lives under libcloud/test/.
+            "apache-libcloud": ["test_*.py"],
             # Superset's pytest.ini basename rules and the frontend Jest naming convention.
             "apache-superset": [
                 "test_*.py", "*_test.py", "*_tests.py",
@@ -51,11 +97,9 @@ if __name__ == "__main__":
                 # Registry CI runs pytest tests/; mypy pyproject.toml declares tests.
                 "dev/registry/tests", "dev/mypy/tests",
             ],
-            # Python and Go keep tests next to the implementation. Restrict Java globs
-            # to test trees so production load-test programs don't become candidates.
-            "apache-beam": ["sdks/python", "sdks/go", "sdks/java/core/src/test", "runners/core-java/src/test"],
+            "apache-burr": ["tests"],
             "apache-iceberg-python": ["tests"],
-            "apache-spark": ["."],
+            "apache-libcloud": ["libcloud/test"],
             "apache-superset": [
                 "tests", "superset-core/tests", "superset-extensions-cli/tests",
                 "superset-frontend/src", "superset-frontend/spec", "superset-frontend/plugins",
@@ -75,9 +119,9 @@ if __name__ == "__main__":
                 "providers", "shared", "dev/breeze/src/airflow_breeze", "devel-common/src", "clients/python",
                 "dev/registry", "dev/registry/registry_tools", "dev/mypy/src/airflow_mypy",
             ],
-            "apache-beam": ["sdks/python/apache_beam"],
+            "apache-burr": ["burr"],
             "apache-iceberg-python": ["pyiceberg"],
-            "apache-spark": ["python/pyspark"],
+            "apache-libcloud": ["libcloud"],
             "apache-superset": [
                 "superset", "superset-core/src/superset_core", "superset-extensions-cli/src/superset_extensions_cli",
             ],
@@ -88,9 +132,9 @@ if __name__ == "__main__":
                 "providers", "shared", "dev/breeze/tests", "devel-common/tests", "scripts", "clients/python",
                 "airflow-core/tests/unit", "dev/registry/tests", "dev/mypy/tests",
             ],
-            "apache-beam": ["sdks/python/apache_beam", "sdks/python"],
+            "apache-burr": ["tests"],
             "apache-iceberg-python": ["tests"],
-            "apache-spark": ["python/pyspark"],
+            "apache-libcloud": ["libcloud/test"],
             "apache-superset": [
                 "tests", "tests/unit_tests", "tests/integration_tests", "superset-core/tests",
                 "superset-extensions-cli/tests",
@@ -111,27 +155,7 @@ if __name__ == "__main__":
         draw_test_exclusions=True,
         draw_rq1_matching=True,
         draw_rq1_timing=True,
-        manual_exclude_folders={
-            "apache-airflow": [
-                "airflow-core/tests/system",
-                "dev/breeze/tests/integration_tests",
-                # Separate Breeze E2E and SDK integration runners in the CI workflows.
-                "airflow-e2e-tests/tests",
-                "task-sdk-integration-tests/tests",
-            ],
-            "apache-beam": ["learning/tour-of-beam/backend/integration_tests"],
-            "apache-iceberg-python": ["tests/integration", "tests/benchmark", "tests/notebooks"],
-            "apache-spark": [
-                "connector/credential-aws-integration-tests/src/test",
-                "connector/docker-integration-tests/src/test",
-                "resource-managers/kubernetes/integration-tests/src/test",
-            ],
-            "apache-superset": [
-                "tests/integration_tests",
-                "tests/testcontainers",
-                "superset-frontend/playwright/tests",
-            ],
-        },
+        manual_exclude_folders=final_exclusions,
         output_dir=output_dir,
         json_output_dir=Path(__file__).resolve().parents[1] / "web" / "data",
     )

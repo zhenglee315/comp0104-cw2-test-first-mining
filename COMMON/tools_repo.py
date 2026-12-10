@@ -244,8 +244,15 @@ class RepoControl:
         print("\n".join(lines), flush=True)
 
     def _manual_rules(self) -> dict:
-        return {folder: {"source": "exclude_folders", "reason": "Manual folder exclusion"}
-                for folder in self.exclude_folders or ()}
+        rules = {}
+        for folder in self.exclude_folders or ():
+            file_rule = bool(PurePosixPath(folder).suffix)
+            rules[folder] = {
+                "source": "exclude_folders",
+                "reason": "Manual file exclusion" if file_rule else "Manual folder exclusion",
+                "kind": "file" if file_rule else "folder",
+            }
+        return rules
 
     def filter_contents(self, contents: Iterable[tuple[str | Path, str | bytes]]):
         """Filter externally supplied source pairs without accessing Git."""
