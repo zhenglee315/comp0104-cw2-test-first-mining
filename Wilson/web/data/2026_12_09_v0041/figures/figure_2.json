@@ -1,0 +1,161 @@
+{
+  "categories": [
+    "retained"
+  ],
+  "id": "exclusions",
+  "kind": "grouped",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 8867,
+      "values": {
+        "retained": 8867
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 7984,
+      "values": {
+        "retained": 7984
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 8793,
+      "values": {
+        "retained": 8793
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-burr",
+      "total": 254,
+      "values": {
+        "retained": 254
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "total": 254,
+      "values": {
+        "retained": 254
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-burr",
+      "total": 124,
+      "values": {
+        "retained": 124
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 233,
+      "values": {
+        "retained": 233
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 212,
+      "values": {
+        "retained": 212
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 204,
+      "values": {
+        "retained": 204
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "total": 682,
+      "values": {
+        "retained": 682
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "total": 682,
+      "values": {
+        "retained": 682
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "total": 371,
+      "values": {
+        "retained": 371
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 3494,
+      "values": {
+        "retained": 3494
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 3218,
+      "values": {
+        "retained": 3218
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 3188,
+      "values": {
+        "retained": 3188
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

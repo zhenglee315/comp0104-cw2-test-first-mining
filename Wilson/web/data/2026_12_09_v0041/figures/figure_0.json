@@ -1,0 +1,102 @@
+{
+  "categories": [
+    "python",
+    "java",
+    "scala",
+    "javascript",
+    "typescript",
+    "go",
+    "c",
+    "kotlin",
+    "other"
+  ],
+  "id": "languages",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "repo": "apache-airflow",
+      "total": 15893,
+      "values": {
+        "c": 0,
+        "go": 141,
+        "java": 17,
+        "javascript": 50,
+        "kotlin": 87,
+        "other": 5192,
+        "python": 8867,
+        "scala": 1,
+        "typescript": 1538
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-burr",
+      "total": 847,
+      "values": {
+        "c": 0,
+        "go": 0,
+        "java": 0,
+        "javascript": 4,
+        "kotlin": 0,
+        "other": 466,
+        "python": 254,
+        "scala": 0,
+        "typescript": 123
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-iceberg-python",
+      "total": 321,
+      "values": {
+        "c": 1,
+        "go": 0,
+        "java": 0,
+        "javascript": 0,
+        "kotlin": 0,
+        "other": 87,
+        "python": 233,
+        "scala": 0,
+        "typescript": 0
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-libcloud",
+      "total": 3211,
+      "values": {
+        "c": 0,
+        "go": 0,
+        "java": 0,
+        "javascript": 0,
+        "kotlin": 0,
+        "other": 2529,
+        "python": 682,
+        "scala": 0,
+        "typescript": 0
+      }
+    },
+    {
+      "available": true,
+      "repo": "apache-superset",
+      "total": 12357,
+      "values": {
+        "c": 0,
+        "go": 0,
+        "java": 0,
+        "javascript": 74,
+        "kotlin": 0,
+        "other": 4137,
+        "python": 3494,
+        "scala": 0,
+        "typescript": 4652
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "selectedLanguages": [
+    "python"
+  ],
+  "unit": "files"
+}

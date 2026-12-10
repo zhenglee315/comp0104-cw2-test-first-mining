@@ -312,7 +312,7 @@ Each row sums to its own selected population. An unset manual policy reuses the 
 
 ### Manual folder configuration after the YAML audit
 
-We scanned the same six revisions with the manual directory lists from the main script. The previous run had a manual list only for PyIceberg. The last two columns count distinct test files selected for RQ1. The source-file column also counts helpers and files in which the detector found no tests. [Folder configuration](Wilson/scripts/main.py#L35) · [Workflow and build evidence](RQ1_RESEARCH_NOTES.md#six-repository-yaml-audit-for-unit-test-scope)
+We scanned the same six historical revisions with the manual directory lists from that experiment. The previous run had a manual list only for PyIceberg. The last two columns count distinct test files selected for RQ1. The source-file column also counts helpers and files in which the detector found no tests. [Folder configuration](Wilson/scripts/main.py#L35) · [Workflow and build evidence](RQ1_RESEARCH_NOTES.md#six-repository-yaml-audit-for-unit-test-scope)
 
 | Repository | Manual scope at these revisions | Eligible source files skipped | Previous Manual test files | New Manual test files |
 |---|---|---:|---:|---:|

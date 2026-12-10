@@ -1,0 +1,256 @@
+{
+  "categories": [
+    "other_parsed",
+    "both_detectors",
+    "tree_sitter_only",
+    "pattern_only",
+    "parse_errors",
+    "incomplete_artifacts"
+  ],
+  "id": "test_exclusions",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 2459,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-airflow",
+      "total": 8867,
+      "values": {
+        "both_detectors": 2332,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6408,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2457,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "total": 7984,
+      "values": {
+        "both_detectors": 2331,
+        "incomplete_artifacts": 0,
+        "other_parsed": 5527,
+        "parse_errors": 0,
+        "pattern_only": 83,
+        "tree_sitter_only": 43
+      }
+    },
+    {
+      "available": true,
+      "candidates": 2427,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "total": 8793,
+      "values": {
+        "both_detectors": 2331,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6366,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "tree_sitter_only": 12
+      }
+    },
+    {
+      "available": true,
+      "candidates": 52,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-burr",
+      "total": 254,
+      "values": {
+        "both_detectors": 48,
+        "incomplete_artifacts": 0,
+        "other_parsed": 202,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 52,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "total": 254,
+      "values": {
+        "both_detectors": 48,
+        "incomplete_artifacts": 0,
+        "other_parsed": 202,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-burr",
+      "total": 124,
+      "values": {
+        "both_detectors": 41,
+        "incomplete_artifacts": 0,
+        "other_parsed": 82,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 121,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "total": 233,
+      "values": {
+        "both_detectors": 116,
+        "incomplete_artifacts": 0,
+        "other_parsed": 112,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 101,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "total": 212,
+      "values": {
+        "both_detectors": 96,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 93,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "total": 204,
+      "values": {
+        "both_detectors": 89,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 142,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "total": 682,
+      "values": {
+        "both_detectors": 129,
+        "incomplete_artifacts": 0,
+        "other_parsed": 540,
+        "parse_errors": 0,
+        "pattern_only": 9,
+        "tree_sitter_only": 4
+      }
+    },
+    {
+      "available": true,
+      "candidates": 142,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "total": 682,
+      "values": {
+        "both_detectors": 129,
+        "incomplete_artifacts": 0,
+        "other_parsed": 540,
+        "parse_errors": 0,
+        "pattern_only": 9,
+        "tree_sitter_only": 4
+      }
+    },
+    {
+      "available": true,
+      "candidates": 139,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "total": 371,
+      "values": {
+        "both_detectors": 128,
+        "incomplete_artifacts": 0,
+        "other_parsed": 232,
+        "parse_errors": 0,
+        "pattern_only": 8,
+        "tree_sitter_only": 3
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1365,
+      "manualConfigured": true,
+      "mode": "included",
+      "repo": "apache-superset",
+      "total": 3494,
+      "values": {
+        "both_detectors": 1347,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2129,
+        "parse_errors": 0,
+        "pattern_only": 17,
+        "tree_sitter_only": 1
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1170,
+      "manualConfigured": true,
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "total": 3218,
+      "values": {
+        "both_detectors": 1156,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2048,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1146,
+      "manualConfigured": true,
+      "mode": "manual",
+      "repo": "apache-superset",
+      "total": 3188,
+      "values": {
+        "both_detectors": 1132,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2042,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "tree_sitter_only": 1
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "unit": "files"
+}

@@ -8,6 +8,7 @@
 | [`tools_history.py`](tools_history.py) | Git file introduction and rename-history tracing. |
 | [`rq1_baseline.py`](rq1_baseline.py) | `NameBaseline`, a separate Vic-derived Python heuristic comparator (ordered names + static-code fallback in v2) sharing Wilson's selected test cohort and Git introduction engine. |
 | [`rq1_pilot.py`](rq1_pilot.py) | Wilson's earlier pilot RQ1 analysis for Airflow and Beam. |
+| [`wilson/rq1_pilot.py`](wilson/rq1_pilot.py) | Preserved historical class-based pilot API used by RZ's independent workflow; not Wilson's current RQ1 runner. |
 | [`repo_scope.py`](repo_scope.py) | Declarative per-repository scoping (`RepoScope`), Python package-root mapping, and test-stem normalization (`test_*`, `*_test`, `*_tests`). |
 | [`ast_linker.py`](ast_linker.py) | Batch `git archive` source loader, static Python `ast` import & `__init__.py` re-export resolver (`ASTLinker`), 1-to-many disambiguation, and filename-vs-AST cross-validation. |
 

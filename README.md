@@ -39,7 +39,11 @@ These instructions document the original historical study inputs; Beam is not re
 ```bash
 git clone --bare --filter=blob:none https://github.com/apache/airflow.git data/apache-airflow/upstream.git
 git clone --bare --filter=blob:none https://github.com/apache/beam.git data/apache-beam/upstream.git
+git clone --bare --filter=blob:none https://github.com/apache/burr.git data/apache-burr/upstream.git
+git clone --bare --filter=blob:none https://github.com/apache/libcloud.git data/apache-libcloud/upstream.git
 ```
+
+RZ's independent frozen five-repository run is preserved as [2026_12_09_v0041](Wilson/web/data/2026_12_09_v0041/run.json), with [its recorded pin manifest](Wilson/results/frozen/manifest.csv) and [original output files](Wilson/results/RZ_1209/python/). Wilson's current configured methodology and latest complete run are independently recorded in [the version catalog](Wilson/web/data/index.json). The Airflow and Beam counts below document the earlier history acquisition.
 
 The initial snapshots were collected on 5 December 2026. The default-branch pins identify the exact ancestry counted below, even if upstream branch tips move. The group will record the final analysis range separately.
 
