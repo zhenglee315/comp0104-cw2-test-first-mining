@@ -111,9 +111,14 @@ def _expected_views(dataset):
                 if (basis == "origin" and isinstance(row.get("rq1_snapshot_baseline"), dict)
                         and row["rq1_snapshot_baseline"].get("rq1_target_basis") == "snapshot"):
                     views[(*key, "Assertion", "snapshot")] = _assertion_view(row, row["rq1_snapshot_baseline"])
+            elif method == "hybrid":
+                for measured in (row, row.get("rq1_snapshot_baseline") or {}):
+                    hybrid = measured.get("rq1_vic_hybrid")
+                    if hybrid is not None and hybrid.get("schemaVersion")==1:
+                        views[(*key, "Wilson pairing + Vic timing", hybrid["rq1_target_basis"])] = {**_assertion_view(row, hybrid), "hybrid": True}
             elif method == "baseline":
                 views[(*key, "Vic Baseline", "snapshot")] = _baseline_view(row)
-            else:
+            elif method!="vic_original":
                 raise ValueError("Unknown completed native stage method.")
     return views
 
@@ -216,7 +221,7 @@ def _method_record(row, expected):
     if (row["baseline_schema_version"] != expected["schema"] or row["baseline_policy"] != expected["policy"]):
         raise ValueError("Native stage method/schema differs from recorded summary.")
     status = row["recorded_match_status"]
-    if row["method"] == "Assertion":
+    if row["method"] != "Vic Baseline":
         if status not in _ASSERT_MATCH or row["chart_matching_status"] != _MATCH_LABELS[status]:
             raise ValueError("Native assertion match status disagrees with chart category.")
         category = _ASSERT_MATCH[status]
@@ -235,7 +240,7 @@ def _method_record(row, expected):
         raise ValueError("Native stage pair count and module paths disagree.")
     if row["method"] == "Vic Baseline" and count != int(status == "linked"):
         raise ValueError("Vic Baseline links at most one module per file.")
-    if row["method"] == "Assertion" and ((status == "Matched" and count != 1)
+    if row["method"] != "Vic Baseline" and ((status == "Matched" and count != 1)
             or (status == "Multiple modules" and count < 2) or (status in {"Ambiguous", "Unmatched"} and count)):
         raise ValueError("Assertion pair observations contradict their match status.")
     return path, category, timing, count, paths, _pr_file_timing(row, expected)
@@ -247,7 +252,7 @@ def _pairing_edges(rows, first, count, paths, method, expected):
                 or first["module_path"] not in ("", NA)):
             raise ValueError("Native pairing must preserve an explicit unlinked file.")
         return []
-    expected_kind = "verified_pair" if method == "Assertion" else "heuristic_link"
+    expected_kind = "verified_pair" if method != "Vic Baseline" else "heuristic_link"
     ordered = sorted(rows, key=lambda row: row["pair_index"] if type(row["pair_index"]) is int else 0)
     if (len(ordered) != count or [row["pair_index"] for row in ordered] != list(range(1, count + 1))
             or [row["module_path"] for row in ordered] != paths

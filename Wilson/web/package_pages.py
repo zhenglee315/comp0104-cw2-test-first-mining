@@ -232,6 +232,12 @@ def _public_data_projection(data):
     # data, run IDs and timestamps are identical in the hosted projection.
     changed = False
     for dataset in [*data["datasets"], *data.get("partialRuns", [])]:
+        if "hybridUnionSources" in dataset:
+            dataset["hybridUnionSources"] = {k:v for k,v in dataset["hybridUnionSources"].items() if k=="summary"}
+            changed=True
+        if "vicOriginalSources" in dataset:
+            dataset["vicOriginalSources"] = {k:v for k,v in dataset["vicOriginalSources"].items() if k=="summary"}
+            changed=True
         if "pairsSource" in dataset:
             del dataset["pairsSource"]
             dataset["pairsLocalOnly"] = True

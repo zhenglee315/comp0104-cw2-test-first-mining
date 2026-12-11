@@ -32,7 +32,7 @@ _PAIR_TIMINGS = ("before", "same", "after", "unclear", "history_unresolved")
 NA = "N/A"
 _PAIR_NESTED = {
     "module_paths", "candidate_paths", "evidence", "module_results",
-    "snapshot_module_paths", "snapshot_module_results", "subsequent_target_evidence", "name_baseline",
+    "snapshot_module_paths", "snapshot_module_results", "subsequent_target_evidence", "name_baseline", "vic_hybrid",
 }
 _DISCOVERY_REQUIRED = {
     "source_run_id", "repo", "snapshot_sha", "mode", "test_path", "language",
@@ -195,6 +195,23 @@ def _pr_observation(edge, expected):
     status = pr.get("status")
     if timing not in {"before", "same", "after", "unclear", "unavailable"}:
         raise ValueError("Invalid same-pair PR outcome.")
+    if expected.get("hybrid"):
+        if (pr.get("verification") != "vic_pr_number" or not isinstance(pr.get("reason"), str)
+                or not pr["reason"] or status not in {"vic_pr_order", "no_pr", "transplant", "no_ref_or_history", "not_found"}
+                or adjusted != (timing if timing in ("before", "after") else "same")
+                or pr.get("squash") != edge.get("test_add_commit") or pr.get("squash") != edge.get("module_add_commit")):
+            raise ValueError("Invalid Vic hybrid PR evidence.")
+        if timing != "unavailable":
+            if (status != "vic_pr_order" or type(pr.get("number")) is not int or pr["number"] <= 0
+                    or type(pr.get("commit_count")) is not int or pr["commit_count"] < 1
+                    or not all(paths.values()) or any(not isinstance(pr.get(key), str)
+                         or not re.fullmatch(r"[0-9a-fA-F]{40}|[0-9a-fA-F]{64}", pr[key])
+                         for key in ("head", "squash_parent", "squash", "test_add_commit", "module_add_commit"))
+                    or ((timing == "same") != (pr["test_add_commit"] == pr["module_add_commit"]))):
+                raise ValueError("Missing Vic PR-number ancestry evidence.")
+        elif status == "vic_pr_order":
+            raise ValueError("Unavailable hybrid PR order cannot be classified.")
+        return adjusted, timing, json.dumps({**paths, "pr": pr}, sort_keys=True, separators=(",", ":"))
     if (not isinstance(pr.get("reason"), str) or not pr["reason"] or status not in
             {"verified", "no_pr", "no_ref", "ambiguous_ref", "tree_mismatch", "ancestry_mismatch",
              "origin_unverified", "git_error"}):
@@ -292,7 +309,7 @@ def _match_counts(rows, summary, *, snapshot=False):
             if label not in _PAIR_TIMINGS:
                 raise ValueError("Unrecorded assertion pair timing.")
             pair_counts[label] += 1
-            observation = _pr_observation(module, {"pr": pr})
+            observation = _pr_observation(module, {"pr": pr, "hybrid": summary.get("timingPolicy") == "wilson-pairing-vic-timing-v1"})
             if observation:
                 adjusted, outcome, _ = observation
                 pr_pairs[adjusted] += 1
@@ -403,6 +420,22 @@ def _validate_pairs(pairs, dataset):
                 _match_counts(rows, summary["rq1_snapshot_baseline"], snapshot=True)
         if "baseline" in methods:
             _baseline_counts(rows, summary)
+        if "hybrid" in methods:
+            for measured in (summary, summary.get("rq1_snapshot_baseline") or {}):
+                hybrid = measured.get("rq1_vic_hybrid")
+                if hybrid is None or hybrid.get("schemaVersion")==2:
+                    continue
+                basis = hybrid["rq1_target_basis"]
+                prefix = "snapshot_" if basis == "snapshot" and summary["rq1_target_basis"] == "origin" else ""
+                projected = []
+                for row in rows:
+                    saved = (row.get("vic_hybrid") or {}).get(basis)
+                    if (not isinstance(saved, dict) or saved.get("match_status") != row.get(prefix + "match_status")
+                            or [e.get("module_path") for e in saved.get("module_results", [])] != row.get(prefix + "module_paths")):
+                        raise ValueError("Hybrid changed the verified pairing cohort.")
+                    projected.append({**saved, "module_paths": row[prefix + "module_paths"]})
+                _match_counts(projected, hybrid)
+
     return {(row["repo"], row["mode"], row["test_path"]) for row in pairs}
 
 

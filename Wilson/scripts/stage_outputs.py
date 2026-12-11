@@ -239,6 +239,11 @@ def _views(row, methods):
                 if (snapshot is not None and snapshot["total"] == primary["total"] and
                         snapshot["timing"] is not None):
                     yield "assertion", "snapshot", snapshot
+    if "hybrid" in methods:
+        for measured in (row, row.get("rq1_snapshot_baseline") or {}):
+            hybrid = measured.get("rq1_vic_hybrid")
+            if isinstance(hybrid, dict) and hybrid.get("schemaVersion")==1:
+                yield "hybrid", hybrid["rq1_target_basis"], _primary_view(hybrid)
     if "baseline" in methods:
         baseline = _baseline_view(row)
         if baseline is not None:
@@ -246,7 +251,7 @@ def _views(row, methods):
 
 
 def _method_name(method):
-    return "Assertion" if method == "assertion" else "Vic Baseline"
+    return {"assertion": "Assertion", "baseline": "Vic Baseline", "hybrid": "Wilson pairing + Vic timing"}[method]
 
 
 def _policy(version):
@@ -270,6 +275,17 @@ def _method_record(row, method, basis, version, *, pr_measured=False):
                                 "Linked; history unresolved in the file-level chart" if unresolved else NA),
                 "history": _present(saved.get("history_note")), "evidence": None, "origin_path": NA,
                 "origin_commit": NA, "version": version, "baseline_evidence": saved if version == 2 else {}}
+    if method == "hybrid":
+        saved = (_nested(row, "vic_hybrid") or {}).get(basis)
+        if not isinstance(saved, dict):
+            raise ValueError("Missing same-run hybrid row.")
+        base = _method_record(row, "assertion", basis, version, pr_measured=pr_measured)
+        base.update(status=saved["match_status"], complete=saved["target_evidence_complete"],
+                    edges=saved["module_results"], file_timing=saved["file_timing"],
+                    file_reason=saved["file_timing_reason"],
+                    pr_adjusted_file_timing=_present(saved.get("pr_adjusted_file_timing")),
+                    rule="wilson-assertion-pairing-vic-timing", evidence=None)
+        return base
     comparator = basis == "snapshot" and row.get("target_basis") == "origin"
     prefix = "snapshot_" if comparator else ""
     return {
@@ -358,7 +374,7 @@ def _pairing_rows(pairs, rq1, methods):
     for row, method, basis, view in _iter_method_records(pairs, rq1, methods):
         edges = view["edges"]
         for i, recorded in enumerate(edges or [None], 1):
-            kind = ("verified_pair" if method == "assertion" else "heuristic_link") if recorded and recorded.get("module_path") else (
+            kind = ("verified_pair" if method != "baseline" else "heuristic_link") if recorded and recorded.get("module_path") else (
                 "no_link" if edges == [] else "pair_record_unavailable")
             yield {**_method_base(row, method, basis, view), "pair_kind": kind,
                    "pair_index": i if recorded is not None else NA,
@@ -402,7 +418,7 @@ def _pr_timing_rows(pairs, rq1, methods):
             raise ValueError("PR timing requires recorded pair evidence.")
         for i, edge in enumerate(edges, 1):
             yield {**_method_base(row, method, basis, view),
-                   "pair_kind": "verified_pair" if method == "assertion" else "heuristic_link",
+                   "pair_kind": "verified_pair" if method != "baseline" else "heuristic_link",
                    "pair_index": i, "pair_count": len(edges), **_edge_values(edge),
                    **_pr_edge_values(edge), "pr_evidence": _detail(edge.get("pr"))}
 
@@ -472,7 +488,7 @@ def _summary_rows(active, comparison, rq1, methods):
             groups.setdefault(key, {})[repo] = (result.revision, result.statistics["files"]["test_candidates"], view)
     for mode, method, basis in sorted(groups, key=lambda k: (
             _MODES.index(k[0]) if k[0] in _MODES else len(_MODES),
-            ("assertion", "baseline").index(k[1]), ("origin", "snapshot").index(k[2]))):
+            ("assertion", "baseline", "hybrid").index(k[1]), ("origin", "snapshot").index(k[2]))):
         group = groups[mode, method, basis]
         repos = sorted(group)
         # An aggregate row represents the entire run, not whichever repositories

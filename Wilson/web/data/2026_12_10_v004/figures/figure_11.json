@@ -1,0 +1,81 @@
+{
+  "categories": [
+    "Before",
+    "Same",
+    "After",
+    "Unclear",
+    "Unresolved"
+  ],
+  "id": "vic_original_timing",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 1987,
+      "repo": "apache-airflow",
+      "total": 1987,
+      "values": {
+        "After": 381,
+        "Before": 269,
+        "Same": 1214,
+        "Unclear": 0,
+        "Unresolved": 123
+      }
+    },
+    {
+      "available": true,
+      "candidates": 136,
+      "repo": "apache-libcloud",
+      "total": 136,
+      "values": {
+        "After": 56,
+        "Before": 3,
+        "Same": 71,
+        "Unclear": 1,
+        "Unresolved": 5
+      }
+    },
+    {
+      "available": true,
+      "candidates": 90,
+      "repo": "apache-iceberg-python",
+      "total": 90,
+      "values": {
+        "After": 25,
+        "Before": 1,
+        "Same": 50,
+        "Unclear": 0,
+        "Unresolved": 14
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "repo": "apache-burr",
+      "total": 42,
+      "values": {
+        "After": 12,
+        "Before": 0,
+        "Same": 13,
+        "Unclear": 0,
+        "Unresolved": 17
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1125,
+      "repo": "apache-superset",
+      "total": 1125,
+      "values": {
+        "After": 357,
+        "Before": 13,
+        "Same": 314,
+        "Unclear": 0,
+        "Unresolved": 441
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "snapshot",
+  "unit": "files"
+}

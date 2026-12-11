@@ -4,7 +4,7 @@
   "use strict";
 
   const PAIR_FIGURES = ["pair_git_timing", "pair_pr_adjusted_timing"];
-  const FIGURES = ["languages", "files", "exclusions", "test_exclusions", "rq1_matching", "rq1_timing", "baseline_matching", "baseline_timing", ...PAIR_FIGURES];
+  const FIGURES = ["languages", "files", "exclusions", "test_exclusions", "rq1_matching", "rq1_timing", "baseline_matching", "baseline_timing", ...PAIR_FIGURES,"vic_original_matching","vic_original_timing"];
   const MODES = ["included", "automatic", "manual", "active"];
   const MATCH_FIELDS = {
     Single: "rq1_matched", Multiple: "rq1_multiple_modules", Ambiguous: "rq1_ambiguous",
@@ -156,7 +156,7 @@
     const labels = [];
     if (showRepo || !row.mode) labels.push(row.repo);
     if (row.mode) labels.push(labelFor(row.mode, locale));
-    if (row.method) labels.push(translate(row.method==="assertion"?"assertionMethod":"baselineMethod",locale));
+    if (row.method) labels.push(translate(row.method==="vic_original"?"vicOriginalMethod":row.method==="hybrid"?(row.hybridPolicyVersion===2?"hybridUnionName":"hybridLegacyName"):row.method==="assertion"?"assertionMethod":"baselineMethod",locale));
     if (row.targetBasis) labels.push(translate(row.targetBasis==="origin"?"originBasis":"snapshotBasis",locale));
     if (row.matchStatus) labels.push(labelFor(row.matchStatus, locale));
     return labels.join(" · ");
@@ -255,7 +255,7 @@
     const palette = payload.id === "languages" ? LANGUAGE_COLORS
       : payload.id === "exclusions" ? MODE_COLORS
       : payload.id === "rq1_matching" ? MATCH_COLORS
-      : payload.id === "baseline_matching" ? BASELINE_MATCH_COLORS
+      : ["baseline_matching","vic_original_matching"].includes(payload.id) ? BASELINE_MATCH_COLORS
       : PAIR_FIGURES.includes(payload.id) ? PAIR_TIMING_COLORS
       : ["rq1_timing","baseline_timing"].includes(payload.id) ? TIMING_COLORS : SOURCE_COLORS;
     return palette[key] || FALLBACK_COLORS[index % FALLBACK_COLORS.length];
@@ -305,7 +305,7 @@
     // distinct stripe pattern and use the same Bootstrap animation.
     if (row.mode && options.mode && row.mode !== options.mode) return false;
     if (payload.id === "rq1_matching") return key === "Single";
-    if (payload.id === "baseline_matching") return key === "Linked";
+    if (["baseline_matching","vic_original_matching"].includes(payload.id)) return key === "Linked";
     if (["rq1_timing","baseline_timing",...PAIR_FIGURES].includes(payload.id)) return key === "Before";
     if (payload.id === "files" || payload.id === "test_exclusions") return key === "both_detectors" || key === "test_candidates";
     return false;
@@ -397,10 +397,12 @@
   function noteFor(payload, locale) {
     const notes = { languages: "languagesNote", files: "activeNote", exclusions: "scopesNote", test_exclusions: "scopesNote", rq1_matching: "matchingNote",
       baseline_matching: "baselineMatchingNote", baseline_timing: "baselineTimingNote",
-      pair_git_timing:"pairGitNote",pair_pr_adjusted_timing:"pairPrNote" };
+      pair_git_timing:"pairGitNote",pair_pr_adjusted_timing:"pairPrNote",vic_original_matching:"vicOriginalMatchingCaption",vic_original_timing:"vicOriginalTimingCaption" };
     if (payload.id === "rq1_timing") {
       return translate(payload.kind === "aggregate" ? payload.timingScope === "single" ? "aggregateSingle" : "aggregateFile" : "timingNote", locale);
     }
+    if(payload.id==="pair_pr_adjusted_timing" && payload.rows.some(row=>row.hybridPolicyVersion===2)) return translate("hybridUnionPRDesc",locale);
+    if(payload.id==="pair_pr_adjusted_timing" && payload.rows.some(row=>["hybrid","vic_original"].includes(row.method))) return translate("hybridPrCaption",locale);
     return translate(notes[payload.id], locale);
   }
 
@@ -425,9 +427,9 @@
     const baseRows = comparator ? comparatorRows(payload, options.dataset) : payload.rows;
     const rows = baseRows.filter(row => (Array.isArray(options.repos) ? options.repos.includes(row.repo) :
         options.repo === "*" || !options.repo || row.repo === options.repo)
-        && (!options.selectionLocked || !row.mode || row.mode === options.mode)
+        && (!options.selectionLocked || !row.mode || row.mode === options.mode || row.mode==="standalone" && row.method==="vic_original")
         && (!pairFigure || ((!selectedMethods || selectedMethods.includes(row.method)) &&
-          (row.method!=="assertion"||!selectedBasis||row.targetBasis===selectedBasis))))
+          (["baseline","vic_original"].includes(row.method)||!selectedBasis||row.targetBasis===selectedBasis))))
       .map(row => normalizeRow(row, payload.categories));
     const legendKeys = categoriesFor(payload, rows);
     const scale = scaleFor(rows);

@@ -17,7 +17,7 @@ _CURRENT = ContextVar("wilson_performance_recorder", default=None)
 _PROGRESS_STAGES = {
     "snapshot_index", "snapshot_assertions", "snapshot_enrich", "snapshot_matching",
     "git_history", "snapshot_summary", "origin_replay", "origin_summary",
-    "subsequent_evidence", "baseline", "rq1_total",
+    "subsequent_evidence", "baseline", "vic_history", "vic_original_discovery_pairing", "vic_pr_acquisition", "rq1_total",
     "initial_discovery_wait", "comparison_discovery_wait", "rq1_workers_wait",
     "csv_exports", "figure_exports",
 }

@@ -31,7 +31,7 @@ from Wilson.scripts.stage_outputs import (
 )
 from Wilson.scripts.analysis_outputs import (
     FIGURE_OUTPUTS, capture_test_file_chart, discovery_source, plot_exclusion_comparison,
-    plot_baseline_matching_comparison, plot_baseline_timing_comparison, plot_pair_timing_comparison,
+    plot_baseline_matching_comparison, plot_baseline_timing_comparison, plot_pair_timing_comparison, plot_vic_original,
     plot_language_composition, plot_rq1_matching_comparison, plot_rq1_timing_comparison,
     plot_stacked_exclusion_comparison, read_pairs_json_rows, write_pairs_csv, write_summary_csv,
 )
@@ -96,9 +96,9 @@ def _parallel_map(worker, jobs, max_workers):
 
 def _valid_cached_comparison(payload, args, methods):
     """A memoized result must cover the exact measured cohort and methods."""
-    if not isinstance(payload, (list, tuple)) or len(payload) != 2:
+    if not isinstance(payload, (list, tuple)) or len(payload) != (4 if {"vic_original","hybrid"} <= set(methods) else 3 if "vic_original" in methods else 2):
         return False
-    summaries, rows = payload
+    summaries, rows = payload[:2]
     if not isinstance(summaries, dict) or not isinstance(rows, list):
         return False
     repo, _, revision, selections, include_pairs = args[:5]
@@ -109,7 +109,8 @@ def _valid_cached_comparison(payload, args, methods):
     for row in rows:
         if (not isinstance(row, dict) or row.get("repo") != repo or row.get("snapshot_sha") != revision
                 or ("assertion" in methods and ("match_status" not in row or "module_results" not in row))
-                or ("baseline" in methods and "name_baseline" not in row)):
+                or ("baseline" in methods and "name_baseline" not in row)
+                or ("hybrid" in methods and "vic_original" not in methods and "vic_hybrid" not in row)):
             return False
         actual.append((row.get("mode"), row.get("test_path")))
     if actual != expected:
@@ -117,15 +118,31 @@ def _valid_cached_comparison(payload, args, methods):
     for mode, summary in summaries.items():
         if (not isinstance(summary, dict) or summary.get("rq1_selected") != len(selections[mode])
                 or summary.get("rq1_status") not in ("compared", "baseline_compared", "no_tests_retained")
-                or ("baseline" in methods and not isinstance(summary.get("rq1_name_baseline"), dict))):
+                or ("baseline" in methods and not isinstance(summary.get("rq1_name_baseline"), dict))
+                or ("hybrid" in methods and (not isinstance(summary.get("rq1_vic_hybrid"), dict)
+                    or summary["rq1_vic_hybrid"].get("vicHistoryStatus") == "unavailable"))):
+            return False
+    if "vic_original" in methods:
+        detail = payload[2]
+        if (not isinstance(detail,dict) or detail.get("repo") != repo or detail.get("sha") != revision
+                or detail.get("summary",{}).get("historyStatus") == "unavailable"
+                or any(v.get("rq1_vic_original") != detail.get("summary") for v in summaries.values())):
+            return False
+    if {"vic_original","hybrid"} <= set(methods):
+        from COMMON.hybrid_union_contract import validate_audit
+        try:
+            validate_audit(payload[3],[{"repo":repo,"sha":revision,"mode":mode,**summary} for mode,summary in summaries.items()])
+        except (ValueError,TypeError,KeyError):
             return False
     return not contains_retryable_evidence(payload)
 
 
 def _compare_rq1_repository(args, test_roots, source_roots, research_test_paths=(), *, target_basis, allow_fetch,
-                            methods, pr_mode='local', rq1_cache_dir=None, performance_metrics=False):
+                            methods, pr_mode='local', rq1_cache_dir=None, performance_metrics=False, vic_history_fetch=False):
     """Run selected methods, with optional validated private memoization."""
     options = {"target_basis": target_basis, "allow_fetch": allow_fetch, "methods": methods, "pr_mode": pr_mode}
+    if {"hybrid","vic_original"} & set(methods):
+        options["vic_history_fetch"] = vic_history_fetch
     if "baseline" in methods:
         options.update(name_baseline_test_folders=test_roots,
                        name_baseline_source_folders=source_roots)
@@ -280,6 +297,7 @@ class RepositoryAnalysis:
         name_baseline_source_folders: Iterable[str] | Mapping[str, Iterable[str]] = (".",),
         name_baseline_test_folders: Iterable[str] | Mapping[str, Iterable[str]] | None = None,
         methods: Iterable[str] | None = None,
+        vic_history_fetch: bool = False,
         pr_mode: str = "local",
         rq1_cache: bool = False,
     ):
@@ -336,6 +354,9 @@ class RepositoryAnalysis:
         self.auto_detect_production_modules = auto_detect_production_modules
         self._explicit_methods = methods is not None
         self.methods = normalize_rq1_methods(methods, name_baseline=name_baseline)
+        if type(vic_history_fetch) is not bool:
+            raise ValueError("vic_history_fetch must be boolean.")
+        self.vic_history_fetch = vic_history_fetch
         self.target_basis = target_basis if "assertion" in self.methods else "snapshot"
         self.name_baseline = "baseline" in self.methods
         self._name_baseline_source_folders = self._normalize_settings(
@@ -638,6 +659,12 @@ class RepositoryAnalysis:
                         rq1, pairs = self._compare_rq1(results, comparison, needs_pair_rows,
                                                        include_timing=include_timing)
                 with span("csv_exports"):
+                    if rq1 is not None and "vic_original" in self.methods:
+                        from COMMON.rq1_vic_original import write_audit
+                        write_audit(self._vic_original_audit,csv_directory)
+                    if rq1 is not None and {"vic_original","hybrid"} <= set(self.methods):
+                        from COMMON.rq1_hybrid_union import write_audit as write_union_audit
+                        write_union_audit(self._hybrid_union_audit,csv_directory,rq1)
                     if csv_summary:
                         flow_rows = [] if json_flow_metrics else None
                         write_summary_csv(results, comparison, csv_directory / "summary.csv",
@@ -677,6 +704,8 @@ class RepositoryAnalysis:
                     "draw_rq1_timing": draw_rq1_timing and "assertion" in self.methods,
                     "draw_baseline_matching": draw_rq1_matching and self.name_baseline,
                     "draw_baseline_timing": draw_rq1_timing and self.name_baseline,
+                    "draw_vic_original_matching": draw_rq1_matching and "vic_original" in self.methods,
+                    "draw_vic_original_timing": draw_rq1_timing and "vic_original" in self.methods,
                 }
                 self.last_run_archive = self._archive_run(
                     json_output_dir, scratch, results, charts, started,
@@ -716,6 +745,19 @@ class RepositoryAnalysis:
                    "automaticScopePolicy": AUTOMATIC_SCOPE_POLICY,
                    "researchExclusions": self._research_exclusions,
                    "prTimingPolicy": {"schemaVersion": 1, "mode": self.pr_mode}}
+        if "hybrid" in self.methods:
+            from COMMON.rq1_vic_hybrid import POLICY, COPIED_UNTIL
+            from COMMON.hybrid_union_contract import POLICY as UNION_POLICY
+            full = "vic_original" in self.methods
+            catalog["vicHybridPolicy"] = {"schemaVersion": 2 if full else 1, "policy": UNION_POLICY if full else POLICY, "renameThreshold": 50,
+                                          "historyFetch": self.vic_history_fetch, "copiedUntil": COPIED_UNTIL}
+        if "vic_original" in self.methods:
+            from COMMON.rq1_vic_original import POLICY as VIC_ORIGINAL_POLICY
+            from hashlib import sha256
+            source=Path(__file__).resolve().parents[2]/"Vic/scripts/mine.py"
+            catalog["vicOriginalPolicy"] = {"schemaVersion":1,"policy":VIC_ORIGINAL_POLICY,"scope":"standalone",
+                "historyFetch":self.vic_history_fetch,"algorithmSha256":sha256(source.read_bytes()).hexdigest(),
+                "helperShare":0.10,"nameCutoff":0.60,"fallback":"unmatched","renameThreshold":50}
         payload = {**catalog, "repositories": repositories, "rows": [], "source": None, "figures": []}
         compared = csv_summary or csv_pairs or any(stage_flags.values()) or any(drawing[key] for key in (
             "draw_exclusions", "draw_test_exclusions", "draw_rq1_matching", "draw_rq1_timing",
@@ -768,6 +810,21 @@ class RepositoryAnalysis:
                 payload["flowMetricsSource"] = "flow_metrics.json"
                 files["flow_metrics.json"] = flow_path
                 latest_files.append("flow_metrics.json")
+        if "vic_original" in completed_methods:
+            from COMMON.rq1_vic_original import FILES as VIC_ORIGINAL_FILES
+            from COMMON.vic_original_contract import validate_audit
+            validate_audit(json.loads((scratch/VIC_ORIGINAL_FILES["audit"]).read_text(encoding="utf-8")),rows)
+            payload["vicOriginalSources"] = VIC_ORIGINAL_FILES
+            for filename in VIC_ORIGINAL_FILES.values():
+                files[filename] = scratch / filename
+                latest_files.append(filename)
+        if {"vic_original","hybrid"} <= set(completed_methods):
+            from COMMON.hybrid_union_contract import FILES as UNION_FILES, validate_audit as validate_union
+            validate_union(json.loads((scratch/UNION_FILES["audit"]).read_text(encoding="utf-8")),rows)
+            payload["hybridUnionSources"] = UNION_FILES
+            for filename in UNION_FILES.values():
+                files[filename] = scratch / filename
+                latest_files.append(filename)
         if csv_pairs:
             files["pairs.csv"] = scratch / "pairs.csv"
             documents["pairs.json"] = read_pairs_json_rows(scratch / "pairs.csv")
@@ -853,19 +910,26 @@ class RepositoryAnalysis:
             jobs.append((args, test_roots, source_roots, research_test_paths))
         performance_run = getattr(self, "_performance_run", None)
         worker_options = {"performance_metrics": True} if performance_run is not None else {}
+        if {"hybrid","vic_original"} & set(self.methods):
+            worker_options["vic_history_fetch"] = self.vic_history_fetch
         if cache_dir := getattr(self, "_rq1_cache_dir", None):
             worker_options["rq1_cache_dir"] = cache_dir
         worker = partial(_compare_rq1_repository, target_basis=self.target_basis,
                          allow_fetch=self._allow_fetch, methods=self.methods, pr_mode=self.pr_mode,
                          **worker_options)
         responses = _parallel_map(worker, jobs, self.max_workers)
+        self._vic_original_audit = {}
+        self._hybrid_union_audit = {}
         for job, response in zip(jobs, responses):
             name = job[0][0]
             if performance_run is not None:
-                counts, details, metrics = response
+                *response, metrics = response
                 performance_run.comparison(name, job[0][2], metrics)
-            else:
-                counts, details = response
+            counts, details = response[:2]
+            if "vic_original" in self.methods:
+                self._vic_original_audit[name] = response[2]
+            if {"vic_original","hybrid"} <= set(self.methods):
+                self._hybrid_union_audit[name] = response[3]
             summaries[name] = counts
             if details and any(result.patterns for result in results.values()):
                 # Each mode selects from this same discovery snapshot, including origin-based RQ1.
@@ -983,6 +1047,10 @@ class RepositoryAnalysis:
                 figures["rq1_timing"] = plot_rq1_timing_comparison(
                     comparison, rq1, path("rq1_timing_by_exclusion_mode.png"), self.manual_configured, charts=charts
                 )
+            if "vic_original" in self.methods:
+                for enabled,timing,figure_id in ((draw_rq1_matching,False,"vic_original_matching"),(draw_rq1_timing,True,"vic_original_timing")):
+                    if enabled:
+                        figures[figure_id]=plot_vic_original(rq1,path(FIGURE_OUTPUTS[figure_id][1]),timing=timing,charts=charts)
             if draw_rq1_matching and self.name_baseline:
                 figures["baseline_matching"] = plot_baseline_matching_comparison(
                     comparison, rq1, path(FIGURE_OUTPUTS["baseline_matching"][1]),

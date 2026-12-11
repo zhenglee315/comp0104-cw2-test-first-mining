@@ -4,6 +4,46 @@
   "use strict";
 
   const WORDS = {
+  vicOriginal: ["Vic Original","Vic Original","Vic \u539f\u59cb\u65b9\u6cd5"],
+  vicOriginalInterpretation: ["Vic Original discovers and pairs its own test files using the standalone Vic rules. Its Git and PR timing is independent of Wilson's mode; percentages use its own denominator.","Vic Original \u0e04\u0e49\u0e19\u0e2b\u0e32\u0e41\u0e25\u0e30\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48\u0e44\u0e1f\u0e25\u0e4c\u0e02\u0e2d\u0e07\u0e15\u0e19\u0e40\u0e2d\u0e07\u0e15\u0e32\u0e21\u0e01\u0e0e Vic \u0e40\u0e27\u0e25\u0e32 Git/PR \u0e44\u0e21\u0e48\u0e02\u0e36\u0e49\u0e19\u0e01\u0e31\u0e1a\u0e42\u0e2b\u0e21\u0e14 Wilson \u0e43\u0e0a\u0e49\u0e15\u0e31\u0e27\u0e2b\u0e32\u0e23\u0e02\u0e2d\u0e07\u0e15\u0e19\u0e40\u0e2d\u0e07","Vic \u539f\u59cb\u65b9\u6cd5\u6309\u72ec\u7acb Vic \u89c4\u5219\u53d1\u73b0\u5e76\u914d\u5bf9\u6d4b\u8bd5\u6587\u4ef6\u3002Git\uff0fPR \u65f6\u5e8f\u4e0d\u53d7 Wilson \u6a21\u5f0f\u5f71\u54cd\uff1b\u4f7f\u7528\u81ea\u8eab\u5206\u6bcd\u3002"],
+  vicOriginalMatching: ["Standalone Vic selected files; Single (heuristic) is original Linked. Multiple is not applicable; this is not the Wilson selected cohort.","\u0e44\u0e1f\u0e25\u0e4c Vic \u0e17\u0e35\u0e48\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e41\u0e22\u0e01 \u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e14\u0e35\u0e22\u0e27\u0e04\u0e37\u0e2d Linked \u0e2b\u0e25\u0e32\u0e22\u0e40\u0e1b\u0e49\u0e32\u0e2b\u0e21\u0e32\u0e22\u0e44\u0e21\u0e48\u0e40\u0e01\u0e35\u0e48\u0e22\u0e27\u0e02\u0e49\u0e2d\u0e07 \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e01\u0e25\u0e38\u0e48\u0e21 Wilson","Vic \u72ec\u7acb\u5165\u9009\u6587\u4ef6\uff1b\u5355\u4e00\u76ee\u6807\uff08\u542f\u53d1\u5f0f\uff09\u5373 Linked\u3002\u591a\u4e2a\u76ee\u6807\u4e0d\u9002\u7528\uff1b\u5e76\u975e Wilson \u5165\u9009\u6837\u672c\u3002"],
+  vicFolderTitle: ["Independent Vic test-folder discovery","\u0e01\u0e32\u0e23\u0e04\u0e49\u0e19\u0e2b\u0e32\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e40\u0e17\u0e2a\u0e15\u0e4c Vic \u0e41\u0e22\u0e01","\u72ec\u7acb Vic \u6d4b\u8bd5\u76ee\u5f55\u53d1\u73b0"],
+  vicFolderCaption: ["All-type test-folder files","\u0e44\u0e1f\u0e25\u0e4c\u0e17\u0e38\u0e01\u0e0a\u0e19\u0e34\u0e14\u0e43\u0e19\u0e42\u0e1f\u0e25\u0e40\u0e14\u0e2d\u0e23\u0e4c\u0e40\u0e17\u0e2a\u0e15\u0e4c","\u6d4b\u8bd5\u76ee\u5f55\u5168\u90e8\u6587\u4ef6"],
+  vicIndependentFlow: ["Independent standalone branch \u00b7 does not receive Wilson's selected files","\u0e2a\u0e32\u0e02\u0e32\u0e41\u0e22\u0e01 \u0e44\u0e21\u0e48\u0e23\u0e31\u0e1a\u0e44\u0e1f\u0e25\u0e4c\u0e17\u0e35\u0e48 Wilson \u0e40\u0e25\u0e37\u0e2d\u0e01","\u72ec\u7acb\u8fd0\u884c\u5206\u652f \u00b7 \u4e0d\u63a5\u6536 Wilson \u5165\u9009\u6587\u4ef6"],
+  vicFolderNonPython: ["Non-Python","\u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48 Python","\u975e Python"],
+  vicFolderExcluded: ["Excluded Python","Python \u0e17\u0e35\u0e48\u0e22\u0e01\u0e40\u0e27\u0e49\u0e19","\u6392\u9664\u7684 Python"],
+  vicFolderOther: ["Other retained Python","Python \u0e2d\u0e37\u0e48\u0e19\u0e17\u0e35\u0e48\u0e04\u0e07\u0e44\u0e27\u0e49","\u5176\u4ed6\u4fdd\u7559 Python"],
+  vicFolderSelected: ["Filename-selected tests","\u0e40\u0e17\u0e2a\u0e15\u0e4c\u0e15\u0e32\u0e21\u0e0a\u0e37\u0e48\u0e2d\u0e44\u0e1f\u0e25\u0e4c","\u6309\u6587\u4ef6\u540d\u5165\u9009\u6d4b\u8bd5"],
+  vicOriginalConfig: ["Original documented commands","\u0e04\u0e33\u0e2a\u0e31\u0e48\u0e07\u0e40\u0e14\u0e34\u0e21\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01","\u539f\u59cb\u5df2\u8bb0\u5f55\u547d\u4ee4"],
+  vicOriginalExtension: ["Runner-audited scope extension","\u0e02\u0e22\u0e32\u0e22\u0e02\u0e2d\u0e1a\u0e40\u0e02\u0e15\u0e08\u0e32\u0e01 runner \u0e17\u0e35\u0e48\u0e15\u0e23\u0e27\u0e08\u0e2a\u0e2d\u0e1a","\u7ecf\u5ba1\u8ba1 runner \u8303\u56f4\u6269\u5c55"],
+    hybridCrossRules: ["Hybrid may re-include a Vic-selected path excluded by Wilson. Cross-matching uses the deepest Vic root or corresponding physical package, otherwise audited production roots; Airflow stays same-package. Keep the native helper population (>10%) and 0.60 name cutoff. Nonconventional Wilson-only Python names use the whole stem for matching only.", "Hybrid อาจรวมเส้นทางที่ Wilson ตัดออกแต่ Vic เลือก จับคู่ตามราก Vic ที่ลึกที่สุดหรือแพ็กเกจเดียวกัน มิฉะนั้นใช้ราก production ที่ตรวจสอบแล้ว Airflow จำกัดแพ็กเกจเดียวกัน คงกลุ่ม helper เดิม (>10%) และเกณฑ์ชื่อ 0.60 ชื่อ Python ที่ Wilson พบและไม่ตรงรูปแบบใช้ stem เต็มเพื่อจับคู่เท่านั้น", "Hybrid 可能纳入 Wilson 排除但 Vic 入选的路径。交叉匹配采用最深 Vic 根目录或对应物理子项目，否则使用审计过的生产根目录；Airflow 保持同包限制。保留原始 helper 样本（>10%）和 0.60 名称相似度阈值。Wilson 独有的非常规 Python 文件名仅在匹配时使用完整 stem。"],
+    hybridUnionName: ["Hybrid · Union v2", "Hybrid · สหภาพ v2", "混合 · 联集 v2"],
+    hybridLegacyName: ["Hybrid v1 · historical timing-only", "Hybrid v1 · ผลเก่าเฉพาะเวลา", "混合 v1 · 历史仅时序"],
+    hybridUnionDesc: ["Union discovery and links; Vic timing, Wilson Before supplement.", "รวมการค้นหาและคู่ ใช้เวลา Vic และเสริม Before จาก Wilson", "发现与配对联集；Vic 时序优先，Wilson 补充 Before。"],
+    hybridUnionNote: ["Deduplicate paths and test–module pairs. Retain Vic Before/After; replace only Vic Same or History unresolved with Wilson Before. Apply independently to Git and PR-adjusted evidence. Single/Multiple includes heuristic links. Origin combines Wilson historical targets with Vic pinned-snapshot links.", "รวมเส้นทางและคู่โดยไม่ซ้ำ คง Before/After ของ Vic และใช้ Before ของ Wilson แทนเฉพาะ Same หรือ History unresolved ใช้แยกใน Git และ PR คู่ Single/Multiple อาจเป็นฮิวริสติก Origin รวมเป้าหมายเดิม Wilson กับคู่ Vic ที่ pin", "路径与配对去重。保留 Vic Before/After，仅当 Vic 为 Same 或 History unresolved 时采用 Wilson Before。Git 与 PR 调整独立应用。Single/Multiple 包括启发式配对。Origin 合并 Wilson 历史目标与 Vic 固定快照配对。"],
+    hybridUnionPending: ["Full Hybrid v2 has not been measured in this saved run. Earlier timing-only results remain historical; rerun to produce the union.", "ยังไม่ได้วัด Hybrid v2 ในผลนี้ ผลเฉพาะเวลาเดิมเป็นประวัติ ให้รันใหม่เพื่อวัดสหภาพ", "此保存运行尚未测量完整 Hybrid v2。旧仅时序结果为历史数据；重新运行以生成联集。"],
+    hybridUnionTitle: ["Hybrid · discovery, matching and timing provenance", "Hybrid · ที่มาของการค้นหา คู่ และเวลา", "混合 · 发现、配对及时序来源"],
+    hybridUnionPartition: ["Selected files and distinct pairs, partitioned by the discovering or linking method.", "ไฟล์ที่เลือกและคู่ไม่ซ้ำ แยกตามวิธีค้นหาหรือจับคู่", "入选文件与去重配对，按发现或配对方法划分。"],
+    hybridSourceWilson: ["Wilson only", "เฉพาะ Wilson", "仅 Wilson"],
+    hybridSourceVic: ["Vic only", "เฉพาะ Vic", "仅 Vic"],
+    hybridSourceBoth: ["Both", "ทั้งสอง", "两者"],
+    hybridGitSupplement: ["Git Before supplied by Wilson", "Git Before ที่ Wilson เสริม", "Wilson 补充的 Git Before"],
+    hybridPrSupplement: ["PR-adjusted Before supplied by Wilson", "PR Before ที่ Wilson เสริม", "Wilson 补充的 PR 调整 Before"],
+    hybridUnionPairCount: ["{count} union pairs", "{count} คู่รวม", "{count} 个联集配对"],
+    hybridUnionCoverage: ["Each method uses its own selected files. Hybrid merges distinct links including Vic heuristics; not all links are assertion-verified.", "แต่ละวิธีใช้ไฟล์ของตน Hybrid รวมคู่ไม่ซ้ำรวมถึงฮิวริสติก Vic ไม่ใช่ทุกคู่ได้รับการยืนยัน", "每种方法使用自身入选文件分母。Hybrid 合并去重配对，包括 Vic 启发式链接，并非全部断言验证。"],
+    hybridUnionPRDesc: ["Git and PR-adjusted figures count the same union pairs. Hybrid applies priority independently, so changes need not start at Git Same. Same-pair diagnostics are not total PR coverage.", "รูป Git และ PR ใช้คู่รวมเดียวกัน แต่ Hybrid ใช้กฎแยกกัน การเปลี่ยนแปลงไม่จำกัดที่ Git Same และสถิติ Same ไม่ใช่ความครอบคลุมทั้งหมด", "Git 与 PR 调整图使用相同联集配对。Hybrid 独立应用优先规则，因此变化不限于 Git Same；Same 诊断并非全部 PR 覆盖率。"],
+    hybridUnionSame: ["Same-pair outcomes only (not total PR coverage)", "เฉพาะผลคู่ Same (ไม่ใช่ความครอบคลุมทั้งหมด)", "仅 Same 配对结果（非全部 PR 覆盖率）"],
+    hybridUnionDownloads: ["Hybrid original whole-run CSVs (local detail)", "CSV Hybrid ทั้งรอบ (รายละเอียดในเครื่อง)", "Hybrid 原始完整运行 CSV（本地明细）"],
+    hybridUnionCsvNote: ["Shared stage CSV/preview covers Wilson or historical Baseline. Independent Vic Original and Hybrid v2 have separate whole-run downloads for all repositories, modes and bases.", "CSV/ตัวอย่างร่วมใช้กับ Wilson หรือ Baseline เดิม ดาวน์โหลด Vic Original และ Hybrid v2 แยก ไฟล์ทั้งรอบมีทุกคลัง โหมด และจุดสังเกต", "共享阶段 CSV／预览涵盖 Wilson 或历史 Baseline。Vic Original 与 Hybrid v2 使用独立完整运行下载，包含所有仓库、模式及观察点。"],
+    hybridHistoryPartial: ["Vic history unavailable for {repos}; only Wilson Before may supplement missing order.", "ประวัติ Vic ไม่พร้อมสำหรับ {repos} ใช้ Wilson Before เสริมได้เท่านั้น", "{repos} 的 Vic 历史不可用；仅 Wilson Before 可补充缺失时序。"],
+    hybridUnionDiscovery: ["Union discovery", "การค้นหาแบบสหภาพ", "联集发现"],
+    hybrid: ["Wilson pairing + Vic timing","\u0e01\u0e32\u0e23\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48 Wilson + \u0e40\u0e27\u0e25\u0e32 Vic","Wilson \u914d\u5bf9 + Vic \u65f6\u5e8f"],
+    hybridInterpretation: ["Matching is shared with Wilson. Git history and PR timing use Vic's earliest-add and PR-number heuristic, not Wilson's verified squash equivalence.","\u0e01\u0e32\u0e23\u0e08\u0e31\u0e1a\u0e04\u0e39\u0e48\u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19 Wilson \u0e41\u0e15\u0e48\u0e40\u0e27\u0e25\u0e32 Git \u0e41\u0e25\u0e30 PR \u0e43\u0e0a\u0e49\u0e01\u0e32\u0e23\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01\u0e41\u0e25\u0e30\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02 PR \u0e41\u0e1a\u0e1a Vic \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19 squash \u0e41\u0e1a\u0e1a Wilson","\u5339\u914d\u4e0e Wilson \u76f8\u540c\uff1bGit \u5386\u53f2\u53ca PR \u65f6\u5e8f\u91c7\u7528 Vic \u6700\u65e9\u5f15\u5165\u53ca PR \u7f16\u53f7\u89c4\u5219\uff0c\u800c\u975e Wilson \u5df2\u9a8c\u8bc1\u7684 squash \u7b49\u4ef7\u3002"],
+    hybridPr: ["Vic PR-local order: {n} available \u00b7 {share}","\u0e25\u0e33\u0e14\u0e31\u0e1a\u0e43\u0e19 PR \u0e41\u0e1a\u0e1a Vic: \u0e21\u0e35 {n} \u00b7 {share}","Vic PR \u5185\u987a\u5e8f\uff1a{n} \u53ef\u7528 \u00b7 {share}"],
+    hybridFork: ["Same {n} selected files \u00b7 three methods","\u0e44\u0e1f\u0e25\u0e4c\u0e17\u0e35\u0e48\u0e04\u0e31\u0e14\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19 {n} \u0e44\u0e1f\u0e25\u0e4c \u00b7 \u0e2a\u0e32\u0e21\u0e27\u0e34\u0e18\u0e35","\u76f8\u540c\u7684 {n} \u4e2a\u5165\u9009\u6587\u4ef6 \u00b7 \u4e09\u79cd\u65b9\u6cd5"],
+    hybridGit: ["Vic chronological earliest-add, rename (50%) and readd semantics. Unavailable exact paired paths remain unresolved.","\u0e01\u0e32\u0e23\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e04\u0e23\u0e31\u0e49\u0e07\u0e41\u0e23\u0e01 rename (50%) \u0e41\u0e25\u0e30\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e43\u0e2b\u0e21\u0e48\u0e41\u0e1a\u0e1a Vic \u0e40\u0e2a\u0e49\u0e19\u0e17\u0e32\u0e07\u0e17\u0e35\u0e48\u0e44\u0e21\u0e48\u0e1e\u0e1a\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e17\u0e23\u0e32\u0e1a\u0e1c\u0e25","Vic \u6309\u65f6\u95f4\u904d\u5386\u6700\u65e9\u5f15\u5165\u300150% \u91cd\u547d\u540d\u53ca\u91cd\u65b0\u6dfb\u52a0\u89c4\u5219\u3002\u4e0d\u53ef\u7528\u7684\u7cbe\u786e\u914d\u5bf9\u8def\u5f84\u4fdd\u7559\u672a\u89e3\u6790\u3002"],
+    hybridPrNote: ["Vic identifies PRs using the squash subject number and local PR births. It does not verify squash tree equivalence. Copied PyIceberg history is not refined.","Vic \u0e43\u0e0a\u0e49\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e25\u0e02 PR \u0e41\u0e25\u0e30\u0e08\u0e38\u0e14\u0e40\u0e1e\u0e34\u0e48\u0e21\u0e43\u0e19 PR \u0e42\u0e14\u0e22\u0e44\u0e21\u0e48\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19 tree squash \u0e44\u0e21\u0e48\u0e1b\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e27\u0e31\u0e15\u0e34 PyIceberg \u0e17\u0e35\u0e48\u0e04\u0e31\u0e14\u0e25\u0e2d\u0e01","Vic \u4f7f\u7528 squash \u63d0\u4ea4\u4e3b\u9898\u4e2d\u7684\u7f16\u53f7\u53ca PR \u5185\u5f15\u5165\u8bb0\u5f55\uff0c\u4e0d\u9a8c\u8bc1 squash \u6811\u7b49\u4ef7\u3002PyIceberg \u8fc1\u79fb\u5386\u53f2\u4e0d\u8fdb\u884c\u7ec6\u5316\u3002"],
+    hybridAdjusted: ["Only Vic PR-local Before/After changes Same; the result is not a Wilson-verified squash correspondence.","Before/After \u0e43\u0e19 PR \u0e41\u0e1a\u0e1a Vic \u0e40\u0e17\u0e48\u0e32\u0e19\u0e31\u0e49\u0e19\u0e40\u0e1b\u0e25\u0e35\u0e48\u0e22\u0e19 Same \u0e44\u0e21\u0e48\u0e43\u0e0a\u0e48\u0e01\u0e32\u0e23\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19 squash \u0e02\u0e2d\u0e07 Wilson","\u4ec5 Vic PR \u5185 Before/After \u6539\u53d8 Same\uff0c\u7ed3\u679c\u4e0d\u4ee3\u8868 Wilson \u5df2\u9a8c\u8bc1 squash \u5bf9\u5e94\u3002"],
     title: ["Measured repository flow", "ผังข้อมูลจริงรายคลังโค้ด", "仓库实测数据流"],
     intro: ["Follow the selected repository from its full pinned file inventory to Git and PR-adjusted pair timing. Every number comes from the selected saved run.", "ติดตามคลังโค้ดที่เลือกตั้งแต่รายการไฟล์ทั้งหมด ณ รุ่นที่ตรึงไว้ จนถึงลำดับคู่ใน Git และหลังปรับด้วย PR ทุกจำนวนมาจากผลการรันที่บันทึกไว้ที่เลือก", "追踪所选仓库从固定版本的完整文件清单到 Git 时序与 PR 调整后配对时序的过程。所有数字均来自所选已保存运行。"],
     repo: ["Repository in this diagram", "คลังโค้ดในผังนี้", "本图中的仓库"],
@@ -111,7 +151,7 @@
   const DISCOVERY = ["test_candidates", "other_parsed", "parse_errors", "incomplete_artifacts"];
   const DETECTORS = ["both_detectors", "tree_sitter_only", "pattern_only"];
   const MATCHING = {assertion:["single","multiple","review","ambiguous","unmatched"],
-    baseline:["linked","ambiguous","unmatched","unsupported"]};
+    baseline:["linked","ambiguous","unmatched","unsupported"],hybrid:["single","multiple","review","ambiguous","unmatched"],vic_original:["linked","ambiguous","unmatched","unsupported"]};
   const PAIR = ["before","same","after","unclear","history_unresolved"];
   const PR = ["before","same","after","unclear","unavailable"];
   const FILE = ["before","same","after","unclear","mixed","unresolved"];
@@ -119,7 +159,7 @@
   const LANGUAGE_NAMES = {python:"Python",java:"Java",scala:"Scala",javascript:"JavaScript",typescript:"TypeScript",
     go:"Go",c:"C",cpp:"C++",rust:"Rust",dart:"Dart",kotlin:"Kotlin",r:"R",other:"Other"};
   const PR_LABELS = {before:"prBefore",same:"prSame",after:"prAfter",unclear:"prUnclear",unavailable:"prUnavailable"};
-  const COLORS = {
+  const COLORS = {wilson_only:"#9ac9b9",vic_only:"#b9abd9",both:"#adc5e7",non_python:"#c6d4de",excluded_python:"#dfb9cf",other_python:"#d2d8dd",vic_selected:"#bfb0df",
     selected_language_files:"#8dbdaf",outside_language_files:"#c6d5e5",eligible_discovery_files:"#8dbdaf",outside_eligibility:"#d4dee5",
     scanned:"#8dbdaf",excluded_files:"#d4dee5",test_candidates:"#8dbdaf",other_parsed:"#c6d5e5",
     parse_errors:"#e7c2cb",incomplete_artifacts:"#e0e5e9",both_detectors:"#8dbdaf",tree_sitter_only:"#9eb9de",
@@ -189,16 +229,17 @@
   }
 
   function requestedMethods(options) {
-    return ["primary","baseline"].filter(key=>options.methods?.includes(key)).map(key=>({
-      method:key==="primary"?"assertion":"baseline",basis:key==="baseline"?"snapshot":options.basis==="snapshot"?"snapshot":"origin",
+    return ["primary","baseline","hybrid"].filter(key=>options.methods?.includes(key)).map(key=>({
+      method:key==="primary"?"assertion":key,basis:key==="baseline"?"snapshot":options.basis==="snapshot"?"snapshot":"origin",
     }));
   }
   function methodView(metric,requested) {
+    if(requested.method==="vic_original") return metric.vic_original?.method || null;
     const rows=metric.methods.filter(row=>row?.method===requested.method && row.basis===requested.basis);
     return rows.length===1 ? rows[0] : null;
   }
   function methodName(requested,options,l) {
-    return options.methodLabels?.[requested.method] || l.t(requested.method==="baseline"?"baseline":requested.basis==="snapshot"?"assertionSnapshot":"assertionOrigin");
+    return options.methodLabels?.[requested.method] || l.t(requested.method==="vic_original"?"vicOriginal":requested.method==="hybrid"?"hybrid":requested.method==="baseline"?"baseline":requested.basis==="snapshot"?"assertionSnapshot":"assertionOrigin");
   }
   const partitionValid = (values,keys,total) => isCount(total) && sum(keys.map(key=>values?.[key]))===total;
 
@@ -228,7 +269,7 @@
   const elbow=direction=>`<div class="rf-elbow rf-elbow-${direction}" aria-hidden="true"><span class="rf-dash rf-elbow-start"></span><span class="rf-dash rf-elbow-bend"></span><span class="rf-dash rf-elbow-end rf-tip-down"></span></div>`;
   // Horizontal branch dashes travel outward from a shared source; on narrow
   // screens a left-side distribution rail connects both independent lanes.
-  const branch=methods=>methods.length===1?arrow():`<div class="rf-branch" aria-hidden="true"><span class="rf-dash rf-branch-stem"></span><span class="rf-dash rf-branch-left"></span><span class="rf-dash rf-branch-right"></span><span class="rf-dash rf-branch-left-end rf-tip-down"></span><span class="rf-dash rf-branch-right-end rf-tip-down"></span></div>`;
+  const branch=methods=>methods.length===1?arrow():`<div class="rf-branch" aria-hidden="true"><span class="rf-dash rf-branch-stem"></span><span class="rf-dash rf-branch-left"></span><span class="rf-dash rf-branch-right"></span><span class="rf-dash rf-branch-left-end rf-tip-down"></span><span class="rf-dash rf-branch-right-end rf-tip-down"></span>${methods.length===3?'<span class="rf-dash rf-branch-centre-end rf-tip-down"></span>':""}</div>`;
   const laneInlet=()=>`<div class="rf-lane-inlet" aria-hidden="true"><span class="rf-dash rf-inlet-stem"></span><span class="rf-dash rf-inlet-end rf-tip-right"></span></div>`;
   const note=(l,key,args)=>`<p class="rf-note">${l.te(key,args)}</p>`;
   function controls(l,methods) {
@@ -268,58 +309,81 @@
 
   function lane(l,metric,requested,options) {
     const view=methodView(metric,requested);
-    const files=metric.discovery.selected;
+    const union=!!view?.union_discovery;
+    const files=union?view.selected:requested.method==="vic_original"?metric.vic_original?.selected:metric.discovery.selected;
     const matching=partitionValid(view?.matching,MATCHING[requested.method],files)?view.matching:null;
     const pairs=isCount(view?.pair_total)?view.pair_total:null;
     const git=partitionValid(view?.git_timing,PAIR,pairs)?view.git_timing:null;
     const prDisabled=options.dataset.prTimingPolicy?.mode==="off";
     const pr=!prDisabled&&partitionValid(view?.pr_outcomes,PR,git?.same)?view.pr_outcomes:null;
-    const adjustedValid=view?.pr_source==="refinement" && partitionValid(view?.adjusted_timing,PAIR,pairs) && pr && git &&
+    const adjustedValid=union ? !!git&&!!pr&&partitionValid(view?.adjusted_timing,PAIR,pairs)&&PAIR.every(k=>partitionValid(view.transitions?.[k],PAIR,git[k])&&sum(PAIR.map(src=>view.transitions?.[src]?.[k]))===view.adjusted_timing[k]) : ["refinement","vic-heuristic"].includes(view?.pr_source) && partitionValid(view?.adjusted_timing,PAIR,pairs) && pr && git &&
       PAIR.every(k=>view.adjusted_timing[k]===({before:git.before+pr.before,same:git.same-pr.before-pr.after,after:git.after+pr.after,
         unclear:git.unclear,history_unresolved:git.history_unresolved})[k]);
     const adjusted=adjustedValid?view.adjusted_timing:null;
     const name=methodName(requested,options,l);
-    const ruleKeys=view?.baseline_schema_version===2?RULES:RULES.slice(0,4);
-    const ruleYield=requested.method==="baseline" && partitionValid(view?.rule_yield,ruleKeys,matching?.linked)?view.rule_yield:null;
+    const ruleKeys=view?.baseline_schema_version===2||requested.method==="vic_original"?RULES:RULES.slice(0,4);
+    const ruleYield=["baseline","vic_original"].includes(requested.method) && partitionValid(view?.rule_yield,ruleKeys,matching?.linked)?view.rule_yield:null;
     const matchNode=node(l,"matchingTitle",count(l,matching?files:null,"matchingCaption")+
       partition(l,matching,MATCHING[requested.method],files,"files",{kind:"matching"})+
       (ruleYield?partition(l,ruleYield,ruleKeys,matching.linked,"pairs",{kind:"rules",title:"baselineRules"}):"")+
-      note(l,requested.method==="assertion"?"assertionNote":"baselineNote"),"matching");
+      note(l,requested.method==="vic_original"?"vicOriginalMatching":requested.method==="hybrid"?(union?"hybridUnionNote":"hybridInterpretation"):requested.method==="assertion"?"assertionNote":"baselineNote"),"matching");
     const transition=node(l,"pairTitle",`<div class="rf-unit-change"><span>${l.te("unitChange")}</span><div class="rf-unit-grid">
-      <div><strong>${esc(l.fmt(files))}</strong><small>${l.te("fileToPair")}</small></div>${arrow("inline")}<div><strong>${esc(l.fmt(pairs))}</strong><small>${l.te(requested.method==="assertion"?"verifiedPairs":"heuristicPairs")}</small></div></div></div>`+note(l,"pairNote"),"pairs");
-    const gitNode=node(l,"gitTitle",count(l,pairs,"gitCaption")+partition(l,git,PAIR,pairs,"pairs",{kind:"git"})+note(l,"gitNote"),"git");
+      <div><strong>${esc(l.fmt(files))}</strong><small>${l.te("fileToPair")}</small></div>${arrow("inline")}<div><strong>${esc(l.fmt(pairs))}</strong><small>${l.te(union?"hybridUnionPairCount":!["baseline","vic_original"].includes(requested.method)?"verifiedPairs":"heuristicPairs",{count:l.fmt(pairs)})}</small></div></div></div>`+note(l,"pairNote"),"pairs");
+    const gitNode=node(l,"gitTitle",count(l,pairs,"gitCaption")+partition(l,git,PAIR,pairs,"pairs",{kind:"git"})+note(l,union?"hybridUnionDesc":["hybrid","vic_original"].includes(requested.method)?"hybridGit":"gitNote")+(union?`<p><strong>${l.te("hybridGitSupplement")}: ${l.fmt(view.git_decisions?.wilson_before)}</strong></p>`:""),"git");
     const coverage=pr?sum(PR.filter(key=>key!=="unavailable").map(key=>pr[key])):null;
     const moved=pr?sum([pr.before,pr.after]):null;
     const prNode=node(l,"prTitle",count(l,git?.same,"prCaption")+
       partition(l,pr,PR,git?.same,"pairs",{labels:PR_LABELS,kind:"pr"})+
-      (pr?`<div class="rf-coverage"><strong>${l.te("verified",{n:l.fmt(coverage),share:l.share(coverage,git.same)})}</strong>${adjusted?`<span>${l.te("moved",{n:l.fmt(moved)})}</span>`:""}</div>`:"")+
-      note(l,prDisabled?"disabledPr":view?.pr_source==="legacy-supplement"?"legacyPr":"prNote"),"pr");
+      (pr&&!union?`<div class="rf-coverage"><strong>${l.te(["hybrid","vic_original"].includes(requested.method)?"hybridPr":"verified",{n:l.fmt(coverage),share:l.share(coverage,git.same)})}</strong>${adjusted?`<span>${l.te("moved",{n:l.fmt(moved)})}</span>`:""}</div>`:"")+
+      note(l,prDisabled?"disabledPr":union?"hybridUnionSame":view?.pr_source==="legacy-supplement"?"legacyPr":["hybrid","vic_original"].includes(requested.method)?"hybridPrNote":"prNote"),"pr");
     const adjustedNode=node(l,"adjustedTitle",count(l,adjusted?pairs:null,"adjustedCaption")+
-      partition(l,adjusted,PAIR,pairs,"pairs",{kind:"adjusted"})+note(l,"adjustedNote"),"adjusted");
+      partition(l,adjusted,PAIR,pairs,"pairs",{kind:"adjusted"})+note(l,union?"hybridUnionPRDesc":["hybrid","vic_original"].includes(requested.method)?"hybridAdjusted":"adjustedNote")+(union?`<p><strong>${l.te("hybridPrSupplement")}: ${l.fmt(view.pr_decisions?.wilson_before)}</strong></p>`:""),"adjusted");
     const fileGit=partitionValid(view?.file_timing,FILE,files)?view.file_timing:null;
     const fileAdjusted=adjusted&&partitionValid(view?.adjusted_file_timing,FILE,files)?view.adjusted_file_timing:null;
     const fileDetails=`<details class="rf-file-details"><summary>${l.te("fileTiming")}</summary>${note(l,"fileNote")}
       ${partition(l,fileGit,FILE,files,"files",{title:"fileGit",kind:"file-git"})}${partition(l,fileAdjusted,FILE,files,"files",{title:"fileAdjusted",kind:"file-adjusted"})}</details>`;
     return `<article class="rf-lane rf-lane-${requested.method}" data-rf-method="${requested.method}" data-rf-basis="${requested.basis}">
       ${laneInlet()}<div class="rf-lane-heading"><i aria-hidden="true"></i><h3>${esc(name)}</h3></div>${matchNode}${arrow()}${transition}${arrow()}${gitNode}
-      <div class="rf-pr-connector">${arrow()}<strong>${l.te("prOnly")}</strong>${git?`<small>${l.te("keepOthers",{n:l.fmt(pairs-git.same)})}</small>`:""}${arrow()}</div>
+      <div class="rf-pr-connector">${arrow()}<strong>${l.te(union?"hybridUnionPRDesc":"prOnly")}</strong>${git&&!union?`<small>${l.te("keepOthers",{n:l.fmt(pairs-git.same)})}</small>`:""}${arrow()}</div>
       ${prNode}${arrow()}${adjustedNode}${fileDetails}</article>`;
   }
 
+  function independentVic(l,metric,options) {
+    const independent=metric.vic_original;
+    if(!independent)return "";
+    const d=independent.discovery;
+    const values={non_python:d.nonPython,excluded_python:d.excludedPython,other_python:d.nonTestName,vic_selected:d.detectedTests};
+    const keys=["non_python","excluded_python","other_python","vic_selected"];
+    return `<section class="rf-independent-vic" data-rf-independent="vic_original"><div class="rf-fork-label">${l.te("vicIndependentFlow")}</div>${node(l,"vicFolderTitle",count(l,d.folderFiles,"vicFolderCaption")+
+      partition(l,values,keys,d.folderFiles,"files",{labels:{non_python:"vicFolderNonPython",excluded_python:"vicFolderExcluded",other_python:"vicFolderOther",vic_selected:"vicFolderSelected"},kind:"vic-discovery"})+
+      note(l,independent.scopeKind==="original-config"?"vicOriginalConfig":"vicOriginalExtension"),"vic-discovery")}${arrow()}
+      ${lane(l,metric,{method:"vic_original",basis:"snapshot"},options)}</section>`;
+  }
+  function independentHybrid(l,metric,requested,options){
+    const v=methodView(metric,requested);
+    if(!v?.union_discovery)return "";
+    const keys=["wilson_only","vic_only","both"];
+    const labels={wilson_only:"hybridSourceWilson",vic_only:"hybridSourceVic",both:"hybridSourceBoth"};
+    return `<section class="rf-independent-vic" data-rf-independent="hybrid"><div class="rf-fork-label">${l.te("hybridUnionName")}</div>${node(l,"hybridUnionDiscovery",count(l,v.selected,"retainedCaption")+partition(l,v.union_discovery,keys,v.selected,"files",{labels,kind:"hybrid-discovery"})+partition(l,v.pair_sources,keys,v.pair_total,"pairs",{labels,kind:"hybrid-pair-sources"})+note(l,"hybridUnionPartition"),"hybrid-discovery")}${arrow()}${lane(l,metric,requested,options)}</section>`;
+  }
   function body(options,repo) {
     const l=language(options.locale);
     const metric=measurement(options.dataset,repo,options.mode);
     if(!metric) return `<div class="rf-unavailable" role="status">${l.te("missingRepo")}</div>`;
-    const methods=requestedMethods(options);
+    const requested=requestedMethods(options);
+    const full=requested.find(m=>m.method==="hybrid"&&methodView(metric,m)?.union_discovery);
+    const methods=requested.filter(m=>m!==full);
+    const vic=options.methods?.includes("vic_original");
     const sourceKind=options.dataset.flowMetricsSourceKind;
     const source=sourceKind==="run-exported"?"nativeSource":sourceKind==="summary-derived"?"derivedSource":null;
     const sourcePath=typeof options.runId==="string"&&/^\d{4}_\d{2}_\d{2}_v\d+$/.test(options.runId) ? `web/data/${options.runId}/flow_metrics.json`:null;
     const sourceLink=sourcePath&&sourceKind==="run-exported"&&options.dataset.flowMetricsSource===sourcePath?` · <a href="${esc(sourcePath)}">${l.te("sourceJson")} ↗</a>`:"";
-    return `${controls(l,methods)}<div class="rf-context"><span><strong>${l.te("run")}</strong> ${esc(options.runId)}</span>
+    return `${controls(l,vic?[...requested,{method:"vic_original",basis:"snapshot"}]:requested)}<div class="rf-context"><span><strong>${l.te("run")}</strong> ${esc(options.runId)}</span>
       <span>${l.te(options.mode)}</span><span><strong>${l.te("pin")}</strong> <code title="${esc(metric.sha)}">${esc(String(metric.sha || "").slice(0,12))}</code></span>${source?`<span class="rf-source-chip">${l.te(source)}</span>`:""}</div>
-      ${inventory(l,options.dataset,metric)}${elbow("entry")}${discovery(l,metric.discovery)}
-      ${methods.length?`${elbow("exit")}<div class="rf-fork" data-rf-method-count="${methods.length}"><div class="rf-fork-label">${l.te(methods.length===2?"fork":"oneMethod",{n:l.fmt(metric.discovery.selected)})}</div>${branch(methods)}</div>
-        <div class="rf-lanes" data-rf-lanes="${methods.length}">${methods.map(method=>lane(l,metric,method,options)).join("")}</div>`:`<p class="rf-unavailable">${l.te("emptyMethods")}</p>`}
+      ${inventory(l,options.dataset,metric)}${methods.length||(!vic&&!full)?`${elbow("entry")}${discovery(l,metric.discovery)}`:""}
+      ${methods.length?`${elbow("exit")}<div class="rf-fork" data-rf-method-count="${methods.length}"><div class="rf-fork-label">${l.te(methods.length===3?"hybridFork":methods.length===2?"fork":"oneMethod",{n:l.fmt(metric.discovery.selected)})}</div>${branch(methods)}</div>
+        <div class="rf-lanes" data-rf-lanes="${methods.length}">${methods.map(method=>lane(l,metric,method,options)).join("")}</div>`:vic||full?"":`<p class="rf-unavailable">${l.te("emptyMethods")}</p>`}
+      ${vic?independentVic(l,metric,options):""}${full?independentHybrid(l,metric,full,options):""}
       <p class="rf-source">${l.te("evidenceNote")}${sourceLink}</p>`;
   }
   function reposOf(options) {

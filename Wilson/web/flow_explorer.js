@@ -207,11 +207,11 @@
   function matchingStage() {
     const baselineSteps=[["baselineNamesTitle","baselineNamesBody"],["baselineFallbackTitle","baselineFallbackBody"],["baselineStatusTitle","baselineStatusBody"]];
     return `<p>${te("matchingDesc")}</p>${note("sampleEvidenceBoundary")}<p>${te("nameMethodBoundary")} <a href="#method-comparison">${te("methodComparisonLink")}</a></p><div class="flow-lab"><h3>${te("matchingLab")}</h3><p>${te("matchingLabDesc")}</p><div id="matching-decision-lab"></div></div>${implementation("matchCode", "matchDecision", true)}
-      <section class="flow-data-card"><h3>${te("baselineMatchingFlow")}</h3><div class="flow-detail-grid">${baselineSteps.map(([title,body])=>info(title,`<p>${te(body)}</p>`)).join("")}</div></section>`;
+      <section class="flow-data-card"><h3>${te("vicOriginal")}</h3><p>${te("vicOriginalInterpretation")}</p><p>${te("hybridUnionNote")}</p></section><section class="flow-data-card"><h3>${te("baselineMatchingFlow")}</h3><div class="flow-detail-grid">${baselineSteps.map(([title,body])=>info(title,`<p>${te(body)}</p>`)).join("")}</div></section>`;
   }
 
   function timingStage() {
-    return `<p>${te("originDesc")}</p>${note("sampleEvidenceBoundary")}<div class="flow-detail-grid">${info("testCommit", '<code>T</code>')}${info("moduleCommit", '<code>M</code>')}</div><ul class="flow-rule-list">${["before", "same", "after", "unclear", "unresolved"].map((key) => `<li>${te(key)}</li>`).join("")}</ul><p>${te("timingDesc")}</p>${note("prTimingNext")}${implementation("originCode", "origin", true)}${implementation("timingCode", "timing", true)}`;
+    return `<p>${te("originDesc")}</p>${note("sampleEvidenceBoundary")}<div class="flow-detail-grid">${info("testCommit", '<code>T</code>')}${info("moduleCommit", '<code>M</code>')}</div><ul class="flow-rule-list">${["before", "same", "after", "unclear", "unresolved"].map((key) => `<li>${te(key)}</li>`).join("")}</ul><p>${te("timingDesc")}</p>${note("prTimingNext")}${note("vicOriginalInterpretation")}${note("hybridUnionNote")}${implementation("originCode", "origin", true)}${implementation("timingCode", "timing", true)}`;
   }
 
   function prStage() {
@@ -267,8 +267,8 @@
     if (!row) return intro+note("noAggregate");
     const p=window.RQ1_METHOD_COMPARISON;
     const methods=selection.methods.map(method=>{
-      const value=method==="baseline"?p?.baselineView(row):selection.basis==="snapshot"?p?.snapshotView(row):p?.primaryView(row);
-      const name=method==="baseline"?te(value?.schemaVersion===2?"baselineV2":value?.schemaVersion===1?"baselineV1":"baselineUnknown"):"Assertion · "+(selection.basis==="snapshot"?t("snapshot"):t(dataset.targetBasis));
+      const value=method==="vic_original"?p?.originalView(row):method==="hybrid"?p?.hybridView(row,selection.basis==="snapshot"?"snapshot":dataset.targetBasis):method==="baseline"?p?.baselineView(row):selection.basis==="snapshot"?p?.snapshotView(row):p?.primaryView(row);
+      const name=method==="vic_original"?t("vicOriginal"):method==="hybrid"?t(dataset.vicHybridPolicy?.schemaVersion===2?"hybridUnionName":"hybridLegacyName"):method==="baseline"?te(value?.schemaVersion===2?"baselineV2":value?.schemaVersion===1?"baselineV1":"baselineUnknown"):"Assertion · "+(selection.basis==="snapshot"?t("snapshot"):t(dataset.targetBasis));
       if (!value?.matching || !value?.timing) return `<article class="flow-data-card"><h3>${esc(name)}</h3>${note("countsUnavailable")}</article>`;
       const timing=Object.fromEntries(Object.entries(value.timing).map(([key,count])=>[key,count]));
       const label={before:"Before",same:"Same",after:"After",mixed:"Mixed",unclear:"Unclear",unresolved:"Unresolved"};
@@ -276,7 +276,7 @@
       const pairLabels={before:"Before",same:"Same",after:"After",unclear:"Unclear",history_unresolved:"HistoryUnresolved"};
       const pairTable=(key, counts)=>counts?aggregateTable(key,Object.keys(pairLabels).map(k=>[pairLabels[k],k]),{...counts,total:value.pairTotal},"total"):
         `<article class="flow-data-card"><h3>${te(key)}</h3>${note("countsUnavailable")}</article>`;
-      return `<section><h3>${esc(name)}</h3><div class="flow-detail-grid">${aggregateTable("matched",Object.keys(value.matching).map(key=>[matchLabels[key],key]),{...value.matching,total:value.total},"total")}${aggregateTable("fileTiming",Object.keys(timing).map(key=>[label[key],key]),{...timing,total:value.total},"total")}${pairTable("pairGitTiming",value.pairGit)}${pairTable("pairPrTiming",value.pairAdjusted)}</div></section>`;
+      return `<section><h3>${esc(name)}</h3>${method==="vic_original"?note("vicOriginalInterpretation"):method==="hybrid"?note(dataset.vicHybridPolicy?.schemaVersion===2?"hybridUnionNote":"hybridInterpretation"):""}<div class="flow-detail-grid">${aggregateTable("matched",Object.keys(value.matching).map(key=>[matchLabels[key],key]),{...value.matching,total:value.total},"total")}${aggregateTable("fileTiming",Object.keys(timing).map(key=>[label[key],key]),{...timing,total:value.total},"total")}${pairTable("pairGitTiming",value.pairGit)}${pairTable("pairPrTiming",value.pairAdjusted)}</div></section>`;
     }).join("");
     return intro+`<article class="flow-data-card"><h3>${te("savedAggregate")}</h3><p class="flow-path">${esc(datasetLabel(dataset))} · ${esc(t(selection.mode))} · <code>${esc(repo.pin)}</code></p>${note("archivedSampleBoundary")}${savedScopeNotice(dataset,selection.mode)}<div class="flow-stat-grid"><article class="flow-stat"><span>${te("candidates")}</span><strong>${esc(fmt(row.test_candidates))}</strong></article><article class="flow-stat"><span>${te("selected")}</span><strong>${esc(fmt(row.rq1_selected))}</strong></article></div></article>${methods}`;
   }

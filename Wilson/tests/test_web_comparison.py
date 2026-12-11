@@ -98,6 +98,75 @@ const assertion={...both,id:'v2',runId:'v2',completedMethods:['assertion'],rows:
 assert.doesNotMatch(render(assertion,'en'),/data-cmp-single-target|data-cmp-not-applicable="multiple"/);
 """)
 
+    def test_hybrid_third_method_uses_same_matching_but_independent_timing(self):
+        self.run_js(r"""
+const row=mk();
+Object.assign(row,{rq1_target_basis:'origin',rq1_pair_before:1,rq1_pair_same:1,rq1_pair_after:2,rq1_pair_unclear:0,rq1_pair_history_unresolved:0});
+row.rq1_vic_hybrid={...row,timingPolicy:'wilson-pairing-vic-timing-v1',schemaVersion:1,vicHistoryStatus:'complete',
+  rq1_pair_before:3,rq1_pair_same:1,rq1_pair_after:0,rq1_file_before:3,rq1_file_after:0,rq1_file_unresolved:5};
+const d={id:'three',runId:'three',status:'complete',rq1Complete:true,completedMethods:['assertion','baseline','hybrid'],
+  targetBasis:'origin',languages:['python'],rows:[row]};
+const targets=new Map(['cmp-content','cmp-results'].map(id=>[id,{innerHTML:'',querySelectorAll:()=>[]}]));
+global.document={getElementById:id=>targets.get(id)||null};
+const {hybridView}=window.RQ1_METHOD_COMPARISON;
+assert.deepEqual(hybridView(row,'origin').matching,primaryView(row).matching);
+assert.equal(hybridView(row,'origin').pairGit.before,3);
+for(const [locale,index] of [['en',0],['th',1],['zh-CN',2]]) {
+  window.renderRQ1Comparison({datasets:[d],selectedId:d.id,configured:{ready:true,requestedMethods:d.completedMethods}},locale);
+  const html=targets.get('cmp-results').innerHTML;
+  assert.match(html,/data-cmp-chart-method="hybrid"/);
+  assert.ok(html.includes(window.RQ1_COMPARISON_I18N.hybridNote[index]));
+  assert.match(html,/data-cmp-segment="before" data-cmp-value="3"/);
+}
+const bad=structuredClone(row);bad.rq1_vic_hybrid.rq1_pair_before=4;
+assert.equal(hybridView(bad,'origin').matching,null);
+""")
+
+    def test_vic_original_uses_independent_denominator_and_historical_baseline_is_distinct(self):
+        self.run_js(r"""
+const row=mk();
+row.rq1_vic_original={...row.rq1_name_baseline,schemaVersion:1,policy:'vic-standalone-pinned-v1',scope:'standalone',
+  scopeKind:'runner-audited-extension',selected:8,linked:5,ambiguous:2,unmatched:1,unsupported:0,
+  discovery:{folderFiles:10,nonPython:1,excludedPython:1,pythonKept:8,nonTestName:0,detectedTests:8},
+  groups:[{name:'unit',tests:['tests'],src:['src'],patterns:['test_*.py'],exclude:[]}]};
+const data={id:'new',runId:'2026_12_10_v999',status:'complete',rq1Complete:true,completedMethods:['assertion','vic_original'],
+  targetBasis:'origin',languages:['python'],rows:[row]};
+const targets=new Map(['cmp-content','cmp-results'].map(id=>[id,{innerHTML:'',querySelectorAll:()=>[]}]));
+global.document={getElementById:id=>targets.get(id)||null};
+const {originalView}=window.RQ1_METHOD_COMPARISON;
+assert.equal(originalView(row).total,8);assert.equal(primaryView(row).total,10);
+for(const [locale,index] of [['en',0],['th',1],['zh-CN',2]]) {
+  window.renderRQ1Comparison({datasets:[data],selectedId:data.runId,configured:{ready:true,requestedMethods:data.completedMethods}},locale);
+  const html=targets.get('cmp-results').innerHTML;
+  assert.match(html,/data-cmp-chart-method="vic_original"/);
+  assert.doesNotMatch(html,/data-cmp-chart-method="baseline"/);
+  assert.match(html,/data-cmp-kind="vic-original-discovery"/);
+  assert.ok(html.includes(window.RQ1_COMPARISON_I18N.vicOriginalNote[index].replaceAll("'","&#39;")));
+}
+""")
+
+    def test_pending_original_and_hybrid_do_not_create_four_historical_method_controls(self):
+        self.run_js(r"""
+const row=mk();
+const legacy={id:'old',runId:'old',status:'complete',rq1Complete:true,completedMethods:['assertion','baseline'],
+  targetBasis:'origin',languages:['python'],rows:[row]};
+const requested=['assertion','vic_original','hybrid'];
+const targets=new Map(['cmp-content','cmp-results'].map(id=>[id,{innerHTML:'',querySelectorAll:()=>[]}]));
+global.document={getElementById:id=>targets.get(id)||null};
+for(const locale of ['en','th','zh-CN']) {
+  window.renderRQ1Comparison({datasets:[legacy],selectedId:legacy.id,configured:{ready:false,requestedMethods:requested}},locale);
+  const markup=targets.get('cmp-content').innerHTML;
+  assert.match(markup,/data-cmp-method="primary" checked/);
+  const main=markup.split('class="cmp-methods"')[1].split('</fieldset>')[0];
+  assert.match(main,/data-cmp-method="primary" checked/);
+  assert.match(main,/data-cmp-method="vic_original" disabled/);
+  assert.match(main,/data-cmp-method="hybrid" disabled/);
+  assert.doesNotMatch(main,/data-cmp-method="baseline"/);
+  assert.match(markup,/data-cmp-historical-method/);
+  assert.doesNotMatch(markup,/data-cmp-method="baseline" checked/);
+}
+""")
+
     def test_missing_and_inconsistent_counts_are_not_zero_or_pooled(self):
         self.run_js(r"""
 const measured=baselineView(mk());

@@ -96,7 +96,8 @@ def fetch_pr_refs(repo_path: str | Path, remote: str, numbers: Sequence[int]) ->
         refspecs = "".join(f"refs/pull/{n}/head:refs/pr/{n}\n" for n in batch)
         try:
             result = subprocess.run(args, input=refspecs.encode("ascii"), capture_output=True,
-                                    env={**git_object_env(True), "GIT_TERMINAL_PROMPT": "0"}, timeout=180)
+                                    env={**git_object_env(True), "GIT_TERMINAL_PROMPT": "0",
+                                         "LC_ALL": "C", "LANG": "C"}, timeout=180)
         except subprocess.TimeoutExpired:
             return False
         if not result.returncode:

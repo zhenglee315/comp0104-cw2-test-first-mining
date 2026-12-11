@@ -24,6 +24,8 @@ from tempfile import NamedTemporaryFile
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from COMMON.research_scope import normalize_research_exclusions
+from COMMON.hybrid_union_contract import FILES as UNION_FILES, POLICY as UNION_POLICY, LEGACY_POLICY, validate_summary as validate_union_summary, validate_audit as validate_union_audit, valid_pr as valid_union_pr
+from COMMON.vic_original_contract import FILES as VIC_ORIGINAL_FILES, POLICY as VIC_ORIGINAL_POLICY, validate_summary as validate_vic_original, validate_audit as validate_vic_original_audit
 # The stage CSV contract is standard-library-only; this offline adapter can
 # validate archives without importing the mining/parser dependencies.
 from Wilson.scripts.stage_outputs import STAGE_FILES
@@ -47,6 +49,8 @@ _FIGURES = (
     ("baseline_timing", "Figure 7 · Baseline (Vic) Git introduction order", "rq1_baseline_timing_by_exclusion_mode.png"),
     ("pair_git_timing", "Figure 8 · Git-level test–module pair timing", "rq1_pair_git_timing.png"),
     ("pair_pr_adjusted_timing", "Figure 9 · PR-adjusted test–module pair timing", "rq1_pair_pr_adjusted_timing.png"),
+    ("vic_original_matching","Figure 10 - Vic Original matching","vic_original_matching.png"),
+    ("vic_original_timing","Figure 11 - Vic Original Git timing","vic_original_timing.png"),
 )
 _LANGUAGE_LABELS = {
     "python": "Python", "java": "Java", "scala": "Scala", "javascript": "JavaScript",
@@ -59,7 +63,7 @@ _SINGLE_TIMING = tuple("rq1_" + v for v in ("before", "same", "after", "unclear"
 _FILE_TIMING = tuple("rq1_file_" + v for v in ("before", "same", "after", "unclear", "mixed", "unresolved"))
 _PAIR_TIMING = tuple("rq1_pair_" + v for v in ("before", "same", "after", "unclear", "history_unresolved"))
 _TEXT_FIELDS = {"repo", "sha", "mode", "scope_status", "rq1_cohort", "rq1_status", "rq1_target_basis"}
-_JSON_FIELDS = {"scope_rules", "scope_notes", "patterns", "test_folders", "languages",
+_JSON_FIELDS = {"rq1_vic_original", "rq1_vic_hybrid", "scope_rules", "scope_notes", "patterns", "test_folders", "languages",
                 "rq1_timing_by_match", "rq1_snapshot_baseline", "rq1_recovered_modules", "rq1_name_baseline",
                 "research_scope_rules", "rq1_pr_timing"}
 _NAME_RULES = ("same_name", "test_init", "name_as_path", "drop_last_word")
@@ -67,7 +71,7 @@ NAME_BASELINE_RULES = {1: _NAME_RULES, 2: (*_NAME_RULES, "similar_name")}
 NAME_BASELINE_POLICIES = {1: "vic-naming-adapted", 2: "vic-name-code-v2"}
 NAME_BASELINE_SCHEMA_VERSION = 2
 _NAME_TIMINGS = ("before", "same", "after", "unclear", "history_unresolved")
-_METHODS = ("assertion", "baseline")
+_METHODS = ("assertion", "baseline", "vic_original", "hybrid")
 _PR_SCHEMA_VERSION = 1
 _PR_MODES = {"off", "local", "fetch"}
 _PR_OUTCOMES = ("before", "same", "after", "unclear", "unavailable")
@@ -81,7 +85,7 @@ _MATCH_LABELS = dict(zip(("Single", "Multiple", "Ambiguous", "Unmatched", "Revie
 _TIMING_LABELS = ("After", "Same", "Before", "Unclear", "Mixed", "Unresolved")
 _RUN_ID_PATTERN = re.compile(r"\d{4}_\d{2}_\d{2}_v\d{3,}")
 _VERSIONED_ARTIFACTS = {
-    "run.json", "summary.csv", "summary.json", "flow_metrics.json", PERFORMANCE_FILE, "pairs.csv", "pairs.json", "test_files.csv", *STAGE_FILES.values(),
+    "run.json", "summary.csv", "summary.json", "flow_metrics.json", PERFORMANCE_FILE, "pairs.csv", "pairs.json", "test_files.csv", *STAGE_FILES.values(), *VIC_ORIGINAL_FILES.values(), *UNION_FILES.values(),
     *(f"figures/figure_{number}.{suffix}" for number in range(len(_FIGURES)) for suffix in ("json", "png")),
 }
 
@@ -125,6 +129,8 @@ def _methods(value, *, allow_empty=False, dedupe=False):
             or (not dedupe and len(value) != len(set(value))) or set(value) - set(_METHODS)
             or (not value and not allow_empty)):
         raise ValueError("Invalid RQ1 method selection.")
+    if {"hybrid","vic_original"} & set(value) and "assertion" not in value:
+        raise ValueError("Hybrid requires recorded Assertion pairing.")
     return [method for method in _METHODS if method in value]
 
 
@@ -239,6 +245,11 @@ def _configured_main(wilson_dir: Path):
     if pr_mode is not None and pr_mode not in _PR_MODES:
         raise ValueError("Invalid configured PR timing mode.")
     pr_policy = {"schemaVersion": _PR_SCHEMA_VERSION, "mode": pr_mode} if pr_mode is not None else None
+    if {"hybrid","vic_original"} & set(methods):
+        history_fetch = literal("vic_history_fetch", False)
+        if type(history_fetch) is not bool:
+            raise ValueError("Invalid hybrid history acquisition option.")
+        scope_settings["vicHybridHistoryFetch"] = history_fetch
     return languages, basis, repos, methods, baseline_settings, explicit is not None, scope_settings, checks, pr_policy
 
 
@@ -321,6 +332,8 @@ def _validate_pr_timing(value, git, selected, *, baseline=False):
     """Reconcile the second timing view with the original, immutable pair counts."""
     if value is None:
         return True
+    if isinstance(value,dict) and value.get("schemaVersion")==2:
+        return not baseline and valid_union_pr(value,git,selected)
     if not isinstance(value, dict) or type(value.get("schemaVersion")) is not int or value["schemaVersion"] != _PR_SCHEMA_VERSION:
         return False
     pair, same, files = (value.get(k) for k in ("pair_counts", "same_pair_outcomes", "file_counts"))
@@ -350,6 +363,11 @@ def _pr_presence(rows):
             if row.get("rq1_target_basis") == "origin":
                 snapshot = row.get("rq1_snapshot_baseline")
                 present.append(isinstance(snapshot, dict) and snapshot.get("rq1_pr_timing") is not None)
+        for measured in (row, row.get("rq1_snapshot_baseline") or {}):
+            if measured.get("rq1_vic_hybrid") is not None:
+                present.append(measured["rq1_vic_hybrid"].get("rq1_pr_timing") is not None)
+        if row.get("rq1_vic_original") is not None:
+            present.append(row["rq1_vic_original"].get("pr_timing") is not None)
         if row.get("rq1_name_baseline") is not None:
             present.append(row["rq1_name_baseline"].get("pr_timing") is not None)
     if any(present) and not all(present):
@@ -382,6 +400,8 @@ def _validate_rq1(row: dict) -> bool:
         if any(sum(values[label] for values in breakdown.values()) != row[f"rq1_file_{label.lower()}"]
                for label in _TIMING_LABELS):
             return False
+    if (row.get("rq1_pr_timing") or {}).get("schemaVersion")==2 and row.get("timingPolicy")!=UNION_POLICY:
+        return False
     return _validate_pr_timing(row.get("rq1_pr_timing"), {key: row["rq1_pair_" + key] for key in _NAME_TIMINGS}, selected)
 
 
@@ -449,6 +469,25 @@ def _read_summary_rows(path: Path) -> list[dict]:
     return rows
 
 
+def _validate_hybrid(measured, vic_selected=None):
+    hybrid = measured.get("rq1_vic_hybrid")
+    if hybrid is None:
+        return True
+    if isinstance(hybrid,dict) and hybrid.get("schemaVersion")==2:
+        return (_validate_rq1(hybrid) and hybrid.get("rq1_target_basis")==measured.get("rq1_target_basis")
+                and hybrid.get("vicHistoryStatus") in {"complete","unavailable","not_needed"}
+                and type(hybrid.get("vicHistoryFetch")) is bool
+                and validate_union_summary(hybrid,measured["rq1_selected"],vic_selected))
+    return (isinstance(hybrid, dict) and hybrid.get("schemaVersion") == 1
+            and hybrid.get("timingPolicy") == "wilson-pairing-vic-timing-v1"
+            and hybrid.get("vicHistoryStatus") in {"complete", "unavailable", "not_needed"}
+            and type(hybrid.get("vicHistoryFetch")) is bool
+            and _validate_rq1(hybrid)
+            and hybrid.get("rq1_target_basis") == measured.get("rq1_target_basis")
+            and all(hybrid.get(k) == measured.get(k) for k in ("rq1_selected", *_MATCH_FIELDS))
+            and sum(hybrid[k] for k in _PAIR_TIMING) == sum(measured[k] for k in _PAIR_TIMING))
+
+
 def _validate_summary_rows(rows: list[dict]) -> tuple[list[dict], str, list[str] | None]:
     """Reject truncated, partial, or arithmetically inconsistent comparisons."""
     if not rows or not all(isinstance(row, dict) for row in rows):
@@ -483,7 +522,7 @@ def _validate_summary_rows(rows: list[dict]) -> tuple[list[dict], str, list[str]
         if (not _has_counts(row, ("total", "test_functions", "excluded_files", *_FILE_FIELDS))
                 or sum(row[key] for key in _FILE_FIELDS) != row["total"] or not measured
                 or row["rq1_selected"] > row["test_candidates"]
-                or not _validate_name_baseline(row)):
+                or not _validate_name_baseline(row) or not _validate_hybrid(row, (row.get("rq1_vic_original") or {}).get("selected"))):
             raise ValueError("Incomplete or inconsistent matching/timing counts.")
         discovery = ("tree_sitter_only", "pattern_only", "both_detectors")
         if any(row.get(key) is not None for key in discovery) and (
@@ -496,12 +535,23 @@ def _validate_summary_rows(rows: list[dict]) -> tuple[list[dict], str, list[str]
         if basis == "origin":
             baseline = row.get("rq1_snapshot_baseline")
             if (not isinstance(baseline, dict) or not _validate_rq1(baseline)
-                    or baseline["rq1_selected"] != row["rq1_selected"]):
+                    or baseline["rq1_selected"] != row["rq1_selected"] or not _validate_hybrid(baseline, (row.get("rq1_vic_original") or {}).get("selected"))
+                    or (row.get("rq1_vic_hybrid") is None) != (baseline.get("rq1_vic_hybrid") is None)):
                 raise ValueError("Missing or inconsistent snapshot baseline.")
+        if row.get("rq1_vic_original") is not None:
+            validate_vic_original(row["rq1_vic_original"])
         by_repo[repo][mode] = row
     if (any(row.get("rq1_name_baseline") is not None for row in rows)
             and any(row.get("rq1_name_baseline") is None for row in rows)):
         raise ValueError("Incomplete naming Baseline coverage across repository modes.")
+    if any(row.get("rq1_vic_hybrid") is not None for row in rows) and any(row.get("rq1_vic_hybrid") is None for row in rows):
+        raise ValueError("Incomplete hybrid coverage across repository modes.")
+    if any(row.get("rq1_vic_original") is not None for row in rows):
+        if any(row.get("rq1_vic_original") is None for row in rows):
+            raise ValueError("Incomplete Vic Original coverage.")
+        for modes in by_repo.values():
+            if any(v["rq1_vic_original"] != next(iter(modes.values()))["rq1_vic_original"] for v in modes.values()):
+                raise ValueError("Vic Original scope must be independent of Wilson modes.")
     _measured_baseline_schema(rows)
     _pr_presence(rows)
     for repo, modes in by_repo.items():
@@ -520,7 +570,7 @@ def _completed_methods(rows):
         return []
     if all(row.get("rq1_status") == "baseline_compared" for row in rows):
         return ["baseline"]
-    return ["assertion", "baseline"] if all(row.get("rq1_name_baseline") is not None for row in rows) else ["assertion"]
+    return ["assertion"] + (["baseline"] if all(row.get("rq1_name_baseline") is not None for row in rows) else []) + (["vic_original"] if all(row.get("rq1_vic_original") is not None for row in rows) else []) + (["hybrid"] if all(row.get("rq1_vic_hybrid") is not None for row in rows) else [])
 
 
 def _read_summary(path: Path) -> tuple[list[dict], str, list[str] | None]:
@@ -646,6 +696,17 @@ def _legacy_chart_data(summary: list[dict]) -> dict[str, dict]:
                                             targetBasis="snapshot")
         result["baseline_timing"] = chart("baseline_timing", "stacked", timing, timing_rows,
                                           targetBasis="snapshot")
+    if "vic_original" in methods:
+        for timing,figure_id in ((False,"vic_original_matching"),(True,"vic_original_timing")):
+            categories=("Before","Same","After","Unclear","Unresolved") if timing else ("Linked","Ambiguous","Unmatched","Unsupported")
+            original_rows=[]
+            for row in standard:
+                if row["mode"]!="included":continue
+                original=row["rq1_vic_original"]
+                values={key:original[key.lower()] for key in (categories[:-1] if timing else categories)}
+                if timing:values["Unresolved"]=original["selected"]-sum(values.values())
+                original_rows.append(bar(row,values,total=original["selected"],mode=False,candidates=original["selected"]))
+            result[figure_id]=chart(figure_id,"stacked",categories,original_rows,targetBasis="snapshot")
     for figure_id in _PAIR_FIGURES:
         adjusted = figure_id == "pair_pr_adjusted_timing"
         pair_rows = []
@@ -657,6 +718,10 @@ def _legacy_chart_data(summary: list[dict]) -> dict[str, dict]:
                     views.append(("assertion", "snapshot", row["rq1_snapshot_baseline"], False))
             if "baseline" in methods:
                 views.append(("baseline", "snapshot", row["rq1_name_baseline"], True))
+            if "hybrid" in methods:
+                for method, basis, view, is_baseline in tuple(views):
+                    if method == "assertion" and isinstance(view.get("rq1_vic_hybrid"), dict):
+                        views.append(("hybrid", basis, view["rq1_vic_hybrid"], False))
             for method, basis, view, is_baseline in views:
                 if adjusted:
                     refinement = view.get("pr_timing" if is_baseline else "rq1_pr_timing")
@@ -665,7 +730,19 @@ def _legacy_chart_data(summary: list[dict]) -> dict[str, dict]:
                     raw = {key: view.get(key if is_baseline else "rq1_pair_" + key) for key in _NAME_TIMINGS}
                 values = {label: raw.get(key) for key, label in _PAIR_LABELS.items()}
                 total = sum(values.values()) if _has_counts(values, values.keys()) else None
-                pair_rows.append(bar(row, values, total=total, method=method, targetBasis=basis))
+                pair_rows.append(bar(row, values, total=total, method=method, targetBasis=basis, **({"hybridPolicyVersion":2} if method=="hybrid" and view.get("schemaVersion")==2 else {})))
+        if "vic_original" in methods:
+            for row in standard:
+                if row["mode"]!="included":
+                    continue
+                view=row["rq1_vic_original"]
+                if adjusted:
+                    raw=(view.get("pr_timing") or {}).get("pair_counts",{})
+                else:
+                    raw={k:view[k] for k in _NAME_TIMINGS}
+                values={label:raw.get(key) for key,label in _PAIR_LABELS.items()}
+                total=sum(values.values()) if _has_counts(values,values.keys()) else None
+                pair_rows.append(bar({**row,"mode":"standalone"},values,total=total,method="vic_original",targetBasis="snapshot"))
         result[figure_id] = chart(figure_id, "stacked", _PAIR_LABELS.values(), pair_rows,
                                   timingScope="pair", unit="pairs")
     return result
@@ -713,7 +790,8 @@ def _dataset(path: Path, wilson_dir: Path) -> dict:
         if figure["id"] in chart_data:
             figure.update(data=chart_data[figure["id"]], sourceKind="summary-derived")
         elif (baseline_only and figure["id"] in {"rq1_matching", "rq1_timing"}
-              or "baseline" not in methods and figure["id"] in _BASELINE_FIGURES):
+              or "baseline" not in methods and figure["id"] in _BASELINE_FIGURES
+              or "vic_original" not in methods and figure["id"] in {"vic_original_matching","vic_original_timing"}):
             # A mutable conventional folder can contain older method outputs.
             # Never present a figure from a method that was not measured.
             figure["available"] = False
@@ -878,13 +956,14 @@ def _validate_chart(data, figure_id, repos):
         if not isinstance(row, dict) or row.get("repo") not in allowed_repos:
             raise ValueError(f"Chart repository does not match run: {figure_id}.")
         mode, status = row.get("mode"), row.get("matchStatus")
-        if ((mode is not None and mode not in _MODES | {"active"})
+        if ((mode is not None and mode not in _MODES | {"active"} and not (figure_id in _PAIR_FIGURES and mode=="standalone" and row.get("method")=="vic_original"))
                 or (status is not None and status not in _MATCH_LABELS)):
             raise ValueError(f"Invalid chart row classification: {figure_id}.")
         if figure_id in _PAIR_FIGURES:
-            if (mode not in _MODES or status is not None or row.get("method") not in _METHODS
+            if ((mode not in _MODES and not (row.get("method")=="vic_original" and mode=="standalone")) or status is not None or row.get("method") not in _METHODS
                     or row.get("targetBasis") not in {"origin", "snapshot"}
-                    or (row["method"] == "baseline" and row["targetBasis"] != "snapshot")):
+                    or (row["method"] in {"baseline","vic_original"} and row["targetBasis"] != "snapshot")
+                    or (row["method"]=="vic_original" and mode!="standalone")):
                 raise ValueError(f"Invalid pair chart row classification: {figure_id}.")
         key = (row["repo"], mode, status, row.get("method"), row.get("targetBasis")) if figure_id in _PAIR_FIGURES else (row["repo"], mode, status)
         if key in identifiers:
@@ -1111,6 +1190,27 @@ def _archive_run(wilson_dir, entry) -> tuple[dict, set[str]]:
         require(filename)
         refs.add(filename)
 
+    original_sources = run.get("vicOriginalSources")
+    if "vic_original" in completed_methods:
+        if original_sources != VIC_ORIGINAL_FILES:
+            raise ValueError("Missing independent Vic Original audit sources.")
+        for filename in original_sources.values():
+            require(filename)
+            refs.add(filename)
+        validate_vic_original_audit(_json(require(original_sources["audit"])),rows)
+    elif original_sources is not None:
+        raise ValueError("Unmeasured Vic Original artifacts.")
+    union_sources = run.get("hybridUnionSources")
+    full_hybrid = (run.get("vicHybridPolicy") or {}).get("schemaVersion")==2
+    if full_hybrid and "hybrid" in completed_methods:
+        if union_sources != UNION_FILES:
+            raise ValueError("Missing full Hybrid union audit sources.")
+        for filename in union_sources.values():
+            require(filename)
+            refs.add(filename)
+        validate_union_audit(_json(require(union_sources["audit"])),rows)
+    elif union_sources is not None:
+        raise ValueError("Unmeasured Hybrid union artifacts.")
     provided = run.get("figures")
     if not isinstance(provided, list) or not all(isinstance(figure, dict) for figure in provided):
         raise ValueError("Invalid archive figure list.")
@@ -1186,6 +1286,35 @@ def _archive_run(wilson_dir, entry) -> tuple[dict, set[str]]:
             raise ValueError("PR timing policy disagrees with measured result coverage.")
     elif _pr_presence(rows):
         raise ValueError("Measured PR timing requires archive policy metadata.")
+    original_policy = run.get("vicOriginalPolicy")
+    if "vic_original" in requested_methods:
+        if (not isinstance(original_policy,dict) or original_policy.get("policy")!=VIC_ORIGINAL_POLICY
+                or original_policy.get("scope")!="standalone" or original_policy.get("schemaVersion")!=1
+                or not isinstance(original_policy.get("algorithmSha256"),str) or not re.fullmatch(r"[0-9a-f]{64}",original_policy["algorithmSha256"])
+                or original_policy.get("helperShare")!=0.10 or original_policy.get("nameCutoff")!=0.60
+                or original_policy.get("fallback")!="unmatched" or original_policy.get("renameThreshold")!=50
+                or type(original_policy.get("historyFetch")) is not bool
+                or any(owner.get("vicOriginalPolicy")!=original_policy for owner in (entry,catalog,metadata))):
+            raise ValueError("Vic Original policy metadata differs.")
+        if "vic_original" in completed_methods and any(row["rq1_vic_original"]["historyFetch"]!=original_policy["historyFetch"] for row in rows):
+            raise ValueError("Vic Original history policy differs from summary.")
+    elif original_policy is not None:
+        raise ValueError("Unexpected Vic Original policy.")
+    hybrid_policy = run.get("vicHybridPolicy")
+    if "hybrid" in requested_methods:
+        if (not isinstance(hybrid_policy, dict) or hybrid_policy.get("schemaVersion") not in (1,2)
+                or hybrid_policy.get("policy") != (UNION_POLICY if hybrid_policy.get("schemaVersion")==2 else LEGACY_POLICY)
+                or hybrid_policy.get("renameThreshold") != 50 or type(hybrid_policy.get("historyFetch")) is not bool
+                or hybrid_policy.get("copiedUntil") != {"apache-iceberg-python": "b44b00a9"}
+                or any(owner.get("vicHybridPolicy") != hybrid_policy for owner in (entry, catalog, metadata))):
+            raise ValueError("Hybrid timing policy differs between run, index and manifest.")
+        if "hybrid" in completed_methods and any(
+            (measured["rq1_vic_hybrid"]["vicHistoryFetch"] != hybrid_policy["historyFetch"]
+             or measured["rq1_vic_hybrid"]["schemaVersion"] != hybrid_policy["schemaVersion"])
+            for row in rows for measured in (row, row.get("rq1_snapshot_baseline") or {}) if measured):
+            raise ValueError("Hybrid historical acquisition policy differs from measured rows.")
+    elif hybrid_policy is not None:
+        raise ValueError("Unexpected hybrid policy for a run without hybrid.")
     scope_settings = _archived_scope_settings(
         run, entry, catalog, metadata, rows, repos, completed_methods=completed_methods, policy=policy)
     baseline_metadata = metadata.get("nameBaseline")
@@ -1235,7 +1364,7 @@ def _archive_run(wilson_dir, entry) -> tuple[dict, set[str]]:
         if test_files is not None or (isinstance(outputs, dict) and "csv_test_files" in outputs):
             expected["csv_test_files"] = test_files is not None
         if (not isinstance(outputs, dict)
-                or any(not _same_json(outputs.get(key, False) if (key in {"draw_pair_git_timing", "draw_pair_pr_adjusted_timing"}
+                or any(not _same_json(outputs.get(key, False) if (key in {"draw_pair_git_timing", "draw_pair_pr_adjusted_timing","draw_vic_original_matching","draw_vic_original_timing"}
                                        or key in {"draw_baseline_matching", "draw_baseline_timing"} and not explicit_methods)
                                        else outputs.get(key), value)
                        for key, value in expected.items())):
@@ -1263,6 +1392,14 @@ def _archive_run(wilson_dir, entry) -> tuple[dict, set[str]]:
     if pr_policy is not None:
         dataset["prTimingPolicy"] = pr_policy
     dataset.update(scope_settings)
+    if original_policy is not None:
+        dataset["vicOriginalPolicy"] = original_policy
+    if original_sources:
+        dataset["vicOriginalSources"] = {stage:f"{prefix}/{filename}" for stage,filename in original_sources.items()}
+    if union_sources:
+        dataset["hybridUnionSources"] = {stage:f"{prefix}/{filename}" for stage,filename in union_sources.items()}
+    if hybrid_policy is not None:
+        dataset["vicHybridPolicy"] = hybrid_policy
     if schema is not None:
         dataset.update(_measured_baseline_metadata(rows))
     if baseline_metadata is not None:
@@ -1288,7 +1425,7 @@ def _archive_run(wilson_dir, entry) -> tuple[dict, set[str]]:
         dataset["stageCsvSources"] = {stage: f"{prefix}/{filename}" for stage, filename in stage_csv.items()}
     # Detailed pairs, discovery and native stage ledgers remain local/private.
     public_files = {f"{prefix}/{name}" for name in refs - {"pairs.csv", "pairs.json", "test_files.csv",
-                                                           *STAGE_FILES.values()}}
+                                                           *STAGE_FILES.values(), *(v for k,v in VIC_ORIGINAL_FILES.items() if k!="summary"), *(v for k,v in UNION_FILES.items() if k!="summary")}}
     public_files.add(f"{prefix}/manifest.json")
     return dataset, public_files
 
@@ -1614,6 +1751,8 @@ def refresh_report(preferred_output_dir: str | Path | None = None, *, languages=
         return ((pr_policy is None or dataset.get("prTimingPolicy") == pr_policy)
                 and dataset["targetBasis"] == chosen_basis and dataset["languages"] == chosen
                 and dataset.get("completedMethods") == requested_methods
+                and ("hybrid" not in requested_methods or (dataset.get("vicHybridPolicy", {}).get("historyFetch") == scope_settings.get("vicHybridHistoryFetch") and dataset.get("vicHybridPolicy", {}).get("schemaVersion")== (2 if "vic_original" in requested_methods else 1)))
+                and ("vic_original" not in requested_methods or dataset.get("vicOriginalPolicy", {}).get("historyFetch") == scope_settings.get("vicHybridHistoryFetch"))
                 and current_policy(dataset)
                 and (expected_repos is None or {row["repo"] for row in dataset["rows"]} == expected_repos)
                 and (not name_baseline or (

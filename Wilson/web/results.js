@@ -74,6 +74,8 @@
       id: "pair_pr_adjusted_timing", number: "9", title: "PR-adjusted test–module pair timing", optional: true,
       report: "Figure 9 uses the same measured pairs as Figure 8. Only verified within-PR Before or After evidence moves a Git-level Same pair; unknown, unclear or unavailable PR evidence retains Same. No change to the original Git outcome is implied.",
     },
+    {id:"vic_original_matching",number:"10",title:"Vic Original matching",optional:true,report:"Standalone Vic filename/name-code outcomes on its own selected test-file cohort; no Wilson scope denominator."},
+    {id:"vic_original_timing",number:"11",title:"Vic Original Git timing",optional:true,report:"Vic earliest-add, rename/readd and ancestry timing on its own heuristic links; unlinked and missing histories remain Unresolved."},
   ];
   const INTEGER_KEYS = [...new Set([
     "rq1_selected", "rq1_known_origins", "rq1_unsupported_language", "rq1_git_evidence_files",
@@ -604,7 +606,7 @@
     // Figure-specific exact counts remain in the chart table. The original
     // whole-run summary CSV is offered by the gallery header, not mislabeled
     // as an export of the current figure or its selected basis.
-    return `<article class="figure-card" data-figure-id="${esc(definition.id)}"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3><div class="figure-provenance"><span class="badge ${chart ? "badge-success" : "badge-neutral"}">${provenance}</span>${chart ? `<button type="button" class="button button-secondary figure-expand" ${chartAttrs}>${te("openInteractive")} ↗</button>` : ""}</div>${media}<p>${te(`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.report)}</p></details><div class="figure-actions">${downloadLink(figure?.available ? figure.src : null, t("downloadPng"))}</div></div></article>`;
+    return `<article class="figure-card" data-figure-id="${esc(definition.id)}"><div class="figure-card-body"><div class="title-row"><span class="badge">${te("figure", {number: definition.number})}</span><span class="muted">${esc(context)}</span></div><h3>${esc(title)}</h3><div class="figure-provenance"><span class="badge ${chart ? "badge-success" : "badge-neutral"}">${provenance}</span>${chart ? `<button type="button" class="button button-secondary figure-expand" ${chartAttrs}>${te("openInteractive")} ↗</button>` : ""}</div>${media}<p>${te(definition.id==="pair_pr_adjusted_timing" && figure?.data?.rows?.some(row=>["hybrid","vic_original"].includes(row.method))?(figure.data.rows.some(row=>row.hybridPolicyVersion===2)?"hybridUnionPRDesc":"hybridPrCaption"):`${definition.id}.caption`)}</p><details class="figure-report"><summary>${te("figureReport")}</summary><p lang="en">${esc(definition.id==="pair_pr_adjusted_timing" && figure?.data?.rows?.some(row=>["hybrid","vic_original"].includes(row.method))?(figure.data.rows.some(row=>row.hybridPolicyVersion===2)?"Full Hybrid applies Vic priority and Wilson Before supplement to both independently adjusted orders. Changes are not limited to raw Hybrid Same.":"Assertion and Vic Baseline use verified PR correspondence; the historical Hybrid uses Vic PR-number ancestry. All retain Same when unresolved."):definition.report)}</p></details><div class="figure-actions">${downloadLink(figure?.available ? figure.src : null, t("downloadPng"))}</div></div></article>`;
   }
 
   function partialFigures(data) {
@@ -711,8 +713,8 @@
   // but never fall back to another saved run in the notebook.
   function unifiedLabel(selection) {
     const dataset = selection.dataset;
-    const methods = selection.methods.map(method => method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(dataset) || "Vic Baseline") :
-      "Assertion · " + basisLabel(selection.basis === "snapshot" ? "snapshot" : dataset.targetBasis));
+    const methods = selection.methods.map(method => method==="vic_original"?t("vicOriginalMethod"):method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(dataset) || "Vic Baseline") :
+      (method==="hybrid"?t(dataset.vicHybridPolicy?.schemaVersion===2?"hybridUnionName":"hybridLegacyName"):"Assertion")+" · " + basisLabel(selection.basis === "snapshot" ? "snapshot" : dataset.targetBasis));
     return [dataset.runId || dataset.id, languageLabel(dataset.languages), modeLabel(selection.mode),
       selection.repos.join(", "), methods.join(" + ")].filter(Boolean).join(" · ");
   }
@@ -722,7 +724,7 @@
     const rows = (selection.dataset.rows || []).filter(row =>
       row.mode === selection.mode && selection.repos.includes(row.repo));
     const observations = selection.methods.map(method => {
-      const project = method === "baseline" ? projections?.baselineView :
+      const project = method==="vic_original"?projections?.originalView:method === "hybrid" ? row=>projections.hybridView(row,selection.basis==="snapshot"?"snapshot":selection.dataset.targetBasis) : method === "baseline" ? projections?.baselineView :
         selection.basis === "snapshot" ? projections?.snapshotView : projections?.primaryView;
       if (!project || !projections?.aggregate) return {method, values:null};
       const views = rows.map(project);
@@ -735,7 +737,7 @@
     const selected = sumCounts(rows, "rq1_selected");
     const candidates = sumCounts(rows, "test_candidates");
     const methods = observations.map(({method, values}) => {
-      const name = method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(selection.dataset) || "Vic Baseline") : "Assertion · " +
+      const name = method==="vic_original"?t("vicOriginalMethod"):method === "baseline" ? (window.RQ1_METHOD_COMPARISON?.baselineMethodLabel(selection.dataset) || "Vic Baseline") : (method==="hybrid"?t(selection.dataset.vicHybridPolicy?.schemaVersion===2?"hybridUnionName":"hybridLegacyName"):"Assertion")+" · " +
         basisLabel(selection.basis === "snapshot" ? "snapshot" : selection.dataset.targetBasis);
       const timing = values?.timing;
       if (!timing) return `<article class="panel"><h3>${esc(name)}</h3><p>${te("unifiedUnavailable")}</p></article>`;
@@ -744,14 +746,14 @@
       const body = fields.map(key => `<li><strong>${te(labels[key])}</strong> · ${esc(numberWithShare(timing[key], values.total))}</li>`).join("");
       const pairFields=["before","same","after","unclear","history_unresolved"], pairLabels={...labels,history_unresolved:"History unresolved"};
       const pairSummary=(title,record)=>`<h4>${te(title)}</h4>${record?`<p>${te("unifiedPairCounts",{count:fmt(values.pairTotal)})}</p><ul class="finding-list">${pairFields.map(k=>`<li><strong>${te(pairLabels[k])}</strong> · ${esc(numberWithShare(record[k],values.pairTotal))}</li>`).join("")}</ul>`:`<p>${te("unifiedUnavailable")}</p>`}`;
-      return `<article class="panel"><h3>${esc(name)}</h3><ul class="finding-list">${body}</ul>
-        <p class="chart-note">${te(method === "baseline" ? "unifiedHeuristic" : "unifiedAssertion")}</p>
+      return `<article class="panel"><h3>${esc(name)}</h3>${method==="vic_original"?`<p>${te("vicOriginalSelected",{n:fmt(values.total)})}</p>`:""}<ul class="finding-list">${body}</ul>
+        <p class="chart-note">${te(method==="vic_original"?"vicOriginalInterpretation":method === "hybrid" ? (selection.dataset.vicHybridPolicy?.schemaVersion===2?"hybridUnionNote":"hybridInterpretation") : method === "baseline" ? "unifiedHeuristic" : "unifiedAssertion")}</p>
         ${pairSummary("pair_git_timing.title",values.pairGit)}
         ${pairSummary("pair_pr_adjusted_timing.title",values.pairAdjusted)}
-        ${values.prEvidence?`<p>${te("unifiedPrCoverage",{same:fmt(values.prEvidenceTotal),unavailable:fmt(values.prEvidence.unavailable),changed:fmt(values.prEvidence.before+values.prEvidence.after)})}</p>`:""}</article>`;
+        ${values.prEvidence&&!(method==="hybrid"&&selection.dataset.vicHybridPolicy?.schemaVersion===2)?`<p>${te(["hybrid","vic_original"].includes(method)?"unifiedHybridPrCoverage":"unifiedPrCoverage",{same:fmt(values.prEvidenceTotal),unavailable:fmt(values.prEvidence.unavailable),changed:fmt(values.prEvidence.before+values.prEvidence.after)})}</p>`:""}</article>`;
     }).join("");
     return `<p class="selection-context">${esc(unifiedLabel(selection))}</p><div class="findings-list"><h3>${te("currentSummary")}</h3>
-      <p>${te("unifiedCohortCounts", {candidates:fmt(candidates),selected:fmt(selected)})}</p></div>
+      <p>${te("unifiedCohortCounts", {candidates:fmt(candidates),selected:fmt(selected)})}</p>${selection.methods.includes("vic_original")?`<p>${te("vicIndependentConclusion")}</p>`:""}</div>
       <div class="chart-grid">${methods}</div><aside class="note"><strong>${te("interpretationLimits")}</strong><p>${te("limitsText")}</p></aside>`;
   }
 
@@ -776,28 +778,31 @@
         methodDescriptions.push("No versioned Vic Baseline measurement is established for this saved run.");
       }
     }
+    if(selection.methods.includes("vic_original")) methodDescriptions.push("Vic Original used independent pinned test/source roots, filename discovery and Vic's standalone single-target name/code implementation. Its own earliest-add and PR-number temporal rules, not Wilson exclusions or pairing, supplied the order. Airflow/PyIceberg use the original documented commands; the other repositories use runner-audited extensions.");
+    if(selection.methods.includes("hybrid")) methodDescriptions.push(dataset.vicHybridPolicy?.schemaVersion===2?"Full Hybrid used the deduplicated union of selected files and test–module links, cross-matching missing native cohorts. Vic Before and After are retained; Wilson Before supplements Vic Same or History unresolved. The priority is applied independently to Git and PR-adjusted timing. Heuristic links are not assertion-verified.":"The hybrid retained exactly the Wilson assertion pairs at the selected observation point, then independently applied Vic chronological first-add / rename / readd ancestry and PR-number-based local births. PR correspondence was heuristic, not verified squash equivalence.");
     const anyPr=observations.some(({values})=>values?.pairAdjusted);
-    const report = `We examined ${rows.length} pinned ${rows.length === 1 ? "repository" : "repositories"} (${rows.map(row=>row.repo).join(", ")}) in saved run ${dataset.runId || dataset.id}, using ${languageLabel(dataset.languages,"en")} discovery and ${modeLabel(selection.mode,"en").toLowerCase()}. ${studyScope}${runnerScope} ${methodDescriptions.join(" ")} We compared identifiable Git introductions and retained unresolved observations in file-level denominators. ${anyPr?"Where PR history was measured and verified, we separately refined Same pairs using within-PR commit ancestry; absent or inconclusive evidence retained Same, and the original Git outcomes were unchanged.":"No PR-adjusted measurement is established for all selected method observations."}`;
+    const report = `We examined ${rows.length} pinned ${rows.length === 1 ? "repository" : "repositories"} (${rows.map(row=>row.repo).join(", ")}) in saved run ${dataset.runId || dataset.id}, using ${languageLabel(dataset.languages,"en")} discovery and ${modeLabel(selection.mode,"en").toLowerCase()}. ${studyScope}${runnerScope} ${methodDescriptions.join(" ")} We compared identifiable Git introductions and retained unresolved observations in file-level denominators. ${anyPr?(dataset.vicHybridPolicy?.schemaVersion===2&&selection.methods.includes("hybrid")?"Both engines refine their own Same observations, then Hybrid applies priority independently to adjusted labels. Raw Git outcomes remain saved.":"Where PR history was measured and verified, we separately refined Same pairs using within-PR commit ancestry; absent or inconclusive evidence retained Same, and the original Git outcomes were unchanged."):"No PR-adjusted measurement is established for all selected method observations."}`;
     const results = [`The selected scan contained ${fmt(candidates)} discovered candidate test files, of which ${fmt(selected)} were retained for RQ1.`];
     for (const {method,values} of observations) {
-      const name = method === "baseline" ? "Vic Baseline"+(values?.schemaVersion?" v"+values.schemaVersion:"") : "Assertion";
+      const name = method==="vic_original"?"Vic Original":method === "baseline" ? "Vic Baseline"+(values?.schemaVersion?" v"+values.schemaVersion:"") : method==="hybrid"?(dataset.vicHybridPolicy?.schemaVersion===2?"Hybrid Union v2":"Historical Hybrid v1"):"Assertion";
       if (!values?.matching || !values?.timing) {
         results.push(`${name} measurements for the selected files are unavailable in this saved run.`); continue;
       }
       const matching = values.matching, timing = values.timing, total = values.total;
-      if (method === "baseline") {
+      if (method === "baseline" || method==="vic_original") {
         results.push(`${name} proposed one heuristic module per linked file (${numberWithShare(matching.linked,total)} files; original Linked category; Multiple is not applicable); ${fmt(matching.ambiguous)} files were ambiguous, ${fmt(matching.unmatched)} unmatched and ${fmt(matching.unsupported)} unsupported.`);
         if (values.schemaVersion===2 && values.rules) results.push(`Of the ${fmt(matching.linked)} links, ${fmt(values.rules.similar_name)} came from the static code fallback; the rest came from the four name rules.`);
       } else {
-        results.push(`Assertion matching produced ${numberWithShare(matching.single,total)} complete Single, ${numberWithShare(matching.multiple,total)} Multiple, ${fmt(matching.review)} Review required, ${fmt(matching.ambiguous)} Ambiguous and ${fmt(matching.unmatched)} Unmatched files.`);
+        results.push(`${name} matching produced ${numberWithShare(matching.single,total)} Single, ${numberWithShare(matching.multiple,total)} Multiple, ${fmt(matching.review)} Review required, ${fmt(matching.ambiguous)} Ambiguous and ${fmt(matching.unmatched)} Unmatched files.`);
       }
+      if(values.unionDiscovery)results.push(`Hybrid discovery: Wilson only ${fmt(values.unionDiscovery.wilson_only)}, Vic only ${fmt(values.unionDiscovery.vic_only)}, both ${fmt(values.unionDiscovery.both)}. Pair sources: Wilson only ${fmt(values.pairSources.wilson_only)}, Vic only ${fmt(values.pairSources.vic_only)}, both ${fmt(values.pairSources.both)}. Wilson supplied ${fmt(values.gitDecisions.wilson_before)} additional Git Before and ${fmt(values.prDecisions?.wilson_before)} PR-adjusted Before pairs.`);
       results.push(`${name} file timing across all ${fmt(total)} selected files was Before ${numberWithShare(timing.before,total)}, Same ${numberWithShare(timing.same,total)}, After ${numberWithShare(timing.after,total)}, Mixed ${numberWithShare(timing.mixed,total)}, Unclear ${numberWithShare(timing.unclear,total)} and Unresolved ${numberWithShare(timing.unresolved,total)}.`);
       const pairOrder=(record)=>["before","same","after","unclear","history_unresolved"].map(k=>`${k.replaceAll("_"," ")} ${numberWithShare(record[k],values.pairTotal)}`).join(", ");
       if(values.pairGit)results.push(`${name} Git-level timing over ${fmt(values.pairTotal)} measured pairs: ${pairOrder(values.pairGit)}.`);
-      if(values.pairAdjusted)results.push(`${name} PR-adjusted timing over the same ${fmt(values.pairTotal)} pairs: ${pairOrder(values.pairAdjusted)}. Of ${fmt(values.prEvidenceTotal)} original Same pairs, ${fmt(values.prEvidence.unavailable)} lacked verified PR evidence and ${fmt(values.prEvidence.before+values.prEvidence.after)} were reclassified.`);
+      if(values.pairAdjusted)results.push(`${name} PR-adjusted timing over the same ${fmt(values.pairTotal)} pairs: ${pairOrder(values.pairAdjusted)}. Of ${fmt(values.prEvidenceTotal)} original Same pairs, ${fmt(values.prEvidence.unavailable)} lacked usable PR-order evidence and ${fmt(values.prEvidence.before+values.prEvidence.after)} were reclassified.`);
       else results.push(`${name} PR-adjusted timing is unavailable in the selected saved run.`);
     }
-    const limits = "Selected files are the common denominator for file-level method outcomes. Pair-level outcomes count distinct relationships, and each method keeps its own pair denominator before and after PR refinement. Coverage differences are not an accuracy estimate: assertion-verified targets and heuristic links are different evidence. Same indicates one commit with unobserved internal edit order. Deleted files and unavailable history can limit inference; commit introduction order alone, including within PRs, does not establish TDD intent or test execution order.";
+    const limits = (dataset.vicHybridPolicy?.schemaVersion===2?"Hybrid uses the union of Wilson and Vic Original selected paths. ":"Historical Hybrid v1 shares Wilson selected paths. ")+"Vic Original uses an independent selected-file denominator (if measured). Legacy Baseline shares Wilson discovery. Pair-level outcomes count distinct relationships, and each method keeps its own pair denominator before and after PR refinement. Coverage differences are not an accuracy estimate: assertion-verified targets and heuristic links are different evidence. Same indicates one commit with unobserved internal edit order. Deleted files and unavailable history can limit inference; commit introduction order alone, including within PRs, does not establish TDD intent or test execution order.";
     const discoveryRationale = window.RQ1_DISCOVERY_RATIONALE?.report(currentData,dataset,rows,selection.mode);
     return `<p class="selection-context">${esc(unifiedLabel(selection))}</p>
       ${reportBlock(t("reportMethod"),report,"rq1-report-method")}
@@ -809,7 +814,7 @@
 
   function unifiedFigures(selection, rows) {
     const dataset=selection.dataset;
-    const methodIds = new Set(selection.methods.flatMap(method => method === "baseline" ? ["baseline_matching","baseline_timing"] : ["rq1_matching","rq1_timing"]));
+    const methodIds = new Set(selection.methods.flatMap(method => method==="vic_original"?["vic_original_matching","vic_original_timing"]:method === "baseline" ? ["baseline_matching","baseline_timing"] : method==="hybrid"?[]:["rq1_matching","rq1_timing"]));
     methodIds.add("pair_git_timing");methodIds.add("pair_pr_adjusted_timing");
     const shared = new Set(["languages","exclusions","test_exclusions"]);
     // Figure 1 was captured for the active scan only; never relabel it as a

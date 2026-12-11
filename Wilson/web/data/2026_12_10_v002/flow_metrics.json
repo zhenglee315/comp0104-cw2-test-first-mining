@@ -1,0 +1,4640 @@
+{
+  "rows": [
+    {
+      "discovery": {
+        "both_detectors": 2319,
+        "eligible_total": 8842,
+        "excluded_files": 0,
+        "excluded_in_both": null,
+        "excluded_only_in_mode": null,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6396,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 400,
+        "scope_excluded": 400,
+        "selected": 2046,
+        "test_candidates": 2446,
+        "test_functions": 42159,
+        "total": 8842,
+        "tree_sitter_only": 43
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 53,
+            "before": 0,
+            "mixed": 23,
+            "same": 59,
+            "unclear": 0,
+            "unresolved": 1911
+          },
+          "adjusted_timing": {
+            "after": 278,
+            "before": 2,
+            "history_unresolved": 2,
+            "same": 518,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 44,
+            "before": 0,
+            "mixed": 22,
+            "same": 68,
+            "unclear": 0,
+            "unresolved": 1912
+          },
+          "git_timing": {
+            "after": 233,
+            "before": 0,
+            "history_unresolved": 2,
+            "same": 565,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 520,
+            "multiple": 49,
+            "review": 1225,
+            "single": 112,
+            "unmatched": 140
+          },
+          "method": "assertion",
+          "pair_total": 800,
+          "pr_outcomes": {
+            "after": 45,
+            "before": 2,
+            "same": 257,
+            "unavailable": 261,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 29,
+            "before": 5,
+            "mixed": 75,
+            "same": 43,
+            "unclear": 0,
+            "unresolved": 1894
+          },
+          "adjusted_timing": {
+            "after": 382,
+            "before": 188,
+            "history_unresolved": 127,
+            "same": 642,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 23,
+            "before": 3,
+            "mixed": 77,
+            "same": 51,
+            "unclear": 0,
+            "unresolved": 1892
+          },
+          "git_timing": {
+            "after": 317,
+            "before": 183,
+            "history_unresolved": 127,
+            "same": 712,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 510,
+            "multiple": 144,
+            "review": 1179,
+            "single": 79,
+            "unmatched": 134
+          },
+          "method": "assertion",
+          "pair_total": 1339,
+          "pr_outcomes": {
+            "after": 65,
+            "before": 5,
+            "same": 322,
+            "unavailable": 320,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 30,
+            "before": 0,
+            "mixed": 15,
+            "same": 16,
+            "unclear": 0,
+            "unresolved": 1985
+          },
+          "adjusted_timing": {
+            "after": 168,
+            "before": 3,
+            "history_unresolved": 324,
+            "same": 305,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 22,
+            "before": 0,
+            "mixed": 15,
+            "same": 24,
+            "unclear": 0,
+            "unresolved": 1985
+          },
+          "git_timing": {
+            "after": 132,
+            "before": 0,
+            "history_unresolved": 324,
+            "same": 344,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 520,
+            "multiple": 49,
+            "review": 1225,
+            "single": 112,
+            "unmatched": 140
+          },
+          "method": "hybrid",
+          "pair_total": 800,
+          "pr_outcomes": {
+            "after": 36,
+            "before": 3,
+            "same": 302,
+            "unavailable": 3,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 37,
+            "before": 6,
+            "mixed": 84,
+            "same": 38,
+            "unclear": 0,
+            "unresolved": 1881
+          },
+          "adjusted_timing": {
+            "after": 459,
+            "before": 273,
+            "history_unresolved": 0,
+            "same": 607,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 26,
+            "before": 4,
+            "mixed": 87,
+            "same": 51,
+            "unclear": 0,
+            "unresolved": 1878
+          },
+          "git_timing": {
+            "after": 340,
+            "before": 263,
+            "history_unresolved": 0,
+            "same": 736,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 510,
+            "multiple": 144,
+            "review": 1179,
+            "single": 79,
+            "unmatched": 134
+          },
+          "method": "hybrid",
+          "pair_total": 1339,
+          "pr_outcomes": {
+            "after": 119,
+            "before": 10,
+            "same": 580,
+            "unavailable": 27,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "included",
+      "repo": "apache-airflow",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1987,
+          "excludedPython": 72,
+          "folderFiles": 3051,
+          "nonPython": 73,
+          "nonTestName": 919,
+          "pythonKept": 2906
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 585,
+            "before": 278,
+            "mixed": 0,
+            "same": 1001,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "adjusted_timing": {
+            "after": 585,
+            "before": 278,
+            "history_unresolved": 0,
+            "same": 1001,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 381,
+            "before": 269,
+            "mixed": 0,
+            "same": 1214,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "git_timing": {
+            "after": 381,
+            "before": 269,
+            "history_unresolved": 0,
+            "same": 1214,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 40,
+            "linked": 1864,
+            "unmatched": 83,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 1864,
+          "pr_outcomes": {
+            "after": 204,
+            "before": 9,
+            "same": 969,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 87,
+            "name_as_path": 6,
+            "same_name": 1710,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 1987
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 2280,
+        "eligible_total": 8842,
+        "excluded_files": 1080,
+        "excluded_in_both": 4,
+        "excluded_only_in_mode": 1076,
+        "incomplete_artifacts": 0,
+        "other_parsed": 5414,
+        "parse_errors": 0,
+        "pattern_only": 25,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 342,
+        "scope_excluded": 342,
+        "selected": 2006,
+        "test_candidates": 2348,
+        "test_functions": 42055,
+        "total": 7762,
+        "tree_sitter_only": 43
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 52,
+            "before": 0,
+            "mixed": 23,
+            "same": 58,
+            "unclear": 0,
+            "unresolved": 1873
+          },
+          "adjusted_timing": {
+            "after": 274,
+            "before": 2,
+            "history_unresolved": 2,
+            "same": 510,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 44,
+            "before": 0,
+            "mixed": 22,
+            "same": 66,
+            "unclear": 0,
+            "unresolved": 1874
+          },
+          "git_timing": {
+            "after": 231,
+            "before": 0,
+            "history_unresolved": 2,
+            "same": 555,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 513,
+            "multiple": 48,
+            "review": 1202,
+            "single": 110,
+            "unmatched": 133
+          },
+          "method": "assertion",
+          "pair_total": 788,
+          "pr_outcomes": {
+            "after": 43,
+            "before": 2,
+            "same": 253,
+            "unavailable": 257,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 5,
+            "mixed": 75,
+            "same": 42,
+            "unclear": 0,
+            "unresolved": 1856
+          },
+          "adjusted_timing": {
+            "after": 379,
+            "before": 187,
+            "history_unresolved": 124,
+            "same": 635,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 23,
+            "before": 3,
+            "mixed": 77,
+            "same": 49,
+            "unclear": 0,
+            "unresolved": 1854
+          },
+          "git_timing": {
+            "after": 316,
+            "before": 182,
+            "history_unresolved": 124,
+            "same": 703,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 503,
+            "multiple": 143,
+            "review": 1156,
+            "single": 77,
+            "unmatched": 127
+          },
+          "method": "assertion",
+          "pair_total": 1325,
+          "pr_outcomes": {
+            "after": 63,
+            "before": 5,
+            "same": 318,
+            "unavailable": 317,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 30,
+            "before": 0,
+            "mixed": 15,
+            "same": 16,
+            "unclear": 0,
+            "unresolved": 1945
+          },
+          "adjusted_timing": {
+            "after": 168,
+            "before": 3,
+            "history_unresolved": 316,
+            "same": 301,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 22,
+            "before": 0,
+            "mixed": 15,
+            "same": 24,
+            "unclear": 0,
+            "unresolved": 1945
+          },
+          "git_timing": {
+            "after": 132,
+            "before": 0,
+            "history_unresolved": 316,
+            "same": 340,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 513,
+            "multiple": 48,
+            "review": 1202,
+            "single": 110,
+            "unmatched": 133
+          },
+          "method": "hybrid",
+          "pair_total": 788,
+          "pr_outcomes": {
+            "after": 36,
+            "before": 3,
+            "same": 298,
+            "unavailable": 3,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 35,
+            "before": 6,
+            "mixed": 84,
+            "same": 38,
+            "unclear": 0,
+            "unresolved": 1843
+          },
+          "adjusted_timing": {
+            "after": 453,
+            "before": 270,
+            "history_unresolved": 0,
+            "same": 602,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 26,
+            "before": 4,
+            "mixed": 87,
+            "same": 49,
+            "unclear": 0,
+            "unresolved": 1840
+          },
+          "git_timing": {
+            "after": 338,
+            "before": 260,
+            "history_unresolved": 0,
+            "same": 727,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 503,
+            "multiple": 143,
+            "review": 1156,
+            "single": 77,
+            "unmatched": 127
+          },
+          "method": "hybrid",
+          "pair_total": 1325,
+          "pr_outcomes": {
+            "after": 115,
+            "before": 10,
+            "same": 575,
+            "unavailable": 27,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1987,
+          "excludedPython": 72,
+          "folderFiles": 3051,
+          "nonPython": 73,
+          "nonTestName": 919,
+          "pythonKept": 2906
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 585,
+            "before": 278,
+            "mixed": 0,
+            "same": 1001,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "adjusted_timing": {
+            "after": 585,
+            "before": 278,
+            "history_unresolved": 0,
+            "same": 1001,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 381,
+            "before": 269,
+            "mixed": 0,
+            "same": 1214,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "git_timing": {
+            "after": 381,
+            "before": 269,
+            "history_unresolved": 0,
+            "same": 1214,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 40,
+            "linked": 1864,
+            "unmatched": 83,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 1864,
+          "pr_outcomes": {
+            "after": 204,
+            "before": 9,
+            "same": 969,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 87,
+            "name_as_path": 6,
+            "same_name": 1710,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 1987
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 2318,
+        "eligible_total": 8842,
+        "excluded_files": 74,
+        "excluded_in_both": 4,
+        "excluded_only_in_mode": 70,
+        "incomplete_artifacts": 0,
+        "other_parsed": 6354,
+        "parse_errors": 0,
+        "pattern_only": 84,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 368,
+        "scope_excluded": 368,
+        "selected": 2046,
+        "test_candidates": 2414,
+        "test_functions": 41986,
+        "total": 8768,
+        "tree_sitter_only": 12
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 53,
+            "before": 0,
+            "mixed": 23,
+            "same": 59,
+            "unclear": 0,
+            "unresolved": 1911
+          },
+          "adjusted_timing": {
+            "after": 278,
+            "before": 2,
+            "history_unresolved": 2,
+            "same": 518,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 44,
+            "before": 0,
+            "mixed": 22,
+            "same": 68,
+            "unclear": 0,
+            "unresolved": 1912
+          },
+          "git_timing": {
+            "after": 233,
+            "before": 0,
+            "history_unresolved": 2,
+            "same": 565,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 520,
+            "multiple": 49,
+            "review": 1225,
+            "single": 112,
+            "unmatched": 140
+          },
+          "method": "assertion",
+          "pair_total": 800,
+          "pr_outcomes": {
+            "after": 45,
+            "before": 2,
+            "same": 257,
+            "unavailable": 261,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 29,
+            "before": 5,
+            "mixed": 75,
+            "same": 43,
+            "unclear": 0,
+            "unresolved": 1894
+          },
+          "adjusted_timing": {
+            "after": 382,
+            "before": 188,
+            "history_unresolved": 127,
+            "same": 642,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 23,
+            "before": 3,
+            "mixed": 77,
+            "same": 51,
+            "unclear": 0,
+            "unresolved": 1892
+          },
+          "git_timing": {
+            "after": 317,
+            "before": 183,
+            "history_unresolved": 127,
+            "same": 712,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 510,
+            "multiple": 144,
+            "review": 1179,
+            "single": 79,
+            "unmatched": 134
+          },
+          "method": "assertion",
+          "pair_total": 1339,
+          "pr_outcomes": {
+            "after": 65,
+            "before": 5,
+            "same": 322,
+            "unavailable": 320,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 30,
+            "before": 0,
+            "mixed": 15,
+            "same": 16,
+            "unclear": 0,
+            "unresolved": 1985
+          },
+          "adjusted_timing": {
+            "after": 168,
+            "before": 3,
+            "history_unresolved": 324,
+            "same": 305,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 22,
+            "before": 0,
+            "mixed": 15,
+            "same": 24,
+            "unclear": 0,
+            "unresolved": 1985
+          },
+          "git_timing": {
+            "after": 132,
+            "before": 0,
+            "history_unresolved": 324,
+            "same": 344,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 520,
+            "multiple": 49,
+            "review": 1225,
+            "single": 112,
+            "unmatched": 140
+          },
+          "method": "hybrid",
+          "pair_total": 800,
+          "pr_outcomes": {
+            "after": 36,
+            "before": 3,
+            "same": 302,
+            "unavailable": 3,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 37,
+            "before": 6,
+            "mixed": 84,
+            "same": 38,
+            "unclear": 0,
+            "unresolved": 1881
+          },
+          "adjusted_timing": {
+            "after": 459,
+            "before": 273,
+            "history_unresolved": 0,
+            "same": 607,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 26,
+            "before": 4,
+            "mixed": 87,
+            "same": 51,
+            "unclear": 0,
+            "unresolved": 1878
+          },
+          "git_timing": {
+            "after": 340,
+            "before": 263,
+            "history_unresolved": 0,
+            "same": 736,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 510,
+            "multiple": 144,
+            "review": 1179,
+            "single": 79,
+            "unmatched": 134
+          },
+          "method": "hybrid",
+          "pair_total": 1339,
+          "pr_outcomes": {
+            "after": 119,
+            "before": 10,
+            "same": 580,
+            "unavailable": 27,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1987,
+          "excludedPython": 72,
+          "folderFiles": 3051,
+          "nonPython": 73,
+          "nonTestName": 919,
+          "pythonKept": 2906
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 585,
+            "before": 278,
+            "mixed": 0,
+            "same": 1001,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "adjusted_timing": {
+            "after": 585,
+            "before": 278,
+            "history_unresolved": 0,
+            "same": 1001,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 381,
+            "before": 269,
+            "mixed": 0,
+            "same": 1214,
+            "unclear": 0,
+            "unresolved": 123
+          },
+          "git_timing": {
+            "after": 381,
+            "before": 269,
+            "history_unresolved": 0,
+            "same": 1214,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 40,
+            "linked": 1864,
+            "unmatched": 83,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 1864,
+          "pr_outcomes": {
+            "after": 204,
+            "before": 9,
+            "same": 969,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 87,
+            "name_as_path": 6,
+            "same_name": 1710,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 1987
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 51,
+        "eligible_total": 254,
+        "excluded_files": 0,
+        "excluded_in_both": null,
+        "excluded_only_in_mode": null,
+        "incomplete_artifacts": 0,
+        "other_parsed": 201,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 18,
+        "scope_excluded": 18,
+        "selected": 35,
+        "test_candidates": 53,
+        "test_functions": 753,
+        "total": 254,
+        "tree_sitter_only": 0
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 28
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 9,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 28
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 9,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 22,
+            "single": 5,
+            "unmatched": 6
+          },
+          "method": "assertion",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 29
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 29
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 23,
+            "single": 2,
+            "unmatched": 5
+          },
+          "method": "assertion",
+          "pair_total": 31,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 28
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 8,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 28
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 8,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 22,
+            "single": 5,
+            "unmatched": 6
+          },
+          "method": "hybrid",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 5,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 29
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 29
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 23,
+            "single": 2,
+            "unmatched": 5
+          },
+          "method": "hybrid",
+          "pair_total": 31,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "included",
+      "repo": "apache-burr",
+      "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 42,
+          "excludedPython": 7,
+          "folderFiles": 52,
+          "nonPython": 1,
+          "nonTestName": 2,
+          "pythonKept": 44
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "adjusted_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "git_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 25,
+            "unmatched": 17,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 11,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 0,
+            "name_as_path": 1,
+            "same_name": 19,
+            "similar_name": 5,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 42
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 44,
+        "eligible_total": 254,
+        "excluded_files": 7,
+        "excluded_in_both": 6,
+        "excluded_only_in_mode": 1,
+        "incomplete_artifacts": 0,
+        "other_parsed": 201,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 14,
+        "scope_excluded": 14,
+        "selected": 32,
+        "test_candidates": 46,
+        "test_functions": 624,
+        "total": 247,
+        "tree_sitter_only": 0
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 25
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 8,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 25
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 8,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 20,
+            "single": 5,
+            "unmatched": 5
+          },
+          "method": "assertion",
+          "pair_total": 24,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 11,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 11,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 21,
+            "single": 2,
+            "unmatched": 4
+          },
+          "method": "assertion",
+          "pair_total": 30,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 25
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 7,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 25
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 7,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 20,
+            "single": 5,
+            "unmatched": 5
+          },
+          "method": "hybrid",
+          "pair_total": 24,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 5,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 11,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 11,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 21,
+            "single": 2,
+            "unmatched": 4
+          },
+          "method": "hybrid",
+          "pair_total": 30,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 42,
+          "excludedPython": 7,
+          "folderFiles": 52,
+          "nonPython": 1,
+          "nonTestName": 2,
+          "pythonKept": 44
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "adjusted_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "git_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 25,
+            "unmatched": 17,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 11,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 0,
+            "name_as_path": 1,
+            "same_name": 19,
+            "similar_name": 5,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 42
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 41,
+        "eligible_total": 254,
+        "excluded_files": 129,
+        "excluded_in_both": 6,
+        "excluded_only_in_mode": 123,
+        "incomplete_artifacts": 0,
+        "other_parsed": 83,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 9,
+        "scope_excluded": 9,
+        "selected": 33,
+        "test_candidates": 42,
+        "test_functions": 635,
+        "total": 125,
+        "tree_sitter_only": 0
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 9,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 9,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 21,
+            "single": 5,
+            "unmatched": 5
+          },
+          "method": "assertion",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 27
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 27
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 22,
+            "single": 2,
+            "unmatched": 4
+          },
+          "method": "assertion",
+          "pair_total": 31,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "adjusted_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 8,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 1,
+            "unclear": 0,
+            "unresolved": 26
+          },
+          "git_timing": {
+            "after": 16,
+            "before": 0,
+            "history_unresolved": 1,
+            "same": 8,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 2,
+            "review": 21,
+            "single": 5,
+            "unmatched": 5
+          },
+          "method": "hybrid",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 5,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 27
+          },
+          "adjusted_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 27
+          },
+          "git_timing": {
+            "after": 19,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 12,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 5,
+            "review": 22,
+            "single": 2,
+            "unmatched": 4
+          },
+          "method": "hybrid",
+          "pair_total": 31,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 3,
+            "unavailable": 9,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "manual",
+      "repo": "apache-burr",
+      "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 42,
+          "excludedPython": 7,
+          "folderFiles": 52,
+          "nonPython": 1,
+          "nonTestName": 2,
+          "pythonKept": 44
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "adjusted_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 12,
+            "before": 0,
+            "mixed": 0,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 17
+          },
+          "git_timing": {
+            "after": 12,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 13,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 25,
+            "unmatched": 17,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 25,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 2,
+            "unavailable": 11,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 0,
+            "name_as_path": 1,
+            "same_name": 19,
+            "similar_name": 5,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 42
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 116,
+        "eligible_total": 232,
+        "excluded_files": 0,
+        "excluded_in_both": null,
+        "excluded_only_in_mode": null,
+        "incomplete_artifacts": 0,
+        "other_parsed": 111,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 0,
+        "scope_excluded": 0,
+        "selected": 121,
+        "test_candidates": 121,
+        "test_functions": 3337,
+        "total": 232,
+        "tree_sitter_only": 3
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 110
+          },
+          "adjusted_timing": {
+            "after": 38,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 40,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 3,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 109
+          },
+          "git_timing": {
+            "after": 35,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 43,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 9,
+            "review": 67,
+            "single": 9,
+            "unmatched": 36
+          },
+          "method": "assertion",
+          "pair_total": 78,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 9,
+            "unavailable": 31,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 102
+          },
+          "adjusted_timing": {
+            "after": 50,
+            "before": 19,
+            "history_unresolved": 2,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 102
+          },
+          "git_timing": {
+            "after": 48,
+            "before": 19,
+            "history_unresolved": 2,
+            "same": 46,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 23,
+            "review": 65,
+            "single": 4,
+            "unmatched": 29
+          },
+          "method": "assertion",
+          "pair_total": 115,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 10,
+            "unavailable": 34,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 1,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 111
+          },
+          "adjusted_timing": {
+            "after": 38,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 25,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 110
+          },
+          "git_timing": {
+            "after": 35,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 28,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 9,
+            "review": 67,
+            "single": 9,
+            "unmatched": 36
+          },
+          "method": "hybrid",
+          "pair_total": 78,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 13,
+            "unavailable": 12,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 16,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 101
+          },
+          "adjusted_timing": {
+            "after": 52,
+            "before": 19,
+            "history_unresolved": 0,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 16,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 101
+          },
+          "git_timing": {
+            "after": 50,
+            "before": 19,
+            "history_unresolved": 0,
+            "same": 46,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 23,
+            "review": 65,
+            "single": 4,
+            "unmatched": 29
+          },
+          "method": "hybrid",
+          "pair_total": 115,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 15,
+            "unavailable": 29,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 90,
+          "excludedPython": 29,
+          "folderFiles": 138,
+          "nonPython": 14,
+          "nonTestName": 5,
+          "pythonKept": 95
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 1,
+            "mixed": 0,
+            "same": 47,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "adjusted_timing": {
+            "after": 28,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 47,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 25,
+            "before": 1,
+            "mixed": 0,
+            "same": 50,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 50,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 76,
+            "unmatched": 14,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 76,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 15,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 6,
+            "name_as_path": 3,
+            "same_name": 64,
+            "similar_name": 2,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 90
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 96,
+        "eligible_total": 232,
+        "excluded_files": 21,
+        "excluded_in_both": 21,
+        "excluded_only_in_mode": 0,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 2,
+        "pytest_mixed_files": 3,
+        "pytest_non_unit_items": 83,
+        "pytest_unit_items": 2653,
+        "pytest_unknown_items": 187,
+        "research_scope_excluded": 0,
+        "scope_excluded": 8,
+        "selected": 93,
+        "test_candidates": 101,
+        "test_functions": 2914,
+        "total": 211,
+        "tree_sitter_only": 3
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 82
+          },
+          "adjusted_timing": {
+            "after": 34,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 40,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 3,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 81
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 43,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 8,
+            "review": 61,
+            "single": 9,
+            "unmatched": 15
+          },
+          "method": "assertion",
+          "pair_total": 74,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 9,
+            "unavailable": 31,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 14,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 75
+          },
+          "adjusted_timing": {
+            "after": 46,
+            "before": 16,
+            "history_unresolved": 2,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 14,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 75
+          },
+          "git_timing": {
+            "after": 44,
+            "before": 16,
+            "history_unresolved": 2,
+            "same": 46,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 21,
+            "review": 58,
+            "single": 4,
+            "unmatched": 10
+          },
+          "method": "assertion",
+          "pair_total": 108,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 10,
+            "unavailable": 34,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 1,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 83
+          },
+          "adjusted_timing": {
+            "after": 34,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 25,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 82
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 28,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 8,
+            "review": 61,
+            "single": 9,
+            "unmatched": 15
+          },
+          "method": "hybrid",
+          "pair_total": 74,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 13,
+            "unavailable": 12,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 74
+          },
+          "adjusted_timing": {
+            "after": 48,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 74
+          },
+          "git_timing": {
+            "after": 46,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 46,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 21,
+            "review": 58,
+            "single": 4,
+            "unmatched": 10
+          },
+          "method": "hybrid",
+          "pair_total": 108,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 15,
+            "unavailable": 29,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 90,
+          "excludedPython": 29,
+          "folderFiles": 138,
+          "nonPython": 14,
+          "nonTestName": 5,
+          "pythonKept": 95
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 1,
+            "mixed": 0,
+            "same": 47,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "adjusted_timing": {
+            "after": 28,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 47,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 25,
+            "before": 1,
+            "mixed": 0,
+            "same": 50,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 50,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 76,
+            "unmatched": 14,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 76,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 15,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 6,
+            "name_as_path": 3,
+            "same_name": 64,
+            "similar_name": 2,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 90
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 89,
+        "eligible_total": 232,
+        "excluded_files": 29,
+        "excluded_in_both": 21,
+        "excluded_only_in_mode": 8,
+        "incomplete_artifacts": 0,
+        "other_parsed": 110,
+        "parse_errors": 0,
+        "pattern_only": 1,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 0,
+        "scope_excluded": 0,
+        "selected": 93,
+        "test_candidates": 93,
+        "test_functions": 2886,
+        "total": 203,
+        "tree_sitter_only": 3
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 82
+          },
+          "adjusted_timing": {
+            "after": 34,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 40,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 3,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 81
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 43,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 8,
+            "review": 61,
+            "single": 9,
+            "unmatched": 15
+          },
+          "method": "assertion",
+          "pair_total": 74,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 9,
+            "unavailable": 31,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 14,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 75
+          },
+          "adjusted_timing": {
+            "after": 46,
+            "before": 16,
+            "history_unresolved": 2,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 14,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 75
+          },
+          "git_timing": {
+            "after": 44,
+            "before": 16,
+            "history_unresolved": 2,
+            "same": 46,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 21,
+            "review": 58,
+            "single": 4,
+            "unmatched": 10
+          },
+          "method": "assertion",
+          "pair_total": 108,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 10,
+            "unavailable": 34,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 1,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 83
+          },
+          "adjusted_timing": {
+            "after": 34,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 25,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 4,
+            "before": 0,
+            "mixed": 2,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 82
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 0,
+            "history_unresolved": 15,
+            "same": 28,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 8,
+            "review": 61,
+            "single": 9,
+            "unmatched": 15
+          },
+          "method": "hybrid",
+          "pair_total": 74,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 13,
+            "unavailable": 12,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 74
+          },
+          "adjusted_timing": {
+            "after": 48,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 44,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 2,
+            "before": 0,
+            "mixed": 15,
+            "same": 2,
+            "unclear": 0,
+            "unresolved": 74
+          },
+          "git_timing": {
+            "after": 46,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 46,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "multiple": 21,
+            "review": 58,
+            "single": 4,
+            "unmatched": 10
+          },
+          "method": "hybrid",
+          "pair_total": 108,
+          "pr_outcomes": {
+            "after": 2,
+            "before": 0,
+            "same": 15,
+            "unavailable": 29,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 90,
+          "excludedPython": 29,
+          "folderFiles": 138,
+          "nonPython": 14,
+          "nonTestName": 5,
+          "pythonKept": 95
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 1,
+            "mixed": 0,
+            "same": 47,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "adjusted_timing": {
+            "after": 28,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 47,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 25,
+            "before": 1,
+            "mixed": 0,
+            "same": 50,
+            "unclear": 0,
+            "unresolved": 14
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 1,
+            "history_unresolved": 0,
+            "same": 50,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 0,
+            "linked": 76,
+            "unmatched": 14,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 76,
+          "pr_outcomes": {
+            "after": 3,
+            "before": 0,
+            "same": 15,
+            "unavailable": 32,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 6,
+            "name_as_path": 3,
+            "same_name": 64,
+            "similar_name": 2,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "original-config",
+        "selected": 90
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 129,
+        "eligible_total": 682,
+        "excluded_files": 0,
+        "excluded_in_both": null,
+        "excluded_only_in_mode": null,
+        "incomplete_artifacts": 0,
+        "other_parsed": 537,
+        "parse_errors": 0,
+        "pattern_only": 12,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 12,
+        "scope_excluded": 12,
+        "selected": 133,
+        "test_candidates": 145,
+        "test_functions": 3306,
+        "total": 682,
+        "tree_sitter_only": 4
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "assertion",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "assertion",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "hybrid",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "hybrid",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 136,
+          "excludedPython": 2,
+          "folderFiles": 2395,
+          "nonPython": 2246,
+          "nonTestName": 11,
+          "pythonKept": 147
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "adjusted_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "git_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 3,
+            "linked": 132,
+            "unmatched": 1,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 132,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 71,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 4,
+            "name_as_path": 0,
+            "same_name": 67,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 136
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 128,
+        "eligible_total": 682,
+        "excluded_files": 2,
+        "excluded_in_both": 2,
+        "excluded_only_in_mode": 0,
+        "incomplete_artifacts": 0,
+        "other_parsed": 537,
+        "parse_errors": 0,
+        "pattern_only": 11,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 10,
+        "scope_excluded": 10,
+        "selected": 133,
+        "test_candidates": 143,
+        "test_functions": 3305,
+        "total": 680,
+        "tree_sitter_only": 4
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "assertion",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "assertion",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "hybrid",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "hybrid",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 136,
+          "excludedPython": 2,
+          "folderFiles": 2395,
+          "nonPython": 2246,
+          "nonTestName": 11,
+          "pythonKept": 147
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "adjusted_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "git_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 3,
+            "linked": 132,
+            "unmatched": 1,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 132,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 71,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 4,
+            "name_as_path": 0,
+            "same_name": 67,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 136
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 128,
+        "eligible_total": 682,
+        "excluded_files": 19,
+        "excluded_in_both": 2,
+        "excluded_only_in_mode": 17,
+        "incomplete_artifacts": 0,
+        "other_parsed": 523,
+        "parse_errors": 0,
+        "pattern_only": 8,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 7,
+        "scope_excluded": 7,
+        "selected": 133,
+        "test_candidates": 140,
+        "test_functions": 3305,
+        "total": 663,
+        "tree_sitter_only": 4
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "assertion",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 25,
+            "before": 5,
+            "history_unresolved": 5,
+            "same": 23,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "assertion",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "adjusted_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 1,
+            "before": 0,
+            "mixed": 0,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 132
+          },
+          "git_timing": {
+            "after": 13,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 6,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 44,
+            "multiple": 1,
+            "review": 77,
+            "single": 1,
+            "unmatched": 10
+          },
+          "method": "hybrid",
+          "pair_total": 19,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 6,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "adjusted_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 0,
+            "before": 0,
+            "mixed": 4,
+            "same": 0,
+            "unclear": 0,
+            "unresolved": 129
+          },
+          "git_timing": {
+            "after": 31,
+            "before": 4,
+            "history_unresolved": 0,
+            "same": 23,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 39,
+            "multiple": 9,
+            "review": 78,
+            "single": 0,
+            "unmatched": 7
+          },
+          "method": "hybrid",
+          "pair_total": 58,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 23,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 136,
+          "excludedPython": 2,
+          "folderFiles": 2395,
+          "nonPython": 2246,
+          "nonTestName": 11,
+          "pythonKept": 147
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "adjusted_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 56,
+            "before": 3,
+            "mixed": 0,
+            "same": 71,
+            "unclear": 1,
+            "unresolved": 5
+          },
+          "git_timing": {
+            "after": 56,
+            "before": 3,
+            "history_unresolved": 1,
+            "same": 71,
+            "unclear": 1
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 3,
+            "linked": 132,
+            "unmatched": 1,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 132,
+          "pr_outcomes": {
+            "after": 0,
+            "before": 0,
+            "same": 0,
+            "unavailable": 71,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 4,
+            "name_as_path": 0,
+            "same_name": 67,
+            "similar_name": 60,
+            "test_init": 1
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 136
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 1324,
+        "eligible_total": 3464,
+        "excluded_files": 0,
+        "excluded_in_both": null,
+        "excluded_only_in_mode": null,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2122,
+        "parse_errors": 0,
+        "pattern_only": 17,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 17,
+        "scope_excluded": 17,
+        "selected": 1325,
+        "test_candidates": 1342,
+        "test_functions": 24524,
+        "total": 3464,
+        "tree_sitter_only": 1
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 63,
+            "before": 0,
+            "mixed": 55,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 1194
+          },
+          "adjusted_timing": {
+            "after": 616,
+            "before": 6,
+            "history_unresolved": 0,
+            "same": 247,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 63,
+            "before": 0,
+            "mixed": 58,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 1191
+          },
+          "git_timing": {
+            "after": 597,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 272,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 101,
+            "multiple": 135,
+            "review": 631,
+            "single": 71,
+            "unmatched": 387
+          },
+          "method": "assertion",
+          "pair_total": 869,
+          "pr_outcomes": {
+            "after": 19,
+            "before": 6,
+            "same": 104,
+            "unavailable": 143,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 32,
+            "before": 1,
+            "mixed": 121,
+            "same": 6,
+            "unclear": 0,
+            "unresolved": 1165
+          },
+          "adjusted_timing": {
+            "after": 849,
+            "before": 108,
+            "history_unresolved": 18,
+            "same": 285,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 32,
+            "before": 1,
+            "mixed": 125,
+            "same": 6,
+            "unclear": 0,
+            "unresolved": 1161
+          },
+          "git_timing": {
+            "after": 824,
+            "before": 103,
+            "history_unresolved": 18,
+            "same": 315,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 76,
+            "multiple": 253,
+            "review": 639,
+            "single": 32,
+            "unmatched": 325
+          },
+          "method": "assertion",
+          "pair_total": 1260,
+          "pr_outcomes": {
+            "after": 25,
+            "before": 5,
+            "same": 117,
+            "unavailable": 168,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 59,
+            "before": 0,
+            "mixed": 52,
+            "same": 9,
+            "unclear": 0,
+            "unresolved": 1205
+          },
+          "adjusted_timing": {
+            "after": 627,
+            "before": 5,
+            "history_unresolved": 32,
+            "same": 205,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 55,
+            "before": 0,
+            "mixed": 57,
+            "same": 13,
+            "unclear": 0,
+            "unresolved": 1200
+          },
+          "git_timing": {
+            "after": 580,
+            "before": 0,
+            "history_unresolved": 32,
+            "same": 257,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 101,
+            "multiple": 135,
+            "review": 631,
+            "single": 71,
+            "unmatched": 387
+          },
+          "method": "hybrid",
+          "pair_total": 869,
+          "pr_outcomes": {
+            "after": 47,
+            "before": 5,
+            "same": 205,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 34,
+            "before": 1,
+            "mixed": 124,
+            "same": 4,
+            "unclear": 0,
+            "unresolved": 1162
+          },
+          "adjusted_timing": {
+            "after": 902,
+            "before": 114,
+            "history_unresolved": 0,
+            "same": 244,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 32,
+            "before": 1,
+            "mixed": 130,
+            "same": 6,
+            "unclear": 0,
+            "unresolved": 1156
+          },
+          "git_timing": {
+            "after": 840,
+            "before": 107,
+            "history_unresolved": 0,
+            "same": 313,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 76,
+            "multiple": 253,
+            "review": 639,
+            "single": 32,
+            "unmatched": 325
+          },
+          "method": "hybrid",
+          "pair_total": 1260,
+          "pr_outcomes": {
+            "after": 62,
+            "before": 7,
+            "same": 244,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "included",
+      "repo": "apache-superset",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1125,
+          "excludedPython": 325,
+          "folderFiles": 1653,
+          "nonPython": 12,
+          "nonTestName": 191,
+          "pythonKept": 1316
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 415,
+            "before": 16,
+            "mixed": 0,
+            "same": 253,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "adjusted_timing": {
+            "after": 415,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 253,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 357,
+            "before": 13,
+            "mixed": 0,
+            "same": 314,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "git_timing": {
+            "after": 357,
+            "before": 13,
+            "history_unresolved": 0,
+            "same": 314,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 162,
+            "linked": 684,
+            "unmatched": 279,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 684,
+          "pr_outcomes": {
+            "after": 58,
+            "before": 3,
+            "same": 251,
+            "unavailable": 1,
+            "unclear": 1
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 38,
+            "name_as_path": 10,
+            "same_name": 353,
+            "similar_name": 283,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 1125
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 1137,
+        "eligible_total": 3464,
+        "excluded_files": 272,
+        "excluded_in_both": 272,
+        "excluded_only_in_mode": 0,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2041,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 17,
+        "scope_excluded": 17,
+        "selected": 1134,
+        "test_candidates": 1151,
+        "test_functions": 21387,
+        "total": 3192,
+        "tree_sitter_only": 1
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 56,
+            "before": 0,
+            "mixed": 51,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 1015
+          },
+          "adjusted_timing": {
+            "after": 555,
+            "before": 5,
+            "history_unresolved": 0,
+            "same": 228,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 56,
+            "before": 0,
+            "mixed": 53,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 1013
+          },
+          "git_timing": {
+            "after": 538,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 250,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 100,
+            "multiple": 123,
+            "review": 548,
+            "single": 63,
+            "unmatched": 300
+          },
+          "method": "assertion",
+          "pair_total": 788,
+          "pr_outcomes": {
+            "after": 17,
+            "before": 5,
+            "same": 100,
+            "unavailable": 128,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 111,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 990
+          },
+          "adjusted_timing": {
+            "after": 778,
+            "before": 61,
+            "history_unresolved": 14,
+            "same": 265,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 114,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 987
+          },
+          "git_timing": {
+            "after": 758,
+            "before": 56,
+            "history_unresolved": 14,
+            "same": 290,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 74,
+            "multiple": 229,
+            "review": 540,
+            "single": 27,
+            "unmatched": 264
+          },
+          "method": "assertion",
+          "pair_total": 1118,
+          "pr_outcomes": {
+            "after": 20,
+            "before": 5,
+            "same": 113,
+            "unavailable": 152,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 53,
+            "before": 0,
+            "mixed": 48,
+            "same": 8,
+            "unclear": 0,
+            "unresolved": 1025
+          },
+          "adjusted_timing": {
+            "after": 573,
+            "before": 5,
+            "history_unresolved": 22,
+            "same": 188,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 49,
+            "before": 0,
+            "mixed": 52,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 1021
+          },
+          "git_timing": {
+            "after": 527,
+            "before": 0,
+            "history_unresolved": 22,
+            "same": 239,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 100,
+            "multiple": 123,
+            "review": 548,
+            "single": 63,
+            "unmatched": 300
+          },
+          "method": "hybrid",
+          "pair_total": 788,
+          "pr_outcomes": {
+            "after": 46,
+            "before": 5,
+            "same": 188,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 30,
+            "before": 0,
+            "mixed": 113,
+            "same": 3,
+            "unclear": 0,
+            "unresolved": 988
+          },
+          "adjusted_timing": {
+            "after": 827,
+            "before": 65,
+            "history_unresolved": 0,
+            "same": 226,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 118,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 983
+          },
+          "git_timing": {
+            "after": 772,
+            "before": 58,
+            "history_unresolved": 0,
+            "same": 288,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 74,
+            "multiple": 229,
+            "review": 540,
+            "single": 27,
+            "unmatched": 264
+          },
+          "method": "hybrid",
+          "pair_total": 1118,
+          "pr_outcomes": {
+            "after": 55,
+            "before": 7,
+            "same": 226,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1125,
+          "excludedPython": 325,
+          "folderFiles": 1653,
+          "nonPython": 12,
+          "nonTestName": 191,
+          "pythonKept": 1316
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 415,
+            "before": 16,
+            "mixed": 0,
+            "same": 253,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "adjusted_timing": {
+            "after": 415,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 253,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 357,
+            "before": 13,
+            "mixed": 0,
+            "same": 314,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "git_timing": {
+            "after": 357,
+            "before": 13,
+            "history_unresolved": 0,
+            "same": 314,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 162,
+            "linked": 684,
+            "unmatched": 279,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 684,
+          "pr_outcomes": {
+            "after": 58,
+            "before": 3,
+            "same": 251,
+            "unavailable": 1,
+            "unclear": 1
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 38,
+            "name_as_path": 10,
+            "same_name": 353,
+            "similar_name": 283,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 1125
+      }
+    },
+    {
+      "discovery": {
+        "both_detectors": 1113,
+        "eligible_total": 3464,
+        "excluded_files": 302,
+        "excluded_in_both": 272,
+        "excluded_only_in_mode": 30,
+        "incomplete_artifacts": 0,
+        "other_parsed": 2035,
+        "parse_errors": 0,
+        "pattern_only": 13,
+        "pytest_mixed_files": null,
+        "pytest_non_unit_items": null,
+        "pytest_unit_items": null,
+        "pytest_unknown_items": null,
+        "research_scope_excluded": 17,
+        "scope_excluded": 17,
+        "selected": 1110,
+        "test_candidates": 1127,
+        "test_functions": 21308,
+        "total": 3162,
+        "tree_sitter_only": 1
+      },
+      "methods": [
+        {
+          "adjusted_file_timing": {
+            "after": 56,
+            "before": 0,
+            "mixed": 51,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 991
+          },
+          "adjusted_timing": {
+            "after": 553,
+            "before": 5,
+            "history_unresolved": 0,
+            "same": 228,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 56,
+            "before": 0,
+            "mixed": 53,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 989
+          },
+          "git_timing": {
+            "after": 536,
+            "before": 0,
+            "history_unresolved": 0,
+            "same": 250,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 97,
+            "multiple": 123,
+            "review": 528,
+            "single": 63,
+            "unmatched": 299
+          },
+          "method": "assertion",
+          "pair_total": 786,
+          "pr_outcomes": {
+            "after": 17,
+            "before": 5,
+            "same": 100,
+            "unavailable": 128,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 111,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 966
+          },
+          "adjusted_timing": {
+            "after": 776,
+            "before": 61,
+            "history_unresolved": 14,
+            "same": 265,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 114,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 963
+          },
+          "git_timing": {
+            "after": 756,
+            "before": 56,
+            "history_unresolved": 14,
+            "same": 290,
+            "unclear": 0
+          },
+          "matching": {
+            "ambiguous": 70,
+            "multiple": 229,
+            "review": 521,
+            "single": 27,
+            "unmatched": 263
+          },
+          "method": "assertion",
+          "pair_total": 1116,
+          "pr_outcomes": {
+            "after": 20,
+            "before": 5,
+            "same": 113,
+            "unavailable": 152,
+            "unclear": 0
+          },
+          "pr_source": "refinement",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 53,
+            "before": 0,
+            "mixed": 48,
+            "same": 8,
+            "unclear": 0,
+            "unresolved": 1001
+          },
+          "adjusted_timing": {
+            "after": 571,
+            "before": 5,
+            "history_unresolved": 22,
+            "same": 188,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "origin",
+          "file_timing": {
+            "after": 49,
+            "before": 0,
+            "mixed": 52,
+            "same": 12,
+            "unclear": 0,
+            "unresolved": 997
+          },
+          "git_timing": {
+            "after": 525,
+            "before": 0,
+            "history_unresolved": 22,
+            "same": 239,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 97,
+            "multiple": 123,
+            "review": 528,
+            "single": 63,
+            "unmatched": 299
+          },
+          "method": "hybrid",
+          "pair_total": 786,
+          "pr_outcomes": {
+            "after": 46,
+            "before": 5,
+            "same": 188,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        },
+        {
+          "adjusted_file_timing": {
+            "after": 30,
+            "before": 0,
+            "mixed": 113,
+            "same": 3,
+            "unclear": 0,
+            "unresolved": 964
+          },
+          "adjusted_timing": {
+            "after": 825,
+            "before": 65,
+            "history_unresolved": 0,
+            "same": 226,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 28,
+            "before": 0,
+            "mixed": 118,
+            "same": 5,
+            "unclear": 0,
+            "unresolved": 959
+          },
+          "git_timing": {
+            "after": 770,
+            "before": 58,
+            "history_unresolved": 0,
+            "same": 288,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 70,
+            "multiple": 229,
+            "review": 521,
+            "single": 27,
+            "unmatched": 263
+          },
+          "method": "hybrid",
+          "pair_total": 1116,
+          "pr_outcomes": {
+            "after": 55,
+            "before": 7,
+            "same": 226,
+            "unavailable": 0,
+            "unclear": 0
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": null
+        }
+      ],
+      "mode": "manual",
+      "repo": "apache-superset",
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "vic_original": {
+        "discovery": {
+          "detectedTests": 1125,
+          "excludedPython": 325,
+          "folderFiles": 1653,
+          "nonPython": 12,
+          "nonTestName": 191,
+          "pythonKept": 1316
+        },
+        "method": {
+          "adjusted_file_timing": {
+            "after": 415,
+            "before": 16,
+            "mixed": 0,
+            "same": 253,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "adjusted_timing": {
+            "after": 415,
+            "before": 16,
+            "history_unresolved": 0,
+            "same": 253,
+            "unclear": 0
+          },
+          "baseline_schema_version": null,
+          "basis": "snapshot",
+          "file_timing": {
+            "after": 357,
+            "before": 13,
+            "mixed": 0,
+            "same": 314,
+            "unclear": 0,
+            "unresolved": 441
+          },
+          "git_timing": {
+            "after": 357,
+            "before": 13,
+            "history_unresolved": 0,
+            "same": 314,
+            "unclear": 0
+          },
+          "history_status": "complete",
+          "matching": {
+            "ambiguous": 162,
+            "linked": 684,
+            "unmatched": 279,
+            "unsupported": 0
+          },
+          "method": "vic_original",
+          "pair_total": 684,
+          "pr_outcomes": {
+            "after": 58,
+            "before": 3,
+            "same": 251,
+            "unavailable": 1,
+            "unclear": 1
+          },
+          "pr_source": "vic-heuristic",
+          "rule_yield": {
+            "drop_last_word": 38,
+            "name_as_path": 10,
+            "same_name": 353,
+            "similar_name": 283,
+            "test_init": 0
+          }
+        },
+        "scopeKind": "runner-audited-extension",
+        "selected": 1125
+      }
+    }
+  ],
+  "schemaVersion": 1
+}

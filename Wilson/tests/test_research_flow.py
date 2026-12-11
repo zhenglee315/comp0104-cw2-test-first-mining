@@ -93,6 +93,24 @@ assert.match(html,/Original run export/);
 assert.match(html,/href="web\/data\/2026_12_09_v007\/flow_metrics.json"/);
 """)
 
+    def test_three_method_lanes_preserve_hybrid_pr_policy(self):
+        self.run_js(r"""
+const value=structuredClone(options);
+const measured=value.dataset.flowMetrics.rows[0];
+const primary=measured.methods.find(m=>m.method==='assertion' && m.basis==='origin');
+measured.methods.push({...primary,method:'hybrid',pr_source:'vic-heuristic'});
+value.methods.push('hybrid');
+const html=flow.html(value,'apache-airflow');
+assert.match(html,/data-rf-method-count="3"/);
+assert.match(html,/data-rf-lanes="3"/);
+assert.match(html,/rf-branch-centre-end/);
+const hybrid=lane(html,'hybrid');
+assert.match(hybrid,/data-rf-partition="matching" data-rf-total="30" data-rf-available="true"/);
+assert.match(hybrid,/data-rf-partition="adjusted" data-rf-total="28" data-rf-available="true"/);
+assert.match(hybrid,/Vic PR-local order/);
+assert.match(hybrid,/does not verify squash tree equivalence/);
+""")
+
     def test_inventory_reconciles_same_run_language_scope_and_discloses_measured_gap(self):
         self.run_js(r"""
 const measured=flow.inventoryView(dataset,first);

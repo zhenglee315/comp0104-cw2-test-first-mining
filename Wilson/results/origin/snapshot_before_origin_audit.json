@@ -1,0 +1,913 @@
+{
+  "scope": "Included mode, one record for each test file with whole-file Before in the same-cohort snapshot baseline.",
+  "method": "Reproduced the included snapshot cohort and validated file and pair timing totals against the published summary. Replayed the relevant birth commits using the original test cohorts for those commits and Git lineage of the selected tests. The cohort replay used the available local objects only. Additional individual checks with fetched historical source are listed separately.",
+  "summary": "summary.csv",
+  "summary_sha256": "5d66fc4a2f71d2d11e2d1ed19e20e78725d76659a7b130798960a3c812c82f56",
+  "snapshot_before_files": 18,
+  "origin_file_timing": {
+    "After": 8,
+    "Same": 6,
+    "Mixed": 1,
+    "Unresolved": 3
+  },
+  "origin_file_timing_by_repository": {
+    "apache-airflow": {
+      "After": 2,
+      "Same": 1,
+      "Mixed": 1
+    },
+    "apache-beam": {
+      "Same": 2
+    },
+    "apache-iceberg": {
+      "Same": 2
+    },
+    "apache-iceberg-python": {},
+    "apache-spark": {
+      "After": 3
+    },
+    "apache-superset": {
+      "Unresolved": 3,
+      "Same": 1,
+      "After": 3
+    }
+  },
+  "cases": [
+    {
+      "repo": "apache-airflow",
+      "study_sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_path": "dev/breeze/tests/test_general_utils.py",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "dev/breeze/src/airflow_breeze/utils/packages.py",
+          "test_add_commit": "d87ca903742cc0f75df165377e5f8d343df6dc03",
+          "module_add_commit": "da868023707ceb5a5672d52a3da9bf6018428231",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "d87ca903742cc0f75df165377e5f8d343df6dc03",
+      "origin_test_path": "dev/breeze/tests/test_general_utils.py",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "dev/breeze/src/airflow_breeze/utils/general_utils.py",
+          "test_add_commit": "d87ca903742cc0f75df165377e5f8d343df6dc03",
+          "module_add_commit": "18eed9191dbcb84cd6099a97d5ad778ac561cd4d",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "dev/breeze/src/airflow_breeze/utils/general_utils.py"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "dev/breeze/src/airflow_breeze/utils/general_utils.py",
+        "function": "test_get_provider_name_from_short_hand",
+        "line": 46,
+        "symbol": "airflow_breeze.utils.general_utils.get_provider_name_from_short_hand",
+        "assertion_revision": "d87ca903742cc0f75df165377e5f8d343df6dc03",
+        "declaration_revision": "d87ca903742cc0f75df165377e5f8d343df6dc03",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-airflow",
+      "study_sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_path": "providers/amazon/tests/unit/amazon/aws/hooks/test_kinesis.py",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "providers/amazon/src/airflow/providers/amazon/aws/hooks/kinesis.py",
+          "test_add_commit": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+          "module_add_commit": "baae140847cdf9d84e905fb6d1f119d6950eecf9",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 3 exact and 1 similarity-based renames. Module: Unique addition found after tracing 2 exact and 0 similarity-based renames.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+      "origin_test_path": "tests/contrib/hooks/test_aws_firehose_hook.py",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "airflow/contrib/hooks/aws_firehose_hook.py",
+          "test_add_commit": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+          "module_add_commit": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "airflow/contrib/hooks/aws_firehose_hook.py"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "airflow/contrib/hooks/aws_firehose_hook.py",
+        "function": "TestAwsFirehoseHook.test_get_conn_returns_a_boto3_connection",
+        "line": 34,
+        "symbol": "airflow.contrib.hooks.aws_firehose_hook.AwsFirehoseHook",
+        "assertion_revision": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+        "declaration_revision": "2d588e9433cd9a1a1381cf939f579f7d7e53330f",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-airflow",
+      "study_sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_path": "providers/amazon/tests/unit/amazon/aws/hooks/test_redshift_cluster.py",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "providers/amazon/src/airflow/providers/amazon/aws/hooks/base_aws.py",
+          "test_add_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+          "module_add_commit": "82c0e5aff6004f636b98e207c3caec40b403fbbe",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 3 exact and 2 similarity-based renames. Module: Unique addition found after tracing 2 exact and 1 similarity-based renames.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        },
+        {
+          "module_path": "providers/amazon/src/airflow/providers/amazon/aws/hooks/redshift_cluster.py",
+          "test_add_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+          "module_add_commit": "bfcaf195a56242df1d78439323a013605cb100ee",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 3 exact and 2 similarity-based renames. Module: Unique addition found after tracing 2 exact and 0 similarity-based renames.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+      "origin_test_path": "tests/contrib/hooks/test_redshift_hook.py",
+      "origin_match_status": "Multiple modules",
+      "origin_file_timing": "Mixed",
+      "origin_reason": "Assertions identify more than one production module.",
+      "origin_timing_reason": "Verified modules have different introduction orderings.",
+      "origin_module_results": [
+        {
+          "module_path": "airflow/contrib/hooks/aws_hook.py",
+          "test_add_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+          "module_add_commit": "9f49f12853d83dd051f0f1ed58b5df20bfcfe087",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "airflow/contrib/hooks/aws_hook.py"
+        },
+        {
+          "module_path": "airflow/contrib/hooks/redshift_hook.py",
+          "test_add_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+          "module_add_commit": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "airflow/contrib/hooks/redshift_hook.py"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "airflow/contrib/hooks/aws_hook.py",
+        "function": "TestRedshiftHook.test_get_client_type_returns_a_boto3_client_of_the_requested_type",
+        "line": 54,
+        "symbol": "airflow.contrib.hooks.aws_hook.AwsHook",
+        "assertion_revision": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+        "declaration_revision": "4fb7a90b36ec1daf169a65aa4adf28a31b30fbc5",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-airflow",
+      "study_sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2",
+      "test_path": "providers/apache/druid/tests/unit/apache/druid/transfers/test_hive_to_druid.py",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "providers/apache/druid/src/airflow/providers/apache/druid/transfers/hive_to_druid.py",
+          "test_add_commit": "de99aa20f4ffaaf0757d339abcc96961172d238c",
+          "module_add_commit": "057f3ae3a4afedf6d462ecf58b01dd6304d3e135",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 3 exact and 2 similarity-based renames. 1 bulk rename checks were restricted to same-name paths. Module: Unique addition found after tracing 2 exact and 1 similarity-based renames. 1 bulk rename checks were restricted to same-name paths.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "de99aa20f4ffaaf0757d339abcc96961172d238c",
+      "origin_test_path": "tests/operators/test_hive_to_druid.py",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "airflow/operators/hive_to_druid.py",
+          "test_add_commit": "de99aa20f4ffaaf0757d339abcc96961172d238c",
+          "module_add_commit": "09d803d1916ade799573a07a5d22cdef3382835d",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "airflow/operators/hive_to_druid.py"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "airflow/operators/hive_to_druid.py",
+        "function": "TestDruidHook.test_construct_ingest_query",
+        "line": 132,
+        "symbol": "airflow.operators.hive_to_druid.HiveToDruidTransfer",
+        "assertion_revision": "de99aa20f4ffaaf0757d339abcc96961172d238c",
+        "declaration_revision": "de99aa20f4ffaaf0757d339abcc96961172d238c",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-beam",
+      "study_sha": "dfa76d747fa258ed4b343b3630007be32cb768e0",
+      "test_path": "sdks/java/core/src/test/java/org/apache/beam/sdk/util/construction/TriggerTranslationTest.java",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "sdks/java/core/src/main/java/org/apache/beam/sdk/util/construction/TriggerTranslation.java",
+          "test_add_commit": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+          "module_add_commit": "facdc108bbd7bd00a4e7d7aacf447e77785529a0",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 0 exact and 3 similarity-based renames. 1 bulk rename checks were restricted to same-name paths. Module: Unique addition found after tracing 0 exact and 2 similarity-based renames. 1 bulk rename checks were restricted to same-name paths.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+      "origin_test_path": "sdks/java/core/src/test/java/org/apache/beam/sdk/transforms/windowing/TriggersTest.java",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "sdks/java/core/src/main/java/org/apache/beam/sdk/transforms/windowing/Triggers.java",
+          "test_add_commit": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+          "module_add_commit": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "sdks/java/core/src/main/java/org/apache/beam/sdk/transforms/windowing/Triggers.java"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "sdks/java/core/src/main/java/org/apache/beam/sdk/transforms/windowing/Triggers.java",
+        "function": "TriggersTest.testToProtoAndBack",
+        "line": 98,
+        "symbol": "org.apache.beam.sdk.transforms.windowing.Triggers.fromProto",
+        "assertion_revision": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+        "declaration_revision": "f4ceaeefe9e8e9d069b760e166c7057a00465360",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-beam",
+      "study_sha": "dfa76d747fa258ed4b343b3630007be32cb768e0",
+      "test_path": "sdks/java/harness/src/test/java/org/apache/beam/fn/harness/stream/HarnessStreamObserverFactoriesTest.java",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "sdks/java/harness/src/main/java/org/apache/beam/fn/harness/stream/HarnessStreamObserverFactories.java",
+          "test_add_commit": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+          "module_add_commit": "7594a8b3423d842f0349098561a9d00ae0728583",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 0 exact and 1 similarity-based renames. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+      "origin_test_path": "sdks/java/harness/src/test/java/org/apache/beam/fn/harness/stream/StreamObserverFactoryTest.java",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "sdks/java/harness/src/main/java/org/apache/beam/fn/harness/stream/StreamObserverFactory.java",
+          "test_add_commit": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+          "module_add_commit": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "sdks/java/harness/src/main/java/org/apache/beam/fn/harness/stream/StreamObserverFactory.java"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "sdks/java/harness/src/main/java/org/apache/beam/fn/harness/stream/StreamObserverFactory.java",
+        "function": "StreamObserverFactoryTest.testDefaultInstantiation",
+        "line": 51,
+        "symbol": "org.apache.beam.fn.harness.stream.StreamObserverFactory.fromOptions",
+        "assertion_revision": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+        "declaration_revision": "0b4b2becb45b9f637ba31f599ebe8be0331bd633",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-iceberg",
+      "study_sha": "bdeb3627537e2f4418553c7af4b7ee64774a0318",
+      "test_path": "core/src/test/java/org/apache/iceberg/rest/requests/TestRemoteSignRequestParser.java",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "core/src/main/java/org/apache/iceberg/rest/requests/RemoteSignRequestParser.java",
+          "test_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "module_add_commit": "334dd95535b4170fe8b2c75d48204ac3413a5cd6",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 0 exact and 1 similarity-based renames. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+      "origin_test_path": "aws/src/test/java/org/apache/iceberg/aws/s3/signer/TestS3SignRequestParser.java",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignRequestParser.java",
+          "test_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "module_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignRequestParser.java"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignRequestParser.java",
+        "function": "TestS3SignRequestParser.nullRequest",
+        "line": 32,
+        "symbol": "org.apache.iceberg.aws.s3.signer.S3SignRequestParser.fromJson",
+        "assertion_revision": "80766723588985c4592ffb336a76eabc046d01a9",
+        "declaration_revision": "80766723588985c4592ffb336a76eabc046d01a9",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-iceberg",
+      "study_sha": "bdeb3627537e2f4418553c7af4b7ee64774a0318",
+      "test_path": "core/src/test/java/org/apache/iceberg/rest/responses/TestRemoteSignResponseParser.java",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "core/src/main/java/org/apache/iceberg/rest/responses/RemoteSignResponseParser.java",
+          "test_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "module_add_commit": "334dd95535b4170fe8b2c75d48204ac3413a5cd6",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 0 exact and 1 similarity-based renames. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+      "origin_test_path": "aws/src/test/java/org/apache/iceberg/aws/s3/signer/TestS3SignResponseParser.java",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignResponseParser.java",
+          "test_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "module_add_commit": "80766723588985c4592ffb336a76eabc046d01a9",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignResponseParser.java"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "aws/src/main/java/org/apache/iceberg/aws/s3/signer/S3SignResponseParser.java",
+        "function": "TestS3SignResponseParser.nullResponse",
+        "line": 32,
+        "symbol": "org.apache.iceberg.aws.s3.signer.S3SignResponseParser.fromJson",
+        "assertion_revision": "80766723588985c4592ffb336a76eabc046d01a9",
+        "declaration_revision": "80766723588985c4592ffb336a76eabc046d01a9",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-spark",
+      "study_sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_path": "core/src/test/scala/org/apache/spark/deploy/worker/ExecutorRunnerTest.scala",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "core/src/main/scala/org/apache/spark/deploy/worker/CommandUtils.scala",
+          "test_add_commit": "8d3cdda9a22a23794c0cd12b15279a80a31952e3",
+          "module_add_commit": "35f6dc252a8961189837e79914f305d0745a8792",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "8d3cdda9a22a23794c0cd12b15279a80a31952e3",
+      "origin_test_path": "core/src/test/scala/org/apache/spark/deploy/worker/ExecutorRunnerTest.scala",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala",
+          "test_add_commit": "8d3cdda9a22a23794c0cd12b15279a80a31952e3",
+          "module_add_commit": "5d1a887bed8423bd6c25660910d18d91880e01fe",
+          "timing": "After",
+          "history_note": "Unique addition found after tracing 0 exact and 3 similarity-based renames. 1 bulk rename checks were restricted to same-name paths. Resolved the current lineage across path reuse.",
+          "module_origin_path": "core/src/main/scala/spark/deploy/worker/ExecutorRunner.scala"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "core/src/main/scala/org/apache/spark/deploy/worker/ExecutorRunner.scala",
+        "function": "ExecutorRunnerTest.command includes appId",
+        "line": 16,
+        "symbol": "org.apache.spark.deploy.worker.ExecutorRunner.buildCommandSeq",
+        "assertion_revision": "8d3cdda9a22a23794c0cd12b15279a80a31952e3",
+        "declaration_revision": "8d3cdda9a22a23794c0cd12b15279a80a31952e3",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-spark",
+      "study_sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_path": "sql/core/src/test/java/test/org/apache/spark/sql/JavaRowSuite.java",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "sql/api/src/main/java/org/apache/spark/sql/RowFactory.java",
+          "test_add_commit": "7003c163dbb46bb7313aab130a33486a356435a8",
+          "module_add_commit": "d5eeb35167e1ab72fab7778757163ff0aacaef2c",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 0 exact and 1 similarity-based renames. Module: Unique addition found after tracing 1 exact and 0 similarity-based renames.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "7003c163dbb46bb7313aab130a33486a356435a8",
+      "origin_test_path": "sql/core/src/test/java/org/apache/spark/sql/api/java/JavaRowSuite.java",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "sql/core/src/main/scala/org/apache/spark/sql/api/java/Row.scala",
+          "test_add_commit": "7003c163dbb46bb7313aab130a33486a356435a8",
+          "module_add_commit": "b8f534196f9a8c99f75728a06e62282d139dee28",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "sql/core/src/main/scala/org/apache/spark/sql/api/java/Row.scala"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "sql/core/src/main/scala/org/apache/spark/sql/api/java/Row.scala",
+        "function": "JavaRowSuite.constructSimpleRow",
+        "line": 83,
+        "symbol": "org.apache.spark.sql.api.java.Row.create",
+        "assertion_revision": "7003c163dbb46bb7313aab130a33486a356435a8",
+        "declaration_revision": "7003c163dbb46bb7313aab130a33486a356435a8",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-spark",
+      "study_sha": "54d8fc34ea41a0da59f06850518e0c586bcbd45d",
+      "test_path": "sql/hive-thriftserver/src/test/scala/org/apache/spark/sql/hive/thriftserver/SparkSQLEnvSuite.scala",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "sql/api/src/main/scala/org/apache/spark/sql/SparkSession.scala",
+          "test_add_commit": "44a27bdccdc39d5394ee95d935455eb7ff4b84c2",
+          "module_add_commit": "fec68678c0cd2d60d6e851f429e60d2f8d057cf2",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found after tracing 0 exact and 1 similarity-based renames. 1 bulk rename checks were restricted to same-name paths.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "44a27bdccdc39d5394ee95d935455eb7ff4b84c2",
+      "origin_test_path": "sql/hive-thriftserver/src/test/scala/org/apache/spark/sql/hive/thriftserver/SparkSQLEnvSuite.scala",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "sql/core/src/main/scala/org/apache/spark/sql/SparkSession.scala",
+          "test_add_commit": "44a27bdccdc39d5394ee95d935455eb7ff4b84c2",
+          "module_add_commit": "8fc267ab3322e46db81e725a5cb1adb5a71b2b4d",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "sql/core/src/main/scala/org/apache/spark/sql/SparkSession.scala"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "sql/core/src/main/scala/org/apache/spark/sql/SparkSession.scala",
+        "function": "SparkSQLEnvSuite.SPARK-29604 external listeners should be initialized with Spark classloader",
+        "line": 46,
+        "symbol": "org.apache.spark.sql.SparkSession.getActiveSession",
+        "assertion_revision": "44a27bdccdc39d5394ee95d935455eb7ff4b84c2",
+        "declaration_revision": "44a27bdccdc39d5394ee95d935455eb7ff4b84c2",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.ts",
+          "test_add_commit": "c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+          "module_add_commit": "0681df3d0293cb2052b547e9d546fb633c9e522f",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+      "origin_test_path": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts",
+      "origin_match_status": "Unmatched",
+      "origin_file_timing": "Unresolved",
+      "origin_reason": "No verified target or candidate module found.",
+      "origin_timing_reason": "No verified target or candidate module found.",
+      "origin_module_results": [],
+      "example_origin_evidence": {
+        "module": "",
+        "function": "should replace arrays instead of merging them",
+        "line": 85,
+        "symbol": "",
+        "assertion_revision": "c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+        "reason": "No production target resolved for this assertion."
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/plugins/plugin-chart-echarts/test/Sunburst/utils.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/plugins/plugin-chart-echarts/src/Sunburst/timeGrain.ts",
+          "test_add_commit": "be40309811d8836ff50c4f3f5f713553b6924d51",
+          "module_add_commit": "f829175e946de36305b16e3f26084c2ff71301e8",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "be40309811d8836ff50c4f3f5f713553b6924d51",
+      "origin_test_path": "superset-frontend/plugins/plugin-chart-echarts/test/Sunburst/utils.test.ts",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "Same",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "superset-frontend/plugins/plugin-chart-echarts/src/Sunburst/utils.ts",
+          "test_add_commit": "be40309811d8836ff50c4f3f5f713553b6924d51",
+          "module_add_commit": "be40309811d8836ff50c4f3f5f713553b6924d51",
+          "timing": "Same",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "superset-frontend/plugins/plugin-chart-echarts/src/Sunburst/utils.ts"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "superset-frontend/plugins/plugin-chart-echarts/src/Sunburst/utils.ts",
+        "function": "dashboard time column takes precedence in a two-temporal-level hierarchy",
+        "line": 44,
+        "symbol": "getSunburstTimeGrain",
+        "assertion_revision": "be40309811d8836ff50c4f3f5f713553b6924d51",
+        "declaration_revision": "be40309811d8836ff50c4f3f5f713553b6924d51",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/components/DataTablesPane/utils.ts",
+          "test_add_commit": "9dba4d090f7a888986eacf15390bb99611b45179",
+          "module_add_commit": "ba0142ca6446a7d5106faaadd04456138d949cff",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found. Resolved the current lineage across path reuse.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "9dba4d090f7a888986eacf15390bb99611b45179",
+      "origin_test_path": "superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "origin_match_status": "Review required",
+      "origin_file_timing": "Unresolved",
+      "origin_reason": "Historical source unavailable: superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "origin_timing_reason": "Historical source unavailable: superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "origin_module_results": [],
+      "example_origin_evidence": null
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/src/explore/exploreUtils/getChartKey.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.ts",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "fc5506e46691a31778c8d0d9f6db88623e87ddd7",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+      "origin_test_path": "superset-frontend/src/explore/exploreUtils/getChartKey.test.ts",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.js",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "03b21dcf0a3fc18e1290f7770004d3b74df8cef3",
+          "timing": "After",
+          "history_note": "Unique addition found after tracing 3 exact and 1 similarity-based renames.",
+          "module_origin_path": "superset/assets/javascripts/explorev2/exploreUtils.js"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "superset-frontend/src/explore/exploreUtils/index.js",
+        "function": "should return \"slice_id\" when called with an object that has \"slice.slice_id\"",
+        "line": 22,
+        "symbol": "getChartKey",
+        "assertion_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "declaration_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/src/explore/exploreUtils/getExploreUrl.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.ts",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "fc5506e46691a31778c8d0d9f6db88623e87ddd7",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+      "origin_test_path": "superset-frontend/src/explore/exploreUtils/getExploreUrl.test.ts",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.js",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "03b21dcf0a3fc18e1290f7770004d3b74df8cef3",
+          "timing": "After",
+          "history_note": "Unique addition found after tracing 3 exact and 1 similarity-based renames.",
+          "module_origin_path": "superset/assets/javascripts/explorev2/exploreUtils.js"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "superset-frontend/src/explore/exploreUtils/index.js",
+        "function": "Get ExploreUrl with endpointType:full and method:GET",
+        "line": 48,
+        "symbol": "getExploreUrl",
+        "assertion_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "declaration_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "superset-frontend/src/explore/exploreUtils/getSimpleSQLExpression.test.ts",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.ts",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "fc5506e46691a31778c8d0d9f6db88623e87ddd7",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+      "origin_test_path": "superset-frontend/src/explore/exploreUtils/getSimpleSQLExpression.test.ts",
+      "origin_match_status": "Matched",
+      "origin_file_timing": "After",
+      "origin_reason": "All analyzed test methods resolve to one production module.",
+      "origin_timing_reason": "Every verified module has this ordering and target evidence is complete.",
+      "origin_module_results": [
+        {
+          "module_path": "superset-frontend/src/explore/exploreUtils/index.js",
+          "test_add_commit": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+          "module_add_commit": "03b21dcf0a3fc18e1290f7770004d3b74df8cef3",
+          "timing": "After",
+          "history_note": "Unique addition found after tracing 3 exact and 1 similarity-based renames.",
+          "module_origin_path": "superset/assets/javascripts/explorev2/exploreUtils.js"
+        }
+      ],
+      "example_origin_evidence": {
+        "module": "superset-frontend/src/explore/exploreUtils/index.js",
+        "function": "Should return \"\" if subject is falsy",
+        "line": 28,
+        "symbol": "getSimpleSQLExpression",
+        "assertion_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "declaration_revision": "1638e6e9322737cf2111abf1e5cb8f87aefe7982",
+        "origin_reference": "same_revision"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "study_sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test_path": "tests/integration_tests/migrations/fb13d49b72f9_better_filters__tests.py",
+      "snapshot_file_timing": "Before",
+      "snapshot_module_results": [
+        {
+          "module_path": "superset/utils/json.py",
+          "test_add_commit": "b210742ad24d01ca05bc58ca3342c90e301fe073",
+          "module_add_commit": "56f0fc4ec2a0f92d4956ff1f224a6ed58ed87236",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 1 exact and 1 similarity-based renames. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "origin_test_commit": "b210742ad24d01ca05bc58ca3342c90e301fe073",
+      "origin_test_path": "tests/migration_tests.py",
+      "origin_match_status": "Unmatched",
+      "origin_file_timing": "Unresolved",
+      "origin_reason": "No verified target or candidate module found.",
+      "origin_timing_reason": "No verified target or candidate module found.",
+      "origin_module_results": [],
+      "example_origin_evidence": {
+        "module": "",
+        "function": "MigrationTestCase.test_upgrade_slice",
+        "line": 38,
+        "symbol": "",
+        "assertion_revision": "b210742ad24d01ca05bc58ca3342c90e301fe073",
+        "reason": "No production target resolved for this assertion."
+      }
+    }
+  ],
+  "whole_included_cohort": {
+    "rq1_selected": {
+      "snapshot": 15380,
+      "origin": 15380
+    },
+    "rq1_file_before": {
+      "snapshot": 18,
+      "origin": 0
+    },
+    "rq1_file_same": {
+      "snapshot": 505,
+      "origin": 620
+    },
+    "rq1_file_after": {
+      "snapshot": 312,
+      "origin": 490
+    },
+    "rq1_file_mixed": {
+      "snapshot": 751,
+      "origin": 282
+    },
+    "rq1_file_unresolved": {
+      "snapshot": 13794,
+      "origin": 13988
+    },
+    "rq1_pair_before": {
+      "snapshot": 960,
+      "origin": 0
+    }
+  },
+  "supplementary_checks_with_retrieved_source": [
+    {
+      "case": "superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "original_path": "superset-frontend/src/explore/components/DataTablesPane/test/getStaleResultsTabFallback.test.ts",
+      "origin_sha": "9dba4d090f7a888986eacf15390bb99611b45179",
+      "file_timing": "After",
+      "match": "Matched",
+      "target_commit_evidence": [
+        {
+          "module_path": "superset-frontend/src/explore/components/DataTablesPane/DataTablesPane.tsx",
+          "test_add_commit": "9dba4d090f7a888986eacf15390bb99611b45179",
+          "module_add_commit": "e9007e3c2c86a9c9380483872e2b5ef17b22e19f",
+          "timing": "After",
+          "history_note": "Unique addition found.",
+          "module_origin_path": "superset-frontend/src/explore/components/DataTablesPane/DataTablesPane.tsx"
+        }
+      ],
+      "reason": "All analyzed test methods resolve to one production module.",
+      "source_blob": "d387babf4ee036670645011468b614bbdcbadf57"
+    }
+  ],
+  "supplementary_manual_source_checks": [
+    {
+      "repo": "apache-superset",
+      "pin": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts",
+      "origin_test_path": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts",
+      "origin_test_commit": "c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+      "origin_test_excerpts": {
+        "19": "import { mergeReplaceArrays } from '@superset-ui/core';",
+        "50": "    const result = mergeReplaceArrays(baseOptions, globalOverrides);",
+        "52": "    expect(result).toEqual({"
+      },
+      "origin_test_url": "https://github.com/apache/superset/blob/c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251/superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts#L50",
+      "manual_checked_target": "superset-frontend/packages/superset-ui-core/src/utils/merge.ts",
+      "manual_pair_timing": "Same",
+      "manual_scope": "One corroborated test/production-file relationship. Whole-file timing has not been assigned manually.",
+      "manual_evidence": "The test invokes the named export from the @superset-ui/core workspace package and checks its return value. The commit adds both the test and the source file exporting mergeReplaceArrays (line 43).",
+      "git_name_status": [
+        "A\tsuperset-frontend/packages/superset-ui-core/src/utils/merge.ts",
+        "A\tsuperset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.test.ts"
+      ],
+      "git_commit_url": "https://github.com/apache/superset/commit/c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+      "module_source": "https://github.com/apache/superset/blob/c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251/superset-frontend/packages/superset-ui-core/src/utils/merge.ts#L43",
+      "snapshot_module_paths": [
+        "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.ts"
+      ],
+      "snapshot_module_results": [
+        {
+          "module_path": "superset-frontend/plugins/plugin-chart-echarts/src/utils/themeOverrides.ts",
+          "test_add_commit": "c2534f9155d0a2a3e6cc0dc50b5b1cc28cb68251",
+          "module_add_commit": "0681df3d0293cb2052b547e9d546fb633c9e522f",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "automatic_origin_match": "Unmatched",
+      "automatic_origin_file_timing": "Unresolved",
+      "origin_target_excerpts": {
+        "43": "export function mergeReplaceArrays<T = any>(...sources: any[]): T {"
+      }
+    },
+    {
+      "repo": "apache-superset",
+      "pin": "0966aa6cf70451fb518c2f3fc636f1c65857195b",
+      "test": "tests/integration_tests/migrations/fb13d49b72f9_better_filters__tests.py",
+      "origin_test_path": "tests/migration_tests.py",
+      "origin_test_commit": "b210742ad24d01ca05bc58ca3342c90e301fe073",
+      "origin_test_excerpts": {
+        "17": "import json",
+        "19": "from superset.migrations.versions.fb13d49b72f9_better_filters import (",
+        "20": "    Slice, upgrade_slice,",
+        "28": "        slc = Slice(",
+        "36": "        upgrade_slice(slc)",
+        "37": "        params = json.loads(slc.params)",
+        "38": "        self.assertNotIn('metric', params)",
+        "39": "        self.assertIn('filter_configs', params)",
+        "42": "        self.assertEquals(cfg.get('metric'), 'foo')"
+      },
+      "origin_test_url": "https://github.com/apache/superset/blob/b210742ad24d01ca05bc58ca3342c90e301fe073/tests/migration_tests.py#L19",
+      "manual_checked_target": "superset/migrations/versions/fb13d49b72f9_better_filters.py",
+      "manual_pair_timing": "After",
+      "manual_scope": "One corroborated test/production-file relationship. Whole-file timing has not been assigned manually.",
+      "manual_evidence": "The test imports upgrade_slice and Slice from the migration, calls upgrade_slice(slc), decodes the mutated slc.params and checks its keys. The test uses Python import json. Git records the migration as modified and the test as added in this commit, establishing that this migration path existed in the parent.",
+      "git_name_status": [
+        "M\tsuperset/migrations/versions/fb13d49b72f9_better_filters.py",
+        "A\ttests/migration_tests.py"
+      ],
+      "git_commit_url": "https://github.com/apache/superset/commit/b210742ad24d01ca05bc58ca3342c90e301fe073",
+      "module_source": "https://github.com/apache/superset/blob/b210742ad24d01ca05bc58ca3342c90e301fe073/superset/migrations/versions/fb13d49b72f9_better_filters.py",
+      "snapshot_module_paths": [
+        "superset/utils/json.py"
+      ],
+      "snapshot_module_results": [
+        {
+          "module_path": "superset/utils/json.py",
+          "test_add_commit": "b210742ad24d01ca05bc58ca3342c90e301fe073",
+          "module_add_commit": "56f0fc4ec2a0f92d4956ff1f224a6ed58ed87236",
+          "timing": "Before",
+          "history_note": "Test: Unique addition found after tracing 1 exact and 1 similarity-based renames. Module: Unique addition found.",
+          "reference_commits": [],
+          "first_verified_reference_commit": ""
+        }
+      ],
+      "automatic_origin_match": "Unmatched",
+      "automatic_origin_file_timing": "Unresolved"
+    }
+  ]
+}

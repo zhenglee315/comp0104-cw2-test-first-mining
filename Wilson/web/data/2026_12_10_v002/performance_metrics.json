@@ -1,0 +1,1468 @@
+{
+  "captureBoundary": "pre_archive_publish",
+  "parent": {
+    "counters": {},
+    "stages": {
+      "archive_prepare": {
+        "calls": 1,
+        "cpuSeconds": 0.609487,
+        "wallSeconds": 0.647725
+      },
+      "comparison_discovery_wait": {
+        "calls": 1,
+        "cpuSeconds": 0.041185,
+        "wallSeconds": 10.655688
+      },
+      "csv_exports": {
+        "calls": 1,
+        "cpuSeconds": 5.300943,
+        "wallSeconds": 5.341421
+      },
+      "figure_exports": {
+        "calls": 1,
+        "cpuSeconds": 3.135757,
+        "wallSeconds": 3.450184
+      },
+      "initial_discovery_wait": {
+        "calls": 1,
+        "cpuSeconds": 0.021452,
+        "wallSeconds": 10.476151
+      },
+      "repo_git_command": {
+        "calls": 10,
+        "cpuSeconds": 0.0358,
+        "wallSeconds": 0.257666
+      },
+      "rq1_workers_wait": {
+        "calls": 1,
+        "cpuSeconds": 0.086362,
+        "wallSeconds": 2268.529966
+      }
+    }
+  },
+  "parentCpuSeconds": 9.196237,
+  "repositories": [
+    {
+      "repo": "apache-airflow",
+      "rq1": [
+        {
+          "counters": {
+            "cache_misses": 1,
+            "cache_rejected": 1,
+            "git_batch_reader_reuses": 13824,
+            "git_batch_starts": 39,
+            "git_object_check_requests": 37384,
+            "git_object_read_requests": 14834,
+            "origin_cache_misses": 1294,
+            "origin_cache_writes": 69,
+            "pr_head_cache_misses": 34,
+            "pr_head_cache_writes": 21,
+            "pr_pair_cache_misses": 29,
+            "pr_pair_cache_writes": 28,
+            "pr_path_cache_misses": 47,
+            "pr_path_cache_writes": 46,
+            "python_ast_fact_cache_bypassed": 10,
+            "python_ast_fact_cache_evictions": 714,
+            "python_ast_fact_cache_hits": 4206,
+            "python_ast_fact_cache_misses": 2247,
+            "snapshot_tests": 2046
+          },
+          "stages": {
+            "git_history": {
+              "calls": 1,
+              "cpuSeconds": 30.733481,
+              "wallSeconds": 119.204857
+            },
+            "git_object_check": {
+              "calls": 7429,
+              "cpuSeconds": 0.641718,
+              "wallSeconds": 28.412794
+            },
+            "git_object_read": {
+              "calls": 14834,
+              "cpuSeconds": 0.27758,
+              "wallSeconds": 0.949649
+            },
+            "history_git_command": {
+              "calls": 12596,
+              "cpuSeconds": 62.882332,
+              "wallSeconds": 308.984494
+            },
+            "history_index": {
+              "calls": 2204,
+              "cpuSeconds": 5.323135,
+              "wallSeconds": 25.751696
+            },
+            "history_trace_at": {
+              "calls": 2867,
+              "cpuSeconds": 69.230474,
+              "wallSeconds": 292.963692
+            },
+            "origin_replay": {
+              "calls": 1,
+              "cpuSeconds": 285.701343,
+              "wallSeconds": 407.54719
+            },
+            "origin_summary": {
+              "calls": 1,
+              "cpuSeconds": 3.604452,
+              "wallSeconds": 13.129723
+            },
+            "pr_ancestry_command": {
+              "calls": 3625,
+              "cpuSeconds": 16.416464,
+              "wallSeconds": 83.237877
+            },
+            "pr_annotations": {
+              "calls": 2,
+              "cpuSeconds": 50.568108,
+              "wallSeconds": 295.295832
+            },
+            "pr_cache_lookup": {
+              "calls": 112,
+              "cpuSeconds": 0.575251,
+              "wallSeconds": 0.683651
+            },
+            "pr_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.015974,
+              "wallSeconds": 0.018737
+            },
+            "pr_git_command": {
+              "calls": 2102,
+              "cpuSeconds": 9.666213,
+              "wallSeconds": 93.259329
+            },
+            "pr_head_validation": {
+              "calls": 880,
+              "cpuSeconds": 16.599314,
+              "wallSeconds": 85.269076
+            },
+            "pr_path_trace": {
+              "calls": 307,
+              "cpuSeconds": 30.848248,
+              "wallSeconds": 151.758027
+            },
+            "pr_prepare": {
+              "calls": 2,
+              "cpuSeconds": 1.822862,
+              "wallSeconds": 54.298737
+            },
+            "python_ast_parse": {
+              "calls": 2257,
+              "cpuSeconds": 1.833015,
+              "wallSeconds": 1.852873
+            },
+            "repo_git_command": {
+              "calls": 2640,
+              "cpuSeconds": 14.986228,
+              "wallSeconds": 71.418197
+            },
+            "rq1_cache_lookup": {
+              "calls": 1,
+              "cpuSeconds": 0.364306,
+              "wallSeconds": 0.447558
+            },
+            "rq1_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.006189,
+              "wallSeconds": 0.006199
+            },
+            "rq1_total": {
+              "calls": 1,
+              "cpuSeconds": 435.626098,
+              "wallSeconds": 2268.312911
+            },
+            "snapshot_assertions": {
+              "calls": 1,
+              "cpuSeconds": 7.964482,
+              "wallSeconds": 8.374842
+            },
+            "snapshot_enrich": {
+              "calls": 1,
+              "cpuSeconds": 7.16955,
+              "wallSeconds": 10.587747
+            },
+            "snapshot_index": {
+              "calls": 1,
+              "cpuSeconds": 0.389494,
+              "wallSeconds": 0.458872
+            },
+            "snapshot_matching": {
+              "calls": 1,
+              "cpuSeconds": 0.054846,
+              "wallSeconds": 0.055165
+            },
+            "snapshot_summary": {
+              "calls": 1,
+              "cpuSeconds": 47.486589,
+              "wallSeconds": 284.059304
+            },
+            "subsequent_evidence": {
+              "calls": 1,
+              "cpuSeconds": 13.342029,
+              "wallSeconds": 56.267791
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.309246,
+              "wallSeconds": 967.089671
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 3.847891,
+              "wallSeconds": 3.976547
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.153892,
+              "wallSeconds": 21.093479
+            },
+            "vic_pr_history": {
+              "calls": 811,
+              "cpuSeconds": 4.877907,
+              "wallSeconds": 203.97745
+            }
+          }
+        }
+      ],
+      "scans": [
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 5,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 6229,
+              "git_object_read_requests": 8170,
+              "source_files": 7762
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 3,
+                "cpuSeconds": 0.039606,
+                "wallSeconds": 0.131757
+              },
+              "git_object_read": {
+                "calls": 8170,
+                "cpuSeconds": 0.102886,
+                "wallSeconds": 0.280914
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.004697,
+                "wallSeconds": 0.063685
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 9.995101,
+                "wallSeconds": 10.360231
+              }
+            }
+          },
+          "phase": "initial",
+          "policy": "automatic"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 6639,
+              "git_object_read_requests": 8842,
+              "source_files": 8842
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.056442,
+                "wallSeconds": 0.140834
+              },
+              "git_object_read": {
+                "calls": 8842,
+                "cpuSeconds": 0.131429,
+                "wallSeconds": 0.327799
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.004906,
+                "wallSeconds": 0.089223
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 10.094847,
+                "wallSeconds": 10.522811
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "included"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 6582,
+              "git_object_read_requests": 8768,
+              "source_files": 8768
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.055356,
+                "wallSeconds": 0.13198
+              },
+              "git_object_read": {
+                "calls": 8768,
+                "cpuSeconds": 0.130697,
+                "wallSeconds": 0.328186
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.005164,
+                "wallSeconds": 0.089041
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 9.978486,
+                "wallSeconds": 10.39883
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "manual"
+        }
+      ],
+      "sha": "3d1c11431dd33273b5971e257d51225fd2dbf4f2"
+    },
+    {
+      "repo": "apache-libcloud",
+      "rq1": [
+        {
+          "counters": {
+            "cache_misses": 1,
+            "cache_writes": 1,
+            "git_batch_reader_reuses": 701,
+            "git_batch_starts": 2,
+            "git_object_check_requests": 874,
+            "git_object_read_requests": 700,
+            "origin_cache_misses": 106,
+            "origin_cache_writes": 1,
+            "python_ast_fact_cache_bypassed": 1,
+            "python_ast_fact_cache_hits": 57,
+            "python_ast_fact_cache_misses": 79,
+            "snapshot_tests": 133
+          },
+          "stages": {
+            "git_history": {
+              "calls": 1,
+              "cpuSeconds": 0.463581,
+              "wallSeconds": 2.527015
+            },
+            "git_object_check": {
+              "calls": 357,
+              "cpuSeconds": 0.014633,
+              "wallSeconds": 0.04069
+            },
+            "git_object_read": {
+              "calls": 700,
+              "cpuSeconds": 0.018067,
+              "wallSeconds": 0.055708
+            },
+            "history_git_command": {
+              "calls": 322,
+              "cpuSeconds": 0.794611,
+              "wallSeconds": 7.220253
+            },
+            "history_index": {
+              "calls": 121,
+              "cpuSeconds": 0.093537,
+              "wallSeconds": 0.277734
+            },
+            "history_trace_at": {
+              "calls": 214,
+              "cpuSeconds": 0.868952,
+              "wallSeconds": 5.917925
+            },
+            "origin_replay": {
+              "calls": 1,
+              "cpuSeconds": 2.803279,
+              "wallSeconds": 9.216732
+            },
+            "origin_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.065026,
+              "wallSeconds": 0.188479
+            },
+            "pr_annotations": {
+              "calls": 2,
+              "cpuSeconds": 0.121294,
+              "wallSeconds": 0.378452
+            },
+            "pr_cache_lookup": {
+              "calls": 4,
+              "cpuSeconds": 0.118092,
+              "wallSeconds": 0.358388
+            },
+            "pr_cache_write": {
+              "calls": 2,
+              "cpuSeconds": 2e-06,
+              "wallSeconds": 2e-06
+            },
+            "pr_git_command": {
+              "calls": 2,
+              "cpuSeconds": 0.004248,
+              "wallSeconds": 0.036858
+            },
+            "pr_head_validation": {
+              "calls": 21,
+              "cpuSeconds": 2.7e-05,
+              "wallSeconds": 2.6e-05
+            },
+            "pr_prepare": {
+              "calls": 2,
+              "cpuSeconds": 0.002593,
+              "wallSeconds": 0.019436
+            },
+            "python_ast_parse": {
+              "calls": 80,
+              "cpuSeconds": 0.137699,
+              "wallSeconds": 0.140165
+            },
+            "repo_git_command": {
+              "calls": 214,
+              "cpuSeconds": 0.483999,
+              "wallSeconds": 3.704484
+            },
+            "rq1_cache_lookup": {
+              "calls": 1,
+              "cpuSeconds": 0.029709,
+              "wallSeconds": 0.085868
+            },
+            "rq1_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.12433,
+              "wallSeconds": 0.176123
+            },
+            "rq1_total": {
+              "calls": 1,
+              "cpuSeconds": 5.277837,
+              "wallSeconds": 19.337177
+            },
+            "snapshot_assertions": {
+              "calls": 1,
+              "cpuSeconds": 0.576585,
+              "wallSeconds": 0.636078
+            },
+            "snapshot_enrich": {
+              "calls": 1,
+              "cpuSeconds": 0.210035,
+              "wallSeconds": 0.25925
+            },
+            "snapshot_index": {
+              "calls": 1,
+              "cpuSeconds": 0.027407,
+              "wallSeconds": 0.059742
+            },
+            "snapshot_matching": {
+              "calls": 1,
+              "cpuSeconds": 0.006623,
+              "wallSeconds": 0.007129
+            },
+            "snapshot_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.124467,
+              "wallSeconds": 0.911459
+            },
+            "subsequent_evidence": {
+              "calls": 1,
+              "cpuSeconds": 0.062429,
+              "wallSeconds": 0.801505
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.043902,
+              "wallSeconds": 0.207497
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.284221,
+              "wallSeconds": 0.30781
+            }
+          }
+        }
+      ],
+      "scans": [
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 3,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 607,
+              "git_object_read_requests": 691,
+              "source_files": 680
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 2,
+                "cpuSeconds": 0.004527,
+                "wallSeconds": 0.019991
+              },
+              "git_object_read": {
+                "calls": 691,
+                "cpuSeconds": 0.013832,
+                "wallSeconds": 0.047344
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003925,
+                "wallSeconds": 0.030431
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.269914,
+                "wallSeconds": 1.364052
+              }
+            }
+          },
+          "phase": "initial",
+          "policy": "automatic"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 598,
+              "git_object_read_requests": 682,
+              "source_files": 682
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.008192,
+                "wallSeconds": 0.029979
+              },
+              "git_object_read": {
+                "calls": 682,
+                "cpuSeconds": 0.016027,
+                "wallSeconds": 0.049115
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.004,
+                "wallSeconds": 0.033049
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.200223,
+                "wallSeconds": 1.288748
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "included"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 584,
+              "git_object_read_requests": 663,
+              "source_files": 663
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.008052,
+                "wallSeconds": 0.029991
+              },
+              "git_object_read": {
+                "calls": 663,
+                "cpuSeconds": 0.015633,
+                "wallSeconds": 0.048356
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003943,
+                "wallSeconds": 0.032015
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.205314,
+                "wallSeconds": 1.292303
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "manual"
+        }
+      ],
+      "sha": "7969fcb07ea2a0846157e55f6e5a68568de00fab"
+    },
+    {
+      "repo": "apache-iceberg-python",
+      "rq1": [
+        {
+          "counters": {
+            "cache_misses": 1,
+            "cache_rejected": 1,
+            "git_batch_reader_reuses": 1364,
+            "git_batch_starts": 2,
+            "git_object_check_requests": 1555,
+            "git_object_read_requests": 1042,
+            "origin_cache_misses": 107,
+            "origin_cache_writes": 8,
+            "python_ast_fact_cache_bypassed": 3,
+            "python_ast_fact_cache_hits": 277,
+            "python_ast_fact_cache_misses": 263,
+            "snapshot_tests": 121
+          },
+          "stages": {
+            "git_history": {
+              "calls": 1,
+              "cpuSeconds": 0.206985,
+              "wallSeconds": 1.486523
+            },
+            "git_object_check": {
+              "calls": 702,
+              "cpuSeconds": 0.025746,
+              "wallSeconds": 0.202569
+            },
+            "git_object_read": {
+              "calls": 1042,
+              "cpuSeconds": 0.03021,
+              "wallSeconds": 0.137303
+            },
+            "history_git_command": {
+              "calls": 339,
+              "cpuSeconds": 0.728857,
+              "wallSeconds": 5.682042
+            },
+            "history_index": {
+              "calls": 165,
+              "cpuSeconds": 0.103192,
+              "wallSeconds": 0.607281
+            },
+            "history_trace_at": {
+              "calls": 229,
+              "cpuSeconds": 0.680909,
+              "wallSeconds": 4.788695
+            },
+            "origin_replay": {
+              "calls": 1,
+              "cpuSeconds": 2.606691,
+              "wallSeconds": 7.531902
+            },
+            "origin_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.108527,
+              "wallSeconds": 1.253927
+            },
+            "pr_ancestry_command": {
+              "calls": 138,
+              "cpuSeconds": 0.269605,
+              "wallSeconds": 2.168429
+            },
+            "pr_annotations": {
+              "calls": 2,
+              "cpuSeconds": 0.898644,
+              "wallSeconds": 21.769485
+            },
+            "pr_git_command": {
+              "calls": 73,
+              "cpuSeconds": 0.145461,
+              "wallSeconds": 1.168288
+            },
+            "pr_head_validation": {
+              "calls": 81,
+              "cpuSeconds": 0.298157,
+              "wallSeconds": 2.350087
+            },
+            "pr_path_trace": {
+              "calls": 13,
+              "cpuSeconds": 0.418564,
+              "wallSeconds": 3.104547
+            },
+            "pr_prepare": {
+              "calls": 2,
+              "cpuSeconds": 0.166848,
+              "wallSeconds": 16.216698
+            },
+            "python_ast_parse": {
+              "calls": 265,
+              "cpuSeconds": 0.849536,
+              "wallSeconds": 0.864591
+            },
+            "repo_git_command": {
+              "calls": 298,
+              "cpuSeconds": 0.653908,
+              "wallSeconds": 4.678568
+            },
+            "rq1_cache_lookup": {
+              "calls": 1,
+              "cpuSeconds": 0.074829,
+              "wallSeconds": 0.149939
+            },
+            "rq1_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.000617,
+              "wallSeconds": 0.000617
+            },
+            "rq1_total": {
+              "calls": 1,
+              "cpuSeconds": 10.311643,
+              "wallSeconds": 48.270346
+            },
+            "snapshot_assertions": {
+              "calls": 1,
+              "cpuSeconds": 0.77986,
+              "wallSeconds": 0.847402
+            },
+            "snapshot_enrich": {
+              "calls": 1,
+              "cpuSeconds": 1.264003,
+              "wallSeconds": 1.436245
+            },
+            "snapshot_index": {
+              "calls": 1,
+              "cpuSeconds": 0.010212,
+              "wallSeconds": 0.044547
+            },
+            "snapshot_matching": {
+              "calls": 1,
+              "cpuSeconds": 0.006264,
+              "wallSeconds": 0.006532
+            },
+            "snapshot_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.805442,
+              "wallSeconds": 20.531021
+            },
+            "subsequent_evidence": {
+              "calls": 1,
+              "cpuSeconds": 3.493817,
+              "wallSeconds": 4.669612
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.017172,
+              "wallSeconds": 4.876187
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.236854,
+              "wallSeconds": 0.253357
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.002324,
+              "wallSeconds": 0.014385
+            },
+            "vic_pr_history": {
+              "calls": 19,
+              "cpuSeconds": 0.050937,
+              "wallSeconds": 0.93712
+            }
+          }
+        }
+      ],
+      "scans": [
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 3,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 227,
+              "git_object_read_requests": 229,
+              "source_files": 211
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 2,
+                "cpuSeconds": 0.003069,
+                "wallSeconds": 0.023368
+              },
+              "git_object_read": {
+                "calls": 229,
+                "cpuSeconds": 0.007277,
+                "wallSeconds": 0.030188
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003317,
+                "wallSeconds": 0.029547
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.450457,
+                "wallSeconds": 1.543882
+              }
+            }
+          },
+          "phase": "initial",
+          "policy": "automatic"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 230,
+              "git_object_read_requests": 232,
+              "source_files": 232
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.004471,
+                "wallSeconds": 0.023756
+              },
+              "git_object_read": {
+                "calls": 232,
+                "cpuSeconds": 0.008224,
+                "wallSeconds": 0.033356
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003739,
+                "wallSeconds": 0.03802
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.32577,
+                "wallSeconds": 1.408581
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "included"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 201,
+              "git_object_read_requests": 203,
+              "source_files": 203
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.004,
+                "wallSeconds": 0.023101
+              },
+              "git_object_read": {
+                "calls": 203,
+                "cpuSeconds": 0.007606,
+                "wallSeconds": 0.032469
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003585,
+                "wallSeconds": 0.037218
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 1.219813,
+                "wallSeconds": 1.301826
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "manual"
+        }
+      ],
+      "sha": "9abf5b1919f5767b8bd70a8fc9135183a7026257"
+    },
+    {
+      "repo": "apache-burr",
+      "rq1": [
+        {
+          "counters": {
+            "cache_misses": 1,
+            "cache_writes": 1,
+            "git_batch_reader_reuses": 305,
+            "git_batch_starts": 2,
+            "git_object_check_requests": 288,
+            "git_object_read_requests": 276,
+            "origin_cache_misses": 26,
+            "origin_cache_writes": 2,
+            "pr_head_cache_misses": 3,
+            "pr_head_cache_writes": 3,
+            "pr_pair_cache_misses": 3,
+            "pr_pair_cache_writes": 3,
+            "pr_path_cache_misses": 6,
+            "pr_path_cache_writes": 6,
+            "python_ast_fact_cache_bypassed": 3,
+            "python_ast_fact_cache_hits": 62,
+            "python_ast_fact_cache_misses": 43,
+            "snapshot_tests": 35
+          },
+          "stages": {
+            "git_history": {
+              "calls": 1,
+              "cpuSeconds": 0.019851,
+              "wallSeconds": 0.124055
+            },
+            "git_object_check": {
+              "calls": 154,
+              "cpuSeconds": 0.006664,
+              "wallSeconds": 0.026168
+            },
+            "git_object_read": {
+              "calls": 276,
+              "cpuSeconds": 0.008549,
+              "wallSeconds": 0.03313
+            },
+            "history_git_command": {
+              "calls": 70,
+              "cpuSeconds": 0.137415,
+              "wallSeconds": 1.289451
+            },
+            "history_index": {
+              "calls": 38,
+              "cpuSeconds": 0.021916,
+              "wallSeconds": 0.155315
+            },
+            "history_trace_at": {
+              "calls": 57,
+              "cpuSeconds": 0.081295,
+              "wallSeconds": 0.675801
+            },
+            "origin_replay": {
+              "calls": 1,
+              "cpuSeconds": 0.540266,
+              "wallSeconds": 1.843417
+            },
+            "origin_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.056882,
+              "wallSeconds": 0.169251
+            },
+            "pr_ancestry_command": {
+              "calls": 20,
+              "cpuSeconds": 0.03614,
+              "wallSeconds": 0.338714
+            },
+            "pr_annotations": {
+              "calls": 2,
+              "cpuSeconds": 0.223417,
+              "wallSeconds": 1.314353
+            },
+            "pr_cache_lookup": {
+              "calls": 16,
+              "cpuSeconds": 0.116969,
+              "wallSeconds": 0.364823
+            },
+            "pr_cache_write": {
+              "calls": 2,
+              "cpuSeconds": 0.0036,
+              "wallSeconds": 0.006773
+            },
+            "pr_git_command": {
+              "calls": 12,
+              "cpuSeconds": 0.022111,
+              "wallSeconds": 0.208688
+            },
+            "pr_head_validation": {
+              "calls": 17,
+              "cpuSeconds": 0.035089,
+              "wallSeconds": 0.306507
+            },
+            "pr_path_trace": {
+              "calls": 3,
+              "cpuSeconds": 0.065818,
+              "wallSeconds": 0.619512
+            },
+            "pr_prepare": {
+              "calls": 2,
+              "cpuSeconds": 0.001877,
+              "wallSeconds": 0.016706
+            },
+            "python_ast_parse": {
+              "calls": 46,
+              "cpuSeconds": 0.053535,
+              "wallSeconds": 0.054916
+            },
+            "repo_git_command": {
+              "calls": 58,
+              "cpuSeconds": 0.113192,
+              "wallSeconds": 1.006992
+            },
+            "rq1_cache_lookup": {
+              "calls": 1,
+              "cpuSeconds": 0.028436,
+              "wallSeconds": 0.086781
+            },
+            "rq1_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.053442,
+              "wallSeconds": 0.115859
+            },
+            "rq1_total": {
+              "calls": 1,
+              "cpuSeconds": 1.548185,
+              "wallSeconds": 5.648269
+            },
+            "snapshot_assertions": {
+              "calls": 1,
+              "cpuSeconds": 0.174482,
+              "wallSeconds": 0.215931
+            },
+            "snapshot_enrich": {
+              "calls": 1,
+              "cpuSeconds": 0.132787,
+              "wallSeconds": 0.184253
+            },
+            "snapshot_index": {
+              "calls": 1,
+              "cpuSeconds": 0.011974,
+              "wallSeconds": 0.039723
+            },
+            "snapshot_matching": {
+              "calls": 1,
+              "cpuSeconds": 0.001055,
+              "wallSeconds": 0.001065
+            },
+            "snapshot_summary": {
+              "calls": 1,
+              "cpuSeconds": 0.205879,
+              "wallSeconds": 1.462668
+            },
+            "subsequent_evidence": {
+              "calls": 1,
+              "cpuSeconds": 0.122676,
+              "wallSeconds": 0.275289
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.007778,
+              "wallSeconds": 0.041842
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.077833,
+              "wallSeconds": 0.095765
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.001734,
+              "wallSeconds": 0.018626
+            },
+            "vic_pr_history": {
+              "calls": 3,
+              "cpuSeconds": 0.006129,
+              "wallSeconds": 0.052887
+            }
+          }
+        }
+      ],
+      "scans": [
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 3,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 215,
+              "git_object_read_requests": 263,
+              "source_files": 247
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 2,
+                "cpuSeconds": 0.002663,
+                "wallSeconds": 0.016965
+              },
+              "git_object_read": {
+                "calls": 263,
+                "cpuSeconds": 0.005965,
+                "wallSeconds": 0.026071
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003011,
+                "wallSeconds": 0.026355
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 0.310005,
+                "wallSeconds": 0.37157
+              }
+            }
+          },
+          "phase": "initial",
+          "policy": "automatic"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 206,
+              "git_object_read_requests": 254,
+              "source_files": 254
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.00399,
+                "wallSeconds": 0.020097
+              },
+              "git_object_read": {
+                "calls": 254,
+                "cpuSeconds": 0.007598,
+                "wallSeconds": 0.029969
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003232,
+                "wallSeconds": 0.031541
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 0.312286,
+                "wallSeconds": 0.381279
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "included"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 116,
+              "git_object_read_requests": 125,
+              "source_files": 125
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.003059,
+                "wallSeconds": 0.017985
+              },
+              "git_object_read": {
+                "calls": 125,
+                "cpuSeconds": 0.004909,
+                "wallSeconds": 0.025928
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003076,
+                "wallSeconds": 0.029849
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 0.237958,
+                "wallSeconds": 0.302381
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "manual"
+        }
+      ],
+      "sha": "d55f80c52ed98a176a2ff77f610198687e801e4f"
+    },
+    {
+      "repo": "apache-superset",
+      "rq1": [
+        {
+          "counters": {
+            "cache_misses": 1,
+            "cache_rejected": 1,
+            "git_batch_reader_reuses": 9005,
+            "git_batch_starts": 14,
+            "git_object_check_requests": 21869,
+            "git_object_read_requests": 10841,
+            "origin_cache_misses": 836,
+            "origin_cache_writes": 52,
+            "pr_head_cache_misses": 183,
+            "pr_head_cache_writes": 99,
+            "pr_pair_cache_misses": 154,
+            "pr_pair_cache_writes": 153,
+            "pr_path_cache_misses": 284,
+            "pr_path_cache_writes": 283,
+            "python_ast_fact_cache_bypassed": 86,
+            "python_ast_fact_cache_evictions": 724,
+            "python_ast_fact_cache_hits": 4314,
+            "python_ast_fact_cache_misses": 1308,
+            "snapshot_tests": 1325
+          },
+          "stages": {
+            "git_history": {
+              "calls": 1,
+              "cpuSeconds": 2.905932,
+              "wallSeconds": 14.860688
+            },
+            "git_object_check": {
+              "calls": 4793,
+              "cpuSeconds": 0.308987,
+              "wallSeconds": 13.953939
+            },
+            "git_object_read": {
+              "calls": 10841,
+              "cpuSeconds": 0.175391,
+              "wallSeconds": 0.639947
+            },
+            "history_git_command": {
+              "calls": 5572,
+              "cpuSeconds": 23.330148,
+              "wallSeconds": 129.691959
+            },
+            "history_index": {
+              "calls": 1214,
+              "cpuSeconds": 2.047539,
+              "wallSeconds": 10.665595
+            },
+            "history_trace_at": {
+              "calls": 1773,
+              "cpuSeconds": 23.494597,
+              "wallSeconds": 122.953511
+            },
+            "origin_replay": {
+              "calls": 1,
+              "cpuSeconds": 104.156935,
+              "wallSeconds": 208.659229
+            },
+            "origin_summary": {
+              "calls": 1,
+              "cpuSeconds": 1.123612,
+              "wallSeconds": 3.758492
+            },
+            "pr_ancestry_command": {
+              "calls": 1322,
+              "cpuSeconds": 5.116781,
+              "wallSeconds": 29.35021
+            },
+            "pr_annotations": {
+              "calls": 2,
+              "cpuSeconds": 15.344615,
+              "wallSeconds": 95.570027
+            },
+            "pr_cache_lookup": {
+              "calls": 625,
+              "cpuSeconds": 0.987513,
+              "wallSeconds": 1.200637
+            },
+            "pr_cache_write": {
+              "calls": 2,
+              "cpuSeconds": 0.117789,
+              "wallSeconds": 0.133007
+            },
+            "pr_git_command": {
+              "calls": 820,
+              "cpuSeconds": 3.214383,
+              "wallSeconds": 33.379753
+            },
+            "pr_head_validation": {
+              "calls": 360,
+              "cpuSeconds": 5.314649,
+              "wallSeconds": 30.244835
+            },
+            "pr_path_trace": {
+              "calls": 100,
+              "cpuSeconds": 7.964635,
+              "wallSeconds": 43.783036
+            },
+            "pr_prepare": {
+              "calls": 2,
+              "cpuSeconds": 0.75291,
+              "wallSeconds": 19.003495
+            },
+            "python_ast_parse": {
+              "calls": 1394,
+              "cpuSeconds": 2.420065,
+              "wallSeconds": 2.431269
+            },
+            "repo_git_command": {
+              "calls": 1704,
+              "cpuSeconds": 7.699609,
+              "wallSeconds": 42.793577
+            },
+            "rq1_cache_lookup": {
+              "calls": 1,
+              "cpuSeconds": 0.292199,
+              "wallSeconds": 0.378028
+            },
+            "rq1_cache_write": {
+              "calls": 1,
+              "cpuSeconds": 0.020429,
+              "wallSeconds": 0.020438
+            },
+            "rq1_total": {
+              "calls": 1,
+              "cpuSeconds": 154.693917,
+              "wallSeconds": 981.407954
+            },
+            "snapshot_assertions": {
+              "calls": 1,
+              "cpuSeconds": 5.605617,
+              "wallSeconds": 5.885627
+            },
+            "snapshot_enrich": {
+              "calls": 1,
+              "cpuSeconds": 5.054289,
+              "wallSeconds": 6.55168
+            },
+            "snapshot_index": {
+              "calls": 1,
+              "cpuSeconds": 0.133322,
+              "wallSeconds": 0.188389
+            },
+            "snapshot_matching": {
+              "calls": 1,
+              "cpuSeconds": 0.053983,
+              "wallSeconds": 0.054549
+            },
+            "snapshot_summary": {
+              "calls": 1,
+              "cpuSeconds": 14.359434,
+              "wallSeconds": 91.950402
+            },
+            "subsequent_evidence": {
+              "calls": 1,
+              "cpuSeconds": 4.088306,
+              "wallSeconds": 24.585983
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.178333,
+              "wallSeconds": 449.823498
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 2.183668,
+              "wallSeconds": 2.23019
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.033884,
+              "wallSeconds": 5.811641
+            },
+            "vic_pr_history": {
+              "calls": 236,
+              "cpuSeconds": 1.124716,
+              "wallSeconds": 82.546269
+            }
+          }
+        }
+      ],
+      "scans": [
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 5,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 2975,
+              "git_object_read_requests": 3272,
+              "source_files": 3192
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 3,
+                "cpuSeconds": 0.016687,
+                "wallSeconds": 0.064215
+              },
+              "git_object_read": {
+                "calls": 3272,
+                "cpuSeconds": 0.05445,
+                "wallSeconds": 0.156407
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.003869,
+                "wallSeconds": 0.051133
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 5.355818,
+                "wallSeconds": 5.585979
+              }
+            }
+          },
+          "phase": "initial",
+          "policy": "automatic"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 3126,
+              "git_object_read_requests": 3464,
+              "source_files": 3464
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.029326,
+                "wallSeconds": 0.074746
+              },
+              "git_object_read": {
+                "calls": 3464,
+                "cpuSeconds": 0.056484,
+                "wallSeconds": 0.154049
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.00509,
+                "wallSeconds": 0.068063
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 5.64255,
+                "wallSeconds": 5.865825
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "included"
+        },
+        {
+          "metrics": {
+            "counters": {
+              "git_batch_reader_reuses": 1,
+              "git_batch_starts": 2,
+              "git_object_check_requests": 2868,
+              "git_object_read_requests": 3162,
+              "source_files": 3162
+            },
+            "stages": {
+              "git_object_check": {
+                "calls": 1,
+                "cpuSeconds": 0.027308,
+                "wallSeconds": 0.07105
+              },
+              "git_object_read": {
+                "calls": 3162,
+                "cpuSeconds": 0.052126,
+                "wallSeconds": 0.142072
+              },
+              "repo_git_command": {
+                "calls": 2,
+                "cpuSeconds": 0.00501,
+                "wallSeconds": 0.065752
+              },
+              "scan_total": {
+                "calls": 1,
+                "cpuSeconds": 4.958389,
+                "wallSeconds": 5.168448
+              }
+            }
+          },
+          "phase": "comparison",
+          "policy": "manual"
+        }
+      ],
+      "sha": "0966aa6cf70451fb518c2f3fc636f1c65857195b"
+    }
+  ],
+  "schemaVersion": 1,
+  "wallSeconds": 2299.102645
+}

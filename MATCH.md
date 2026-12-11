@@ -369,3 +369,7 @@ Airflow's wheel includes `src/airflow`. Its `listener.py` imports all three modu
 The same five Airflow test files each gained a filename candidate in every mode. One changed classification. For `tests/unit/listeners/test_importerrors.py`, the new candidate declares listener hooks, while the test exercises an update through the collection module and checks captured events and mock calls. The matcher found insufficient evidence to attribute those checks to `listeners/spec/importerrors.py`. Its status became Review required and its timing remained Unresolved. The other four files kept their matching status. [Airflow test at the pin](https://github.com/apache/airflow/blob/3d1c11431dd33273b5971e257d51225fd2dbf4f2/airflow-core/tests/unit/listeners/test_importerrors.py#L24-L85) · [Figure 5 timing comparison](TRACE.md#automatic-module-recovery-and-git-timing)
 
 **Suggested report wording.** “Across six repositories, combining explicit wheel configuration with statically resolved production use recovered three Airflow modules and gave five test files an additional candidate each. One file moved from unmatched to review required. The verified test–module pairs and their Git introduction orderings remained identical under all three exclusion modes.”
+
+## Hybrid comparison
+
+Full Hybrid v2 unions Wilson and Vic selected paths and distinct links, cross-matches missing native cohorts and preserves the source of each link. Its Single/Multiple labels include heuristic links and are not proof of assertion completeness. See [Hybrid timing](Wilson/HYBRID_TIMING.md).

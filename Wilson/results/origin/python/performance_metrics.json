@@ -5,42 +5,42 @@
     "stages": {
       "archive_prepare": {
         "calls": 1,
-        "cpuSeconds": 0.563868,
-        "wallSeconds": 0.592487
+        "cpuSeconds": 0.675128,
+        "wallSeconds": 0.747056
       },
       "comparison_discovery_wait": {
         "calls": 1,
-        "cpuSeconds": 0.04125,
-        "wallSeconds": 10.218362
+        "cpuSeconds": 0.044628,
+        "wallSeconds": 10.235205
       },
       "csv_exports": {
         "calls": 1,
-        "cpuSeconds": 4.25746,
-        "wallSeconds": 4.292926
+        "cpuSeconds": 6.268795,
+        "wallSeconds": 6.370754
       },
       "figure_exports": {
         "calls": 1,
-        "cpuSeconds": 3.015241,
-        "wallSeconds": 3.252851
+        "cpuSeconds": 3.05224,
+        "wallSeconds": 3.595812
       },
       "initial_discovery_wait": {
         "calls": 1,
-        "cpuSeconds": 0.020056,
-        "wallSeconds": 10.237545
+        "cpuSeconds": 0.021417,
+        "wallSeconds": 10.246674
       },
       "repo_git_command": {
         "calls": 10,
-        "cpuSeconds": 0.031762,
-        "wallSeconds": 0.191949
+        "cpuSeconds": 0.031754,
+        "wallSeconds": 0.203141
       },
       "rq1_workers_wait": {
         "calls": 1,
-        "cpuSeconds": 0.071987,
-        "wallSeconds": 1069.982683
+        "cpuSeconds": 0.109675,
+        "wallSeconds": 1257.852271
       }
     }
   },
-  "parentCpuSeconds": 7.971017,
+  "parentCpuSeconds": 10.172897,
   "repositories": [
     {
       "repo": "apache-airflow",
@@ -49,164 +49,184 @@
           "counters": {
             "cache_misses": 1,
             "cache_rejected": 1,
-            "git_batch_reader_reuses": 13864,
-            "git_batch_starts": 39,
-            "git_object_check_requests": 41077,
-            "git_object_read_requests": 14893,
-            "origin_cache_misses": 1294,
+            "git_batch_reader_reuses": 13940,
+            "git_batch_starts": 37,
+            "git_object_check_requests": 39563,
+            "git_object_read_requests": 18800,
+            "origin_cache_misses": 1299,
             "origin_cache_writes": 69,
-            "pr_head_cache_misses": 770,
-            "pr_head_cache_writes": 498,
-            "pr_pair_cache_misses": 728,
-            "pr_pair_cache_writes": 706,
-            "pr_path_cache_misses": 1393,
-            "pr_path_cache_writes": 1357,
+            "pr_head_cache_misses": 803,
+            "pr_head_cache_writes": 518,
+            "pr_pair_cache_misses": 758,
+            "pr_pair_cache_writes": 735,
+            "pr_path_cache_misses": 1454,
+            "pr_path_cache_writes": 1417,
             "python_ast_fact_cache_bypassed": 10,
-            "python_ast_fact_cache_evictions": 714,
-            "python_ast_fact_cache_hits": 4206,
-            "python_ast_fact_cache_misses": 2247,
-            "snapshot_tests": 2046
+            "python_ast_fact_cache_evictions": 715,
+            "python_ast_fact_cache_hits": 4225,
+            "python_ast_fact_cache_misses": 2249,
+            "snapshot_tests": 2052
           },
           "stages": {
-            "baseline": {
-              "calls": 1,
-              "cpuSeconds": 38.852301,
-              "wallSeconds": 183.405843
-            },
             "git_history": {
-              "calls": 2,
-              "cpuSeconds": 31.567976,
-              "wallSeconds": 123.704819
+              "calls": 3,
+              "cpuSeconds": 35.051542,
+              "wallSeconds": 146.385158
             },
             "git_object_check": {
-              "calls": 7471,
-              "cpuSeconds": 0.628697,
-              "wallSeconds": 29.109666
+              "calls": 7516,
+              "cpuSeconds": 0.619091,
+              "wallSeconds": 41.327845
             },
             "git_object_read": {
-              "calls": 14893,
-              "cpuSeconds": 0.226515,
-              "wallSeconds": 1.009532
+              "calls": 18800,
+              "cpuSeconds": 0.270767,
+              "wallSeconds": 1.118992
             },
             "history_git_command": {
-              "calls": 15807,
-              "cpuSeconds": 75.393887,
-              "wallSeconds": 374.416869
+              "calls": 16221,
+              "cpuSeconds": 86.096574,
+              "wallSeconds": 438.611679
             },
             "history_index": {
-              "calls": 2690,
-              "cpuSeconds": 8.694479,
-              "wallSeconds": 41.685168
+              "calls": 2676,
+              "cpuSeconds": 9.625112,
+              "wallSeconds": 47.936125
             },
             "history_trace_at": {
-              "calls": 3109,
-              "cpuSeconds": 77.281316,
-              "wallSeconds": 340.988114
+              "calls": 3144,
+              "cpuSeconds": 86.611809,
+              "wallSeconds": 395.816022
+            },
+            "hybrid_cross_pairing": {
+              "calls": 1,
+              "cpuSeconds": 8.548316,
+              "wallSeconds": 9.54307
             },
             "origin_replay": {
-              "calls": 1,
-              "cpuSeconds": 275.060092,
-              "wallSeconds": 400.948009
+              "calls": 2,
+              "cpuSeconds": 279.982408,
+              "wallSeconds": 424.23857
             },
             "origin_summary": {
-              "calls": 1,
-              "cpuSeconds": 3.753835,
-              "wallSeconds": 14.921797
+              "calls": 2,
+              "cpuSeconds": 3.822221,
+              "wallSeconds": 14.5025
             },
             "pr_ancestry_command": {
-              "calls": 5890,
-              "cpuSeconds": 27.600177,
-              "wallSeconds": 135.298869
+              "calls": 6142,
+              "cpuSeconds": 31.777418,
+              "wallSeconds": 160.918412
             },
             "pr_annotations": {
-              "calls": 3,
-              "cpuSeconds": 84.984853,
-              "wallSeconds": 470.753734
+              "calls": 5,
+              "cpuSeconds": 92.714271,
+              "wallSeconds": 451.205119
             },
             "pr_cache_lookup": {
-              "calls": 2897,
-              "cpuSeconds": 1.951383,
-              "wallSeconds": 2.313914
+              "calls": 3021,
+              "cpuSeconds": 2.66466,
+              "wallSeconds": 3.03609
             },
             "pr_cache_write": {
               "calls": 3,
-              "cpuSeconds": 0.490436,
-              "wallSeconds": 0.5319
+              "cpuSeconds": 0.498089,
+              "wallSeconds": 0.546685
             },
             "pr_git_command": {
-              "calls": 3517,
-              "cpuSeconds": 16.581096,
-              "wallSeconds": 151.985969
+              "calls": 2865,
+              "cpuSeconds": 14.950372,
+              "wallSeconds": 77.626748
             },
             "pr_head_validation": {
-              "calls": 1650,
-              "cpuSeconds": 27.134824,
-              "wallSeconds": 134.027149
+              "calls": 1486,
+              "cpuSeconds": 31.289397,
+              "wallSeconds": 159.524891
             },
             "pr_path_trace": {
-              "calls": 549,
-              "cpuSeconds": 50.553946,
-              "wallSeconds": 241.323733
+              "calls": 571,
+              "cpuSeconds": 56.981371,
+              "wallSeconds": 281.487832
             },
             "pr_prepare": {
-              "calls": 3,
-              "cpuSeconds": 3.759436,
-              "wallSeconds": 87.270606
+              "calls": 5,
+              "cpuSeconds": 0.054562,
+              "wallSeconds": 0.4847
             },
             "python_ast_parse": {
-              "calls": 2257,
-              "cpuSeconds": 1.580216,
-              "wallSeconds": 1.583927
+              "calls": 2259,
+              "cpuSeconds": 1.538254,
+              "wallSeconds": 1.540596
             },
             "repo_git_command": {
-              "calls": 2640,
-              "cpuSeconds": 13.182618,
-              "wallSeconds": 70.708734
+              "calls": 2653,
+              "cpuSeconds": 15.545457,
+              "wallSeconds": 80.684908
             },
             "rq1_cache_lookup": {
               "calls": 1,
-              "cpuSeconds": 0.278148,
-              "wallSeconds": 0.333543
+              "cpuSeconds": 0.42121,
+              "wallSeconds": 0.50288
             },
             "rq1_cache_write": {
               "calls": 1,
-              "cpuSeconds": 0.004753,
-              "wallSeconds": 0.004762
+              "cpuSeconds": 0.024123,
+              "wallSeconds": 0.024143
             },
             "rq1_total": {
               "calls": 1,
-              "cpuSeconds": 423.323007,
-              "wallSeconds": 1069.80528
+              "cpuSeconds": 474.705016,
+              "wallSeconds": 1257.616952
             },
             "snapshot_assertions": {
-              "calls": 1,
-              "cpuSeconds": 6.754953,
-              "wallSeconds": 6.915182
+              "calls": 2,
+              "cpuSeconds": 6.843503,
+              "wallSeconds": 7.010632
             },
             "snapshot_enrich": {
-              "calls": 1,
-              "cpuSeconds": 6.530003,
-              "wallSeconds": 9.555156
+              "calls": 2,
+              "cpuSeconds": 6.508836,
+              "wallSeconds": 9.807934
             },
             "snapshot_index": {
               "calls": 1,
-              "cpuSeconds": 0.357113,
-              "wallSeconds": 0.408314
+              "cpuSeconds": 0.363715,
+              "wallSeconds": 0.418897
             },
             "snapshot_matching": {
-              "calls": 1,
-              "cpuSeconds": 0.051752,
-              "wallSeconds": 0.051785
+              "calls": 2,
+              "cpuSeconds": 0.052198,
+              "wallSeconds": 0.052287
             },
             "snapshot_summary": {
-              "calls": 1,
-              "cpuSeconds": 50.30466,
-              "wallSeconds": 292.37347
+              "calls": 2,
+              "cpuSeconds": 55.077865,
+              "wallSeconds": 280.269895
             },
             "subsequent_evidence": {
+              "calls": 2,
+              "cpuSeconds": 12.560464,
+              "wallSeconds": 66.918809
+            },
+            "vic_history": {
               "calls": 1,
-              "cpuSeconds": 12.321305,
-              "wallSeconds": 49.960518
+              "cpuSeconds": 0.270362,
+              "wallSeconds": 3.233553
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 3.528834,
+              "wallSeconds": 3.605037
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.061093,
+              "wallSeconds": 0.183283
+            },
+            "vic_pr_history": {
+              "calls": 812,
+              "cpuSeconds": 3.889912,
+              "wallSeconds": 20.869566
             }
           }
         }
@@ -224,23 +244,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 3,
-                "cpuSeconds": 0.031967,
-                "wallSeconds": 0.089048
+                "cpuSeconds": 0.030015,
+                "wallSeconds": 0.135296
               },
               "git_object_read": {
                 "calls": 8170,
-                "cpuSeconds": 0.098188,
-                "wallSeconds": 0.267687
+                "cpuSeconds": 0.09419,
+                "wallSeconds": 0.274731
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.004302,
-                "wallSeconds": 0.056543
+                "cpuSeconds": 0.004698,
+                "wallSeconds": 0.081257
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 9.840829,
-                "wallSeconds": 10.133935
+                "cpuSeconds": 9.761289,
+                "wallSeconds": 10.137891
               }
             }
           },
@@ -259,23 +279,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.057961,
-                "wallSeconds": 0.143287
+                "cpuSeconds": 0.056265,
+                "wallSeconds": 0.143564
               },
               "git_object_read": {
                 "calls": 8842,
-                "cpuSeconds": 0.117207,
-                "wallSeconds": 0.297904
+                "cpuSeconds": 0.116765,
+                "wallSeconds": 0.297115
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.005135,
-                "wallSeconds": 0.078785
+                "cpuSeconds": 0.005307,
+                "wallSeconds": 0.104357
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 9.727884,
-                "wallSeconds": 10.0892
+                "cpuSeconds": 9.717575,
+                "wallSeconds": 10.097718
               }
             }
           },
@@ -294,23 +314,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.055814,
-                "wallSeconds": 0.135025
+                "cpuSeconds": 0.055638,
+                "wallSeconds": 0.140855
               },
               "git_object_read": {
                 "calls": 8768,
-                "cpuSeconds": 0.117491,
-                "wallSeconds": 0.302522
+                "cpuSeconds": 0.116357,
+                "wallSeconds": 0.300902
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.005752,
-                "wallSeconds": 0.07879
+                "cpuSeconds": 0.00519,
+                "wallSeconds": 0.104091
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 9.715455,
-                "wallSeconds": 10.075535
+                "cpuSeconds": 9.71403,
+                "wallSeconds": 10.094624
               }
             }
           },
@@ -327,72 +347,72 @@
           "counters": {
             "cache_misses": 1,
             "cache_writes": 1,
-            "git_batch_reader_reuses": 704,
+            "git_batch_reader_reuses": 722,
             "git_batch_starts": 2,
-            "git_object_check_requests": 1025,
-            "git_object_read_requests": 697,
-            "origin_cache_misses": 106,
+            "git_object_check_requests": 919,
+            "git_object_read_requests": 710,
+            "origin_cache_misses": 109,
             "origin_cache_writes": 1,
             "python_ast_fact_cache_bypassed": 1,
-            "python_ast_fact_cache_hits": 57,
+            "python_ast_fact_cache_hits": 59,
             "python_ast_fact_cache_misses": 79,
-            "snapshot_tests": 133
+            "snapshot_tests": 136
           },
           "stages": {
-            "baseline": {
-              "calls": 1,
-              "cpuSeconds": 0.453079,
-              "wallSeconds": 1.284598
-            },
             "git_history": {
-              "calls": 2,
-              "cpuSeconds": 0.444005,
-              "wallSeconds": 2.362867
+              "calls": 3,
+              "cpuSeconds": 0.476865,
+              "wallSeconds": 2.440807
             },
             "git_object_check": {
-              "calls": 360,
-              "cpuSeconds": 0.012511,
-              "wallSeconds": 0.040583
+              "calls": 370,
+              "cpuSeconds": 0.012704,
+              "wallSeconds": 0.040666
             },
             "git_object_read": {
-              "calls": 697,
-              "cpuSeconds": 0.013838,
-              "wallSeconds": 0.040989
+              "calls": 710,
+              "cpuSeconds": 0.014342,
+              "wallSeconds": 0.043195
             },
             "history_git_command": {
-              "calls": 364,
-              "cpuSeconds": 0.783627,
-              "wallSeconds": 7.040043
+              "calls": 377,
+              "cpuSeconds": 0.852016,
+              "wallSeconds": 7.194479
             },
             "history_index": {
-              "calls": 130,
-              "cpuSeconds": 0.078989,
-              "wallSeconds": 0.286573
+              "calls": 134,
+              "cpuSeconds": 0.083684,
+              "wallSeconds": 0.303737
             },
             "history_trace_at": {
-              "calls": 215,
-              "cpuSeconds": 0.813141,
-              "wallSeconds": 5.391441
+              "calls": 222,
+              "cpuSeconds": 0.872702,
+              "wallSeconds": 5.510263
+            },
+            "hybrid_cross_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.147071,
+              "wallSeconds": 0.460513
             },
             "origin_replay": {
-              "calls": 1,
-              "cpuSeconds": 2.514439,
-              "wallSeconds": 8.063388
+              "calls": 2,
+              "cpuSeconds": 2.692075,
+              "wallSeconds": 8.405908
             },
             "origin_summary": {
-              "calls": 1,
-              "cpuSeconds": 0.050854,
-              "wallSeconds": 0.155478
+              "calls": 2,
+              "cpuSeconds": 0.053187,
+              "wallSeconds": 0.156009
             },
             "pr_annotations": {
-              "calls": 3,
-              "cpuSeconds": 0.14602,
-              "wallSeconds": 0.490209
+              "calls": 5,
+              "cpuSeconds": 0.155622,
+              "wallSeconds": 0.500394
             },
             "pr_cache_lookup": {
               "calls": 6,
-              "cpuSeconds": 0.140475,
-              "wallSeconds": 0.452793
+              "cpuSeconds": 0.149753,
+              "wallSeconds": 0.465504
             },
             "pr_cache_write": {
               "calls": 3,
@@ -400,74 +420,84 @@
               "wallSeconds": 3e-06
             },
             "pr_git_command": {
-              "calls": 3,
-              "cpuSeconds": 0.005509,
-              "wallSeconds": 0.048387
+              "calls": 4,
+              "cpuSeconds": 0.008257,
+              "wallSeconds": 0.05994
             },
             "pr_head_validation": {
-              "calls": 71,
-              "cpuSeconds": 5.7e-05,
-              "wallSeconds": 5.9e-05
+              "calls": 67,
+              "cpuSeconds": 6.7e-05,
+              "wallSeconds": 6.7e-05
             },
             "pr_prepare": {
-              "calls": 3,
-              "cpuSeconds": 0.004415,
-              "wallSeconds": 0.036279
+              "calls": 5,
+              "cpuSeconds": 0.00478,
+              "wallSeconds": 0.033793
             },
             "python_ast_parse": {
               "calls": 80,
-              "cpuSeconds": 0.121437,
-              "wallSeconds": 0.121856
+              "cpuSeconds": 0.126111,
+              "wallSeconds": 0.127515
             },
             "repo_git_command": {
-              "calls": 214,
-              "cpuSeconds": 0.424615,
-              "wallSeconds": 3.153538
+              "calls": 222,
+              "cpuSeconds": 0.462212,
+              "wallSeconds": 3.232786
             },
             "rq1_cache_lookup": {
               "calls": 1,
-              "cpuSeconds": 0.02207,
-              "wallSeconds": 0.063014
+              "cpuSeconds": 0.025728,
+              "wallSeconds": 0.075487
             },
             "rq1_cache_write": {
               "calls": 1,
-              "cpuSeconds": 0.108045,
-              "wallSeconds": 0.15976
+              "cpuSeconds": 0.191675,
+              "wallSeconds": 0.240193
             },
             "rq1_total": {
               "calls": 1,
-              "cpuSeconds": 4.408028,
-              "wallSeconds": 14.114788
+              "cpuSeconds": 5.177373,
+              "wallSeconds": 18.491183
             },
             "snapshot_assertions": {
-              "calls": 1,
-              "cpuSeconds": 0.47749,
-              "wallSeconds": 0.507894
+              "calls": 2,
+              "cpuSeconds": 0.48226,
+              "wallSeconds": 0.510767
             },
             "snapshot_enrich": {
-              "calls": 1,
-              "cpuSeconds": 0.193301,
-              "wallSeconds": 0.232652
+              "calls": 2,
+              "cpuSeconds": 0.193614,
+              "wallSeconds": 0.234353
             },
             "snapshot_index": {
               "calls": 1,
-              "cpuSeconds": 0.020447,
-              "wallSeconds": 0.041379
+              "cpuSeconds": 0.02071,
+              "wallSeconds": 0.042188
             },
             "snapshot_matching": {
-              "calls": 1,
-              "cpuSeconds": 0.004759,
-              "wallSeconds": 0.004778
+              "calls": 2,
+              "cpuSeconds": 0.004757,
+              "wallSeconds": 0.004758
             },
             "snapshot_summary": {
-              "calls": 1,
-              "cpuSeconds": 0.101267,
-              "wallSeconds": 0.728954
+              "calls": 2,
+              "cpuSeconds": 0.117388,
+              "wallSeconds": 0.779841
             },
             "subsequent_evidence": {
+              "calls": 2,
+              "cpuSeconds": 0.055594,
+              "wallSeconds": 0.724943
+            },
+            "vic_history": {
               "calls": 1,
-              "cpuSeconds": 0.056443,
-              "wallSeconds": 0.730083
+              "cpuSeconds": 0.037789,
+              "wallSeconds": 0.180641
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.268747,
+              "wallSeconds": 0.28449
             }
           }
         }
@@ -485,23 +515,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 2,
-                "cpuSeconds": 0.004151,
-                "wallSeconds": 0.017452
+                "cpuSeconds": 0.004994,
+                "wallSeconds": 0.02668
               },
               "git_object_read": {
                 "calls": 691,
-                "cpuSeconds": 0.012002,
-                "wallSeconds": 0.041592
+                "cpuSeconds": 0.011188,
+                "wallSeconds": 0.042452
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003526,
-                "wallSeconds": 0.025727
+                "cpuSeconds": 0.003848,
+                "wallSeconds": 0.037491
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.204115,
-                "wallSeconds": 1.276034
+                "cpuSeconds": 1.18921,
+                "wallSeconds": 1.281792
               }
             }
           },
@@ -520,23 +550,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.008571,
-                "wallSeconds": 0.030792
+                "cpuSeconds": 0.00853,
+                "wallSeconds": 0.029876
               },
               "git_object_read": {
                 "calls": 682,
-                "cpuSeconds": 0.017887,
-                "wallSeconds": 0.052312
+                "cpuSeconds": 0.016517,
+                "wallSeconds": 0.051139
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.004012,
-                "wallSeconds": 0.033406
+                "cpuSeconds": 0.004035,
+                "wallSeconds": 0.033289
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.245045,
-                "wallSeconds": 1.339887
+                "cpuSeconds": 1.188453,
+                "wallSeconds": 1.278788
               }
             }
           },
@@ -555,23 +585,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.008388,
-                "wallSeconds": 0.030496
+                "cpuSeconds": 0.007697,
+                "wallSeconds": 0.029374
               },
               "git_object_read": {
                 "calls": 663,
-                "cpuSeconds": 0.017278,
-                "wallSeconds": 0.050907
+                "cpuSeconds": 0.015973,
+                "wallSeconds": 0.048379
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003674,
-                "wallSeconds": 0.032199
+                "cpuSeconds": 0.003806,
+                "wallSeconds": 0.033038
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.227151,
-                "wallSeconds": 1.320345
+                "cpuSeconds": 1.18517,
+                "wallSeconds": 1.272998
               }
             }
           },
@@ -589,9 +619,9 @@
             "cache_misses": 1,
             "cache_rejected": 1,
             "git_batch_reader_reuses": 1366,
-            "git_batch_starts": 3,
-            "git_object_check_requests": 1680,
-            "git_object_read_requests": 1073,
+            "git_batch_starts": 2,
+            "git_object_check_requests": 1559,
+            "git_object_read_requests": 1163,
             "origin_cache_misses": 107,
             "origin_cache_writes": 8,
             "python_ast_fact_cache_bypassed": 3,
@@ -600,135 +630,155 @@
             "snapshot_tests": 121
           },
           "stages": {
-            "baseline": {
-              "calls": 1,
-              "cpuSeconds": 0.453118,
-              "wallSeconds": 2.637311
-            },
             "git_history": {
               "calls": 2,
-              "cpuSeconds": 0.185237,
-              "wallSeconds": 1.214811
+              "cpuSeconds": 0.204584,
+              "wallSeconds": 1.290427
             },
             "git_object_check": {
-              "calls": 704,
-              "cpuSeconds": 0.022988,
-              "wallSeconds": 0.134907
+              "calls": 703,
+              "cpuSeconds": 0.021133,
+              "wallSeconds": 0.353664
             },
             "git_object_read": {
-              "calls": 1073,
-              "cpuSeconds": 0.024574,
-              "wallSeconds": 0.123287
+              "calls": 1163,
+              "cpuSeconds": 0.026669,
+              "wallSeconds": 0.126608
             },
             "history_git_command": {
-              "calls": 354,
-              "cpuSeconds": 0.682713,
-              "wallSeconds": 5.191821
+              "calls": 355,
+              "cpuSeconds": 0.722499,
+              "wallSeconds": 5.269757
             },
             "history_index": {
-              "calls": 172,
-              "cpuSeconds": 0.095244,
-              "wallSeconds": 0.569449
+              "calls": 170,
+              "cpuSeconds": 0.095234,
+              "wallSeconds": 0.55271
             },
             "history_trace_at": {
               "calls": 232,
-              "cpuSeconds": 0.623453,
-              "wallSeconds": 4.291
+              "cpuSeconds": 0.658483,
+              "wallSeconds": 4.374455
+            },
+            "hybrid_cross_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.293773,
+              "wallSeconds": 0.310555
             },
             "origin_replay": {
               "calls": 1,
-              "cpuSeconds": 2.335716,
-              "wallSeconds": 6.69081
+              "cpuSeconds": 2.37461,
+              "wallSeconds": 6.955206
             },
             "origin_summary": {
               "calls": 1,
-              "cpuSeconds": 0.097554,
-              "wallSeconds": 0.991657
+              "cpuSeconds": 0.09905,
+              "wallSeconds": 0.976536
             },
             "pr_ancestry_command": {
               "calls": 150,
-              "cpuSeconds": 0.26877,
-              "wallSeconds": 2.176365
+              "cpuSeconds": 0.278774,
+              "wallSeconds": 2.104178
             },
             "pr_annotations": {
               "calls": 3,
-              "cpuSeconds": 0.916019,
-              "wallSeconds": 20.040289
+              "cpuSeconds": 0.94836,
+              "wallSeconds": 22.810837
             },
             "pr_git_command": {
               "calls": 81,
-              "cpuSeconds": 0.148126,
-              "wallSeconds": 1.183781
+              "cpuSeconds": 0.152609,
+              "wallSeconds": 1.16068
             },
             "pr_head_validation": {
-              "calls": 128,
-              "cpuSeconds": 0.295064,
-              "wallSeconds": 2.336858
+              "calls": 104,
+              "cpuSeconds": 0.306317,
+              "wallSeconds": 2.271383
             },
             "pr_path_trace": {
               "calls": 15,
-              "cpuSeconds": 0.419428,
-              "wallSeconds": 3.123169
+              "cpuSeconds": 0.430423,
+              "wallSeconds": 3.053743
             },
             "pr_prepare": {
               "calls": 3,
-              "cpuSeconds": 0.187272,
-              "wallSeconds": 14.489786
+              "cpuSeconds": 0.198069,
+              "wallSeconds": 17.400602
             },
             "python_ast_parse": {
               "calls": 265,
-              "cpuSeconds": 0.760034,
-              "wallSeconds": 0.762854
+              "cpuSeconds": 0.757837,
+              "wallSeconds": 0.762161
             },
             "repo_git_command": {
-              "calls": 298,
-              "cpuSeconds": 0.582902,
-              "wallSeconds": 4.232783
+              "calls": 299,
+              "cpuSeconds": 0.619274,
+              "wallSeconds": 4.368165
             },
             "rq1_cache_lookup": {
               "calls": 1,
-              "cpuSeconds": 0.049852,
-              "wallSeconds": 0.090958
+              "cpuSeconds": 0.051094,
+              "wallSeconds": 0.094122
             },
             "rq1_cache_write": {
               "calls": 1,
-              "cpuSeconds": 0.000431,
-              "wallSeconds": 0.000431
+              "cpuSeconds": 0.001746,
+              "wallSeconds": 0.001746
             },
             "rq1_total": {
               "calls": 1,
-              "cpuSeconds": 8.886505,
-              "wallSeconds": 34.713199
+              "cpuSeconds": 9.808685,
+              "wallSeconds": 42.506144
             },
             "snapshot_assertions": {
               "calls": 1,
-              "cpuSeconds": 0.679151,
-              "wallSeconds": 0.71249
+              "cpuSeconds": 0.676163,
+              "wallSeconds": 0.703791
             },
             "snapshot_enrich": {
               "calls": 1,
-              "cpuSeconds": 1.098584,
-              "wallSeconds": 1.207786
+              "cpuSeconds": 1.093207,
+              "wallSeconds": 1.205882
             },
             "snapshot_index": {
               "calls": 1,
-              "cpuSeconds": 0.007374,
-              "wallSeconds": 0.031421
+              "cpuSeconds": 0.007816,
+              "wallSeconds": 0.028617
             },
             "snapshot_matching": {
               "calls": 1,
-              "cpuSeconds": 0.00508,
-              "wallSeconds": 0.00508
+              "cpuSeconds": 0.005459,
+              "wallSeconds": 0.005563
             },
             "snapshot_summary": {
               "calls": 1,
-              "cpuSeconds": 0.733949,
-              "wallSeconds": 16.807298
+              "cpuSeconds": 0.760603,
+              "wallSeconds": 19.287356
             },
             "subsequent_evidence": {
               "calls": 1,
-              "cpuSeconds": 3.236927,
-              "wallSeconds": 4.329663
+              "cpuSeconds": 3.21827,
+              "wallSeconds": 4.443263
+            },
+            "vic_history": {
+              "calls": 1,
+              "cpuSeconds": 0.013884,
+              "wallSeconds": 0.063943
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.227285,
+              "wallSeconds": 0.24343
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.002114,
+              "wallSeconds": 0.015806
+            },
+            "vic_pr_history": {
+              "calls": 20,
+              "cpuSeconds": 0.049538,
+              "wallSeconds": 0.31225
             }
           }
         }
@@ -746,23 +796,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 2,
-                "cpuSeconds": 0.002525,
-                "wallSeconds": 0.017751
+                "cpuSeconds": 0.003091,
+                "wallSeconds": 0.026414
               },
               "git_object_read": {
                 "calls": 229,
-                "cpuSeconds": 0.006554,
-                "wallSeconds": 0.027825
+                "cpuSeconds": 0.006033,
+                "wallSeconds": 0.03363
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.002905,
-                "wallSeconds": 0.023848
+                "cpuSeconds": 0.003138,
+                "wallSeconds": 0.029205
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.343728,
-                "wallSeconds": 1.407788
+                "cpuSeconds": 1.346012,
+                "wallSeconds": 1.433651
               }
             }
           },
@@ -781,23 +831,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.0044,
-                "wallSeconds": 0.024951
+                "cpuSeconds": 0.00411,
+                "wallSeconds": 0.023487
               },
               "git_object_read": {
                 "calls": 232,
-                "cpuSeconds": 0.008953,
-                "wallSeconds": 0.034025
+                "cpuSeconds": 0.008631,
+                "wallSeconds": 0.035667
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003343,
-                "wallSeconds": 0.037929
+                "cpuSeconds": 0.003283,
+                "wallSeconds": 0.034495
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.350069,
-                "wallSeconds": 1.441063
+                "cpuSeconds": 1.294245,
+                "wallSeconds": 1.377326
               }
             }
           },
@@ -816,23 +866,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.004402,
-                "wallSeconds": 0.024349
+                "cpuSeconds": 0.003994,
+                "wallSeconds": 0.022976
               },
               "git_object_read": {
                 "calls": 203,
-                "cpuSeconds": 0.008484,
-                "wallSeconds": 0.033045
+                "cpuSeconds": 0.007727,
+                "wallSeconds": 0.033257
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003488,
-                "wallSeconds": 0.037864
+                "cpuSeconds": 0.003427,
+                "wallSeconds": 0.034901
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 1.244271,
-                "wallSeconds": 1.331224
+                "cpuSeconds": 1.199921,
+                "wallSeconds": 1.280336
               }
             }
           },
@@ -849,11 +899,11 @@
           "counters": {
             "cache_misses": 1,
             "cache_writes": 1,
-            "git_batch_reader_reuses": 306,
+            "git_batch_reader_reuses": 407,
             "git_batch_starts": 2,
-            "git_object_check_requests": 323,
-            "git_object_read_requests": 269,
-            "origin_cache_misses": 26,
+            "git_object_check_requests": 370,
+            "git_object_read_requests": 380,
+            "origin_cache_misses": 35,
             "origin_cache_writes": 2,
             "pr_head_cache_misses": 3,
             "pr_head_cache_writes": 3,
@@ -862,150 +912,170 @@
             "pr_path_cache_misses": 6,
             "pr_path_cache_writes": 6,
             "python_ast_fact_cache_bypassed": 3,
-            "python_ast_fact_cache_hits": 62,
-            "python_ast_fact_cache_misses": 43,
-            "snapshot_tests": 35
+            "python_ast_fact_cache_hits": 80,
+            "python_ast_fact_cache_misses": 45,
+            "snapshot_tests": 45
           },
           "stages": {
-            "baseline": {
-              "calls": 1,
-              "cpuSeconds": 0.115883,
-              "wallSeconds": 0.247889
-            },
             "git_history": {
-              "calls": 2,
-              "cpuSeconds": 0.018007,
-              "wallSeconds": 0.093973
+              "calls": 3,
+              "cpuSeconds": 0.023615,
+              "wallSeconds": 0.148332
             },
             "git_object_check": {
-              "calls": 155,
-              "cpuSeconds": 0.005162,
-              "wallSeconds": 0.018729
+              "calls": 207,
+              "cpuSeconds": 0.00643,
+              "wallSeconds": 0.019602
             },
             "git_object_read": {
-              "calls": 269,
-              "cpuSeconds": 0.006278,
-              "wallSeconds": 0.022912
+              "calls": 380,
+              "cpuSeconds": 0.009507,
+              "wallSeconds": 0.028267
             },
             "history_git_command": {
-              "calls": 71,
-              "cpuSeconds": 0.121514,
-              "wallSeconds": 1.060499
+              "calls": 84,
+              "cpuSeconds": 0.14982,
+              "wallSeconds": 1.261291
             },
             "history_index": {
-              "calls": 39,
-              "cpuSeconds": 0.01939,
-              "wallSeconds": 0.111437
+              "calls": 46,
+              "cpuSeconds": 0.018895,
+              "wallSeconds": 0.119749
             },
             "history_trace_at": {
-              "calls": 58,
-              "cpuSeconds": 0.071168,
-              "wallSeconds": 0.518765
+              "calls": 77,
+              "cpuSeconds": 0.095324,
+              "wallSeconds": 0.692617
+            },
+            "hybrid_cross_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.306582,
+              "wallSeconds": 0.858957
             },
             "origin_replay": {
-              "calls": 1,
-              "cpuSeconds": 0.450705,
-              "wallSeconds": 1.460068
+              "calls": 2,
+              "cpuSeconds": 0.646751,
+              "wallSeconds": 2.112434
             },
             "origin_summary": {
-              "calls": 1,
-              "cpuSeconds": 0.049476,
-              "wallSeconds": 0.147656
+              "calls": 2,
+              "cpuSeconds": 0.057831,
+              "wallSeconds": 0.15625
             },
             "pr_ancestry_command": {
               "calls": 20,
-              "cpuSeconds": 0.029924,
-              "wallSeconds": 0.273893
+              "cpuSeconds": 0.031841,
+              "wallSeconds": 0.278972
             },
             "pr_annotations": {
-              "calls": 3,
-              "cpuSeconds": 0.229566,
-              "wallSeconds": 1.198897
+              "calls": 5,
+              "cpuSeconds": 0.241838,
+              "wallSeconds": 1.214017
             },
             "pr_cache_lookup": {
               "calls": 18,
-              "cpuSeconds": 0.139434,
-              "wallSeconds": 0.439179
+              "cpuSeconds": 0.147127,
+              "wallSeconds": 0.45793
             },
             "pr_cache_write": {
               "calls": 3,
-              "cpuSeconds": 0.002953,
-              "wallSeconds": 0.00315
+              "cpuSeconds": 0.003063,
+              "wallSeconds": 0.004793
             },
             "pr_git_command": {
-              "calls": 13,
-              "cpuSeconds": 0.019262,
-              "wallSeconds": 0.178149
+              "calls": 14,
+              "cpuSeconds": 0.022527,
+              "wallSeconds": 0.190999
             },
             "pr_head_validation": {
-              "calls": 26,
-              "cpuSeconds": 0.028576,
-              "wallSeconds": 0.249129
+              "calls": 20,
+              "cpuSeconds": 0.030435,
+              "wallSeconds": 0.252547
             },
             "pr_path_trace": {
               "calls": 3,
-              "cpuSeconds": 0.055055,
-              "wallSeconds": 0.477544
+              "cpuSeconds": 0.057528,
+              "wallSeconds": 0.471979
             },
             "pr_prepare": {
-              "calls": 3,
-              "cpuSeconds": 0.003229,
-              "wallSeconds": 0.029583
+              "calls": 5,
+              "cpuSeconds": 0.003681,
+              "wallSeconds": 0.029851
             },
             "python_ast_parse": {
-              "calls": 46,
-              "cpuSeconds": 0.044734,
-              "wallSeconds": 0.0448
+              "calls": 48,
+              "cpuSeconds": 0.045951,
+              "wallSeconds": 0.04611
             },
             "repo_git_command": {
-              "calls": 58,
-              "cpuSeconds": 0.096851,
-              "wallSeconds": 0.806013
+              "calls": 79,
+              "cpuSeconds": 0.140021,
+              "wallSeconds": 1.102491
             },
             "rq1_cache_lookup": {
               "calls": 1,
-              "cpuSeconds": 0.021478,
-              "wallSeconds": 0.060666
+              "cpuSeconds": 0.024812,
+              "wallSeconds": 0.073248
             },
             "rq1_cache_write": {
               "calls": 1,
-              "cpuSeconds": 0.045066,
-              "wallSeconds": 0.099594
+              "cpuSeconds": 0.061899,
+              "wallSeconds": 0.114354
             },
             "rq1_total": {
               "calls": 1,
-              "cpuSeconds": 1.238607,
-              "wallSeconds": 3.875189
+              "cpuSeconds": 1.725248,
+              "wallSeconds": 5.827229
             },
             "snapshot_assertions": {
-              "calls": 1,
-              "cpuSeconds": 0.133404,
-              "wallSeconds": 0.15798
+              "calls": 2,
+              "cpuSeconds": 0.151776,
+              "wallSeconds": 0.175868
             },
             "snapshot_enrich": {
-              "calls": 1,
-              "cpuSeconds": 0.113529,
-              "wallSeconds": 0.151721
+              "calls": 2,
+              "cpuSeconds": 0.139305,
+              "wallSeconds": 0.218322
             },
             "snapshot_index": {
               "calls": 1,
-              "cpuSeconds": 0.0089,
-              "wallSeconds": 0.029251
+              "cpuSeconds": 0.009168,
+              "wallSeconds": 0.029963
             },
             "snapshot_matching": {
-              "calls": 1,
-              "cpuSeconds": 0.001007,
-              "wallSeconds": 0.001024
+              "calls": 2,
+              "cpuSeconds": 0.001168,
+              "wallSeconds": 0.001168
             },
             "snapshot_summary": {
-              "calls": 1,
-              "cpuSeconds": 0.169716,
-              "wallSeconds": 1.179866
+              "calls": 2,
+              "cpuSeconds": 0.173388,
+              "wallSeconds": 1.184598
             },
             "subsequent_evidence": {
+              "calls": 2,
+              "cpuSeconds": 0.112352,
+              "wallSeconds": 0.241042
+            },
+            "vic_history": {
               "calls": 1,
-              "cpuSeconds": 0.105902,
-              "wallSeconds": 0.226414
+              "cpuSeconds": 0.007423,
+              "wallSeconds": 0.038528
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 0.0698,
+              "wallSeconds": 0.085865
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.001608,
+              "wallSeconds": 0.013031
+            },
+            "vic_pr_history": {
+              "calls": 3,
+              "cpuSeconds": 0.005428,
+              "wallSeconds": 0.042944
             }
           }
         }
@@ -1023,23 +1093,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 2,
-                "cpuSeconds": 0.002473,
-                "wallSeconds": 0.01413
+                "cpuSeconds": 0.003348,
+                "wallSeconds": 0.018855
               },
               "git_object_read": {
                 "calls": 263,
-                "cpuSeconds": 0.00558,
-                "wallSeconds": 0.021752
+                "cpuSeconds": 0.00519,
+                "wallSeconds": 0.021665
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.002834,
-                "wallSeconds": 0.02265
+                "cpuSeconds": 0.003303,
+                "wallSeconds": 0.031303
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 0.302875,
-                "wallSeconds": 0.353114
+                "cpuSeconds": 0.301436,
+                "wallSeconds": 0.365817
               }
             }
           },
@@ -1058,23 +1128,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.003963,
-                "wallSeconds": 0.020221
+                "cpuSeconds": 0.004095,
+                "wallSeconds": 0.02103
               },
               "git_object_read": {
                 "calls": 254,
-                "cpuSeconds": 0.007865,
-                "wallSeconds": 0.02878
+                "cpuSeconds": 0.007896,
+                "wallSeconds": 0.029589
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.00342,
-                "wallSeconds": 0.031333
+                "cpuSeconds": 0.003195,
+                "wallSeconds": 0.030357
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 0.327744,
-                "wallSeconds": 0.396282
+                "cpuSeconds": 0.323137,
+                "wallSeconds": 0.39313
               }
             }
           },
@@ -1093,23 +1163,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.002801,
-                "wallSeconds": 0.017764
+                "cpuSeconds": 0.003246,
+                "wallSeconds": 0.01997
               },
               "git_object_read": {
                 "calls": 125,
-                "cpuSeconds": 0.004887,
-                "wallSeconds": 0.025015
+                "cpuSeconds": 0.005026,
+                "wallSeconds": 0.023428
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003162,
-                "wallSeconds": 0.030418
+                "cpuSeconds": 0.003138,
+                "wallSeconds": 0.031882
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 0.242102,
-                "wallSeconds": 0.306615
+                "cpuSeconds": 0.246168,
+                "wallSeconds": 0.312582
               }
             }
           },
@@ -1126,164 +1196,184 @@
           "counters": {
             "cache_misses": 1,
             "cache_rejected": 1,
-            "git_batch_reader_reuses": 9017,
-            "git_batch_starts": 15,
-            "git_object_check_requests": 23600,
-            "git_object_read_requests": 11041,
-            "origin_cache_misses": 836,
-            "origin_cache_writes": 52,
-            "pr_head_cache_misses": 229,
-            "pr_head_cache_writes": 121,
-            "pr_pair_cache_misses": 215,
-            "pr_pair_cache_writes": 212,
-            "pr_path_cache_misses": 389,
-            "pr_path_cache_writes": 387,
+            "git_batch_reader_reuses": 9159,
+            "git_batch_starts": 16,
+            "git_object_check_requests": 22490,
+            "git_object_read_requests": 12298,
+            "origin_cache_misses": 851,
+            "origin_cache_writes": 53,
+            "pr_head_cache_misses": 250,
+            "pr_head_cache_writes": 134,
+            "pr_pair_cache_misses": 254,
+            "pr_pair_cache_writes": 251,
+            "pr_path_cache_misses": 459,
+            "pr_path_cache_writes": 456,
             "python_ast_fact_cache_bypassed": 86,
             "python_ast_fact_cache_evictions": 724,
-            "python_ast_fact_cache_hits": 4314,
-            "python_ast_fact_cache_misses": 1308,
-            "snapshot_tests": 1325
+            "python_ast_fact_cache_hits": 4378,
+            "python_ast_fact_cache_misses": 1312,
+            "snapshot_tests": 1341
           },
           "stages": {
-            "baseline": {
-              "calls": 1,
-              "cpuSeconds": 9.968429,
-              "wallSeconds": 36.031998
-            },
             "git_history": {
-              "calls": 2,
-              "cpuSeconds": 3.340939,
-              "wallSeconds": 16.893426
+              "calls": 3,
+              "cpuSeconds": 3.46792,
+              "wallSeconds": 17.617038
             },
             "git_object_check": {
-              "calls": 4805,
-              "cpuSeconds": 0.303031,
-              "wallSeconds": 13.88581
+              "calls": 4879,
+              "cpuSeconds": 0.326295,
+              "wallSeconds": 21.574865
             },
             "git_object_read": {
-              "calls": 11041,
-              "cpuSeconds": 0.171938,
-              "wallSeconds": 0.717767
+              "calls": 12298,
+              "cpuSeconds": 0.193493,
+              "wallSeconds": 0.709724
             },
             "history_git_command": {
-              "calls": 6240,
-              "cpuSeconds": 26.004006,
-              "wallSeconds": 138.840244
+              "calls": 6686,
+              "cpuSeconds": 29.030685,
+              "wallSeconds": 164.433048
             },
             "history_index": {
-              "calls": 1267,
-              "cpuSeconds": 2.678173,
-              "wallSeconds": 13.512395
+              "calls": 1296,
+              "cpuSeconds": 3.45393,
+              "wallSeconds": 18.429721
             },
             "history_trace_at": {
-              "calls": 1806,
-              "cpuSeconds": 25.630435,
-              "wallSeconds": 130.212757
+              "calls": 1856,
+              "cpuSeconds": 28.400486,
+              "wallSeconds": 153.387688
+            },
+            "hybrid_cross_pairing": {
+              "calls": 1,
+              "cpuSeconds": 6.505706,
+              "wallSeconds": 9.42379
             },
             "origin_replay": {
-              "calls": 1,
-              "cpuSeconds": 101.759551,
-              "wallSeconds": 202.592013
+              "calls": 2,
+              "cpuSeconds": 106.994091,
+              "wallSeconds": 224.484371
             },
             "origin_summary": {
-              "calls": 1,
-              "cpuSeconds": 1.137371,
-              "wallSeconds": 3.77657
+              "calls": 2,
+              "cpuSeconds": 1.945971,
+              "wallSeconds": 4.991914
             },
             "pr_ancestry_command": {
-              "calls": 1725,
-              "cpuSeconds": 6.738464,
-              "wallSeconds": 36.238664
+              "calls": 1946,
+              "cpuSeconds": 8.087075,
+              "wallSeconds": 45.35487
             },
             "pr_annotations": {
-              "calls": 3,
-              "cpuSeconds": 20.601125,
-              "wallSeconds": 117.43616
+              "calls": 5,
+              "cpuSeconds": 25.757119,
+              "wallSeconds": 127.100776
             },
             "pr_cache_lookup": {
-              "calls": 839,
-              "cpuSeconds": 1.397961,
-              "wallSeconds": 1.686248
+              "calls": 973,
+              "cpuSeconds": 3.138921,
+              "wallSeconds": 3.846855
             },
             "pr_cache_write": {
-              "calls": 3,
-              "cpuSeconds": 0.144746,
-              "wallSeconds": 0.156754
+              "calls": 5,
+              "cpuSeconds": 0.158541,
+              "wallSeconds": 0.180928
             },
             "pr_git_command": {
-              "calls": 1022,
-              "cpuSeconds": 4.006569,
-              "wallSeconds": 37.495597
+              "calls": 865,
+              "cpuSeconds": 3.61437,
+              "wallSeconds": 20.966704
             },
             "pr_head_validation": {
-              "calls": 557,
-              "cpuSeconds": 6.599652,
-              "wallSeconds": 35.455096
+              "calls": 468,
+              "cpuSeconds": 7.680869,
+              "wallSeconds": 43.226239
             },
             "pr_path_trace": {
-              "calls": 132,
-              "cpuSeconds": 11.207071,
-              "wallSeconds": 57.940779
+              "calls": 150,
+              "cpuSeconds": 14.400571,
+              "wallSeconds": 77.789069
             },
             "pr_prepare": {
-              "calls": 3,
-              "cpuSeconds": 0.942468,
-              "wallSeconds": 20.554371
+              "calls": 5,
+              "cpuSeconds": 0.026639,
+              "wallSeconds": 0.244043
             },
             "python_ast_parse": {
-              "calls": 1394,
-              "cpuSeconds": 2.295964,
-              "wallSeconds": 2.301288
+              "calls": 1398,
+              "cpuSeconds": 2.351204,
+              "wallSeconds": 2.360193
             },
             "repo_git_command": {
-              "calls": 1704,
-              "cpuSeconds": 7.765654,
-              "wallSeconds": 42.2186
+              "calls": 1737,
+              "cpuSeconds": 8.149029,
+              "wallSeconds": 47.487398
             },
             "rq1_cache_lookup": {
               "calls": 1,
-              "cpuSeconds": 0.223588,
-              "wallSeconds": 0.277692
+              "cpuSeconds": 0.305279,
+              "wallSeconds": 0.370947
             },
             "rq1_cache_write": {
               "calls": 1,
-              "cpuSeconds": 0.010444,
-              "wallSeconds": 0.010444
+              "cpuSeconds": 0.028257,
+              "wallSeconds": 0.028277
             },
             "rq1_total": {
               "calls": 1,
-              "cpuSeconds": 143.041842,
-              "wallSeconds": 376.213288
+              "cpuSeconds": 169.835707,
+              "wallSeconds": 495.380046
             },
             "snapshot_assertions": {
-              "calls": 1,
-              "cpuSeconds": 4.698233,
-              "wallSeconds": 4.809964
+              "calls": 2,
+              "cpuSeconds": 4.852587,
+              "wallSeconds": 4.968834
             },
             "snapshot_enrich": {
-              "calls": 1,
-              "cpuSeconds": 4.385686,
-              "wallSeconds": 5.744632
+              "calls": 2,
+              "cpuSeconds": 4.508237,
+              "wallSeconds": 5.964328
             },
             "snapshot_index": {
               "calls": 1,
-              "cpuSeconds": 0.115853,
-              "wallSeconds": 0.156666
+              "cpuSeconds": 0.120685,
+              "wallSeconds": 0.166692
             },
             "snapshot_matching": {
-              "calls": 1,
-              "cpuSeconds": 0.046465,
-              "wallSeconds": 0.046612
+              "calls": 2,
+              "cpuSeconds": 0.03788,
+              "wallSeconds": 0.037954
             },
             "snapshot_summary": {
-              "calls": 1,
-              "cpuSeconds": 13.714808,
-              "wallSeconds": 84.221605
+              "calls": 2,
+              "cpuSeconds": 16.353582,
+              "wallSeconds": 84.850348
             },
             "subsequent_evidence": {
+              "calls": 2,
+              "cpuSeconds": 4.358335,
+              "wallSeconds": 33.699254
+            },
+            "vic_history": {
               "calls": 1,
-              "cpuSeconds": 4.14497,
-              "wallSeconds": 24.479921
+              "cpuSeconds": 0.154812,
+              "wallSeconds": 1.882125
+            },
+            "vic_original_discovery_pairing": {
+              "calls": 1,
+              "cpuSeconds": 2.254783,
+              "wallSeconds": 2.310099
+            },
+            "vic_pr_acquisition": {
+              "calls": 1,
+              "cpuSeconds": 0.018912,
+              "wallSeconds": 0.072355
+            },
+            "vic_pr_history": {
+              "calls": 245,
+              "cpuSeconds": 1.092005,
+              "wallSeconds": 6.974921
             }
           }
         }
@@ -1301,23 +1391,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 3,
-                "cpuSeconds": 0.016039,
-                "wallSeconds": 0.060223
+                "cpuSeconds": 0.015502,
+                "wallSeconds": 0.093402
               },
               "git_object_read": {
                 "calls": 3272,
-                "cpuSeconds": 0.046169,
-                "wallSeconds": 0.13745
+                "cpuSeconds": 0.043407,
+                "wallSeconds": 0.143947
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.003734,
-                "wallSeconds": 0.043673
+                "cpuSeconds": 0.004213,
+                "wallSeconds": 0.061244
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 5.176708,
-                "wallSeconds": 5.364913
+                "cpuSeconds": 5.05602,
+                "wallSeconds": 5.303133
               }
             }
           },
@@ -1336,23 +1426,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.031515,
-                "wallSeconds": 0.081944
+                "cpuSeconds": 0.030308,
+                "wallSeconds": 0.087154
               },
               "git_object_read": {
                 "calls": 3464,
-                "cpuSeconds": 0.059341,
-                "wallSeconds": 0.15885
+                "cpuSeconds": 0.05998,
+                "wallSeconds": 0.163165
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.004527,
-                "wallSeconds": 0.064386
+                "cpuSeconds": 0.004881,
+                "wallSeconds": 0.085746
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 5.673992,
-                "wallSeconds": 5.898998
+                "cpuSeconds": 5.681208,
+                "wallSeconds": 5.936211
               }
             }
           },
@@ -1371,23 +1461,23 @@
             "stages": {
               "git_object_check": {
                 "calls": 1,
-                "cpuSeconds": 0.029745,
-                "wallSeconds": 0.077249
+                "cpuSeconds": 0.027476,
+                "wallSeconds": 0.076325
               },
               "git_object_read": {
                 "calls": 3162,
-                "cpuSeconds": 0.054706,
-                "wallSeconds": 0.147733
+                "cpuSeconds": 0.054407,
+                "wallSeconds": 0.145675
               },
               "repo_git_command": {
                 "calls": 2,
-                "cpuSeconds": 0.004775,
-                "wallSeconds": 0.062119
+                "cpuSeconds": 0.004558,
+                "wallSeconds": 0.081925
               },
               "scan_total": {
                 "calls": 1,
-                "cpuSeconds": 4.95619,
-                "wallSeconds": 5.168033
+                "cpuSeconds": 4.99776,
+                "wallSeconds": 5.228133
               }
             }
           },
@@ -1399,5 +1489,5 @@
     }
   ],
   "schemaVersion": 1,
-  "wallSeconds": 1098.57846
+  "wallSeconds": 1289.049202
 }

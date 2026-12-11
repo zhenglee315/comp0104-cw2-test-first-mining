@@ -675,3 +675,5 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { 
 @media(prefers-reduced-motion:reduce){.rq1-emphasis-stripes{animation:none!important}}
 @media(max-width:620px){.run-history-strip{padding:10px}.partial-run-card{grid-template-columns:1fr}.figure-visualization{padding:5px}.figure-preview-chart{padding:5px}}
 @media print{.run-history-actions,.figure-actions,.figure-expand{display:none!important}}
+.flow-lanes:has(> :nth-child(3)) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:920px) { .flow-lanes:has(> :nth-child(3)) { grid-template-columns:minmax(0,1fr); } }

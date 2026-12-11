@@ -183,6 +183,11 @@
         baselineSchema:version,baselinePolicy:version===2?"vic-name-code-v2":version===1?"vic-naming-adapted":null,
         baselineEvidence:version===2?saved:null};
     }
+    if(method==="hybrid") {
+      const base=methodRecord(row,selection,"primary"), saved=row.vic_hybrid?.[base.basis];
+      if(!saved) throw new Error("Missing hybrid pairing/timing record");
+      return {...base,name:"Wilson pairing + Vic timing",status:saved.match_status,complete:saved.target_evidence_complete,edges:saved.module_results,fileTiming:saved.file_timing,fileTimingReason:saved.file_timing_reason,adjustedFileTiming:present(saved.pr_adjusted_file_timing),rule:"wilson-assertion-pairing-vic-timing",evidence:null};
+    }
     const primaryBasis=present(row.target_basis || selection.dataset.targetBasis);
     const basis=selection.basis==="snapshot"?"snapshot":primaryBasis;
     const comparator=selection.basis==="snapshot" && primaryBasis==="origin";
@@ -214,7 +219,7 @@
       baseline_code_candidates:detail(baseline.candidates),baseline_excluded_helper_paths:list(baseline.excluded_helper_paths)};
   }
   function pairType(method,view,edge) {
-    if (edge?.module_path) return method==="primary"?"verified_pair":"heuristic_link";
+    if (edge?.module_path) return method!=="baseline"?"verified_pair":"heuristic_link";
     return view.edges?.length===0?"no_link":"pair_record_unavailable";
   }
   function linkEdge(edge) {
@@ -240,7 +245,7 @@
     return rows;
   }
   function pairingRows(data,selection) {
-    return selectedPairs(data,selection).flatMap(row=>(selection.methods || []).flatMap(method=>{
+    return selectedPairs(data,selection).flatMap(row=>(selection.methods || []).filter(method=>method!=="vic_original"&&!(method==="hybrid"&&selection.dataset?.vicHybridPolicy?.schemaVersion===2)).flatMap(method=>{
       const view=methodRecord(row,selection,method);
       const edges=view.edges?.length ? view.edges : [null];
       return edges.map((edge,index)=>({...methodBase(row,selection,view),
@@ -250,7 +255,7 @@
     }));
   }
   function timingRows(data,selection) {
-    return selectedPairs(data,selection).flatMap(row=>(selection.methods || []).map(method=>{
+    return selectedPairs(data,selection).flatMap(row=>(selection.methods || []).filter(method=>method!=="vic_original"&&!(method==="hybrid"&&selection.dataset?.vicHybridPolicy?.schemaVersion===2)).map(method=>{
       const view=methodRecord(row,selection,method);
       const edges=view.edges;
       const values=key=>Array.isArray(edges) && edges.length? list(edges.map(edge=>present(edge[key]))) : NA;
@@ -374,8 +379,8 @@
       return checked;
     }
     const byMethod=[];
-    for (const method of selection.methods||[]) {
-      const label=method==="baseline"?"Vic Baseline":"Assertion", basis=matchingBasis(selection,method);
+    for (const method of (selection.methods||[]).filter(m=>m!=="vic_original"&&!(m==="hybrid"&&selection.dataset?.vicHybridPolicy?.schemaVersion===2))) {
+      const label=method==="hybrid"?"Wilson pairing + Vic timing":method==="baseline"?"Vic Baseline":"Assertion", basis=matchingBasis(selection,method);
       const selected=rows.filter(r=>r.method===label&&r.target_basis===basis);
       for (const repo of repos) {
         const group=selected.filter(r=>r.repo===repo);
@@ -385,8 +390,9 @@
           if (group.length!==1||group[0].rq1_selected!==measured.rq1_selected||group[0].test_candidates!==measured.test_candidates)
             throw new Error("Native summary count differs from selected cohort");
         } else if (stage===5) {
-          const stats=method==="baseline"?measured.rq1_name_baseline:
+          let stats=method==="baseline"?measured.rq1_name_baseline:
             basis==="snapshot"&&selection.dataset.targetBasis==="origin"?measured.rq1_snapshot_baseline:measured;
+          if(method==="hybrid") stats=stats?.rq1_vic_hybrid;
           const pr=method==="baseline"?stats?.pr_timing:stats?.rq1_pr_timing;
           if (!pr) {
             if(group.length) throw new Error("Unmeasured PR timing rows");

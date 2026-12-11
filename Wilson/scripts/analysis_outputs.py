@@ -29,6 +29,8 @@ FIGURE_OUTPUTS = {
     "baseline_timing": ("figure_7", "rq1_baseline_timing_by_exclusion_mode.png"),
     "pair_git_timing": ("figure_8", "rq1_pair_git_timing.png"),
     "pair_pr_adjusted_timing": ("figure_9", "rq1_pair_pr_adjusted_timing.png"),
+    "vic_original_matching": ("figure_10", "vic_original_matching.png"),
+    "vic_original_timing": ("figure_11", "vic_original_timing.png"),
 }
 
 
@@ -166,6 +168,10 @@ def write_summary_csv(active, comparison, output_path, *, manual_configured=None
             fields += ("rq1_recovered_modules",)
         if any("rq1_name_baseline" in row for modes in rq1.values() for row in modes.values()):
             fields += ("rq1_name_baseline",)
+        if any("rq1_vic_original" in row for modes in rq1.values() for row in modes.values()):
+            fields += ("rq1_vic_original",)
+        if any("rq1_vic_hybrid" in row for modes in rq1.values() for row in modes.values()):
+            fields += ("rq1_vic_hybrid",)
         if any("rq1_pr_timing" in row for modes in rq1.values() for row in modes.values()):
             fields += ("rq1_pr_timing",)
     with _csv_writer(path, fields) as writer:
@@ -218,6 +224,8 @@ def write_pairs_csv(rows, output_path, *, include_discovery=False):
         fields += ("discovery_source",)
     if any("name_baseline" in row for row in rows):
         fields += ("name_baseline",)
+    if any("vic_hybrid" in row for row in rows):
+        fields += ("vic_hybrid",)
     with _csv_writer(path, fields) as writer:
         writer.writerows(rows)
     print(f"[RepositoryAnalysis] RQ1 pairs CSV exported: {path}", flush=True)
@@ -229,7 +237,7 @@ def read_pairs_json_rows(path):
     nested = {
         "module_paths", "candidate_paths", "evidence", "module_results",
         "snapshot_module_paths", "snapshot_module_results", "subsequent_target_evidence",
-        "name_baseline",
+        "name_baseline", "vic_hybrid",
     }
     rows = []
     with Path(path).open(encoding="utf-8-sig", newline="") as stream:
@@ -1178,8 +1186,8 @@ PAIR_TIMING_LABELS = ("Before", "Same", "After", "Unclear", "History unresolved"
 
 def _pair_chart_counts(row, method, *, adjusted):
     """Read measured pair counts, never substitute selected-file counts."""
-    if method == "baseline":
-        raw = row.get("rq1_name_baseline")
+    if method in {"baseline","vic_original"}:
+        raw = row.get("rq1_name_baseline" if method=="baseline" else "rq1_vic_original")
         if not isinstance(raw, dict):
             return None
         pr = raw.get("pr_timing")
@@ -1189,13 +1197,18 @@ def _pair_chart_counts(row, method, *, adjusted):
         pr = row.get("rq1_pr_timing")
     if not all(type(n) is int and n >= 0 for n in git.values()):
         return None
-    if method == "baseline" and sum(git.values()) != raw.get("linked"):
+    if method in {"baseline","vic_original"} and sum(git.values()) != raw.get("linked"):
         raise ValueError("Baseline pair counts do not partition the linked cohort.")
     counts = git
     if adjusted:
         if not isinstance(pr, dict):
             return None
         counts, outcomes = pr.get("pair_counts"), pr.get("same_pair_outcomes")
+        if pr.get("schemaVersion")==2:
+            from COMMON.hybrid_union_contract import valid_pr
+            if method!="hybrid" or not valid_pr(pr,git,row["rq1_selected"]):
+                raise ValueError("Invalid full Hybrid PR refinement.")
+            return dict(zip(PAIR_TIMING_LABELS, (counts[k] for k in PAIR_TIMING_KEYS)))
         if (pr.get("schemaVersion") != 1 or not isinstance(counts, dict)
                 or set(counts) != set(PAIR_TIMING_KEYS)
                 or not all(type(n) is int and n >= 0 for n in counts.values())
@@ -1229,11 +1242,20 @@ def pair_timing_chart_data(rq1, manual_configured=None, *, methods=("assertion",
                     observations.append(("assertion", "snapshot", snapshot))
             if "baseline" in methods:
                 observations.append(("baseline", "snapshot", row))
+            if "hybrid" in methods:
+                for method, basis, observation in tuple(observations):
+                    if method == "assertion" and isinstance(observation.get("rq1_vic_hybrid"), dict):
+                        observations.append(("hybrid", basis, observation["rq1_vic_hybrid"]))
             for method, basis, observation in observations:
                 rows.append(_chart_row(repo, PAIR_TIMING_LABELS,
                                        _pair_chart_counts(observation, method, adjusted=adjusted),
                                        mode=mode, method=method, targetBasis=basis,
-                                       manualConfigured=(manual_configured or {}).get(repo)))
+                                       manualConfigured=(manual_configured or {}).get(repo),
+                                       **({"hybridPolicyVersion":2} if method=="hybrid" and observation.get("schemaVersion")==2 else {})))
+    if "vic_original" in methods:
+        for repo,modes in rq1.items():
+            rows.append(_chart_row(repo,PAIR_TIMING_LABELS,_pair_chart_counts(modes["included"],"vic_original",adjusted=adjusted),
+                        mode="standalone",method="vic_original",targetBasis="snapshot",manualConfigured=None))
     figure_id = "pair_pr_adjusted_timing" if adjusted else "pair_git_timing"
     return _chart_data(figure_id, "stacked", PAIR_TIMING_LABELS, rows,
                        unit="pairs", timingScope="pair")
@@ -1254,8 +1276,8 @@ def plot_pair_timing_comparison(results, rq1, output_path=None, manual_configure
     fig, ax = plt.subplots(figsize=(10.8, max(3.4, 0.36 * len(rows) + 2.0)), layout="constrained")
     labels = []
     for index, row in enumerate(rows):
-        method = "Assertion" if row["method"] == "assertion" else "Vic Baseline"
-        labels.append(f"{row['repo']} · {_RQ1_MODES[row['mode']]} · {method} {row['targetBasis'].title()}")
+        method = {"assertion": "Assertion", "baseline": "Vic Baseline", "hybrid": "Hybrid","vic_original":"Vic Original"}[row["method"]]
+        labels.append(f"{row['repo']} · {_RQ1_MODES.get(row['mode'],'Vic standalone')} · {method} {row['targetBasis'].title()}")
         total = row["total"]
         if not row["available"] or not total:
             ax.text(0.015, index, "N/A" if not row["available"] else "0 pairs", va="center", fontsize=8)
@@ -1277,7 +1299,7 @@ def plot_pair_timing_comparison(results, rq1, output_path=None, manual_configure
     ax.xaxis.set_major_formatter(PercentFormatter(1))
     ax.set_xlabel("Share of test–module pairs (method-specific denominator)")
     title = "PR-adjusted timing" if adjusted else "Git-level introduction timing"
-    method_title = ("both matching methods" if len(methods) == 2 else
+    method_title = ("three methods" if len(methods) == 3 else "both matching methods" if len(methods) == 2 else
                     "Assertion" if "assertion" in methods else "Vic Baseline")
     ax.set_title(title + " · " + method_title, fontsize=14, fontweight="bold")
     ax.legend(handles=[Patch(color=color, label=label) for label, color in zip(PAIR_TIMING_LABELS, colors)],
@@ -1285,10 +1307,45 @@ def plot_pair_timing_comparison(results, rq1, output_path=None, manual_configure
     ax.spines[["top", "right", "left"]].set_visible(False)
     ax.tick_params(axis="y", length=0)
     if adjusted:
-        fig.supxlabel("Only verified PR Before/After changes Git-level Same; unavailable evidence retains Same.",
+        fig.supxlabel("Wilson/legacy Baseline require verified PR correspondence; Vic Original/Hybrid use Vic PR-number ancestry. Unavailable retains Same.",
                       fontsize=8, color="#515B66")
     if output_path is not None:
         path = Path(output_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(path, dpi=220, bbox_inches="tight")
+    return fig
+
+def plot_vic_original(rq1, output_path=None, *, timing=False, charts=None):
+    """Standalone Vic selected-file denominator (not a Wilson exclusion mode)."""
+    from matplotlib import pyplot as plt
+    from matplotlib.ticker import PercentFormatter
+    from matplotlib.patches import Patch
+    figure_id="vic_original_timing" if timing else "vic_original_matching"
+    keys=("Before","Same","After","Unclear","Unresolved") if timing else ("Linked","Ambiguous","Unmatched","Unsupported")
+    colors=("#98c9b4","#aac8e8","#eed0a3","#bfcbd7","#e2e7ec") if timing else ("#c8b5e6","#f0d4a0","#bacbd5","#e2e7ec")
+    rows=[]
+    for repo,modes in rq1.items():
+        value=modes["included"]["rq1_vic_original"]
+        if timing:
+            counts={k:value[k.lower()] for k in keys[:-1]}
+            counts["Unresolved"]=value["selected"]-sum(counts.values())
+        else:
+            counts={k:value[k.lower()] for k in keys}
+        rows.append(_chart_row(repo,keys,counts,candidates=value["selected"]))
+    payload=_chart_data(figure_id,"stacked",keys,rows,targetBasis="snapshot")
+    if charts is not None:charts[figure_id]=payload
+    fig,ax=plt.subplots(figsize=(10,max(3.5,.7*len(rows)+1.5)),layout="constrained")
+    for index,row in enumerate(rows):
+        left=0;total=row["total"]
+        for key,color in zip(keys,colors):
+            width=row["values"][key]/total if total else 0
+            ax.barh(index,width,left=left,color=color,height=.65)
+            if width>.08:ax.text(left+width/2,index,f"{row['values'][key]} ({width:.1%})",ha="center",va="center",fontsize=9)
+            left+=width
+        ax.text(1.015,index,f"n={total:,}",va="center")
+    ax.set_yticks(range(len(rows)),[r["repo"] for r in rows]);ax.invert_yaxis()
+    ax.set_xlim(0,1.15);ax.xaxis.set_major_formatter(PercentFormatter(1));ax.set_xlabel("Share of independently selected Vic test files")
+    ax.set_title("Vic Original - Git file timing" if timing else "Vic Original - matching outcomes")
+    ax.legend(handles=[Patch(color=c,label=k) for k,c in zip(keys,colors)],ncol=len(keys),loc="lower center",bbox_to_anchor=(.5,1.01),frameon=False)
+    if output_path is not None:fig.savefig(output_path,dpi=220,bbox_inches="tight")
     return fig

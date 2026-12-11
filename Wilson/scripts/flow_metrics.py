@@ -115,7 +115,7 @@ def _baseline_file_counts(git, selected):
 def _pr_counts(value, git, selected, *, baseline=False):
     if value is None:
         return None, None, None
-    if (not isinstance(value, dict) or type(value.get("schemaVersion")) is not int or value["schemaVersion"] != 1 or
+    if (not isinstance(value, dict) or type(value.get("schemaVersion")) is not int or value["schemaVersion"] not in (1,2) or
             git is None or selected is None):
         raise ValueError("PR-adjusted flow observations lack their measured Git/file cohort.")
     adjusted = _optional_partition(value, "pair_counts", PAIR_TIMINGS, "PR-adjusted pair timing",
@@ -129,7 +129,11 @@ def _pr_counts(value, git, selected, *, baseline=False):
     expected = {**git, "before": git["before"] + outcomes["before"],
                 "after": git["after"] + outcomes["after"],
                 "same": git["same"] - outcomes["before"] - outcomes["after"]}
-    if adjusted != expected:
+    if value["schemaVersion"]==2:
+        from COMMON.hybrid_union_contract import valid_pr
+        if baseline or not valid_pr(value,git,selected):
+            raise ValueError("Invalid Hybrid PR transition matrix.")
+    elif adjusted != expected:
         raise ValueError("PR-adjusted pair counts do not preserve the Git pair cohort.")
     if baseline and file_timing != _baseline_file_counts(adjusted, selected):
         raise ValueError("Baseline PR-adjusted file counts disagree with its one-link-per-file cohort.")
@@ -244,10 +248,33 @@ def flow_metrics_from_summary(rows):
             comparator = _assertion(snapshot, selected, "snapshot")
             if comparator is not None:
                 methods.append(comparator)
+        for measured in (row, snapshot or {}):
+            hybrid = measured.get("rq1_vic_hybrid")
+            if hybrid is not None:
+                projected = _assertion(hybrid, hybrid["rq1_selected"], hybrid["rq1_target_basis"])
+                if projected is None:
+                    raise ValueError("Missing hybrid measurements.")
+                projected.update(method="hybrid", pr_source="vic-heuristic" if hybrid.get("rq1_pr_timing") else None,
+                                 history_status=hybrid["vicHistoryStatus"])
+                if hybrid.get("schemaVersion")==2:
+                    projected.update(selected=hybrid["rq1_selected"],union_discovery=hybrid["discovery"],
+                        pair_sources=hybrid["pair_sources"],git_decisions=hybrid["git_decisions"],
+                        pr_decisions=hybrid.get("pr_decisions"),pr_source="hybrid-union" if hybrid.get("rq1_pr_timing") else None,
+                        transitions=(hybrid.get("rq1_pr_timing") or {}).get("transitions"))
+                methods.append(projected)
         baseline = _baseline(row, selected)
         if baseline is not None:
             methods.append(baseline)
-        result.append({"repo": repo, "sha": sha, "mode": mode, "discovery": discovery, "methods": methods})
+        record={"repo": repo, "sha": sha, "mode": mode, "discovery": discovery, "methods": methods}
+        original=row.get("rq1_vic_original")
+        if original is not None:
+            from COMMON.vic_original_contract import validate_summary
+            validate_summary(original)
+            independent=_baseline({"rq1_name_baseline":{**original,"schemaVersion":2}},original["selected"])
+            independent.update(method="vic_original",baseline_schema_version=None,pr_source="vic-heuristic" if original.get("pr_timing") else None,
+                               history_status=original["historyStatus"])
+            record["vic_original"]={"discovery":original["discovery"],"selected":original["selected"],"method":independent,"scopeKind":original["scopeKind"]}
+        result.append(record)
     # Canonical ordering is independent of input traversal or JSON key order.
     result.sort(key=lambda row: (row["repo"], _MODES.index(row["mode"])))
     return {"schemaVersion": SCHEMA_VERSION, "rows": result}

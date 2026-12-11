@@ -2,7 +2,11 @@
 (() => {
   "use strict";
   const MODES = ["included", "automatic", "manual", "active"];
-  const METHODS = ["primary", "baseline"];
+  const METHODS = ["primary", "baseline", "vic_original", "hybrid"];
+  const heuristic = method=>["baseline","vic_original"].includes(method);
+  const activeThree = ()=>currentData?.configured?.requestedMethods?.includes("vic_original")===true;
+  const fullHybrid=d=>d?.vicHybridPolicy?.schemaVersion===2;
+  const ACTIVE_METHODS=["primary","vic_original","hybrid"];
   const MATCH_PRIMARY = { single: "rq1_matched", multiple: "rq1_multiple_modules", review: "rq1_review_required", ambiguous: "rq1_ambiguous", unmatched: "rq1_unmatched" };
   const MATCH_BASELINE = ["linked", "ambiguous", "unmatched", "unsupported"];
   const TIMING = ["before", "same", "after", "unclear", "mixed", "unresolved"];
@@ -52,13 +56,18 @@
   function pairViews(gitCounts, prRecord, pairTotal, fileTotal) {
     const pairGit = validPartition(gitCounts,pairTotal) ? gitCounts : null;
     const result = {pairGit, pairAdjusted:null, prEvidence:null, prEvidenceTotal:null};
-    if (!pairGit || prRecord?.schemaVersion!==1) return result;
+    if (!pairGit || ![1,2].includes(prRecord?.schemaVersion)) return result;
     const adjusted=counts(prRecord.pair_counts,PAIR_TIMING);
     const evidence=counts(prRecord.same_pair_outcomes,PR_TIMING);
     if (!validPartition(adjusted,pairTotal) || !validPartition(evidence,pairGit.same)) return result;
     const expected={...pairGit,before:pairGit.before+evidence.before,
       after:pairGit.after+evidence.after,same:pairGit.same-evidence.before-evidence.after};
-    if(PAIR_TIMING.some(k=>expected[k]!==adjusted[k]))return result;
+    if(prRecord.schemaVersion===2){
+      const tr=prRecord.transitions;
+      if(!tr||PAIR_TIMING.some(k=>!validPartition(counts(tr[k],PAIR_TIMING),pairGit[k])||
+         sum(PAIR_TIMING.map(src=>number(tr[src]?.[k])))!==adjusted[k])||
+         tr.same.before!==evidence.before||tr.same.after!==evidence.after)return result;
+    }else if(PAIR_TIMING.some(k=>expected[k]!==adjusted[k]))return result;
     const adjustedFile=counts(prRecord.file_counts,TIMING);
     return {pairGit, pairAdjusted:adjusted, prEvidence:evidence, prEvidenceTotal:pairGit.same,
       adjustedFile:validPartition(adjustedFile,fileTotal)?adjustedFile:null};
@@ -77,6 +86,27 @@
     if (!nested || nested.rq1_target_basis !== "snapshot") return null;
     const view = primaryView(nested);
     return view.total !== null && view.total === number(row.rq1_selected) && view.matching && view.timing ? view : null;
+  }
+  function hybridView(row,basis) {
+    const primary = basis==="snapshot" && row?.rq1_target_basis==="origin" ? row.rq1_snapshot_baseline : row;
+    const saved=primary?.rq1_vic_hybrid;
+    if(saved?.schemaVersion===2 && saved.timingPolicy==="wilson-vic-union-before-v2"){
+      const v=primaryView(saved), u=saved.discovery;
+      if(!validPartition(u||{},v.total)||u.wilson_only+u.both!==primary.rq1_selected||u.vic_only+u.both!==row.rq1_vic_original?.selected||
+          !validPartition(saved.pair_sources||{},v.pairTotal)||!validPartition(saved.git_decisions||{},v.pairTotal))return primaryView(null);
+      return {...v,unionDiscovery:u,pairSources:saved.pair_sources,gitDecisions:saved.git_decisions,prDecisions:saved.pr_decisions||null,transitions:saved.rq1_pr_timing?.transitions||null};
+    }
+    if(!saved || saved.timingPolicy!=="wilson-pairing-vic-timing-v1") return primaryView(null);
+    const original=primaryView(primary), result=primaryView(saved);
+    if(result.total!==original.total || result.pairTotal!==original.pairTotal ||
+       !result.matching || !original.matching || Object.keys(MATCH_PRIMARY).some(k=>result.matching[k]!==original.matching[k])) return primaryView(null);
+    return result;
+  }
+  function originalView(row) {
+    const saved=row?.rq1_vic_original;
+    if(!saved || saved.policy!=="vic-standalone-pinned-v1" || saved.scope!=="standalone") return baselineView(null);
+    const view=baselineView({rq1_selected:saved.selected,rq1_name_baseline:{...saved,schemaVersion:2}});
+    return {...view,schemaVersion:null};
   }
   function baselineView(row) {
     const total = number(row?.rq1_selected);
@@ -110,6 +140,11 @@
     for (const key of kinds) {
       result[key] = views.every(v=>v[key]) ? Object.fromEntries(Object.keys(views[0][key]).map(cat=>[cat,sum(views.map(v=>v[key][cat]))])) : null;
     }
+    for(const k of ["unionDiscovery","pairSources","gitDecisions","prDecisions"]){
+      result[k]=views.every(v=>v[k])?Object.fromEntries(Object.keys(views[0][k]).map(cat=>[cat,sum(views.map(v=>v[k][cat]))])):null;
+    }
+    result.transitions=views.every(v=>v.transitions)?Object.fromEntries(PAIR_TIMING.map(src=>[src,
+      Object.fromEntries(PAIR_TIMING.map(dest=>[dest,sum(views.map(v=>v.transitions[src][dest]))]))])):null;
     result.ruleTotal = result.rules ? sum(views.map(v=>v.ruleTotal)) : null;
     result.prTotal = result.pr ? sum(views.map(v=>v.prTotal)) : null;
     result.prEvidenceTotal = result.prEvidence ? sum(views.map(v=>v.prEvidenceTotal)) : null;
@@ -151,6 +186,7 @@
   // retains the old explicit unavailable-view behavior for unrecorded counts.
   function methodAvailable(d,method) {
     if (baselineOnly(d)) return method === "baseline";
+    if (method==="hybrid" || method==="vic_original") return d.completedMethods?.includes(method)===true;
     return !Array.isArray(d.completedMethods) || d.completedMethods.includes(method === "primary" ? "assertion" : "baseline");
   }
   function runLabel(d) {
@@ -158,7 +194,7 @@
     const languages = d.languages?.length ? d.languages.map(s=>s==="python"?"Python":s).join(" + ") : t("allLanguages");
     const date = d.modifiedAt ? String(d.modifiedAt).slice(0,10) : "";
     const identifier = d.runId || d.id || t("legacy");
-    const methodText=t(baselineOnly(d)?"baselineOnlyRun":Array.isArray(d.completedMethods)&&!d.completedMethods.includes("baseline")?"assertionOnlyRun":hasBaseline(d)?"hasBaseline":"noBaseline");
+    const methodText=t(methodAvailable(d,"hybrid")?(fullHybrid(d)?"hybridUnionName":"hybridLegacyName"):baselineOnly(d)?"baselineOnlyRun":Array.isArray(d.completedMethods)&&!d.completedMethods.includes("baseline")?"assertionOnlyRun":hasBaseline(d)?"hasBaseline":"noBaseline");
     return `${identifier} · ${basis} · ${languages} · ${date ? date + " · " : ""}${methodText}${baselineVersion(d)? " · v"+baselineVersion(d):""}`;
   }
   const repoNames = d => [...new Set(d.rows.map(row=>row.repo).filter(Boolean))].sort();
@@ -195,10 +231,11 @@
     if (!d) return null;
     if (state.methodSelectionRun !== state.run) {
       const available = METHODS.filter(method=>methodAvailable(d,method));
-      const retained = available.filter(method=>state.methods.has(method));
+      const retained = available.filter(method=>state.methods.has(method) || !state.availableMethods.includes(method));
       // A previous run that forced a single available method should not
       // suppress the newly available second method in a combined run.
       state.methods = new Set(state.availableMethods.length === 1 ? available : retained.length ? retained : available);
+      if(activeThree() && available.includes("primary")) state.methods.delete("baseline");
       state.methodSelectionRun = state.run;
       state.availableMethods = available;
     } else state.methods = new Set([...state.methods].filter(method=>methodAvailable(d,method)));
@@ -216,7 +253,7 @@
     return d.targetBasis === "snapshot" || state.assertionBasis === "snapshot" ? "snapshot" : "origin";
   }
   function methodLabel(method,d) {
-    return method === "baseline" ? baselineMethodLabel(d) : t(observationBasis(d));
+    return method==="vic_original"?t("vicOriginal")+" \u00b7 "+t("vicStandalone"):method === "baseline" ? baselineMethodLabel(d) : method==="hybrid" ? t(fullHybrid(d)?"hybridUnionName":"hybridLegacyName")+" \u00b7 "+(observationBasis(d)==="origin"?"Origin":"Snapshot") : t(observationBasis(d));
   }
   function selectedRows(d) {
     return [...state.repos].sort().map(name=>{
@@ -226,7 +263,7 @@
   }
   function pairedSnapshotAvailable(d) {
     const rows=selectedRows(d);
-    return state.methods.has("primary") && methodAvailable(d,"primary") && d.targetBasis === "origin" && rows.length>0 && rows.every(({row})=>snapshotView(row)!==null);
+    return (state.methods.has("primary") || state.methods.has("hybrid")) && methodAvailable(d,"primary") && d.targetBasis === "origin" && rows.length>0 && rows.every(({row})=>snapshotView(row)!==null);
   }
   function reconcileBasis(d) {
     const available=pairedSnapshotAvailable(d);
@@ -240,7 +277,7 @@
     return `<div class="btn-group cmp-scale" role="group" aria-label="${te("scale")}">${["count","share"].map(which=>`<button type="button" class="button button-secondary${state.scale === which ? " is-active" : ""}" data-cmp-scale="${which}" data-cmp-scale-location="${esc(location)}" aria-pressed="${state.scale === which}">${which==="share"?`<span class="cmp-scale-full">${te(which)}</span><span class="cmp-scale-short" aria-hidden="true">%</span>`:te(which)}</button>`).join("")}</div>`;
   }
   function runOptionLabel(d) {
-    const methodText=t(baselineOnly(d)?"baselineOnlyRun":Array.isArray(d.completedMethods)&&!d.completedMethods.includes("baseline")?"assertionOnlyRun":hasBaseline(d)?"hasBaseline":"noBaseline");
+    const methodText=t(methodAvailable(d,"hybrid")?(fullHybrid(d)?"hybridUnionName":"hybridLegacyName"):baselineOnly(d)?"baselineOnlyRun":Array.isArray(d.completedMethods)&&!d.completedMethods.includes("baseline")?"assertionOnlyRun":hasBaseline(d)?"hasBaseline":"noBaseline");
     return `${datasetId(d)} · ${methodText}${baselineVersion(d)? " · v"+baselineVersion(d):""}`;
   }
   function renderControls(d) {
@@ -248,12 +285,15 @@
     const names = repoNames(d);
     const configured = configuredRepoNames(currentData);
     const bothRun = runs.find(run=>methodAvailable(run,"primary") && methodAvailable(run,"baseline") && hasBaseline(run));
-    const bothHint = bothRun && (!methodAvailable(d,"primary") || !methodAvailable(d,"baseline") || !hasBaseline(d))
+    const bothHint = !activeThree() && bothRun && (!methodAvailable(d,"primary") || !methodAvailable(d,"baseline") || !hasBaseline(d))
       ? ` ${te("bothMethodsRunHint",{runId:datasetId(bothRun)})}` : "";
     reconcileBasis(d);
+    const controls=activeThree()?ACTIVE_METHODS:METHODS.filter(m=>m==="primary"||methodAvailable(d,m)||currentData?.configured?.requestedMethods?.includes(m)||m==="baseline"&&!d.completedMethods?.includes("vic_original"));
+    const historical=activeThree()&&methodAvailable(d,"baseline")&&hasBaseline(d)?
+      `<label class="cmp-history-method" data-cmp-historical-method><input type="checkbox" class="form-check-input" data-cmp-method="baseline"${state.methods.has("baseline")?" checked":""}> <strong>${te("historicalBaselineToggle")}</strong><small>${te("historicalBaselineOnly")}</small></label>`:"";
     return `<div class="cmp-toolbar">
       <div class="cmp-toolbar-title"><h2 id="cmp-filter-title">${te("globalFilters")}</h2><nav class="cmp-jump-links" aria-label="${te("jumpResults")}"><a href="#rq1-stage-1">${te("jumpDiscovery")}</a><a href="#rq1-stage-2">${te("jumpPairing")}</a><a href="#rq1-stage-3">${te("jumpTiming")}</a><a href="#rq1-stage-4">${te("jumpSummary")}</a></nav>
-      <details class="cmp-filter-help"><summary>${te("methodNotes")}</summary><div class="cmp-filter-notes-content"><p>${te("methodSwitchHelp")}${bothHint}</p><p>${te("baselineDistinct")} ${te("baselineLatestLogic")} <a href="../COMMON/rq1_baseline.py">${te("implementation")} ↗</a></p><p>${esc(baselinePolicyNote(d))}</p><p id="cmp-basis-note">${te(baselineOnly(d)?"baselineOnlyDesc":!methodAvailable(d,"baseline")?"assertionOnlyDesc":observationBasis(d)==="snapshot"?"snapshotComparison":"originComparison")}</p></div></details></div>
+      <details class="cmp-filter-help"><summary>${te("methodNotes")}</summary><div class="cmp-filter-notes-content"><p>${te(activeThree()?"threeMethodFilterNote":"methodSwitchHelp")}${bothHint}</p>${historical}<p>${te("baselineDistinct")} ${te("baselineLatestLogic")} <a href="../COMMON/rq1_baseline.py">${te("implementation")} ↗</a></p><p>${esc(baselinePolicyNote(d))}</p><p id="cmp-basis-note">${te(activeThree()?"threeMethodFilterNote":baselineOnly(d)?"baselineOnlyDesc":!methodAvailable(d,"baseline")?"assertionOnlyDesc":observationBasis(d)==="snapshot"?"snapshotComparison":"originComparison")}</p></div></details></div>
       <div class="cmp-selects">${selectField("cmp-run",t("run"),runs.map(run=>({value:datasetId(run),label:runOptionLabel(run)})),state.run)}
       ${selectField("cmp-mode",t("mode"),availableModes(d).map(mode=>({value:mode,label:t(mode)})),state.mode)}
       <div id="cmp-basis-field" class="cmp-basis-field" hidden></div>
@@ -264,7 +304,7 @@
       </details></div>
       <div class="cmp-toolbar-method-row"><fieldset class="cmp-fieldset">
         <legend>${te("methods")}</legend>
-        <div class="cmp-methods">${METHODS.map(method=>`<label class="cmp-method-choice${methodAvailable(d,method)?"":" is-unavailable"}" data-cmp-method-card="${method}"><input class="form-check-input" type="checkbox" data-cmp-method="${method}"${state.methods.has(method)?" checked":""}${methodAvailable(d,method)?"":" disabled"}><span><strong><i class="cmp-method-dot ${method}"></i><span class="cmp-method-full"${method === "primary"?' id="cmp-primary-label"':""}>${esc(methodLabel(method,d))}</span><span class="cmp-method-short" aria-hidden="true">${te(method==="primary"?"compactAssertion":"compactVic")}</span></strong><small${method==="primary"?' id="cmp-primary-desc"':""}>${te(!methodAvailable(d,method)?"methodNotRun":method === "primary" ? observationBasis(d)==="snapshot"?"snapshotDesc":"primaryDesc":(baselineVersion(d)===2?"baselineV2Desc":"baselineDesc"))}</small></span></label>`).join("")}</div>
+        <div class="cmp-methods">${controls.map(method=>`<label class="cmp-method-choice${methodAvailable(d,method)?"":" is-unavailable"}" data-cmp-method-card="${method}"><input class="form-check-input" type="checkbox" data-cmp-method="${method}"${state.methods.has(method)?" checked":""}${methodAvailable(d,method)?"":" disabled"}><span><strong><i class="cmp-method-dot ${method}"></i><span class="cmp-method-full"${method === "primary"?' id="cmp-primary-label"':method==="hybrid"?' id="cmp-hybrid-label"':""}>${esc(methodLabel(method,d))}</span><span class="cmp-method-short" aria-hidden="true">${te(method==="primary"?"compactAssertion":method==="hybrid"?(fullHybrid(d)?"compactHybridV2":methodAvailable(d,"hybrid")?"compactHybridV1":"compactHybrid"):method==="vic_original"?"vicOriginal":"compactVic")}</span></strong><small${method==="primary"?' id="cmp-primary-desc"':""}>${te(!methodAvailable(d,method)?(method==="hybrid"?"hybridUnionPending":method==="vic_original"?"vicOriginalPending":"methodNotRun"):method==="hybrid"?(fullHybrid(d)?"hybridUnionDesc":"hybridDesc"):method==="vic_original"?"vicOriginalDesc":method === "primary" ? observationBasis(d)==="snapshot"?"snapshotDesc":"primaryDesc":(baselineVersion(d)===2?"baselineV2Desc":"baselineDesc"))}</small></span></label>`).join("")}</div>
       </fieldset><div class="cmp-scale-field"><span class="cmp-field-label">${te("scale")}</span>${scaleControls("toolbar")}</div>
       </div>
     </div>`;
@@ -274,10 +314,10 @@
       return {
         id:name, label:name, row,
         primary:state.assertionBasis==="snapshot"?snapshotView(row):primaryView(row),
-        baseline:baselineView(row),
+        baseline:baselineView(row), vic_original:originalView(row), hybrid:hybridView(row,observationBasis(d)),
       };
     });
-    const all = { id:"*", label:t("aggregate"), primary:aggregate(repoGroups.map(g=>g.primary)), baseline:aggregate(repoGroups.map(g=>g.baseline)) };
+    const all = { id:"*", label:t("aggregate"), primary:aggregate(repoGroups.map(g=>g.primary)), baseline:aggregate(repoGroups.map(g=>g.baseline)), hybrid:aggregate(repoGroups.map(g=>g.hybrid)),vic_original:aggregate(repoGroups.map(g=>g.vic_original)) };
     return {all, repoGroups};
   }
   function syncBasisControl(d) {
@@ -305,10 +345,12 @@
     const basis=observationBasis(d);
     const label=byId("cmp-primary-label");
     if(label) label.textContent=methodLabel("primary",d);
+    const hybridLabel=byId("cmp-hybrid-label");
+    if(hybridLabel) hybridLabel.textContent=methodLabel("hybrid",d);
     const desc=byId("cmp-primary-desc");
     if(desc) desc.textContent=t(!methodAvailable(d,"primary")?"methodNotRun":basis==="snapshot"?"snapshotDesc":"primaryDesc");
     const note=byId("cmp-basis-note");
-    if(note) note.textContent=t(baselineOnly(d)?"baselineOnlyDesc":!methodAvailable(d,"baseline")?"assertionOnlyDesc":basis==="snapshot"?"snapshotComparison":"originComparison");
+    if(note) note.textContent=t(activeThree()?"threeMethodFilterNote":baselineOnly(d)?"baselineOnlyDesc":!methodAvailable(d,"baseline")?"assertionOnlyDesc":basis==="snapshot"?"snapshotComparison":"originComparison");
   }
   function methodBadge(method,d) {
     return `<span class="cmp-method-label"><i class="cmp-method-dot ${method}"></i>${esc(methodLabel(method,d))}</span>`;
@@ -343,8 +385,8 @@
       const text=`${t(key)}: ${pair(n,total)}`;
       return `<span class="cmp-value-chip" data-cmp-chip-for="${esc(key)}" style="--cmp-color:${COLORS[key]}" title="${esc(text)}" aria-label="${esc(text)}"><span class="cmp-value-swatch" aria-hidden="true"></span><strong>${esc(state.scale==="share"?share(n,total):fmt(n))}</strong></span>`;
     }).join("");
-    const links = kind==="matching" ? `<span class="cmp-pair-readout" data-cmp-pair-count="${number(view?.pairTotal) ?? ""}">${te(method==="primary"?"verifiedPairsCount":"heuristicPairsCount",{count:fmt(view?.pairTotal)})}</span>` : "";
-    const prCoverage=kind==="pairAdjusted"&&view?.prEvidence?`<span class="cmp-denominator" data-cmp-pr-coverage>${te("prCoverage",{eligible:fmt(view.prEvidenceTotal),verified:fmt(view.prEvidenceTotal-view.prEvidence.unavailable),unavailable:fmt(view.prEvidence.unavailable),changed:fmt(view.prEvidence.before+view.prEvidence.after)})}</span>`:"";
+    const links = kind==="matching" ? `<span class="cmp-pair-readout" data-cmp-pair-count="${number(view?.pairTotal) ?? ""}">${te(method==="hybrid"&&fullHybrid(d)?"hybridUnionPairCount":!heuristic(method)?"verifiedPairsCount":"heuristicPairsCount",{count:fmt(view?.pairTotal)})}</span>` : "";
+    const prCoverage=kind==="pairAdjusted"&&view?.prEvidence&&!(method==="hybrid"&&fullHybrid(d))?`<span class="cmp-denominator" data-cmp-pr-coverage>${te(["hybrid","vic_original"].includes(method)?"hybridPrCoverage":"prCoverage",{eligible:fmt(view.prEvidenceTotal),verified:fmt(view.prEvidenceTotal-view.prEvidence.unavailable),unavailable:fmt(view.prEvidence.unavailable),changed:fmt(view.prEvidence.before+view.prEvidence.after)})}</span>`:"";
     const heading = `<div class="cmp-row-label">${methodBadge(method,d)}<span class="cmp-row-metrics">${links}${before}${chips}<span class="cmp-denominator">${te(denomLabel,{count:fmt(total)})}</span>${prCoverage}</span></div>`;
     if (!values || number(total) === null) return `<div class="cmp-row" data-cmp-chart-method="${method}">${heading}<div class="cmp-bar unavailable">${te(kind==="pairAdjusted"?"prNotMeasured":"noLedger")}</div></div>`;
     if (total === 0) return `<div class="cmp-row" data-cmp-chart-method="${method}">${heading}<div class="cmp-bar cmp-empty-bar">0 · ${te("na")}</div></div>`;
@@ -370,7 +412,7 @@
       const total = denominator(v,kind);
       return `<tr><th scope="row">${esc(g.label)}</th><td>${esc(methodLabel(m,d))}</td><td>${esc(fmt(total))}</td>
       ${keys.map(key=>{
-        const applicable = kind !== "matching" || (m === "primary" ? Object.hasOwn(MATCH_PRIMARY,key) : MATCH_BASELINE.includes(key));
+        const applicable = kind !== "matching" || (!heuristic(m) ? Object.hasOwn(MATCH_PRIMARY,key) : MATCH_BASELINE.includes(key));
         if (!applicable) return `<td data-cmp-not-applicable="${esc(key)}">${te("notApplicable")}</td>`;
         return `<td>${esc(v?.[kind] && Object.hasOwn(v[kind],key)?pair(v[kind][key],total):t("na"))}</td>`;
       }).join("")}</tr>`;
@@ -378,12 +420,14 @@
     return `<details class="cmp-exact"><summary>${te("exact")}</summary><div class="table-scroll"><table class="data-table"><caption>${te("exact")}</caption><thead><tr><th scope="col">${te("repo")}</th><th scope="col">${te("method")}</th><th scope="col">n</th>${keys.map(key=>`<th scope="col">${te(key)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div></details>`;
   }
   function chart(d, groups, methods, kind, keys, title, desc) {
+    if(methods.includes("vic_original")) desc=({matching:"originalCoverageDesc",pairAdjusted:"originalPairAdjustedDesc",prEvidence:"originalPrEvidenceDesc"})[kind]||desc;
+    if(fullHybrid(d)&&methods.includes("hybrid"))desc=({matching:"hybridUnionCoverage",pairAdjusted:"hybridUnionPRDesc",prEvidence:"hybridUnionSame"})[kind]||desc;
     const {all,repoGroups}=groups;
     const allMax=maxDenominator([all],methods,kind);
     const repoMax=maxDenominator(repoGroups,methods,kind);
     const section = (group,max)=>`<div class="cmp-chart-group" data-cmp-chart-repo="${esc(group.id)}"><h4>${esc(group.label)}</h4>${methods.map(method=>bar(group[method],method,d,kind,max)).join("")}</div>`;
     return `<article class="chart-card cmp-chart" data-cmp-kind="${kind}">
-      <div class="cmp-chart-heading"><h3>${te(title)}</h3></div><p class="section-subtitle">${te(desc)}</p>${kind==="matching" && methods.includes("baseline") ? `<p class="note" data-cmp-single-target>${te("baselineSingleTargetNote")}</p>` : ""}${legend(keys)}
+      <div class="cmp-chart-heading"><h3>${te(title)}</h3></div><p class="section-subtitle">${te(desc)}</p>${kind==="matching" && methods.some(heuristic) ? `<p class="note" data-cmp-single-target>${te(methods.includes("vic_original")?"vicOriginalSingleTarget":"baselineSingleTargetNote")}</p>` : ""}${legend(keys)}
       <div class="cmp-aggregate">${axisHint(allMax,kind)}${section(all,allMax)}</div>
       <div class="cmp-by-repo">${axisHint(repoMax,kind)}${repoGroups.map(g=>section(g,repoMax)).join("")}</div>
       ${exactTable([all,...repoGroups],methods,d,kind,keys)}
@@ -844,12 +888,46 @@
       <div class="cmp-by-repo">${list.map(group=>block(group,maxTotal,maxCands)).join("")}</div>
     </article>`;
   }
+  function vicOriginalDiscovery(d,groups,methods) {
+    if(!methods.includes("vic_original")) return "";
+    const keys=["folderFiles","nonPython","excludedPython","pythonKept","detectedTests"];
+    const labels=["vicFolderFiles","vicNonPython","vicExcludedPython","vicPythonKept","selected"];
+    const rows=groups.repoGroups.map(g=>{
+      const v=g.row?.rq1_vic_original;
+      if(!v)return "";
+      const scope=v.groups.map(group=>`<div><strong>${esc(group.name)}</strong><p>${te("vicTestRoots")}: <code>${esc(group.tests.join(", "))}</code><br>${te("vicSourceRoots")}: <code>${esc(group.src.join(", "))}</code><br>${te("filenamePatterns")}: <code>${esc(group.patterns.join(", "))}</code><br>${te("modeExcluded")}: <code>${esc(group.exclude.join(", ")||"-")}</code></p></div>`).join("");
+      return `<tr><th scope="row">${esc(g.id)}<br><small>${te(v.scopeKind==="original-config"?"vicScopeOriginal":"vicScopeExtension")}</small></th>${keys.map(k=>`<td>${fmt(v.discovery[k])}</td>`).join("")}</tr><tr><td colspan="6"><details><summary>${te("vicStandalone")}</summary>${scope}</details></td></tr>`;
+    }).join("");
+    const links=Object.entries({summary:"vicSummaryCsv",discovery:"vicDiscoveryCsv",pairs:"vicPairCsv",pr_timing:"vicPrCsv"}).map(([key,label])=>{
+      const path=d.vicOriginalSources?.[key],names={summary:"vic_original_summary.csv",discovery:"vic_original_discovery.csv",pairs:"vic_original_pairs.csv",pr_timing:"vic_original_pr_timing.csv"};
+      const expected=`web/data/${d.runId}/${names[key]}`;
+      return path===expected&&/^\w+\/data\/\d{4}_\d{2}_\d{2}_v\d+\//.test(path)?`<a class="button button-secondary" href="${esc(path)}" download>${te(label)}</a>`:"";
+    }).join("");
+    const historyMissing=groups.repoGroups.filter(g=>g.row?.rq1_vic_original?.historyStatus==="unavailable").map(g=>g.id);
+    return `<article class="chart-card cmp-chart" data-cmp-kind="vic-original-discovery"><h3>${te("vicDiscoveryTitle")}</h3><p>${te("vicOriginalNote")} <a href="../Wilson/VIC_ORIGINAL.md">${te("detailsLink")} &nearr;</a></p>${historyMissing.length?`<p class="note warning">${te("vicHistoryUnavailable",{repos:historyMissing.join(", ")})}</p>`:""}<div class="table-scroll"><table class="data-table"><thead><tr><th>${te("repo")}</th>${labels.map(k=>`<th>${te(k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><h4>${te("vicOriginalDownloads")}</h4><div class="cmp-vic-downloads">${links}</div><p class="muted">${te("vicOriginalLocal")} ${te(fullHybrid(d)?"hybridUnionCsvNote":"vicOriginalSharedCsv")}</p></article>`;
+  }
+  function unionPanel(d,groups,methods){
+    if(!fullHybrid(d)||!methods.includes("hybrid"))return "";
+    const cats=["wilson_only","vic_only","both"], labels=["hybridSourceWilson","hybridSourceVic","hybridSourceBoth"];
+    const cells=(obj)=>cats.map(k=>`<td>${fmt(obj?.[k])}</td>`).join("");
+    const rows=[groups.all,...groups.repoGroups].map(g=>`<tr><th>${esc(g.label)}</th>${cells(g.hybrid?.unionDiscovery)}${cells(g.hybrid?.pairSources)}<td>${fmt(g.hybrid?.gitDecisions?.wilson_before)}</td><td>${fmt(g.hybrid?.prDecisions?.wilson_before)}</td></tr>`).join("");
+    const files={discovery:"auditDiscovery",pairs:"auditPairs",timing:"auditTiming",pr_timing:"auditPrTiming",summary:"auditSummary"};
+    const links=Object.entries(files).map(([k,label])=>{
+      const path=d.hybridUnionSources?.[k];
+      return path===`web/data/${d.runId}/hybrid_union_${k}.csv`?`<a class="button button-secondary" href="${esc(path)}" download>${te(label)} ↓</a>`:"";
+    }).join("");
+    return `<article class="chart-card cmp-chart" data-cmp-kind="hybrid-union"><h3>${te("hybridUnionTitle")}</h3><p>${te("hybridUnionNote")}</p><p>${te("hybridCrossRules")}</p><p>${te("hybridUnionPartition")}</p><div class="table-scroll"><table class="data-table"><thead><tr><th rowspan="2">${te("repo")}</th><th colspan="3">${te("selected")}</th><th colspan="3">${te("pairCount")}</th><th rowspan="2">${te("hybridGitSupplement")}</th><th rowspan="2">${te("hybridPrSupplement")}</th></tr><tr>${[...labels,...labels].map(k=>`<th>${te(k)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><h4>${te("hybridUnionDownloads")}</h4><div class="cmp-vic-downloads">${links}</div><p class="muted">${te("hybridUnionCsvNote")}</p></article>`;
+  }
+  function unionTransitions(d,groups,methods){
+    if(!fullHybrid(d)||!methods.includes("hybrid")||!groups.all.hybrid?.transitions)return "";
+    return `<article class="chart-card cmp-chart" data-cmp-kind="hybrid-transitions"><h3>${te("hybridTransitionTitle")}</h3><p>${te("hybridTransitionNote")}</p>${[groups.all,...groups.repoGroups].map(g=>`<details ${g.id==="*"?"open":""}><summary>${esc(g.label)}</summary><div class="table-scroll"><table class="data-table"><thead><tr><th>Git ↓ / PR →</th>${PAIR_TIMING.map(dest=>`<th>${te(dest)}</th>`).join("")}</tr></thead><tbody>${PAIR_TIMING.map(src=>`<tr><th>${te(src)}</th>${PAIR_TIMING.map(dest=>`<td class="${src!==dest&&g.hybrid.transitions?.[src]?.[dest]>0?"cmp-changed-cell":""}">${fmt(g.hybrid.transitions?.[src]?.[dest])}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>`).join("")}</article>`;
+  }
   function summaryTable(groups,methods,d) {
     const allCandidates=sum(groups.repoGroups.map(g=>number(g.row?.test_candidates)));
-    const matchingKeys=Object.keys(COLORS).filter(k=>methods.some(m=>m==="primary"?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
+    const matchingKeys=Object.keys(COLORS).filter(k=>methods.some(m=>!heuristic(m)?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
     const matchingValue=(v,key)=>v?.matching && Object.hasOwn(v.matching,key)?pair(v.matching[key],v.total):t("na");
     const body=[groups.all,...groups.repoGroups].flatMap(g=>methods.map(method=>{
-      const v=g[method], candidates=g.id==="*"?allCandidates:number(g.row?.test_candidates);
+      const v=g[method], candidates=(method==="vic_original"||(method==="hybrid"&&fullHybrid(d)))?v?.total:g.id==="*"?allCandidates:number(g.row?.test_candidates);
       return `<tr data-cmp-summary-repo="${esc(g.id)}" data-cmp-summary-method="${method}"${g.id==="*"? ' class="cmp-summary-total"':""}><th scope="row">${esc(g.label)}</th><td>${esc(methodLabel(method,d))}</td><td>${esc(fmt(candidates))}</td><td>${esc(fmt(v?.total))}</td><td>${esc(fmt(v?.pairTotal))}</td>
        ${matchingKeys.map(key=>`<td>${esc(matchingValue(v,key))}</td>`).join("")}
        ${TIMING.map(key=>`<td>${esc(v?.timing ? pair(v.timing[key],v.total):t("na"))}</td>`).join("")}</tr>`;
@@ -873,15 +951,15 @@
   function summaryAuditRows(selection) {
     const groups=groupViews(selection.dataset);
     const allCandidates=sum(groups.repoGroups.map(g=>number(g.row?.test_candidates)));
-    const matchingKeys=Object.keys(COLORS).filter(k=>selection.methods.some(m=>m==="primary"?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
+    const matchingKeys=Object.keys(COLORS).filter(k=>selection.methods.some(m=>!heuristic(m)?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
     return [groups.all,...groups.repoGroups].flatMap(g=>selection.methods.map(method=>{
       const v=g[method];
       const row={run_id:selection.runId,mode:selection.mode,repo:g.id==="*"?"All selected repositories":g.id,
         snapshot_sha:g.id==="*"?groups.repoGroups.map(x=>`${x.id}: ${x.row?.sha ?? "N/A"}`).join("\n"):(g.row?.sha ?? "N/A"),
-        method:method==="primary"?"Assertion":"Vic Baseline",
+        method:method==="vic_original"?"Vic Original":method==="hybrid"?(fullHybrid(selection.dataset)?"Hybrid Union v2":"Wilson pairing + Vic timing"):method==="primary"?"Assertion":"Vic Baseline",
         baseline_schema_version:method==="baseline"?baselineVersion(selection.dataset):null,
         baseline_policy:method==="baseline"?baselinePolicyId(selection.dataset):null,
-        target_basis:method==="baseline"?"snapshot":observationBasis(selection.dataset),
+        target_basis:heuristic(method)?"snapshot":observationBasis(selection.dataset),
         test_candidates:g.id==="*"?allCandidates:number(g.row?.test_candidates),rq1_selected:number(v?.total),
         pairs_or_links:number(v?.pairTotal)};
       for(const [prefix,keys,values,total] of [["matching",matchingKeys,v?.matching,v?.total],
@@ -899,11 +977,12 @@
   }
   function stageDownload(d,n) {
     const exporter=window.RQ1_AUDIT_EXPORTS;
-    const available=exporter?.available(d,n)===true;
+    const sharedSelected=[...state.methods].some(m=>m!=="vic_original"&&!(m==="hybrid"&&fullHybrid(d)));
+    const available=sharedSelected && exporter?.available(d,n)===true;
     const native=exporter?.nativeAvailable(d,n)===true;
     const original=exporter?.nativeOriginal(d,n);
     const title=["","auditDiscovery","auditPairs","auditTiming","auditSummary","auditPrTiming"][n];
-    const note=native ? "auditNativeNote" : available ? n===1 ? d.auditProvenance?.discovery==="derived-verified" ? "auditDiscoveryDerived" : "auditDiscoveryNote" :
+    const note=fullHybrid(d)?"hybridUnionCsvNote":!sharedSelected?"vicOriginalSharedCsv":native ? "auditNativeNote" : available ? n===1 ? d.auditProvenance?.discovery==="derived-verified" ? "auditDiscoveryDerived" : "auditDiscoveryNote" :
       n===2 ? "auditPairsNote" : n===3 ? "auditTimingNote" : n===5 ? "auditPrTimingNote" : "auditSummaryNote" :
       d.auditLocalOnly||d.pairsLocalOnly ? "auditPublic" : "auditUnavailable";
     return `<div class="cmp-stage-download"><div class="cmp-stage-download-actions"><button type="button" class="button button-secondary" data-cmp-audit-stage="${n}"${available?"":" disabled"}>${te(title)} ↓</button>${original?`<a class="button button-secondary" data-cmp-native-csv="${n}" href="${esc(original)}" download>${te("auditOriginal")} ↓</a>`:""}</div><small role="status" data-cmp-audit-status="${n}">${te(note)}</small></div>`;
@@ -913,7 +992,8 @@
       button.addEventListener("click",async()=>{
         const exporter=window.RQ1_AUDIT_EXPORTS;
         const n=Number(button.dataset.cmpAuditStage);
-        const selection=activeSelection();
+        const current=activeSelection();
+        const selection={...current,methods:current.methods.filter(m=>!(m==="hybrid"&&fullHybrid(current.dataset)))};
         if(!exporter?.available(selection.dataset,n)) return;
         const key=s=>JSON.stringify([s.runId,s.mode,s.repos,s.methods,s.basis]);
         const status=target.querySelector?.(`[data-cmp-audit-status="${n}"]`);
@@ -922,7 +1002,7 @@
         try{
           const native=exporter.nativeAvailable(selection.dataset,n);
           const data=native?await exporter.loadNative(selection.dataset,n):n===4?null:await exporter.load(selection.dataset,n);
-          if(key(selection)!==key(activeSelection()))throw new Error("Selection changed");
+          if(key(selection)!==key({...activeSelection(),methods:activeSelection().methods.filter(m=>!(m==="hybrid"&&fullHybrid(activeSelection().dataset)))}))throw new Error("Selection changed");
           const rows=native?exporter.nativeRows(data,selection,n):n===1?exporter.discoveryRows(data,selection):n===2?exporter.pairingRows(data,selection):
             n===3?exporter.timingRows(data,selection):summaryAuditRows(selection);
           const suffix=["","test_files","pairs","timing","summary","pr_timing"][n];
@@ -937,7 +1017,7 @@
     }
   }
   function prDetailsPanel(d) {
-    const available=window.RQ1_AUDIT_EXPORTS?.nativeAvailable(d,5)===true;
+    const available=[...state.methods].some(m=>m!=="vic_original"&&!(m==="hybrid"&&fullHybrid(d)))&&window.RQ1_AUDIT_EXPORTS?.nativeAvailable(d,5)===true;
     return `<article class="chart-card cmp-chart" data-cmp-kind="prDetail"><div class="cmp-chart-heading"><h3>${te("prDetailTitle")}</h3></div>
       <p class="section-subtitle">${te("prDetailDesc")}</p>${stageDownload(d,5)}
       ${available?`<details data-cmp-pr-detail><summary>${te("prDetailPreview")}</summary>
@@ -1001,6 +1081,8 @@
     });
   }
   function stage(n,title,desc,content) {
+    if(state.methods.has("hybrid")&&fullHybrid(activeDataset))desc=({1:"hybridUnionStageDiscovery",2:"hybridUnionStagePairing",3:"hybridUnionPRDesc",4:"hybridUnionStageSummary"})[n]||desc;
+    else if(state.methods.has("vic_original")) desc=({1:"originalStageDiscoveryDesc",2:"originalStagePairingDesc",3:"originalStageTimingDesc",4:"originalStageSummaryDesc"})[n]||desc;
     return `<div class="cmp-stage" data-cmp-stage="${n}" id="rq1-stage-${n}"><div class="cmp-stage-heading"><span class="cmp-stage-number">0${n}</span><div class="cmp-stage-copy"><h3>${te(title)}</h3><p>${te(desc)}</p>${n===1?'<a class="cmp-measured-flow-link" href="#measured-flow">'+te("openMeasuredFlow")+' <span aria-hidden="true">↘</span></a>':""}</div>${stageDownload(activeDataset,n)}</div>${content}</div>`;
   }
   function renderResearchFlow(d) {
@@ -1009,7 +1091,7 @@
     window.RQ1_RESEARCH_FLOW.render(target,{dataset:d,runId:d?datasetId(d):null,mode:state.mode,
       repos:d?[...state.repos].sort():[],methods:d?METHODS.filter(m=>state.methods.has(m)&&methodAvailable(d,m)):[],
       basis:d?observationBasis(d):"origin",scale:state.scale,locale,
-      methodLabels:d?{assertion:methodLabel("primary",d),baseline:methodLabel("baseline",d)}:{}});
+      methodLabels:d?{assertion:methodLabel("primary",d),baseline:methodLabel("baseline",d),vic_original:methodLabel("vic_original",d),hybrid:methodLabel("hybrid",d)}:{}});
   }
   function renderResults(d) {
     const target=byId("cmp-results");
@@ -1019,7 +1101,7 @@
     const downloads=downloadActions(d);
     const groups=groupViews(d);
     const pending=(currentData?.configured?.methodReady ?? currentData?.configured?.ready)!==true;
-    const pendingNote=pending?`<div class="note warning" role="status">${te("currentPending")}</div>`:"";
+    const pendingNote=(activeThree()&&!fullHybrid(d)&&methodAvailable(d,"hybrid")?`<p class="note warning">${te("hybridUnionPending")}</p>`:"")+(currentData?.configured?.requestedMethods?.includes("vic_original")&&!methodAvailable(d,"vic_original")?`<p class="note">${te("vicOriginalPending")}</p>`:"")+(pending?`<div class="note warning" role="status">${te("currentPending")}</div>`:"")+(currentData?.configured?.requestedMethods?.includes("hybrid")&&!methodAvailable(d,"hybrid")?`<p class="note">${te("hybridPending")}</p>`:"");
     if (!state.repos.size || !state.methods.size) {
       const discovery = state.repos.size
         ? stage(1,"stageDiscovery","stageDiscoveryDesc",repositoryComposition(d)+discoveryChart(d,groups)) : "";
@@ -1035,20 +1117,22 @@
     const warning=methods.includes("baseline") && missing.length ? `<div class="note warning" role="status">${missing.length===groups.repoGroups.length?te("legacyPending"):te("partialData",{repos:missing.join(", ")})}</div>` : "";
     const breeze=state.mode==="automatic" && state.repos.has("apache-airflow")
       ? `<div class="note">${te(BREEZE_SCOPE_POLICIES.has(d.automaticScopePolicy) ? "breezeCurrentRun" : "breezeOlderRun")}</div>` : "";
-    const matchKeys=Object.keys(COLORS).filter(k=>methods.some(m=>m==="primary"?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
+    const matchKeys=Object.keys(COLORS).filter(k=>methods.some(m=>!heuristic(m)?Object.hasOwn(MATCH_PRIMARY,k):MATCH_BASELINE.includes(k)));
     const legacyPr=groups.repoGroups.some(g=>g.baseline.pr&&!g.baseline.prEvidence);
+    const incompleteHybrid=groups.repoGroups.filter(g=>(observationBasis(d)==="snapshot" && d.targetBasis==="origin"?g.row?.rq1_snapshot_baseline:g.row)?.rq1_vic_hybrid?.vicHistoryStatus==="unavailable").map(g=>g.id);
+    const hybridNote=(methods.includes("vic_original")?`<p class="note" data-cmp-vic-original-note>${te("vicOriginalNote")}</p>`:"")+(methods.includes("hybrid")?`<p class="note" data-cmp-hybrid-note>${te(fullHybrid(d)?"hybridUnionNote":"hybridNote")}</p>${incompleteHybrid.length?`<p class="note warning">${te(fullHybrid(d)?"hybridHistoryPartial":"hybridHistoryUnavailable",{repos:incompleteHybrid.join(", ")})}</p>`:""}`:"");
     const extras=methods.includes("baseline") && (groups.repoGroups.some(g=>g.baseline.rules)||legacyPr) ? `<details class="panel cmp-extra-panel"><summary>${te("supplementaryMethods")}</summary><div class="cmp-extra-grid">
       ${groups.repoGroups.some(g=>g.baseline.rules)?chart(d,groups,["baseline"],"rules",baselineVersion(d)===2?RULES_V2:NAME_RULES,"ruleTitle","ruleDesc"):""}
       ${legacyPr?chart(d,groups,["baseline"],"pr",PR_TIMING,"prTitle","prDesc"):""}</div></details>`:"";
-    target.innerHTML=`${pendingNote}<div class="cmp-context"><div><span class="eyebrow">${te("scope")}</span><strong>${te("selectedCount",{count:fmt(groups.all.primary.total)})}</strong><span>${te("candidateCount",{count:fmt(candidates)})}</span><span>${te("selectedRepos",{count:fmt(groups.repoGroups.length)})} · ${te(state.mode)} · ${esc(datasetId(d))}</span><span class="badge badge-neutral">${te(methods.length===2?"shared":"singleMethod")}</span></div>${downloads}</div>
+    target.innerHTML=`${pendingNote}<div class="cmp-context"><div><span class="eyebrow">${te("scope")}</span><strong>${fullHybrid(d)&&methods.includes("hybrid")?"Wilson: "+fmt(groups.all.primary.total)+" / Vic: "+fmt(groups.all.vic_original.total)+" / Hybrid: "+fmt(groups.all.hybrid.total):methods.includes("vic_original")?te("vicWilsonShared")+": "+fmt(groups.all.primary.total)+" / "+te("vicOriginalBefore")+": "+fmt(groups.all.vic_original.total):te("selectedCount",{count:fmt(groups.all.primary.total)})}</strong><span>${te("candidateCount",{count:fmt(candidates)})}</span><span>${te("selectedRepos",{count:fmt(groups.repoGroups.length)})} · ${te(state.mode)} · ${esc(datasetId(d))}</span><span class="badge badge-neutral">${te(fullHybrid(d)&&methods.includes("hybrid")?"hybridUnionDiscovery":methods.includes("vic_original")?"vicIndependent":methods.length>1?"shared":"singleMethod")}</span></div>${downloads}</div>
       ${scopePanel(d,groups)}<p class="muted cmp-file-count-note">${te("fileCountsNote")}</p>${breeze}${warning}
-      ${stage(1,"stageDiscovery","stageDiscoveryDesc",repositoryComposition(d)+discoveryChart(d,groups))}
-      ${stage(2,"stagePairing","stagePairingDesc",(methods.includes("baseline")&&baselineVersion(d)?`<p class="chart-note"><strong>${esc(baselineMethodLabel(d))}</strong> · ${esc(baselinePolicyNote(d))}</p>`:"")+chart(d,groups,methods,"matching",matchKeys,"coverageTitle","coverageDesc")+`<div class="note">${te("coverageNote")}</div>`)}
-      ${stage(3,"stageTiming","stageTimingDesc",chart(d,groups,methods,"timing",TIMING,"timingTitle","timingDesc")+
+      ${stage(1,"stageDiscovery","stageDiscoveryDesc",repositoryComposition(d)+discoveryChart(d,groups)+vicOriginalDiscovery(d,groups,methods)+unionPanel(d,groups,methods))}
+      ${stage(2,"stagePairing","stagePairingDesc",(methods.includes("baseline")&&baselineVersion(d)?`<p class="chart-note"><strong>${esc(baselineMethodLabel(d))}</strong> · ${esc(baselinePolicyNote(d))}</p>`:"")+hybridNote+chart(d,groups,methods,"matching",matchKeys,"coverageTitle","coverageDesc")+`<div class="note">${te("coverageNote")}</div>`)}
+      ${stage(3,"stageTiming","stageTimingDesc",(methods.includes("hybrid")?`<p class="chart-note">${te(fullHybrid(d)?"hybridUnionNote":"hybridNote")}</p>`:"")+chart(d,groups,methods,"timing",TIMING,"timingTitle","timingDesc")+
         chart(d,groups,methods,"pairGit",PAIR_TIMING,"pairGitTitle","pairGitDesc")+
         chart(d,groups,methods,"pairAdjusted",PAIR_TIMING,"pairAdjustedTitle","pairAdjustedDesc")+
         (groups.repoGroups.some(g=>methods.some(m=>g[m]?.prEvidence))?chart(d,groups,methods,"prEvidence",PR_TIMING,"prEvidenceTitle","prEvidenceDesc"):"")+
-        prDetailsPanel(d))}
+        unionTransitions(d,groups,methods)+prDetailsPanel(d))}
       ${stage(4,"stageSummary","stageSummaryDesc",summaryTable(groups,methods,d))}
       ${extras}${provenance(d,groups)}`;
     window.RQ1_SUMMARY_CSV?.bind(target,[d]);
@@ -1144,5 +1228,5 @@
   window.renderRQ1Comparison=(data,language="en")=>{currentData=data;locale=language;render();};
   window.RQ1_ACTIVE_SELECTION=activeSelection;
   // Data-only projections are useful for regression tests and independent reconciliation.
-  window.RQ1_METHOD_COMPARISON=Object.freeze({primaryView,snapshotView,baselineView,aggregate,baselineVersion,baselineMethodLabel,baselinePolicyId});
+  window.RQ1_METHOD_COMPARISON=Object.freeze({primaryView,snapshotView,baselineView,originalView,hybridView,aggregate,baselineVersion,baselineMethodLabel,baselinePolicyId});
 })();

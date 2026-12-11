@@ -1,0 +1,75 @@
+{
+  "categories": [
+    "Linked",
+    "Ambiguous",
+    "Unmatched",
+    "Unsupported"
+  ],
+  "id": "vic_original_matching",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "candidates": 1987,
+      "repo": "apache-airflow",
+      "total": 1987,
+      "values": {
+        "Ambiguous": 40,
+        "Linked": 1864,
+        "Unmatched": 83,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 136,
+      "repo": "apache-libcloud",
+      "total": 136,
+      "values": {
+        "Ambiguous": 3,
+        "Linked": 132,
+        "Unmatched": 1,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 90,
+      "repo": "apache-iceberg-python",
+      "total": 90,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 76,
+        "Unmatched": 14,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 42,
+      "repo": "apache-burr",
+      "total": 42,
+      "values": {
+        "Ambiguous": 0,
+        "Linked": 25,
+        "Unmatched": 17,
+        "Unsupported": 0
+      }
+    },
+    {
+      "available": true,
+      "candidates": 1125,
+      "repo": "apache-superset",
+      "total": 1125,
+      "values": {
+        "Ambiguous": 162,
+        "Linked": 684,
+        "Unmatched": 279,
+        "Unsupported": 0
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "targetBasis": "snapshot",
+  "unit": "files"
+}

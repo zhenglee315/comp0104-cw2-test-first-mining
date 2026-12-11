@@ -231,7 +231,8 @@ if __name__ == "__main__":
         production_include_folders={},  # Optional per-repository exceptions for RQ1 module matching.
         auto_detect_production_modules=False,  # Check wheel membership and production callers for skipped Python files.
         target_basis="origin",  # Match the first committed test source and retain snapshot matches for comparison.
-        methods=["assertion", "baseline"],  # Or ["assertion"] (ours) / ["baseline"] (Vic only).
+        methods=["assertion", "vic_original", "hybrid"],  # Method 1 Wilson; 2 original Vic; 3 discovery/pair union; Vic priority + Wilson Before.
+        vic_history_fetch=True,  # Vic -M50% history may need absent historical blobs; explicit Vic-timing-only acquisition.
         # Layout hints for resolving duplicate names and package initializers.
         # These do NOT restrict the shared eligible Python production population.
         name_baseline_source_folders={

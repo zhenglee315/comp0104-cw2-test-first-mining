@@ -1,0 +1,1086 @@
+{
+  "categories": [
+    "Before",
+    "Same",
+    "After",
+    "Unclear",
+    "History unresolved"
+  ],
+  "id": "pair_git_timing",
+  "kind": "stacked",
+  "rows": [
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 801,
+      "values": {
+        "After": 233,
+        "Before": 0,
+        "History unresolved": 2,
+        "Same": 566,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 1339,
+      "values": {
+        "After": 317,
+        "Before": 183,
+        "History unresolved": 127,
+        "Same": 712,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 2302,
+      "values": {
+        "After": 441,
+        "Before": 275,
+        "History unresolved": 325,
+        "Same": 1261,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 2238,
+      "values": {
+        "After": 539,
+        "Before": 393,
+        "History unresolved": 0,
+        "Same": 1306,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 789,
+      "values": {
+        "After": 231,
+        "Before": 0,
+        "History unresolved": 2,
+        "Same": 556,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 1325,
+      "values": {
+        "After": 316,
+        "Before": 182,
+        "History unresolved": 124,
+        "Same": 703,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 2260,
+      "values": {
+        "After": 432,
+        "Before": 269,
+        "History unresolved": 317,
+        "Same": 1242,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 2202,
+      "values": {
+        "After": 530,
+        "Before": 385,
+        "History unresolved": 0,
+        "Same": 1287,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 801,
+      "values": {
+        "After": 233,
+        "Before": 0,
+        "History unresolved": 2,
+        "Same": 566,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 1339,
+      "values": {
+        "After": 317,
+        "Before": 183,
+        "History unresolved": 127,
+        "Same": 712,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "targetBasis": "origin",
+      "total": 2302,
+      "values": {
+        "After": 441,
+        "Before": 275,
+        "History unresolved": 325,
+        "Same": 1261,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 2238,
+      "values": {
+        "After": 539,
+        "Before": 393,
+        "History unresolved": 0,
+        "Same": 1306,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 19,
+      "values": {
+        "After": 13,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 6,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 58,
+      "values": {
+        "After": 25,
+        "Before": 5,
+        "History unresolved": 5,
+        "Same": 23,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 140,
+      "values": {
+        "After": 64,
+        "Before": 3,
+        "History unresolved": 1,
+        "Same": 71,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 153,
+      "values": {
+        "After": 71,
+        "Before": 7,
+        "History unresolved": 1,
+        "Same": 73,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 19,
+      "values": {
+        "After": 13,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 6,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 58,
+      "values": {
+        "After": 25,
+        "Before": 5,
+        "History unresolved": 5,
+        "Same": 23,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 140,
+      "values": {
+        "After": 64,
+        "Before": 3,
+        "History unresolved": 1,
+        "Same": 71,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 153,
+      "values": {
+        "After": 71,
+        "Before": 7,
+        "History unresolved": 1,
+        "Same": 73,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 19,
+      "values": {
+        "After": 13,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 6,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 58,
+      "values": {
+        "After": 25,
+        "Before": 5,
+        "History unresolved": 5,
+        "Same": 23,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "targetBasis": "origin",
+      "total": 140,
+      "values": {
+        "After": 64,
+        "Before": 3,
+        "History unresolved": 1,
+        "Same": 71,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 153,
+      "values": {
+        "After": 71,
+        "Before": 7,
+        "History unresolved": 1,
+        "Same": 73,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 78,
+      "values": {
+        "After": 35,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 43,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 115,
+      "values": {
+        "After": 48,
+        "Before": 19,
+        "History unresolved": 2,
+        "Same": 46,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 122,
+      "values": {
+        "After": 50,
+        "Before": 2,
+        "History unresolved": 15,
+        "Same": 55,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 135,
+      "values": {
+        "After": 61,
+        "Before": 19,
+        "History unresolved": 0,
+        "Same": 55,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 74,
+      "values": {
+        "After": 31,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 43,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 108,
+      "values": {
+        "After": 44,
+        "Before": 16,
+        "History unresolved": 2,
+        "Same": 46,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 111,
+      "values": {
+        "After": 41,
+        "Before": 1,
+        "History unresolved": 15,
+        "Same": 54,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 122,
+      "values": {
+        "After": 52,
+        "Before": 16,
+        "History unresolved": 0,
+        "Same": 54,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 74,
+      "values": {
+        "After": 31,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 43,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 108,
+      "values": {
+        "After": 44,
+        "Before": 16,
+        "History unresolved": 2,
+        "Same": 46,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "origin",
+      "total": 111,
+      "values": {
+        "After": 41,
+        "Before": 1,
+        "History unresolved": 15,
+        "Same": 54,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 122,
+      "values": {
+        "After": 52,
+        "Before": 16,
+        "History unresolved": 0,
+        "Same": 54,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 25,
+      "values": {
+        "After": 16,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 9,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 31,
+      "values": {
+        "After": 19,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 12,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 37,
+      "values": {
+        "After": 22,
+        "Before": 0,
+        "History unresolved": 1,
+        "Same": 14,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 40,
+      "values": {
+        "After": 24,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 16,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 24,
+      "values": {
+        "After": 16,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 8,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 30,
+      "values": {
+        "After": 19,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 11,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 34,
+      "values": {
+        "After": 20,
+        "Before": 0,
+        "History unresolved": 1,
+        "Same": 13,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 37,
+      "values": {
+        "After": 22,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 15,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 25,
+      "values": {
+        "After": 16,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 9,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 31,
+      "values": {
+        "After": 19,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 12,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-burr",
+      "targetBasis": "origin",
+      "total": 35,
+      "values": {
+        "After": 20,
+        "Before": 0,
+        "History unresolved": 1,
+        "Same": 14,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 38,
+      "values": {
+        "After": 22,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 16,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 869,
+      "values": {
+        "After": 597,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 272,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "included",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1260,
+      "values": {
+        "After": 824,
+        "Before": 103,
+        "History unresolved": 18,
+        "Same": 315,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 1322,
+      "values": {
+        "After": 844,
+        "Before": 26,
+        "History unresolved": 32,
+        "Same": 420,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "included",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1607,
+      "values": {
+        "After": 1028,
+        "Before": 132,
+        "History unresolved": 0,
+        "Same": 447,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 788,
+      "values": {
+        "After": 538,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 250,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1118,
+      "values": {
+        "After": 758,
+        "Before": 56,
+        "History unresolved": 14,
+        "Same": 290,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 1187,
+      "values": {
+        "After": 773,
+        "Before": 13,
+        "History unresolved": 22,
+        "Same": 379,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "automatic",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1415,
+      "values": {
+        "After": 944,
+        "Before": 70,
+        "History unresolved": 0,
+        "Same": 401,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 786,
+      "values": {
+        "After": 536,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 250,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": true,
+      "method": "assertion",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1116,
+      "values": {
+        "After": 756,
+        "Before": 56,
+        "History unresolved": 14,
+        "Same": 290,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "targetBasis": "origin",
+      "total": 1164,
+      "values": {
+        "After": 750,
+        "Before": 13,
+        "History unresolved": 22,
+        "Same": 379,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "hybridPolicyVersion": 2,
+      "manualConfigured": true,
+      "method": "hybrid",
+      "mode": "manual",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 1392,
+      "values": {
+        "After": 921,
+        "Before": 70,
+        "History unresolved": 0,
+        "Same": 401,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": null,
+      "method": "vic_original",
+      "mode": "standalone",
+      "repo": "apache-airflow",
+      "targetBasis": "snapshot",
+      "total": 1864,
+      "values": {
+        "After": 381,
+        "Before": 269,
+        "History unresolved": 0,
+        "Same": 1214,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": null,
+      "method": "vic_original",
+      "mode": "standalone",
+      "repo": "apache-libcloud",
+      "targetBasis": "snapshot",
+      "total": 132,
+      "values": {
+        "After": 56,
+        "Before": 3,
+        "History unresolved": 1,
+        "Same": 71,
+        "Unclear": 1
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": null,
+      "method": "vic_original",
+      "mode": "standalone",
+      "repo": "apache-iceberg-python",
+      "targetBasis": "snapshot",
+      "total": 76,
+      "values": {
+        "After": 25,
+        "Before": 1,
+        "History unresolved": 0,
+        "Same": 50,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": null,
+      "method": "vic_original",
+      "mode": "standalone",
+      "repo": "apache-burr",
+      "targetBasis": "snapshot",
+      "total": 25,
+      "values": {
+        "After": 12,
+        "Before": 0,
+        "History unresolved": 0,
+        "Same": 13,
+        "Unclear": 0
+      }
+    },
+    {
+      "available": true,
+      "manualConfigured": null,
+      "method": "vic_original",
+      "mode": "standalone",
+      "repo": "apache-superset",
+      "targetBasis": "snapshot",
+      "total": 684,
+      "values": {
+        "After": 357,
+        "Before": 13,
+        "History unresolved": 0,
+        "Same": 314,
+        "Unclear": 0
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "timingScope": "pair",
+  "unit": "pairs"
+}

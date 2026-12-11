@@ -37,16 +37,18 @@ class _MissingLocalBlobs(RuntimeError):
 def normalize_rq1_methods(methods: Iterable[str] | None = None, *, name_baseline: bool | None = None
                           ) -> tuple[str, ...]:
     """Select RQ1 methods in a stable order, retaining the legacy comparator flag."""
-    supported = ("assertion", "baseline")
+    supported = ("assertion", "baseline", "vic_original", "hybrid")
     if name_baseline is not None and type(name_baseline) is not bool:
         raise ValueError("name_baseline must be True or False.")
     if methods is None:
-        return supported if name_baseline else ("assertion",)
+        return ("assertion", "baseline") if name_baseline else ("assertion",)
     if isinstance(methods, (str, bytes, Mapping)) or not isinstance(methods, Iterable):
-        raise ValueError("Pass methods as a nonempty iterable of 'assertion' and/or 'baseline'.")
+        raise ValueError("Pass methods as a nonempty iterable of 'assertion', 'baseline', 'vic_original', and 'hybrid'.")
     selected = tuple(methods)
     if not selected or any(not isinstance(method, str) or method not in supported for method in selected):
-        raise ValueError("Pass methods as a nonempty iterable of 'assertion' and/or 'baseline'.")
+        raise ValueError("Pass methods as a nonempty iterable of 'assertion', 'baseline', 'vic_original', and 'hybrid'.")
+    if ({"hybrid","vic_original"} & set(selected)) and "assertion" not in selected:
+        raise ValueError("Hybrid and integrated Vic Original require Assertion in the same run.")
     if name_baseline is not None and name_baseline != ("baseline" in selected):
         raise ValueError("methods and name_baseline select different naming comparators.")
     return tuple(method for method in supported if method in selected)
@@ -1427,7 +1429,7 @@ class RepoTestAnalysis:
                       name_baseline_test_folders: Iterable[str] = (),
                       name_baseline_source_folders: Iterable[str] = (),
                       methods: Iterable[str] | None = None, known_test_paths: Iterable[str] = (),
-                      pr_mode: str = "local", rq1_cache_dir=None):
+                      pr_mode: str = "local", rq1_cache_dir=None, vic_history_fetch=False):
         """Analyze retained tests without treating known out-of-scope tests as production."""
         selections = {
             mode: paths if isinstance(paths, Mapping) else
@@ -1443,12 +1445,12 @@ class RepoTestAnalysis:
             selections, include_pairs=include_pairs, include_timing=include_timing, target_basis=target_basis,
             name_baseline=name_baseline, name_baseline_test_folders=name_baseline_test_folders,
             name_baseline_source_folders=name_baseline_source_folders, methods=methods, pr_mode=pr_mode,
-            rq1_cache_dir=rq1_cache_dir)
+            rq1_cache_dir=rq1_cache_dir, vic_history_fetch=vic_history_fetch)
 
     def compare(self, retained_paths: Mapping, *, include_pairs: bool = False, include_timing: bool = True,
                 target_basis: str = "snapshot", name_baseline: bool | None = None,
                 name_baseline_test_folders: Iterable[str] = (), name_baseline_source_folders: Iterable[str] = (),
-                methods: Iterable[str] | None = None, pr_mode: str = "local", rq1_cache_dir=None):
+                methods: Iterable[str] | None = None, pr_mode: str = "local", rq1_cache_dir=None, vic_history_fetch=False):
         """
             Compare test files against the full production index at the pinned revision.
 
@@ -1461,7 +1463,7 @@ class RepoTestAnalysis:
             :param name_baseline: Also compare a Vic-derived pinned filename Baseline on exactly the
                                   selected cohort. Its heuristic links never modify assertion targets
                                   and it is reported only when Git timing is enabled.
-            :param methods: Select assertion, baseline, or both. Baseline alone observes the pinned
+            :param methods: Select assertion, legacy baseline, Vic Original, and Hybrid. Baseline alone observes the pinned
                             snapshot and skips assertion analysis. The naming method computes the
                             Git order of its own links.
             :param name_baseline_test_folders: Optional relative test roots for Baseline layout ties.
@@ -1473,6 +1475,10 @@ class RepoTestAnalysis:
             raise ValueError("target_basis must be origin or snapshot.")
         selected_methods = normalize_rq1_methods(methods, name_baseline=name_baseline)
         name_baseline = "baseline" in selected_methods
+        hybrid = "hybrid" in selected_methods
+        original = "vic_original" in selected_methods
+        requested_pairs = include_pairs
+        include_pairs = include_pairs or hybrid
         include_timing = include_timing or include_pairs
         pr_mode = normalize_pr_mode(pr_mode)
         pr_timing = (PRTiming(self._control.repo_path, mode=pr_mode, remote=self._control.remote,
@@ -1482,6 +1488,31 @@ class RepoTestAnalysis:
         for mode, paths in retained_paths.items():
             filters = paths if isinstance(paths, Mapping) else {}
             selections[mode] = {p: frozenset(filters.get(p) or ()) for p in paths if p in self.tests}
+        def with_vic(summaries, rows, observations):
+            if not (hybrid or original):
+                return summaries, rows if requested_pairs else []
+            from .rq1_vic_hybrid import attach_vic_hybrid
+            detail = None
+            if original:
+                from . import rq1_vic_original
+                with span("vic_original_discovery_pairing"):
+                    detail = rq1_vic_original.collect(self)
+            union_audit = None
+            if hybrid and original:
+                from .rq1_hybrid_union import attach_union
+                timer, union_audit = attach_union(self, observations, selections, detail,
+                    history_fetch=vic_history_fetch, pr_mode=pr_mode, pr_timing=pr_timing, rq1_cache_dir=rq1_cache_dir)
+            else:
+                timer = attach_vic_hybrid(self, observations if hybrid else [],
+                          history_fetch=vic_history_fetch, pr_mode=pr_mode,
+                          additional_pairs=rq1_vic_original.pair_set(detail) if original else ())
+            if original:
+                detail = rq1_vic_original.finish(detail, timer)
+                for summary in summaries.values():
+                    summary["rq1_vic_original"] = detail["summary"]
+                return (summaries, rows if requested_pairs else [], detail, union_audit) if union_audit is not None else (summaries, rows if requested_pairs else [], detail)
+            return summaries, rows if requested_pairs else []
+
         if "assertion" not in selected_methods:
             # Do not synthesize assertion counters, evidence or module targets
             # from filename links. Build just the common cohort and attach the
@@ -1538,7 +1569,7 @@ class RepoTestAnalysis:
                 attach_name_baseline(self, selections, snapshot_summary, snapshot_rows,
                                      test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders,
                                      pr_timing=pr_timing)
-            return snapshot_summary, snapshot_rows
+            return with_vic(snapshot_summary, snapshot_rows, [(snapshot_summary, snapshot_rows)])
 
         from .rq1_origin import collect_origin_results
         with span("origin_replay"):
@@ -1571,7 +1602,7 @@ class RepoTestAnalysis:
             attach_name_baseline(self, selections, summaries, rows,
                                  test_folders=name_baseline_test_folders, source_folders=name_baseline_source_folders,
                                  pr_timing=pr_timing)
-        return summaries, rows
+        return with_vic(summaries, rows, [(summaries, rows), (snapshot_summary, snapshot_rows)])
 
     def _summarize_matches(self, selections, matches, history, include_pairs, include_timing, snapshot_edges,
                            *, origins=None, pr_timing=None):

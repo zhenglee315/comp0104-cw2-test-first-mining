@@ -440,6 +440,8 @@ class SharedPRTimingTest(unittest.TestCase):
         args, options = calls[0]
         self.assertIn("--no-write-fetch-head", args)
         self.assertEqual(options["env"]["GIT_TERMINAL_PROMPT"], "0")
+        self.assertEqual(options["env"]["LC_ALL"], "C")
+        self.assertEqual(options["env"]["LANG"], "C")
         self.assertEqual(options["timeout"], 180)
 
 

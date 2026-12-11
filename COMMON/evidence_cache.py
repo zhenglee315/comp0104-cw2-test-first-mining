@@ -81,7 +81,7 @@ def _implementation_fingerprint() -> str:
     digest = sha256()
     sources = [*_ROOT.joinpath("COMMON").rglob("*.py"),
                *_ROOT.joinpath("Wilson", "scripts").rglob("*.py"),
-               _ROOT / "pyproject.toml", _ROOT / "uv.lock"]
+               _ROOT / "pyproject.toml", _ROOT / "uv.lock", _ROOT / "Vic/scripts/mine.py"]
     for source in sorted(sources):
         if source.is_file():
             digest.update(_canonical(str(source.relative_to(_ROOT))))
@@ -241,7 +241,7 @@ class DiskEvidenceCache:
                     pass
 
 
-_RETRYABLE_STATUS = {"git_error", "no_ref", "origin_unverified", "ambiguous_ref"}
+_RETRYABLE_STATUS = {"git_error", "no_ref", "origin_unverified", "ambiguous_ref", "no_ref_or_history"}
 _RETRYABLE_TEXT = re.compile(
     r"historical source unavailable|missing local|missing git blob|missing blob|"
     r"unable to (?:read|enumerate|trace|determine)|could not be (?:read|verified)|"
@@ -257,6 +257,8 @@ def contains_retryable_evidence(value: Any) -> bool:
     if isinstance(value, Mapping):
         for key, item in value.items():
             if key in {"git_detail_status", "git_diffs_unavailable", "git_reference_unavailable"} and item:
+                return True
+            if key in {"vicHistoryStatus","historyStatus"} and item == "unavailable":
                 return True
             if key == "rq1_git_incomplete_files" and isinstance(item, int) and item > 0:
                 return True

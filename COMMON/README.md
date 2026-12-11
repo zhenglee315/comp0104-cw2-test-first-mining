@@ -359,3 +359,8 @@ The main workflow enables all six chart switches. Set `csv_summary=True` to also
 The shared `MatchTreeSitter.graph_results()` and the standalone graph CLI still support the separate test-function chart and detailed file-category switches.
 
 For method-specific output, the shared Figures 0–3 are rendered once. Figure 4/5 are Assertion matching/timing and Figure 6/7 are Baseline matching/timing (all selected-file denominator). Figures 8/9 use the same actual pair denominator per method and basis before/after verified PR refinement, not selected files. The archive lists `requestedMethods`, `completedMethods` and the actual figure outputs. `rq1Complete` retains assertion-complete semantics; a complete Baseline-only run is a distinct measured method run, not missing data.
+
+- `rq1_vic_hybrid.py`: independent Vic chronological earliest-add and PR timing adapter; historical Hybrid v1 retimes Wilson pairs.
+- `rq1_hybrid_union.py`: active Full Hybrid v2 discovery/link union and asymmetric Before supplementation, with stdlib validation in `hybrid_union_contract.py`. See [hybrid methodology](../Wilson/HYBRID_TIMING.md).
+
+- `rq1_vic_original.py`: independent Vic original scope, direct standalone name/code functions, and Vic chronology; see [three-method design](../Wilson/VIC_ORIGINAL.md).

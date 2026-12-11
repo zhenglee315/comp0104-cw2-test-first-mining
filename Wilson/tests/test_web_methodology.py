@@ -69,6 +69,15 @@ for (const [locale,title,breezeTitle,codeTitle] of [
   for(const layer of ['07','08'])assert.match(mounts.steps.innerHTML,new RegExp('step-number">'+layer+'<'));
   assert.match(mounts.steps.innerHTML,/pr_adjusted_timing/);
   assert.match(mounts.steps.innerHTML,/scripts\/flow_metrics\.py/);
+  assert.match(mounts.steps.innerHTML,/id="hybrid-method-steps"/);
+  assert.match(mounts.rules.innerHTML,/id="hybrid-timing-rules"/);
+  assert.match(mounts.rules.innerHTML,/data-hybrid-priority-table/);
+  const hybridTable=mounts.rules.innerHTML.split('data-hybrid-priority-table')[1].split('</table>')[0];
+  assert.match(hybridTable,/<td>Same<\/td><td>Before<\/td><td>Before<\/td>/);
+  assert.match(hybridTable,/<td>History unresolved<\/td><td>Before<\/td><td>Before<\/td>/);
+  assert.match(hybridTable,/<td>After<\/td><td>[^<]+<\/td><td>After<\/td>/);
+  assert.ok(mounts.rules.innerHTML.includes({en:'Wilson supplement',th:'Wilson เพิ่มเติม','zh-CN':'Wilson 补充'}[locale]));
+  assert.match(mounts.rules.innerHTML,/hybrid_union_contract\.py/);
   assert.match(mounts.rules.innerHTML,/R12 · L7/);
   assert.match(mounts.rules.innerHTML,/href="#flow-explorer\/pr"/);
   for (const parameter of ['methods=["assertion"]','methods=["baseline"]','methods=["assertion","baseline"]']) {
