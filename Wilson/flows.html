@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hybrid v2 · Processing flow</title>
+  <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+  <link rel="stylesheet" href="web/flows.css">
+  <link rel="stylesheet" href="web/flows_examples.css">
+  <script defer src="web/data.js"></script>
+  <script defer src="web/flows_data.js"></script>
+  <script defer src="web/flows_i18n.js"></script>
+  <script defer src="web/flows_methods.js"></script>
+  <script defer src="web/flows_examples.js"></script>
+  <script defer src="web/flows_method_examples.js"></script>
+  <script defer src="web/flows_example_svg.js"></script>
+  <script defer src="web/flows_example_player.js"></script>
+  <script defer src="web/flows.js"></script>
+</head>
+<body class="hf-page">
+  <a class="hf-skip" href="#flow-main" data-flow-text="skip">Skip to main content</a>
+  <header class="hf-toolbar">
+    <div class="hf-nav hf-wrap">
+      <a class="hf-back" href="index.html#results">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 7-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-flow-text="desk">Research desk</span>
+      </a>
+      <div class="hf-nav-actions">
+        <button class="hf-button hf-filter-toggle" id="flow-filter-toggle" type="button" aria-controls="flow-filters" aria-expanded="true">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="flow-filter-toggle-label">Hide filters</span>
+        </button>
+        <label class="hf-language" for="flow-language"><span data-flow-text="language">Language</span>
+          <select id="flow-language"><option value="en">English</option><option value="th">ไทย</option><option value="zh-CN">简体中文</option></select>
+        </label>
+      </div>
+    </div>
+    <div id="flow-filters" class="hf-filters hf-wrap">
+      <label for="flow-repo"><span data-flow-text="repository">Repository</span><select id="flow-repo" disabled></select></label>
+      <label for="flow-method"><span data-flow-text="method">Method</span><select id="flow-method" disabled></select></label>
+      <label for="flow-scope"><span data-flow-text="scope">Scope</span><select id="flow-scope" disabled></select></label>
+      <label for="flow-basis"><span data-flow-text="basis">Observation basis</span><select id="flow-basis" disabled></select></label>
+      <div class="hf-archive" id="flow-archive" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main id="flow-main" class="hf-wrap">
+    <section class="hf-hero" aria-labelledby="flow-heading">
+      <div>
+        <h1 id="flow-heading" data-flow-text="heading">Hybrid v2 processing flow</h1>
+        <p data-flow-text="intro">Follow the processing logic from a pinned Git commit to test–module timing.</p>
+      </div>
+      <div class="hf-pin" id="flow-pin"></div>
+    </section>
+    <p id="flow-notice" class="hf-notice" role="status" hidden></p>
+    <div id="flow-totals" class="hf-totals" aria-live="polite"></div>
+
+    <div class="hf-layout">
+      <section class="hf-panel hf-flow-panel" aria-labelledby="flow-diagram-title">
+        <div class="hf-panel-heading hf-diagram-heading">
+          <div><h2 id="flow-diagram-title" data-flow-text="diagram">Processing diagram</h2><p data-flow-text="instructions">Select a node to see how it works.</p></div>
+          <div class="hf-transport" role="group" aria-labelledby="flow-diagram-title">
+            <button class="hf-button hf-step-arrow" type="button" id="flow-prev" aria-controls="flow-diagram flow-node-example">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span id="flow-prev-label"></span>
+            </button>
+            <button class="hf-button hf-play" type="button" id="flow-play" aria-controls="flow-diagram flow-node-example"><span id="flow-play-icon" aria-hidden="true">▶</span><span id="flow-play-label" data-flow-text="play">Play flow</span></button>
+            <button class="hf-button hf-step-arrow" type="button" id="flow-next" aria-controls="flow-diagram flow-node-example">
+              <span id="flow-next-label"></span>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="hf-flow-progress" id="flow-progress" role="status"></span>
+          </div>
+        </div>
+        <div class="hf-diagram" id="flow-diagram"></div>
+      </section>
+
+      <aside class="hf-panel hf-inspector" aria-labelledby="flow-detail-title">
+        <div class="hf-panel-heading"><h2 id="flow-detail-title" data-flow-text="detail">Processing logic</h2></div>
+        <div id="flow-stage-nav" class="hf-stage-nav"></div>
+        <div id="flow-node-detail" class="hf-node-detail" aria-live="polite"></div>
+        <div id="flow-node-example" class="hfe-slot" hidden>
+          <section id="flow-example-player" class="hfe-player" aria-labelledby="flow-example-title">
+            <div class="hfe-heading">
+              <div><h4 id="flow-example-title" tabindex="-1"></h4><p id="flow-example-sample"></p></div>
+              <div class="hfe-actions">
+                <button class="hf-button hfe-play" type="button" id="flow-example-play" aria-controls="flow-example-visual flow-example-caption">
+                  <span id="flow-example-play-icon" aria-hidden="true"></span>
+                </button>
+                <button class="hf-button hfe-expand" type="button" id="flow-example-expand" aria-haspopup="dialog" aria-controls="flow-example-dialog">
+                  <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true"><path d="M12 4h4v4m0-4-5 5M8 16H4v-4m0 4 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="hfe-steps" id="flow-example-steps" role="group" aria-labelledby="flow-example-title">
+              <button type="button" data-phase="0" aria-controls="flow-example-visual flow-example-caption"></button>
+              <button type="button" data-phase="1" aria-controls="flow-example-visual flow-example-caption"></button>
+              <button type="button" data-phase="2" aria-controls="flow-example-visual flow-example-caption"></button>
+            </div>
+            <div id="flow-example-visual" class="hfe-visual"></div>
+            <div class="hfe-foot">
+              <p id="flow-example-caption" class="hfe-caption" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+        <div id="flow-node-values" class="hf-detail-stat" hidden></div>
+      </aside>
+    </div>
+
+    <section class="hf-panel hf-analysis" aria-labelledby="flow-compare-title">
+      <div class="hf-panel-heading">
+        <div><h2 id="flow-compare-title" data-flow-text="comparativeTitle">Measured comparison</h2><p data-flow-text="comparativeIntro">The methods have separate file and pair denominators.</p></div>
+        <div class="hf-timing-switch" id="flow-timing-switch" role="group" aria-labelledby="flow-compare-title">
+          <button class="hf-button" type="button" data-timing="git" aria-pressed="true" data-flow-text="git">Git</button>
+          <button class="hf-button" type="button" data-timing="pr" aria-pressed="false" data-flow-text="pr">PR-adjusted</button>
+        </div>
+      </div>
+      <div id="flow-comparison" aria-live="polite"></div>
+      <div id="flow-breakdown"></div>
+    </section>
+    <footer class="hf-footer">
+      <p data-flow-text="methodologyNote">Timing describes file introductions at the recorded revision.</p>
+      <div>
+        <a data-method-source="assertion" href="../MATCH.md" data-flow-text="methodology" hidden>Methodology</a>
+        <a data-method-source="heuristic" href="../Wilson/VIC_ORIGINAL.md" data-flow-text="methodology" hidden>Methodology</a>
+        <a data-method-source="hybrid" href="../Wilson/HYBRID_TIMING.md" data-flow-text="methodology">Methodology</a>
+        <a id="flow-archive-link" data-flow-text="archiveSource" hidden>Archived summary</a>
+      </div>
+    </footer>
+  </main>
+  <dialog id="flow-example-dialog" class="hfe-dialog" aria-labelledby="flow-example-dialog-title">
+    <div class="hfe-dialog-header">
+      <h2 id="flow-example-dialog-title"></h2>
+      <form method="dialog">
+        <button class="hf-button" id="flow-example-close" autofocus></button>
+      </form>
+    </div>
+    <div id="flow-example-dialog-body"></div>
+  </dialog>
+  <noscript><p class="hf-wrap hf-notice">Enable JavaScript to view the processing flow and saved measurements.</p></noscript>
+</body>
+</html>

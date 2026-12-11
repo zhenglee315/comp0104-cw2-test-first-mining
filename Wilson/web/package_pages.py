@@ -34,6 +34,7 @@ else:
 
 WILSON_DIR = Path(__file__).resolve().parents[1]
 _BOOTSTRAP_NOTICES = ("web/vendor/bootstrap/LICENSE", "web/vendor/bootstrap/VERSION.txt")
+_ADDITIONAL_PAGES = ("flows.html",)
 _SOURCE_PATH = r"(?:\.agent|\.\./[^\s\"'<>?#]+\.(?:py|md)|(?:scripts|tests)/[^\s\"'<>?#]+\.py)"
 # Authored link pairs use [relative_path, label]. A runner citation tuple
 # [upstream_path, start_line, end_line] refers to a different repository and
@@ -46,12 +47,15 @@ class _AssetParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.assets = set()
+        self.linked_pages = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         path = attrs.get("src") if tag == "script" else attrs.get("href") if tag == "link" else None
         if path:
             self.assets.add(path)
+        if tag == "a" and attrs.get("href") in _ADDITIONAL_PAGES:
+            self.linked_pages.add(attrs["href"])
 
 
 def _artifact_path(relative, prefix, suffix=None):
@@ -295,15 +299,21 @@ def package_pages(output_dir, *, repository, revision, wilson_dir=WILSON_DIR):
     index = _file(wilson, "index.html").read_text(encoding="utf-8")
     parser = _AssetParser()
     parser.feed(index)
+    for required in ("web/data.js", "web/flow_data.js"):
+        if required not in parser.assets:
+            raise ValueError(f"Missing snapshot script in index.html: {required}.")
+    pages = {"index.html": index}
+    for page in _ADDITIONAL_PAGES:
+        path = wilson / page
+        if page in parser.linked_pages or path.exists() or path.is_symlink():
+            pages[page] = _file(wilson, page).read_text(encoding="utf-8")
+            parser.feed(pages[page])
     assets = parser.assets | set(_BOOTSTRAP_NOTICES)
     for asset in assets:
         relative = _artifact_path(asset, "web")
         if relative.suffix not in {".js", ".css"} and asset not in {*_BOOTSTRAP_NOTICES, "web/favicon.svg"}:
             raise ValueError(f"Unexpected static dependency: {asset}.")
         _file(wilson, relative)
-    for required in ("web/data.js", "web/flow_data.js"):
-        if required not in assets:
-            raise ValueError(f"Missing snapshot script in index.html: {required}.")
     data = _snapshot(_file(wilson, "web/data.js"), "RQ1_DATA")
     _snapshot(_file(wilson, "web/flow_data.js"), "RQ1_FLOW_DATA")
     reports = _reports(wilson, data)
@@ -325,7 +335,8 @@ def package_pages(output_dir, *, repository, revision, wilson_dir=WILSON_DIR):
         reports.add(_VIC_REPLAY_SOURCE)
 
     # Validate and rewrite all authored link references before creating an output.
-    rewritten = {"index.html": _rewrite_source_links(index, wilson, repository, revision)}
+    rewritten = {page: _rewrite_source_links(html, wilson, repository, revision)
+                 for page, html in pages.items()}
     public_data = _public_data_projection(data)
     if public_data is not None:
         rewritten["web/data.js"] = public_data
@@ -335,7 +346,8 @@ def package_pages(output_dir, *, repository, revision, wilson_dir=WILSON_DIR):
                                                       wilson, repository, revision)
 
     output.mkdir(parents=True, exist_ok=True)
-    for relative in sorted(assets | reports | {"index.html"}):
+    site_files = assets | reports | pages.keys()
+    for relative in sorted(site_files):
         dest = output / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         if relative in rewritten:
@@ -343,7 +355,7 @@ def package_pages(output_dir, *, repository, revision, wilson_dir=WILSON_DIR):
         else:
             shutil.copyfile(wilson / relative, dest)
     (output / ".nojekyll").touch()
-    return sorted(assets | reports | {"index.html", ".nojekyll"})
+    return sorted(site_files | {".nojekyll"})
 
 
 def main():

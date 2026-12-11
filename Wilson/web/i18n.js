@@ -94,6 +94,11 @@
     "สำรวจขั้นตอน",
     "流程探索器"
   ],
+  "nav_hybrid_flows": [
+    "Hybrid v2 flow",
+    "ผังขั้นตอน Hybrid v2",
+    "Hybrid v2 流程"
+  ],
   "nav_results": [
     "Results Explorer",
     "สำรวจผลลัพธ์",

@@ -1,0 +1,423 @@
+(() => {
+  "use strict";
+
+  const localized = (en, th, zh) => ({ en, th, "zh-CN": zh });
+  const row = (text, mark, lane) => ({ text, mark, lane });
+  const ui = {
+    en: {
+      title: "Data in motion",
+      sample: "Illustrative example",
+      replay: "Replay",
+      pause: "Pause",
+      resume: "Resume",
+      expand: "Enlarge example",
+      close: "Close example",
+      play: "Play example",
+      previous: "Previous step",
+      next: "Next step",
+      input: "Input",
+      process: "Process",
+      output: "Output",
+    },
+    th: {
+      title: "เส้นทางข้อมูล",
+      sample: "ตัวอย่างประกอบ",
+      replay: "เล่นซ้ำ",
+      pause: "หยุดชั่วคราว",
+      resume: "เล่นต่อ",
+      expand: "ขยายตัวอย่าง",
+      close: "ปิดตัวอย่าง",
+      play: "เล่นตัวอย่าง",
+      previous: "ขั้นก่อนหน้า",
+      next: "ขั้นถัดไป",
+      input: "ข้อมูลเข้า",
+      process: "ประมวลผล",
+      output: "ผลลัพธ์",
+    },
+    "zh-CN": {
+      title: "数据如何流动",
+      sample: "示例数据",
+      replay: "重播",
+      pause: "暂停",
+      resume: "继续",
+      expand: "放大示例",
+      close: "关闭示例",
+      play: "播放示例",
+      previous: "上一步",
+      next: "下一步",
+      input: "输入",
+      process: "处理",
+      output: "输出",
+    },
+  };
+
+  // Compact excerpts illustrate individual rules using fictional paths and commits.
+  const nodes = {
+    pin: {
+      action: localized("Resolve revision", "ระบุคอมมิต", "解析提交版本"),
+      lines: [
+        row("revision = HEAD", "HEAD"),
+        row("git rev-parse HEAD", "rev-parse"),
+      ],
+      results: [
+        row("commit: a17c0de", "a17c0de"),
+        row("git ls-tree -r a17c0de", "a17c0de"),
+      ],
+      steps: [
+        localized("Start with the repository and its selected Git revision.",
+          "เริ่มจากคลังโค้ดและรุ่น Git ที่เลือก", "从仓库和选定的 Git 版本开始。"),
+        localized("Resolve HEAD to a fixed commit ID so every scan reads the same tree.",
+          "แปลง HEAD เป็นรหัสคอมมิตคงที่ เพื่อให้ทุกการสแกนอ่านโครงสร้างไฟล์เดียวกัน",
+          "将 HEAD 解析为固定的提交 ID，让每条扫描路径读取同一棵文件树。"),
+        localized("Send the pinned file tree to both discovery paths.",
+          "ส่งโครงสร้างไฟล์ที่ตรึงไว้ให้ทั้งสองเส้นทางค้นหา", "将固定的文件树交给两条发现路径。"),
+      ],
+    },
+    discoverSyntax: {
+      action: localized("Check test signals", "หาสัญญาณทดสอบ", "检查测试信号"),
+      lines: [
+        row("tests/test_math.py", "test_math.py", 1),
+        row("def test_add():", "test_add", 2),
+        row("    assert add(2, 3) == 5", "assert", 2),
+      ],
+      results: [
+        row("tests/test_math.py", "test_math.py"),
+        row("sources: syntax + filename", "syntax + filename"),
+      ],
+      steps: [
+        localized("Read candidate file paths and source text at the pin.",
+          "อ่านพาธและซอร์สโค้ดของไฟล์ที่อาจเป็นไฟล์ทดสอบจากคอมมิตที่ตรึงไว้",
+          "从固定提交读取候选文件的路径及源代码。"),
+        localized("The filename matches test_*.py. The syntax scan finds test_add and the assert inside its body.",
+          "ชื่อไฟล์ตรงกับ test_*.py และการสแกนไวยากรณ์พบ test_add พร้อมคำสั่ง assert ภายในฟังก์ชัน",
+          "文件名匹配 test_*.py，语法扫描找到 test_add 及函数体内的 assert。"),
+        localized("After the selected scope and exclusions are applied, retain the path once with both signals.",
+          "หลังใช้ขอบเขตและข้อยกเว้นที่เลือกแล้ว ให้เก็บพาธนี้ครั้งเดียวพร้อมหลักฐานทั้งสองแบบ",
+          "应用所选范围与排除规则后，这条路径只保留一次，并记录两种识别依据。"),
+      ],
+    },
+    discoverPaths: {
+      action: localized("Check filename", "ตรวจชื่อไฟล์", "检查文件名"),
+      lines: [
+        row("root: tests/", "tests/"),
+        row("pattern: test_*.py", "test_*.py"),
+        row("tests/test_math.py", "test_math.py"),
+        row("tests/helpers.py"),
+      ],
+      results: [
+        row("tests/test_math.py", "test_math.py"),
+      ],
+      steps: [
+        localized("Start with independent Python test roots and their filename rules.",
+          "เริ่มจากโฟลเดอร์รากของชุดทดสอบ Python และกฎชื่อไฟล์ของเส้นทางนี้",
+          "从这条独立路径配置的 Python 测试根目录与文件名规则开始。"),
+        localized("Under tests/, test_math.py matches test_*.py. helpers.py fails that pattern.",
+          "ภายใน tests/ ชื่อ test_math.py ตรงกับ test_*.py ส่วน helpers.py ไม่ตรง",
+          "在 tests/ 下，test_math.py 符合 test_*.py，helpers.py 未命中该模式。"),
+        localized("Keep the eligible filename match after this path’s own exclusions.",
+          "เก็บไฟล์ที่ชื่อผ่านเกณฑ์หลังใช้ข้อยกเว้นของเส้นทางนี้", "应用本路径独立的排除规则后，保留符合条件的文件。"),
+      ],
+    },
+    mergePaths: {
+      action: localized("Deduplicate paths", "รวมพาธซ้ำ", "合并重复路径"),
+      mergeCount: { input: 3, output: 2 },
+      lines: [
+        row("syntax → tests/test_math.py", "tests/test_math.py", 1),
+        row("roots  → tests/test_math.py", "tests/test_math.py", 2),
+        row("roots → tests/slow/test_utils.py", "tests/slow/test_utils.py", 2),
+      ],
+      results: [
+        row("tests/test_math.py   [both]", "tests/test_math.py"),
+        row("tests/slow/test_utils.py [roots]", "tests/slow/test_utils.py", 2),
+      ],
+      steps: [
+        localized("Bring together the eligible paths from the syntax-and-filename scan and the Python-root scan.",
+          "รวมพาธที่ผ่านเกณฑ์จากการสแกนไวยากรณ์และชื่อไฟล์กับการสแกนโฟลเดอร์ราก Python",
+          "汇集语法与文件名扫描、Python 根目录扫描各自保留的路径。"),
+        localized("Group by the full path. The two copies of tests/test_math.py refer to one file.",
+          "จัดกลุ่มตามพาธเต็ม สองรายการของ tests/test_math.py คือไฟล์เดียวกัน",
+          "按完整路径分组，两条 tests/test_math.py 记录指向同一个文件。"),
+        localized("Three entries become two paths. Keep both sources for math and the root-scan source for utils.",
+          "สามรายการเหลือสองพาธ โดยเก็บทั้งสองแหล่งสำหรับ math และเก็บแหล่งสแกนรากสำหรับ utils",
+          "三个输入条目合并成两条路径。math 保留两种来源，utils 保留根目录扫描来源。"),
+      ],
+    },
+    assertionPair: {
+      action: localized("Resolve symbol", "ตามนิยาม", "解析断言符号"),
+      lines: [
+        row("test origin: b61d050", "b61d050"),
+        row("from app.math import add", "app.math", 1),
+        row("assert add(2, 3) == 5", "add(2, 3)", 1),
+      ],
+      results: [
+        row("target: app/math.py", "app/math.py", 1),
+        row("checked symbol: add", "add", 1),
+      ],
+      steps: [
+        localized("Origin reads the test at its introduction and resolves targets with historical evidence.",
+          "Origin อ่านไฟล์ทดสอบเมื่อเริ่มมีไฟล์นั้น และใช้หลักฐานย้อนหลังตามหาโมดูลเป้าหมาย",
+          "Origin 读取测试文件首次引入时的代码，并使用历史证据定位目标。"),
+        localized("Select add(2, 3) from the assertion, then follow the import to the definition of add.",
+          "เลือก add(2, 3) จากคำสั่งยืนยันผล แล้วตามการ import ไปยังนิยามของ add",
+          "从断言中提取 add(2, 3)，再沿导入关系定位 add 的定义。"),
+        localized("Record a verified link to app/math.py when that production definition is established.",
+          "เมื่อยืนยันนิยามในโค้ดหลักได้ จึงบันทึกลิงก์ที่ตรวจสอบแล้วไปยัง app/math.py",
+          "确认生产代码中的定义后，记录一条已验证的链接，指向 app/math.py。"),
+      ],
+      variants: {
+        snapshot: {
+          lines: [
+            row("pinned commit: a17c0de", "a17c0de"),
+            row("from app.math import add", "app.math", 1),
+            row("assert add(2, 3) == 5", "add(2, 3)", 1),
+          ],
+          steps: [
+            localized("Snapshot reads the test and production definitions at the pinned commit.",
+              "Snapshot อ่านไฟล์ทดสอบและนิยามในโค้ดหลักที่คอมมิตซึ่งตรึงไว้",
+              "Snapshot 从固定提交读取测试代码和生产代码中的定义。"),
+            localized("Select add(2, 3) from the assertion and follow the import within this revision.",
+              "เลือก add(2, 3) จากคำสั่งยืนยันผล แล้วตามการ import ภายในคอมมิตนี้",
+              "从断言中提取 add(2, 3)，并在当前版本沿导入关系追踪定义。"),
+            localized("Record the verified link to the definition in app/math.py at the pin.",
+              "บันทึกลิงก์ที่ตรวจสอบแล้วไปยังนิยามใน app/math.py ณ คอมมิตที่ตรึงไว้",
+              "记录已验证的链接，指向固定版本中 app/math.py 的定义。"),
+          ],
+        },
+      },
+    },
+    namePair: {
+      action: localized("Match by name", "จับคู่ตามชื่อ", "按名称匹配"),
+      lines: [
+        row("test: tests/test_math.py", "test_math.py", 2),
+        row("module: app/math.py", "math.py", 2),
+        row("from app.math import add", "app.math", 2),
+      ],
+      results: [
+        row("target: app/math.py", "app/math.py", 2),
+        row("link: name/code heuristic", "heuristic", 2),
+      ],
+      steps: [
+        localized("Read the Python test and eligible production modules at the pinned commit.",
+          "อ่านไฟล์ทดสอบ Python และโมดูลโค้ดหลักที่อยู่ในขอบเขต ณ คอมมิตที่ตรึงไว้",
+          "从固定提交读取 Python 测试文件和符合范围的生产模块。"),
+        localized("Strip test_ and look for a name match. If the name rules leave it unlinked, try code usage.",
+          "ตัด test_ แล้วลองจับคู่ตามชื่อ หากกฎชื่อยังจับคู่ไม่ได้ จึงดูการใช้งานในโค้ด",
+          "去掉 test_ 前缀后匹配模块名。名称规则没有找到链接时，再从代码中检查模块的用法。"),
+        localized("In this example, the name match proposes app/math.py as the single target.",
+          "ในตัวอย่างนี้ ชื่อที่ตรงกันเสนอ app/math.py เป็นเป้าหมายเดียว",
+          "此例中，名称匹配将 app/math.py 选为唯一的候选目标。"),
+      ],
+    },
+    mergePairs: {
+      record: true,
+      action: localized("Deduplicate pairs", "รวมคู่ซ้ำ", "合并重复配对"),
+      mergeCount: { input: 2, output: 1 },
+      lines: [
+        row("test: tests/test_math.py", "tests/test_math.py"),
+        row("assertion → app/math.py", "app/math.py", 1),
+        row("name/code → app/math.py", "app/math.py", 2),
+      ],
+      results: [
+        row("test: tests/test_math.py", "tests/test_math.py"),
+        row("module: app/math.py", "app/math.py"),
+        row("sources: [assertion, name/code]", "assertion, name/code"),
+      ],
+      steps: [
+        localized("Read the two links for tests/test_math.py, one from each matcher.",
+          "อ่านลิงก์สองรายการของ tests/test_math.py ที่ได้จากตัวจับคู่คนละแบบ",
+          "读取 tests/test_math.py 对应的两条链接，每条来自一种匹配器。"),
+        localized("Compare the full test and module paths together. Both links have the same two-part key.",
+          "เปรียบเทียบพาธเต็มของไฟล์ทดสอบกับโมดูลพร้อมกัน ทั้งสองลิงก์มีคีย์คู่เดียวกัน",
+          "同时比较测试文件与模块的完整路径，两条链接的组合键完全相同。"),
+        localized("Two links become one distinct pair with both matcher sources.",
+          "รวมลิงก์สองรายการเป็นคู่เดียว พร้อมเก็บแหล่งที่มาจากตัวจับคู่ทั้งสอง",
+          "两条链接合并为一条配对，并保留两种匹配来源。"),
+      ],
+    },
+    lineageTime: {
+      action: localized("Check Git ancestry", "เทียบสายบรรพบุรุษ Git", "检查 Git 祖先关系"),
+      lines: [
+        row("test introduction: c101abc", "c101abc", 1),
+        row("module introduction: c205abc", "c205abc", 1),
+        row("c101abc → c205abc (ancestry)", "c101abc → c205abc", 1),
+      ],
+      results: [
+        row("lineage Git: Before", "Before", 1),
+      ],
+      steps: [
+        localized("Trace each file’s identity back to its verified introduction.",
+          "ติดตามตัวตนของแต่ละไฟล์ย้อนกลับไปถึงคอมมิตที่ยืนยันได้ว่าเป็นจุดเพิ่มไฟล์",
+          "沿各自的文件谱系追溯到可验证的引入提交。"),
+        localized("Check Git ancestry. The test’s introduction is an ancestor of the module’s introduction.",
+          "ตรวจสายบรรพบุรุษใน Git พบว่าคอมมิตที่เพิ่มไฟล์ทดสอบเป็นบรรพบุรุษของคอมมิตที่เพิ่มโมดูล",
+          "检查 Git 祖先关系，测试文件的引入提交是模块引入提交的祖先。"),
+        localized("Emit Before for this lineage pair.",
+          "ให้ผล Before สำหรับคู่ไฟล์จากหลักฐานสายประวัตินี้", "这对文件的谱系顺序为 Before。"),
+      ],
+      variants: {
+        pr: {
+          action: localized("Verify squash", "ตรวจสอบ squash", "验证 squash 对应关系"),
+          lines: [
+            row("Git: same squash commit", "same squash commit", 1),
+            row("squash correspondence: verified", "verified", 1),
+            row("PR test birth → module birth", "test birth → module birth", 1),
+          ],
+          results: [
+            row("lineage PR: Before", "Before", 1),
+          ],
+          steps: [
+            localized("Both file introductions landed in one squash commit, yielding Git Same.",
+              "ไฟล์ทั้งคู่เข้ามาใน squash commit เดียวกัน จึงได้ผล Git เป็น Same",
+              "两个文件在同一 squash 提交中被引入，因此 Git 顺序为 Same。"),
+            localized("Verify squash correspondence, then trace both file introductions within the PR.",
+              "ตรวจยืนยันว่า PR สอดคล้องกับ squash commit แล้วติดตามการเพิ่มไฟล์ทั้งสองภายใน PR",
+              "验证 PR 与 squash 提交的对应关系，再追踪 PR 内两个文件的引入提交。"),
+            localized("The test’s introduction is an ancestor of the module’s inside the verified PR. Emit PR Before.",
+              "ใน PR ที่ตรวจสอบแล้ว คอมมิตเพิ่มไฟล์ทดสอบเป็นบรรพบุรุษของคอมมิตเพิ่มโมดูล จึงให้ผล PR เป็น Before",
+              "在已验证的 PR 中，测试文件先进入祖先提交，因此 PR 顺序为 Before。"),
+          ],
+        },
+      },
+    },
+    primaryTime: {
+      action: localized("Keep earliest add", "เก็บการเพิ่มครั้งแรก", "保留最早新增"),
+      lines: [
+        row("c101abc + test, + module", "c101abc", 2),
+        row("c205abc − test", "− test", 2),
+        row("c30aabc + test again", "+ test again", 2),
+      ],
+      results: [
+        row("earliest: c101abc for both", "c101abc", 2),
+        row("primary Git: Same", "Same", 2),
+      ],
+      steps: [
+        localized("Read additions, renames and deletions in the pinned history from oldest to newest.",
+          "อ่านการเพิ่ม เปลี่ยนชื่อ และลบไฟล์ในประวัติของคอมมิตที่ตรึงไว้จากเก่าไปใหม่",
+          "从旧到新读取固定提交的历史，识别文件的新增、重命名与删除。"),
+        localized("A deletion and re-add retain the test path’s earliest recorded addition.",
+          "เมื่อพาธทดสอบถูกลบแล้วเพิ่มกลับ ให้เก็บคอมมิตที่เพิ่มครั้งแรกไว้",
+          "测试路径被删除后重新添加时，仍保留最早记录到的新增提交。"),
+        localized("Both earliest additions point to c101abc. The primary Git label is Same.",
+          "การเพิ่มครั้งแรกของทั้งคู่ชี้ไปที่ c101abc จึงได้ป้าย Git หลักเป็น Same",
+          "两个文件最早都在 c101abc 新增，因此主要 Git 标签为 Same。"),
+      ],
+      variants: {
+        pr: {
+          action: localized("Find PR additions", "หาจุดเพิ่มใน PR", "追踪 PR 内的新增"),
+          lines: [
+            row("squash subject: Add math (#42)", "#42", 2),
+            row("PR #42: b101abc + module", "b101abc", 2),
+            row("PR #42: b205abc + test", "b205abc", 2),
+          ],
+          results: [
+            row("b101abc → b205abc (ancestry)", "b101abc → b205abc", 2),
+            row("primary PR: After", "After", 2),
+          ],
+          steps: [
+            localized("Start with a Git Same pair and extract PR #42 from the squash commit message.",
+              "เริ่มจากคู่ที่ได้ Git เป็น Same แล้วดึงหมายเลข PR #42 จากข้อความ squash commit",
+              "从 Git 标签为 Same 的配对开始，从 squash 提交标题中提取 PR #42。"),
+            localized("Read the earliest additions within the available PR history and compare their ancestry.",
+              "อ่านคอมมิตที่เพิ่มไฟล์ครั้งแรกภายในประวัติ PR ที่มีอยู่ แล้วเทียบสายบรรพบุรุษ",
+              "读取可用 PR 历史内最早的文件新增提交，并比较它们的祖先关系。"),
+            localized("The module’s addition precedes the test’s inside the PR. Emit primary PR After.",
+              "ภายใน PR โมดูลถูกเพิ่มก่อนการทดสอบ จึงให้ผล PR หลักเป็น After",
+              "在 PR 内，模块的引入提交是测试引入提交的祖先，因此主要 PR 标签为 After。"),
+          ],
+        },
+      },
+    },
+    decision: {
+      action: localized("Test both conditions", "ตรวจสองเงื่อนไข", "检查两项条件"),
+      lines: [
+        row("primary = Same", "Same", 2),
+        row("lineage = Before", "Before", 1),
+      ],
+      results: [
+        row("primary ∈ {Same, unresolved}", "Same", 2),
+        row("AND lineage == Before", "Before", 1),
+        row("supplement = true", "true"),
+      ],
+      steps: [
+        localized("Compare the primary and lineage labels for the same pair and timing view.",
+          "เปรียบเทียบป้ายจากวิธีหลักและสายประวัติสำหรับคู่ไฟล์และมุมมองเวลาเดียวกัน",
+          "比较同一配对在同一时间视图下的主要标签和谱系标签。"),
+        localized("Both checks pass. Primary is Same, and lineage is Before. History unresolved could also pass the first check.",
+          "ผ่านทั้งสองเงื่อนไข ผลหลักเป็น Same และผลสายประวัติเป็น Before โดย History unresolved ก็ผ่านเงื่อนไขแรกได้",
+          "两项条件同时满足：主要标签为 Same，谱系标签为 Before。主要标签为 History unresolved 时也可通过第一项。"),
+        localized("Send the pair down the supplement branch.",
+          "ส่งคู่ไฟล์ไปยังแขนงที่ใช้หลักฐานเสริม", "将配对送入补充分支。"),
+      ],
+    },
+    useBefore: {
+      action: localized("Use lineage", "ใช้ผลสายประวัติ", "使用谱系结果"),
+      lines: [
+        row("primary = Same", "Same", 2),
+        row("lineage = Before", "Before", 1),
+        row("supplement = true", "true"),
+      ],
+      results: [
+        row("hybrid = Before", "Before", 1),
+        row("source: lineage supplement", "lineage supplement", 1),
+        row("evidence: [primary, lineage]", "primary, lineage"),
+      ],
+      steps: [
+        localized("The supplement condition passed for this pair.",
+          "คู่ไฟล์นี้ผ่านเงื่อนไขการใช้หลักฐานเสริม", "这条配对通过了补充条件。"),
+        localized("Carry Before from the lineage result into the Hybrid label.",
+          "นำ Before จากผลสายประวัติมาใช้เป็นป้าย Hybrid", "将谱系结果的 Before 传入 Hybrid 标签。"),
+        localized("Store the supplemented label and its source together with both original evidence records.",
+          "เก็บป้ายที่ใช้หลักฐานเสริมและแหล่งที่มา พร้อมหลักฐานเดิมทั้งสองชุด",
+          "保存补充后的标签及其来源，同时保留两份原始证据。"),
+      ],
+    },
+    keepPrimary: {
+      action: localized("Keep primary", "คงผลหลัก", "保留主要结果"),
+      lines: [
+        row("primary = After", "After", 2),
+        row("lineage = Before", "Before", 1),
+      ],
+      results: [
+        row("supplement = false", "false"),
+        row("hybrid = After", "After", 2),
+        row("source: primary", "primary", 2),
+      ],
+      steps: [
+        localized("Read the primary After and lineage Before for this example pair.",
+          "อ่านผลหลัก After และผลสายประวัติ Before ของคู่ตัวอย่างนี้",
+          "读取这条示例配对的主要标签 After 和谱系标签 Before。"),
+        localized("After fails the primary-label check, so the supplement is skipped.",
+          "After ไม่ผ่านเงื่อนไขของป้ายหลัก จึงข้ามการใช้หลักฐานเสริม",
+          "After 未通过主要标签的条件，跳过补充分支。"),
+        localized("Carry the primary After label forward and keep both evidence records.",
+          "ส่งต่อป้ายหลัก After พร้อมเก็บหลักฐานทั้งสองชุด", "继续使用主要标签 After，并保留两份证据。"),
+      ],
+    },
+    pairTiming: {
+      action: localized("Classify per view", "ตัดสินแต่ละมุมมอง", "分别计算顺序"),
+      lines: [
+        row("           primary | lineage"),
+        row("Git:       Same    | Same", "Same    | Same", 1),
+        row("PR:        Same    | Before", "Before", 2),
+      ],
+      results: [
+        row("Hybrid Git: Same", "Same", 1),
+        row("Hybrid PR:  Before", "Before", 2),
+        row("transition: Same → Before", "Same → Before"),
+      ],
+      steps: [
+        localized("Read the primary and lineage orders for this pair in Git and in the PR-adjusted view.",
+          "อ่านลำดับจากวิธีหลักและจากสายประวัติของคู่ไฟล์นี้ ทั้งใน Git และหลังปรับด้วย PR",
+          "读取同一配对在 Git 和 PR 调整视图中的主要顺序及谱系顺序。"),
+        localized("Apply the decision separately. Git keeps Same, while the PR view can take Before from lineage.",
+          "ตัดสินแยกกัน โดย Git คง Same ส่วนมุมมอง PR รับ Before จากสายประวัติได้",
+          "分别执行判定：Git 保留 Same，PR 视图使用谱系提供的 Before。"),
+        localized("Store both labels on the same pair and record its change from Same to Before.",
+          "เก็บป้ายทั้งสองบนคู่ไฟล์เดียวกัน และบันทึกการเปลี่ยนจาก Same เป็น Before",
+          "在同一配对上保存两个标签，并记录从 Same 到 Before 的变化。"),
+      ],
+    },
+  };
+
+  window.RQ1_HYBRID_FLOW_EXAMPLES = { ui, nodes };
+})();
