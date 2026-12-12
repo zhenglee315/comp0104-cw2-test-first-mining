@@ -53,13 +53,14 @@
 .hf-pin:empty { display: none; }
 .hf-pin code { margin-top: 2px; font-size: .98rem; }
 .hf-notice { margin-block: 0 16px; padding: 11px 14px; border-radius: 8px; border: 1px solid #dfceb4; background: #fff7ea; }
-.hf-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.hf-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.9fr); gap: 12px; margin-bottom: 18px; }
 .hf-totals:empty { display: none; }
 .hf-stat { background: white; border: 1px solid var(--hf-line); border-top: 3px solid #95b8d8; border-radius: 11px; padding: 11px 15px; }
 .hf-stat:nth-child(2) { border-top-color: #9fc9b8; }
-.hf-stat:nth-child(3) { border-top-color: #d9ba96; }
-.hf-stat span, .hf-stat small { display: block; color: var(--hf-muted); font-size: .79rem; }
-.hf-stat strong { display: block; font-size: clamp(1.25rem, 2vw, 1.9rem); line-height: 1.18; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.hf-stat-timing { border-top-color: #d9ba96; }
+.hf-stat-timing dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 4px; }
+.hf-stat :is(span, dt, small) { display: block; color: var(--hf-muted); font-size: .79rem; }
+.hf-stat :is(strong, dd) { display: block; margin: 0; font-size: clamp(1.25rem, 2vw, 1.9rem); font-weight: 700; line-height: 1.18; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
 .hf-layout { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(285px, 1fr); gap: 18px; align-items: start; }
 .hf-panel { min-width: 0; background: white; border: 1px solid var(--hf-line); border-radius: 15px; box-shadow: 0 2px 6px rgb(30 56 75 / .04); }
 .hf-panel-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding: 19px 21px 15px; }
@@ -203,9 +204,10 @@
   .hf-hero { align-items: start; flex-direction: column; gap: 9px; padding-block: 23px 15px; }
   .hf-pin { padding: 4px 8px; }
   .hf-pin code { display: inline; margin-inline-start: 6px; }
-  .hf-totals { gap: 6px; }
+  .hf-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .hf-stat-timing { grid-column: 1 / -1; }
   .hf-stat { padding: 7px; }
-  .hf-stat span, .hf-stat small { font-size: .66rem; }
+  .hf-stat :is(span, dt, small) { font-size: .66rem; }
   .hf-panel-heading { padding: 13px 12px 10px; gap: 9px; }
   .hf-diagram, .hf-stage-nav, .hf-node-detail, .hf-detail-stat { padding-inline: 12px; }
   .hf-node { padding: 6px; }

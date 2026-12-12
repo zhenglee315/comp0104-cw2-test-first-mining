@@ -8,7 +8,8 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const stacked = window.matchMedia("(max-width: 930px)");
   const languageKey = "wilson-rq1-locale";
-  const timings = ["before", "same", "after", "unclear", "history_unresolved"];
+  const headlineTimings = ["before", "same", "after"];
+  const timings = [...headlineTimings, "unclear", "history_unresolved"];
   const provenance = ["assertionOnly", "heuristicOnly", "both"];
   const methodKeys = ["assertion", "heuristic", "hybrid"];
   const workflows = {
@@ -268,12 +269,16 @@
       button.title = button.dataset.timing === "pr" && !result?.pr ? words.noPR : "";
     }
     const timing = result?.[timingView];
-    const stats = result ? [
-      [words.testFiles, result.tests, ""], [words.pairs, result.pairs, ""],
-      [words.before, timing?.before, words[timingView]]
-    ] : [];
-    byId("totals").innerHTML = stats.map(([label, value, extra]) =>
-      `<div class="hf-stat"><span>${escape(label)}</span><strong>${escape(number(value))}</strong>${extra ? `<small>${escape(extra)}</small>` : ""}</div>`).join("");
+    const stat = (label, value) =>
+      `<div class="hf-stat"><span>${escape(label)}</span><strong>${escape(number(value))}</strong></div>`;
+    byId("totals").innerHTML = result ? `
+      ${stat(words.testFiles, result.tests)}
+      ${stat(words.pairs, result.pairs)}
+      <div class="hf-stat hf-stat-timing">
+        <dl>${headlineTimings.map(key =>
+          `<div><dt>${escape(words[key])}</dt><dd>${escape(number(timing?.[key]))}</dd></div>`).join("")}</dl>
+        <small>${escape(words[timingView])}</small>
+      </div>` : "";
     const stageCounts = result ? { discover: `${number(result.tests)} ${words.testFiles}`,
       pair: `${number(result.pairs)} ${words.pairs}`, time: `${number(timing?.before)} ${words.before}` } : {};
     for (const element of byId("diagram").querySelectorAll("[data-stage-count]")) element.textContent = stageCounts[element.dataset.stageCount] ?? "";
