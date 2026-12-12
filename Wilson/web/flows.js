@@ -29,6 +29,7 @@
   let timingView = "git";
   let measurement = null;
   let playback = "idle";
+  let followPlayback = false;
   let preferredScope;
   let preferredBasis;
   const example = window.RQ1_FLOW_EXAMPLE_PLAYER.create({
@@ -190,7 +191,10 @@
     }
     byId("diagram").innerHTML = diagram;
     byId("stage-nav").innerHTML = Object.entries(stageNodes).map(([stage, key]) =>
-      `<button type="button" class="hf-button" data-stage-node="${key}" aria-controls="flow-node-detail flow-node-example" aria-pressed="${currentStage() === stage}">${escape(copy()[stage])}</button>`).join("");
+      `<button type="button" class="hf-stage-jump" data-stage-node="${key}" aria-controls="flow-node-detail flow-node-example">
+        <span>${escape(copy()[stage])}</span>
+        <span class="hf-stage-track" aria-hidden="true"><span></span></span>
+      </button>`).join("");
   }
 
   function entries(keys, values, colored = false) {
@@ -240,8 +244,15 @@
     for (const path of diagram.querySelectorAll("[data-to]")) {
       path.classList.toggle("hf-route-active", path.dataset.to.split(" ").includes(selectedNode));
     }
+    const order = nodeOrder();
+    const position = order.indexOf(selectedNode);
+    const { stages } = activeFlow();
     for (const button of byId("stage-nav").querySelectorAll("[data-stage-node]")) {
-      button.setAttribute("aria-pressed", String(activeFlow().stages[button.dataset.stageNode] === currentStage()));
+      const stage = stages[button.dataset.stageNode];
+      const steps = order.filter(key => stages[key] === stage);
+      const shown = steps.filter(key => order.indexOf(key) <= position).length;
+      button.setAttribute("aria-pressed", String(stage === currentStage()));
+      button.style.setProperty("--hf-stage-progress", shown / steps.length);
     }
     updatePlaybackControls();
   }
@@ -259,6 +270,49 @@
     return `<article><h3>${escape(title)}</h3><div class="hf-segments" aria-hidden="true">${segments}</div><dl>${entries(keys, counts, true)}${extra}</dl></article>`;
   }
 
+  function updateNumber(element, value) {
+    const next = number(value);
+    if (element.textContent === next) return;
+    const wasVisible = element.textContent !== "";
+    element.textContent = next;
+    if (wasVisible && !motion.matches) {
+      element.animate([{ opacity: .55, transform: "translateY(3px)" }, { opacity: 1, transform: "none" }], {
+        duration: 230, easing: "ease-out"
+      });
+    }
+  }
+
+  function renderOverview(result, timing) {
+    byId("totals").hidden = !result;
+    const timingLink = byId("timing-link");
+    timingLink.hidden = !result;
+    timingLink.textContent = copy()[timingView];
+    if (!result) return;
+    updateNumber(byId("total-tests"), result.tests);
+    updateNumber(byId("total-pairs"), result.pairs);
+    const counts = byId("timing-counts");
+    if (!counts.childElementCount) {
+      counts.innerHTML = headlineTimings.map(key => `<div class="hf-timing-metric" data-outcome="${key}">
+        <dt></dt>
+        <dd><strong></strong> <span class="hf-timing-share"></span>
+          <span class="hf-timing-meter" aria-hidden="true"><span></span></span>
+        </dd>
+      </div>`).join("");
+    }
+    for (const metric of counts.children) {
+      const key = metric.dataset.outcome;
+      const value = timing?.[key];
+      const share = value == null || !result.pairs ? null : value / result.pairs;
+      metric.querySelector("dt").textContent = copy()[key];
+      updateNumber(metric.querySelector("strong"), value);
+      const label = metric.querySelector(".hf-timing-share");
+      label.textContent = share == null ? "" : percentage(share);
+      label.title = copy().pairShare;
+      metric.querySelector(".hf-timing-meter").hidden = share == null;
+      metric.style.setProperty("--hf-timing-share", share ?? 0);
+    }
+  }
+
   function renderEvidence() {
     const words = copy();
     const result = selectedResult();
@@ -269,16 +323,7 @@
       button.title = button.dataset.timing === "pr" && !result?.pr ? words.noPR : "";
     }
     const timing = result?.[timingView];
-    const stat = (label, value) =>
-      `<div class="hf-stat"><span>${escape(label)}</span><strong>${escape(number(value))}</strong></div>`;
-    byId("totals").innerHTML = result ? `
-      ${stat(words.testFiles, result.tests)}
-      ${stat(words.pairs, result.pairs)}
-      <div class="hf-stat hf-stat-timing">
-        <dl>${headlineTimings.map(key =>
-          `<div><dt>${escape(words[key])}</dt><dd>${escape(number(timing?.[key]))}</dd></div>`).join("")}</dl>
-        <small>${escape(words[timingView])}</small>
-      </div>` : "";
+    renderOverview(result, timing);
     const stageCounts = result ? { discover: `${number(result.tests)} ${words.testFiles}`,
       pair: `${number(result.pairs)} ${words.pairs}`, time: `${number(timing?.before)} ${words.before}` } : {};
     for (const element of byId("diagram").querySelectorAll("[data-stage-count]")) element.textContent = stageCounts[element.dataset.stageCount] ?? "";
@@ -316,6 +361,9 @@
     const hidden = byId("filters").hidden;
     byId("filter-toggle").setAttribute("aria-expanded", String(!hidden));
     byId("filter-toggle-label").textContent = copy()[hidden ? "showFilters" : "hideFilters"];
+    const context = byId("filter-context");
+    context.hidden = !hidden || !measurement;
+    context.textContent = measurement ? `${measurement.repo} · ${copy()[method]}` : "";
   }
 
   function localize() {
@@ -359,7 +407,7 @@
       copy()[playing ? "pause" : playback === "ended" ? "replay" : "play"];
     const progress = `${number(index + 1)} / ${number(playbackNodes.length)}`;
     if (byId("progress").textContent !== progress) byId("progress").textContent = progress;
-    document.body.dataset.motion = playing ? "playing" : "paused";
+    document.body.dataset.motion = playback;
   }
 
   function interruptPlayback() {
@@ -376,6 +424,7 @@
     if (next) {
       selectedNode = next;
       updateDetail({ animate: true });
+      if (followPlayback && !stacked.matches) revealActiveNode();
     } else {
       playback = "ended";
       updatePlaybackControls();
@@ -392,6 +441,7 @@
     }
     const startOver = playback === "idle" || playback === "ended";
     playback = "playing";
+    followPlayback = true;
     if (startOver) {
       selectedNode = nodeOrder()[0];
       updateDetail({ animate: true });
@@ -399,7 +449,7 @@
       example.play();
       updatePlaybackControls();
     }
-    revealInspector();
+    revealActiveNode();
   }
 
   function selectNode(key) {
@@ -427,10 +477,25 @@
     anchor.scrollIntoView({ block: "start", behavior: motion.matches ? "auto" : "smooth" });
   }
 
+  function revealActiveNode() {
+    if (stacked.matches) {
+      revealInspector();
+      return;
+    }
+    const node = byId("diagram").querySelector('[aria-pressed="true"]');
+    const bounds = node.getBoundingClientRect();
+    const visibleTop = Math.max(diagramHeading.getBoundingClientRect().bottom, toolbar.offsetHeight);
+    if (bounds.top < visibleTop || bounds.bottom > innerHeight - 12) {
+      node.scrollIntoView({ block: "center", behavior: motion.matches ? "auto" : "smooth" });
+    }
+  }
+
   function step(offset) {
+    const focused = document.activeElement;
     const playbackNodes = nodeOrder();
     selectNode(playbackNodes[playbackNodes.indexOf(selectedNode) + offset]);
-    revealInspector();
+    if (focused?.disabled) byId(offset < 0 ? "next" : "prev").focus({ preventScroll: true });
+    revealActiveNode();
   }
 
   byId("language").addEventListener("change", event => {
@@ -468,7 +533,12 @@
     selectNode(node.dataset.node);
     revealInspector(true);
   });
-  byId("stage-nav").addEventListener("click", event => selectNode(event.target.closest("[data-stage-node]")?.dataset.stageNode));
+  byId("stage-nav").addEventListener("click", event => {
+    const stage = event.target.closest("[data-stage-node]");
+    if (!stage) return;
+    selectNode(stage.dataset.stageNode);
+    revealActiveNode();
+  });
   byId("timing-switch").addEventListener("click", event => {
     const target = event.target.closest("[data-timing]")?.dataset.timing;
     if (!selectedResult()?.[target]) return;
@@ -479,12 +549,26 @@
   byId("prev").addEventListener("click", () => step(-1));
   byId("next").addEventListener("click", () => step(1));
   byId("play").addEventListener("click", togglePlayback);
+  function stopFollowing() { followPlayback = false; }
+  window.addEventListener("wheel", stopFollowing, { passive: true });
+  window.addEventListener("touchmove", stopFollowing, { passive: true });
   motion.addEventListener("change", event => {
     if (event.matches) interruptPlayback();
     updatePlaybackControls();
   });
   const toolbar = document.querySelector(".hf-toolbar");
   const diagramHeading = document.querySelector(".hf-diagram-heading");
+  const panel = document.querySelector(".hf-flow-panel");
+  const inspector = document.querySelector(".hf-inspector");
+  function orderInspector() {
+    if (stacked.matches === (inspector.parentElement === panel)) return;
+    const focused = document.activeElement;
+    if (stacked.matches) byId("diagram").before(inspector);
+    else panel.after(inspector);
+    if (inspector.contains(focused)) focused.focus({ preventScroll: true });
+  }
+  stacked.addEventListener("change", orderInspector);
+  orderInspector();
   const layoutObserver = new ResizeObserver(() => {
     document.body.style.setProperty("--hf-toolbar-height", `${toolbar.offsetHeight}px`);
     document.body.style.setProperty("--hf-transport-height", `${diagramHeading.offsetHeight}px`);

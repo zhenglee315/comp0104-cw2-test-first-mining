@@ -14,7 +14,16 @@
     const playButton = byId("play");
     const expandButton = byId("expand");
     const dialog = byId("dialog");
-    const phaseButtons = [...byId("steps").querySelectorAll("[data-phase]")];
+    const phaseButtons = Array.from(byId("steps").querySelectorAll("[data-phase]"), button => {
+      const label = document.createElement("span");
+      const track = document.createElement("span");
+      const fill = document.createElement("span");
+      track.className = "hfe-phase-track";
+      track.setAttribute("aria-hidden", "true");
+      track.append(fill);
+      button.replaceChildren(label, track);
+      return { button, label, fill };
+    });
     let locale;
     let labels;
     let example;
@@ -24,6 +33,8 @@
     let timer;
     let startedAt;
     let remaining;
+    let phaseProgress;
+    let pausedSceneTime;
 
     function labelButton(button, label) {
       button.title = label;
@@ -31,10 +42,10 @@
     }
 
     function updateControls() {
-      for (const [index, button] of phaseButtons.entries()) {
-        button.textContent = labels[phaseLabels[index]];
+      for (const [index, { button, label }] of phaseButtons.entries()) {
+        label.textContent = labels[phaseLabels[index]];
         button.setAttribute("aria-pressed", String(index === phase));
-        button.dataset.complete = String(index < phase);
+        button.dataset.complete = String(index < phase || (index === phase && status === "ready"));
       }
       const action = status === "playing" ? "pause" : status === "paused" ? "resume" : "replay";
       labelButton(playButton, labels[action]);
@@ -43,23 +54,48 @@
     }
 
     function display(index, reducedMotion = motion.matches) {
+      phaseProgress?.cancel();
+      phaseProgress = null;
       phase = index;
       const svg = visual.querySelector("svg");
       svg.dataset.paused = "false";
       svg.unpauseAnimations?.();
+      if (!reducedMotion && svg.dataset.phase === String(phase)) {
+        delete svg.dataset.phase;
+        svg.getAnimations?.({ subtree: true });
+      }
       scenes.animate(svg, phase, { reducedMotion });
       byId("caption").textContent = example.steps[phase][locale];
       updateControls();
     }
 
+    function restoreSceneFrame() {
+      const svg = visual.querySelector("svg");
+      const animations = svg.getAnimations?.({ subtree: true }) ?? [];
+      const timeLeft = status === "playing" ? Math.max(0, remaining - (performance.now() - startedAt)) :
+        status === "paused" ? remaining : 0;
+      const elapsed = status === "paused" && pausedSceneTime != null ? pausedSceneTime : durations[phase] - timeLeft;
+      // Moving the player can restart its CSS animations while its phase clock keeps running.
+      for (const animation of animations) animation.currentTime = elapsed;
+    }
+
     function runPhase() {
       startedAt = performance.now();
+      const duration = durations[phase];
+      phaseProgress?.cancel();
+      phaseProgress = phaseButtons[phase].fill.animate?.(
+        [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+        { duration, fill: "both" }
+      );
+      if (phaseProgress) phaseProgress.currentTime = duration - remaining;
       timer = setTimeout(() => {
         if (phase < durations.length - 1) {
           display(phase + 1);
           remaining = durations[phase];
           runPhase();
         } else {
+          phaseProgress?.cancel();
+          phaseProgress = null;
           status = "ready";
           updateControls();
           onComplete();
@@ -88,10 +124,15 @@
       if (status !== "playing") return;
       clearTimeout(timer);
       remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      if (phaseProgress) {
+        phaseProgress.pause();
+        phaseProgress.currentTime = durations[phase] - remaining;
+      }
       status = "paused";
       const svg = visual.querySelector("svg");
       svg.dataset.paused = "true";
       svg.pauseAnimations?.();
+      pausedSceneTime = svg.getAnimations?.({ subtree: true })[0]?.currentTime;
       updateControls();
     }
 
@@ -110,7 +151,8 @@
       labels = ui[locale];
       example = Object.assign({}, source, ...variants.map(value => source.variants[value]));
       status = "ready";
-      byId("title").textContent = labels.title;
+      byId("label").textContent = labels.title;
+      byId("node").textContent = title;
       byId("sample").textContent = labels.sample;
       byId("dialog-title").textContent = title;
       byId("close").textContent = labels.close;
@@ -144,10 +186,12 @@
       expandButton.hidden = true;
       byId("dialog-body").append(player);
       dialog.showModal();
-      if (status !== "paused") play({ restart: true });
+      if (status === "paused") restoreSceneFrame();
+      else play({ restart: true });
     });
     dialog.addEventListener("close", () => {
       slot.append(player);
+      restoreSceneFrame();
       expandButton.hidden = false;
       expandButton.focus({ preventScroll: true });
     });

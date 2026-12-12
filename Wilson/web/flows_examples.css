@@ -27,6 +27,10 @@
   line-height: 1.35;
 }
 
+.hfe-node-title {
+  display: none;
+}
+
 .hfe-heading p {
   margin: 3px 0 0;
   color: var(--hf-muted);
@@ -53,7 +57,9 @@
 }
 
 .hfe-steps button {
+  position: relative;
   min-height: 35px;
+  padding: 5px 4px 8px;
   border: 1px solid #cfdeeb;
   border-radius: 7px;
   color: #405970;
@@ -76,6 +82,35 @@
   border-color: #235c89;
   background: #235c89;
   color: white;
+}
+
+.hfe-phase-track {
+  position: absolute;
+  inset: auto 6px 3px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e1eaf2;
+  pointer-events: none;
+}
+
+.hfe-phase-track > span {
+  display: block;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: #6d9cbf;
+}
+
+.hfe-steps button[aria-pressed="true"] .hfe-phase-track {
+  background: #38739e;
+}
+
+.hfe-steps button[aria-pressed="true"] .hfe-phase-track > span {
+  background: #b6e2ff;
+}
+
+.hfe-steps button[data-complete="true"] .hfe-phase-track > span {
+  transform: scaleX(1);
 }
 
 .hfe-visual {
@@ -116,6 +151,29 @@
   background: rgb(18 38 57 / .53);
 }
 
+.hfe-dialog[open] {
+  animation: hfe-dialog-in 220ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hfe-dialog[open]::backdrop {
+  animation: hfe-backdrop-in 180ms ease-out both;
+}
+
+@keyframes hfe-dialog-in {
+  from { opacity: 0; transform: translateY(9px) scale(.99); }
+}
+
+@keyframes hfe-backdrop-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hfe-dialog[open],
+  .hfe-dialog[open]::backdrop {
+    animation: none;
+  }
+}
+
 .hfe-dialog-header {
   display: flex;
   align-items: center;
@@ -139,11 +197,28 @@
 }
 
 @media (max-width: 560px) {
+  .hfe-slot #flow-example-label {
+    display: none;
+  }
+
+  .hfe-slot .hfe-node-title {
+    display: inline;
+  }
+
   .hfe-slot {
     margin-inline: 10px;
   }
 
   .hfe-dialog-header {
     padding: 11px 12px;
+  }
+
+  .hfe-actions .hf-button {
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .hfe-steps button {
+    min-height: 44px;
   }
 }

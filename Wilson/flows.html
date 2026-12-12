@@ -26,6 +26,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 7-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span data-flow-text="desk">Research desk</span>
       </a>
+      <p class="hf-filter-context" id="flow-filter-context" hidden></p>
       <div class="hf-nav-actions">
         <button class="hf-button hf-filter-toggle" id="flow-filter-toggle" type="button" aria-controls="flow-filters" aria-expanded="true">
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 8 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -54,7 +55,20 @@
       <div class="hf-pin" id="flow-pin"></div>
     </section>
     <p id="flow-notice" class="hf-notice" role="status" hidden></p>
-    <div id="flow-totals" class="hf-totals" aria-live="polite"></div>
+    <div id="flow-totals" class="hf-totals" hidden>
+      <div class="hf-stat"><span data-flow-text="testFiles">Selected test files</span><strong id="flow-total-tests" aria-live="polite"></strong></div>
+      <div class="hf-stat"><span data-flow-text="pairs">Distinct pairs</span><strong id="flow-total-pairs" aria-live="polite"></strong></div>
+      <section class="hf-stat hf-stat-timing" aria-labelledby="flow-timing-title">
+        <div class="hf-timing-head">
+          <h2 id="flow-timing-title" tabindex="-1" data-flow-text="timingBreakdown">Timing by pair</h2>
+          <div class="hf-timing-switch" id="flow-timing-switch" role="group" aria-labelledby="flow-timing-title">
+            <button class="hf-button" type="button" data-timing="git" aria-pressed="true" data-flow-text="git">Git timing</button>
+            <button class="hf-button" type="button" data-timing="pr" aria-pressed="false" data-flow-text="pr">PR-adjusted timing</button>
+          </div>
+        </div>
+        <dl id="flow-timing-counts" aria-live="polite"></dl>
+      </section>
+    </div>
 
     <div class="hf-layout">
       <section class="hf-panel hf-flow-panel" aria-labelledby="flow-diagram-title">
@@ -72,18 +86,21 @@
             </button>
             <span class="hf-flow-progress" id="flow-progress" role="status"></span>
           </div>
+          <div id="flow-stage-nav" class="hf-stage-nav" role="group" aria-labelledby="flow-diagram-title"></div>
         </div>
         <div class="hf-diagram" id="flow-diagram"></div>
       </section>
 
       <aside class="hf-panel hf-inspector" aria-labelledby="flow-detail-title">
         <div class="hf-panel-heading"><h2 id="flow-detail-title" data-flow-text="detail">Processing logic</h2></div>
-        <div id="flow-stage-nav" class="hf-stage-nav"></div>
         <div id="flow-node-detail" class="hf-node-detail" aria-live="polite"></div>
         <div id="flow-node-example" class="hfe-slot" hidden>
           <section id="flow-example-player" class="hfe-player" aria-labelledby="flow-example-title">
             <div class="hfe-heading">
-              <div><h4 id="flow-example-title" tabindex="-1"></h4><p id="flow-example-sample"></p></div>
+              <div>
+                <h4 id="flow-example-title" tabindex="-1"><span id="flow-example-label"></span><span id="flow-example-node" class="hfe-node-title"></span></h4>
+                <p id="flow-example-sample"></p>
+              </div>
               <div class="hfe-actions">
                 <button class="hf-button hfe-play" type="button" id="flow-example-play" aria-controls="flow-example-visual flow-example-caption">
                   <span id="flow-example-play-icon" aria-hidden="true"></span>
@@ -111,10 +128,7 @@
     <section class="hf-panel hf-analysis" aria-labelledby="flow-compare-title">
       <div class="hf-panel-heading">
         <div><h2 id="flow-compare-title" data-flow-text="comparativeTitle">Measured comparison</h2><p data-flow-text="comparativeIntro">The methods have separate file and pair denominators.</p></div>
-        <div class="hf-timing-switch" id="flow-timing-switch" role="group" aria-labelledby="flow-compare-title">
-          <button class="hf-button" type="button" data-timing="git" aria-pressed="true" data-flow-text="git">Git</button>
-          <button class="hf-button" type="button" data-timing="pr" aria-pressed="false" data-flow-text="pr">PR-adjusted</button>
-        </div>
+        <a class="hf-timing-link" href="#flow-timing-title" id="flow-timing-link"></a>
       </div>
       <div id="flow-comparison" aria-live="polite"></div>
       <div id="flow-breakdown"></div>
