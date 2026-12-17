@@ -1,0 +1,27 @@
+% Step 3 in detail: linking a test to one module (one column wide).
+% Needs: \usepackage{tikz} \usetikzlibrary{positioning,arrows.meta}
+\begin{figure}[H]
+\centering\hyphenpenalty=10000
+\begin{tikzpicture}[
+    font=\scriptsize,
+    node distance=5mm and 10mm,
+    box/.style={draw, rounded corners=2pt, align=center, fill=gray!8, inner sep=2pt,
+                text width=0.28\columnwidth, minimum height=0.95cm},
+    res/.style={box, fill=white, text width=0.21\columnwidth},
+    arr/.style={-{Stealth[length=1.4mm]}, thick},
+    lab/.style={font=\tiny\itshape, inner sep=1.5pt}
+]
+\node[box, text width=0.11\columnwidth] (t) {\textbf{Test file}};
+\node[box, right=of t] (n) {\textbf{3.1 By name}\\4 name rules, in order};
+\node[res, right=of n, line width=1pt] (l) {\textbf{Linked}\\1 test $\rightarrow$ 1 module};
+\node[box, below=of n] (c) {\textbf{3.2 By code}\\imports (Tree-sitter), helpers removed, most similar name};
+\node[res, right=of c, dashed] (u) {\textbf{Unmatched}\\excluded};
+\draw[arr] (t) -- (n);
+\draw[arr] (n) -- node[lab, above] {one match} (l);
+\draw[arr] (n) -- node[lab, left] {no single match} (c);
+\draw[arr] (c.north east) -- node[lab, right, pos=0.45] {$\geq$ 0.6} (l.south west);
+\draw[arr, dashed] (c) -- node[lab, below] {otherwise} (u);
+\end{tikzpicture}
+\caption{Linking a test file to its module}
+\label{fig:linking-step3}
+\end{figure}

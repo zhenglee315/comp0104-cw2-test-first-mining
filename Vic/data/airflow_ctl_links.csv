@@ -1,4 +1,5 @@
 test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
+airflow-ctl/tests/airflow_ctl/api/datamodels/test_device_authorization.py,airflow-ctl/src/airflowctl/api/datamodels/device_authorization.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/api/test_client.py,airflow-ctl/src/airflowctl/api/client.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/api/test_operations.py,airflow-ctl/src/airflowctl/api/operations.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/ctl/commands/test_auth_command.py,airflow-ctl/src/airflowctl/ctl/commands/auth_command.py,linked,same_name,file,True,,
@@ -15,6 +16,8 @@ airflow-ctl/tests/airflow_ctl/ctl/test_cli_config.py,airflow-ctl/src/airflowctl/
 airflow-ctl/tests/airflow_ctl/ctl/test_console_formatting.py,airflow-ctl/src/airflowctl/ctl/console_formatting.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/ctl/utils/test_browser_login.py,airflow-ctl/src/airflowctl/ctl/utils/browser_login.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/ctl/utils/test_dag_run.py,airflow-ctl/src/airflowctl/ctl/utils/dag_run.py,linked,same_name,file,True,,
+airflow-ctl/tests/airflow_ctl/ctl/utils/test_device_login.py,airflow-ctl/src/airflowctl/ctl/utils/device_login.py,linked,same_name,file,True,,
+airflow-ctl/tests/airflow_ctl/ctl/utils/test_login.py,airflow-ctl/src/airflowctl/ctl/utils/login.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/test_main.py,airflow-ctl/src/airflowctl/__main__.py,linked,similar_name,file,True,"airflow-ctl/src/airflowctl/__main__.py (calls 1, name 0.67)",no name rule fits
 airflow-ctl/tests/airflow_ctl/utils/test_helpers.py,airflow-ctl/src/airflowctl/utils/helpers.py,linked,same_name,file,True,,
 airflow-ctl/tests/airflow_ctl/utils/test_module_loading.py,airflow-ctl/src/airflowctl/utils/module_loading.py,linked,same_name,file,True,,

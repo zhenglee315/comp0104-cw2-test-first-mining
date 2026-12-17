@@ -54,8 +54,6 @@ tests/expressions/test_parser.py,test,1d09f6c4ac0481943812bcd0bf0b67606016fd01,2
 pyiceberg/expressions/parser.py,module,1d09f6c4ac0481943812bcd0bf0b67606016fd01,2022-11-28,2023-09-30,pyiceberg/expressions/parser.py,0,pyiceberg/expressions/parser.py,False
 tests/expressions/test_visitors.py,test,66fbb8bf5aa7871ac0ad8f8394538f4cd3dd60d4,2021-11-10,2023-09-30,tests/test_expressions.py,2,tests/test_expressions.py -> tests/expressions/test_expressions_base.py -> tests/expressions/test_visitors.py,False
 pyiceberg/expressions/visitors.py,module,66fbb8bf5aa7871ac0ad8f8394538f4cd3dd60d4,2021-11-10,2023-09-30,src/iceberg/expressions.py,3,src/iceberg/expressions.py -> src/iceberg/expressions/base.py -> pyiceberg/expressions/base.py -> pyiceberg/expressions/visitors.py,False
-tests/io/test_content_cache.py,test,e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25,2026-11-25,tests/io/test_content_cache.py,0,tests/io/test_content_cache.py,False
-pyiceberg/io/content_cache.py,module,e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25,2026-11-25,pyiceberg/io/content_cache.py,0,pyiceberg/io/content_cache.py,False
 tests/io/test_fileformat.py,test,6e68c9c93f29ec7d45f02f074c7863d6251edc61,2026-05-04,2026-05-04,tests/io/test_fileformat.py,0,tests/io/test_fileformat.py,False
 pyiceberg/io/fileformat.py,module,6e68c9c93f29ec7d45f02f074c7863d6251edc61,2026-05-04,2026-05-04,pyiceberg/io/fileformat.py,0,pyiceberg/io/fileformat.py,False
 tests/io/test_fsspec.py,test,3dc04c7f4796fbdb31dbed340a3cc62eaae2cd6e,2022-09-01,2023-09-30,tests/io/test_fsspec.py,0,tests/io/test_fsspec.py,False
@@ -97,6 +95,10 @@ tests/table/test_sorting.py,test,e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-0
 pyiceberg/table/sorting.py,module,e8664e49e66a73adc9a22175285d391c68fe5b5c,2022-07-12,2023-09-30,pyiceberg/table/sorting.py,0,pyiceberg/table/sorting.py,False
 tests/table/test_statistics.py,test,3fb92aa08f47ef402dd743f01bc2c0d5c8cee18f,2025-07-09,2025-07-08,tests/table/test_statistics.py,0,tests/table/test_statistics.py,False
 pyiceberg/table/statistics.py,module,0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16,2025-01-16,pyiceberg/table/statistics.py,0,pyiceberg/table/statistics.py,False
+tests/table/test_update_schema.py,test,ce364445e65d68040706288d9dde02d9b4e46053,2026-12-14,2026-12-14,tests/table/test_update_schema.py,0,tests/table/test_update_schema.py,False
+pyiceberg/table/update/schema.py,module,d587e6724685744918ecf192724437182ad01abf,2024-09-08,2024-09-08,pyiceberg/table/update/schema.py,0,pyiceberg/table/update/schema.py,False
+tests/table/test_update_spec.py,test,914974f821277f5809c060aa7fd799879ff137a5,2026-12-14,2026-12-14,tests/table/test_update_spec.py,0,tests/table/test_update_spec.py,False
+pyiceberg/table/update/spec.py,module,d587e6724685744918ecf192724437182ad01abf,2024-09-08,2024-09-08,pyiceberg/table/update/spec.py,0,pyiceberg/table/update/spec.py,False
 tests/table/test_update_statistics.py,test,d86ec6fe124218520073babdb4ff7ebe83761eac,2026-11-30,2026-11-30,tests/table/test_update_statistics.py,0,tests/table/test_update_statistics.py,False
 pyiceberg/table/update/statistics.py,module,0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16,2025-01-16,pyiceberg/table/update/statistics.py,0,pyiceberg/table/update/statistics.py,False
 tests/table/test_upsert.py,test,6351066cd6ff525fd25bad2505da71943c8a500c,2025-02-13,2025-02-13,tests/table/test_upsert.py,0,tests/table/test_upsert.py,False

@@ -1,0 +1,259 @@
+path,role,first_add_sha,first_add_author_date,first_add_commit_date,first_path,renames,rename_chain,readded
+libcloud/test/common/test_aliyun.py,test,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/test/common/test_aliyun.py,0,libcloud/test/common/test_aliyun.py,False
+libcloud/common/aliyun.py,module,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/common/aliyun.py,0,libcloud/common/aliyun.py,False
+libcloud/test/common/test_aws.py,test,7bb56899ed76cbae162c6264eddfde3602756f0c,2015-03-05,2015-03-06,libcloud/test/common/test_aws.py,0,libcloud/test/common/test_aws.py,False
+libcloud/common/aws.py,module,8a3f2dbf97b89eabd9c769c10c10f90792d59168,2011-04-07,2011-04-07,libcloud/common/aws.py,0,libcloud/common/aws.py,False
+libcloud/test/common/test_azure.py,test,7b49fda0efc74cc69218f6d09c34e144162fd56d,2019-08-12,2019-08-12,libcloud/test/common/test_azure.py,0,libcloud/test/common/test_azure.py,False
+libcloud/common/azure.py,module,24f34c99c9440523a53e940a346bced551281953,2013-02-08,2013-02-08,libcloud/common/azure.py,0,libcloud/common/azure.py,False
+libcloud/test/common/test_base.py,test,81a8dbc324f870444e980aee523fea48fc37cbcc,2015-12-22,2016-01-05,libcloud/test/common/test_base.py,0,libcloud/test/common/test_base.py,False
+libcloud/common/base.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/common/base.py,0,libcloud/common/base.py,False
+libcloud/test/common/test_base_driver.py,test,3ccd2e71b314ba63c3df9f43635c92d996b5fed8,2016-04-15,2016-04-15,libcloud/test/common/test_base_driver.py,0,libcloud/test/common/test_base_driver.py,False
+libcloud/test/common/test_cloudstack.py,test,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,test/common/test_cloudstack.py,1,test/common/test_cloudstack.py -> libcloud/test/common/test_cloudstack.py,False
+libcloud/common/cloudstack.py,module,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,libcloud/common/cloudstack.py,0,libcloud/common/cloudstack.py,False
+libcloud/test/common/test_digitalocean_v2.py,test,a3a5f173fe0992de263caff44bc370b051ecefb6,2015-04-12,2015-06-14,libcloud/test/common/test_digitalocean_v2.py,0,libcloud/test/common/test_digitalocean_v2.py,False
+libcloud/common/digitalocean.py,module,f50b8d421f4b9b930abddda7b400111070c1f2f8,2015-04-11,2015-06-14,libcloud/common/digitalocean.py,0,libcloud/common/digitalocean.py,False
+libcloud/test/common/test_gandi.py,test,71f97f93cdec0d5df9bf5dafaf0b181eb470aeba,2013-01-31,2013-01-31,libcloud/test/common/test_gandi.py,0,libcloud/test/common/test_gandi.py,False
+libcloud/common/gandi.py,module,17e0f14931dd64cecc03689b8d2a65812e1e9bd9,2011-10-05,2011-10-05,libcloud/common/gandi.py,0,libcloud/common/gandi.py,False
+libcloud/test/common/test_gandi_live.py,test,3c4f6c7d31c98707c6079bc36add6993b46cb3e2,2019-05-02,2019-05-02,libcloud/test/common/test_gandi_live.py,0,libcloud/test/common/test_gandi_live.py,False
+libcloud/common/gandi_live.py,module,11a403a275c11d44406c20d71d7adab32d1b4ebd,2019-05-01,2019-05-01,libcloud/common/gandi_live.py,0,libcloud/common/gandi_live.py,False
+libcloud/test/common/test_google.py,test,b0782175a3546bbd0dae67f383c0f6884e8a1c94,2013-07-12,2013-07-13,libcloud/test/common/test_google.py,0,libcloud/test/common/test_google.py,False
+libcloud/common/google.py,module,b0782175a3546bbd0dae67f383c0f6884e8a1c94,2013-07-12,2013-07-13,libcloud/common/google.py,0,libcloud/common/google.py,False
+libcloud/test/common/test_kubernetes.py,test,72bfabd45a7f454acb1c919b9784ee4deb9b844c,2020-02-04,2020-02-04,libcloud/test/common/test_kubernetes.py,0,libcloud/test/common/test_kubernetes.py,False
+libcloud/common/kubernetes.py,module,5f4eb13b4edbb50441506160b5609bf552a05754,2020-02-04,2020-02-04,libcloud/common/kubernetes.py,0,libcloud/common/kubernetes.py,False
+libcloud/test/common/test_nfsn.py,test,e2c9f62da71875b66b119764952db830e0cf809c,2016-03-30,2016-04-01,libcloud/test/common/test_nfsn.py,0,libcloud/test/common/test_nfsn.py,False
+libcloud/common/nfsn.py,module,e2c9f62da71875b66b119764952db830e0cf809c,2016-03-30,2016-04-01,libcloud/common/nfsn.py,0,libcloud/common/nfsn.py,False
+libcloud/test/common/test_openstack.py,test,911a759a88b64009c6f9510684f348f53d05c672,2012-05-25,2012-05-25,test/common/test_openstack.py,1,test/common/test_openstack.py -> libcloud/test/common/test_openstack.py,False
+libcloud/common/openstack.py,module,0569707cd741f147a75168ee5e2bde321e1366e4,2011-09-07,2011-09-07,libcloud/common/openstack.py,0,libcloud/common/openstack.py,False
+libcloud/test/common/test_openstack_identity.py,test,cd1671941951d262e901a098d32693302330166e,2014-08-10,2014-08-13,libcloud/test/common/test_openstack_identity.py,0,libcloud/test/common/test_openstack_identity.py,False
+libcloud/common/openstack_identity.py,module,cd1671941951d262e901a098d32693302330166e,2014-08-10,2014-08-13,libcloud/common/openstack_identity.py,0,libcloud/common/openstack_identity.py,False
+libcloud/test/common/test_osc.py,test,d4fa5055f62ac8141940a6edb35ae848d56bfe9b,2020-04-07,2020-07-27,libcloud/test/common/test_osc.py,0,libcloud/test/common/test_osc.py,False
+libcloud/common/osc.py,module,d4fa5055f62ac8141940a6edb35ae848d56bfe9b,2020-04-07,2020-07-27,libcloud/common/osc.py,0,libcloud/common/osc.py,False
+libcloud/test/common/test_ovh.py,test,d8100961f0ac5ff2051dcfe8e56ad5fce81a257d,2016-10-05,2016-10-07,libcloud/test/common/test_ovh.py,0,libcloud/test/common/test_ovh.py,False
+libcloud/common/ovh.py,module,f6038f6f9f38594d7d544de5b6e6dc78720cd29d,2015-07-07,2015-08-08,libcloud/common/runabove.py,1,libcloud/common/runabove.py -> libcloud/common/ovh.py,False
+libcloud/test/common/test_retry_limit.py,test,fe81fef807d0f26b0fe94d55aa59b6979d133ae8,2015-05-06,2015-07-19,libcloud/test/compute/test_retry_limit.py,1,libcloud/test/compute/test_retry_limit.py -> libcloud/test/common/test_retry_limit.py,False
+libcloud/utils/retry.py,module,6e5d6662622b94064201d284fdd47b59f4f9ec91,2021-11-26,2021-11-26,libcloud/utils/retry.py,0,libcloud/utils/retry.py,False
+libcloud/test/common/test_types.py,test,39274c62711756b8873db053aed664fe77825dd6,2023-08-21,2023-08-23,libcloud/test/common/test_types.py,0,libcloud/test/common/test_types.py,False
+libcloud/common/types.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/common/types.py,0,libcloud/common/types.py,False
+libcloud/test/common/test_upcloud.py,test,abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,2017-08-14,2017-09-27,libcloud/test/common/test_upcloud.py,0,libcloud/test/common/test_upcloud.py,False
+libcloud/common/upcloud.py,module,abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,2017-08-14,2017-09-27,libcloud/common/upcloud.py,0,libcloud/common/upcloud.py,False
+libcloud/test/compute/test_abiquo.py,test,2e8361d8d378c43a316d159acd7975ae19ea0725,2013-01-25,2013-01-25,libcloud/test/compute/test_abiquo.py,0,libcloud/test/compute/test_abiquo.py,False
+libcloud/compute/drivers/abiquo.py,module,2e8361d8d378c43a316d159acd7975ae19ea0725,2013-01-25,2013-01-25,libcloud/compute/drivers/abiquo.py,0,libcloud/compute/drivers/abiquo.py,False
+libcloud/test/compute/test_auroracompute.py,test,349cdc84c319bf524ae2ca3b7bfbcef35f0413a7,2015-03-05,2015-03-10,libcloud/test/compute/test_auroracompute.py,0,libcloud/test/compute/test_auroracompute.py,True
+libcloud/compute/drivers/auroracompute.py,module,349cdc84c319bf524ae2ca3b7bfbcef35f0413a7,2015-03-05,2015-03-10,libcloud/compute/drivers/auroracompute.py,0,libcloud/compute/drivers/auroracompute.py,True
+libcloud/test/compute/test_azure_arm.py,test,2e3437163ba865fc8e2be6ea351c5e2eb87a20e8,2015-08-21,2016-01-22,libcloud/test/compute/test_azure_arm.py,0,libcloud/test/compute/test_azure_arm.py,False
+libcloud/compute/drivers/azure_arm.py,module,fcae68d666122e0344bcf2f5071c5f3e7b90f7c1,2015-08-14,2016-01-22,libcloud/compute/drivers/azure_arm.py,0,libcloud/compute/drivers/azure_arm.py,False
+libcloud/test/compute/test_base.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_base.py,1,test/compute/test_base.py -> libcloud/test/compute/test_base.py,False
+libcloud/compute/base.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/base.py,0,libcloud/compute/base.py,False
+libcloud/test/compute/test_brightbox.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_brightbox.py,1,test/compute/test_brightbox.py -> libcloud/test/compute/test_brightbox.py,False
+libcloud/compute/drivers/brightbox.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/brightbox.py,0,libcloud/compute/drivers/brightbox.py,False
+libcloud/test/compute/test_cloudscale.py,test,c6ad7015a7adb181b867c6b1e848262d2ba52cf3,2016-11-22,2016-11-22,libcloud/test/compute/test_cloudscale.py,0,libcloud/test/compute/test_cloudscale.py,False
+libcloud/compute/drivers/cloudscale.py,module,c6ad7015a7adb181b867c6b1e848262d2ba52cf3,2016-11-22,2016-11-22,libcloud/compute/drivers/cloudscale.py,0,libcloud/compute/drivers/cloudscale.py,False
+libcloud/test/compute/test_cloudsigma_v1_0.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_cloudsigma.py,2,test/compute/test_cloudsigma.py -> libcloud/test/compute/test_cloudsigma.py -> libcloud/test/compute/test_cloudsigma_v1_0.py,False
+libcloud/compute/drivers/cloudsigma.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/cloudsigma.py,0,libcloud/compute/drivers/cloudsigma.py,False
+libcloud/test/compute/test_cloudsigma_v2_0.py,test,4d40ecd328db72143fab75d940aaa047b68b7a22,2013-11-07,2014-01-29,libcloud/test/compute/test_cloudsigma_v2_0.py,0,libcloud/test/compute/test_cloudsigma_v2_0.py,False
+libcloud/test/compute/test_cloudstack.py,test,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,test/compute/test_cloudstack.py,1,test/compute/test_cloudstack.py -> libcloud/test/compute/test_cloudstack.py,False
+libcloud/compute/drivers/cloudstack.py,module,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,libcloud/compute/drivers/cloudstack.py,0,libcloud/compute/drivers/cloudstack.py,False
+libcloud/test/compute/test_deployment.py,test,f8232df601eff4634a2256f47386f87aa99d0002,2011-03-16,2011-03-16,test/compute/test_deployment.py,1,test/compute/test_deployment.py -> libcloud/test/compute/test_deployment.py,False
+libcloud/compute/deployment.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/deployment.py,0,libcloud/compute/deployment.py,False
+libcloud/test/compute/test_digitalocean_v2.py,test,92fa28608843eab9277d0434263b5e4d89224eb8,2015-02-01,2015-03-29,libcloud/test/compute/test_digitalocean_v2.py,0,libcloud/test/compute/test_digitalocean_v2.py,False
+libcloud/compute/drivers/digitalocean.py,module,53469dd408a8ac911232046a4df80b12bfdcc720,2013-03-09,2013-03-09,libcloud/compute/drivers/digitalocean.py,0,libcloud/compute/drivers/digitalocean.py,False
+libcloud/test/compute/test_dimensiondata_v2_3.py,test,bb1b810444ba33c11c1bac52151d00477a500123,2016-11-16,2016-11-16,libcloud/test/compute/test_dimensiondata_v2_3.py,0,libcloud/test/compute/test_dimensiondata_v2_3.py,False
+libcloud/common/dimensiondata.py,module,b90c56106930dedbe526ffb18fb34661c0fcb0de,2015-08-26,2015-08-26,libcloud/common/dimensiondata.py,0,libcloud/common/dimensiondata.py,False
+libcloud/test/compute/test_ec2.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_ec2.py,1,test/compute/test_ec2.py -> libcloud/test/compute/test_ec2.py,False
+libcloud/compute/drivers/ec2.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/ec2.py,0,libcloud/compute/drivers/ec2.py,False
+libcloud/test/compute/test_ecs.py,test,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/test/compute/test_ecs.py,0,libcloud/test/compute/test_ecs.py,False
+libcloud/compute/drivers/ecs.py,module,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/compute/drivers/ecs.py,0,libcloud/compute/drivers/ecs.py,False
+libcloud/test/compute/test_equinixmetal.py,test,4d51ede113df6a16f55e1027726fe858aff1e8d5,2015-04-27,2015-05-24,libcloud/test/compute/test_packet.py,1,libcloud/test/compute/test_packet.py -> libcloud/test/compute/test_equinixmetal.py,False
+libcloud/compute/drivers/equinixmetal.py,module,4d51ede113df6a16f55e1027726fe858aff1e8d5,2015-04-27,2015-05-24,libcloud/compute/drivers/packet.py,1,libcloud/compute/drivers/packet.py -> libcloud/compute/drivers/equinixmetal.py,False
+libcloud/test/compute/test_exoscale.py,test,4792717965671b8d976745edf436e8a58edd1919,2013-11-20,2013-11-20,libcloud/test/compute/test_exoscale.py,0,libcloud/test/compute/test_exoscale.py,False
+libcloud/compute/drivers/exoscale.py,module,4792717965671b8d976745edf436e8a58edd1919,2013-11-20,2013-11-20,libcloud/compute/drivers/exoscale.py,0,libcloud/compute/drivers/exoscale.py,False
+libcloud/test/compute/test_gandi.py,test,9a0bc9d1e6e1886437a901c2d013a8b7b0099133,2011-03-24,2011-03-24,test/compute/test_gandi.py,1,test/compute/test_gandi.py -> libcloud/test/compute/test_gandi.py,False
+libcloud/compute/drivers/gandi.py,module,9a0bc9d1e6e1886437a901c2d013a8b7b0099133,2011-03-24,2011-03-24,libcloud/compute/drivers/gandi.py,0,libcloud/compute/drivers/gandi.py,False
+libcloud/test/compute/test_gce.py,test,b0782175a3546bbd0dae67f383c0f6884e8a1c94,2013-07-12,2013-07-13,libcloud/test/compute/test_gce.py,0,libcloud/test/compute/test_gce.py,False
+libcloud/compute/drivers/gce.py,module,b0782175a3546bbd0dae67f383c0f6884e8a1c94,2013-07-12,2013-07-13,libcloud/compute/drivers/gce.py,0,libcloud/compute/drivers/gce.py,False
+libcloud/test/compute/test_gig_g8.py,test,3fa8c814a1818e3b388873fdd885166b60ebe020,2020-03-19,2020-03-19,libcloud/test/compute/test_gig_g8.py,0,libcloud/test/compute/test_gig_g8.py,False
+libcloud/common/gig_g8.py,module,3fa8c814a1818e3b388873fdd885166b60ebe020,2020-03-19,2020-03-19,libcloud/common/gig_g8.py,0,libcloud/common/gig_g8.py,False
+libcloud/test/compute/test_gridscale.py,test,f22988e7e28f56a9ef78d664e53d621223b1f8b2,2019-07-05,2019-07-05,libcloud/test/compute/test_gridscale.py,0,libcloud/test/compute/test_gridscale.py,False
+libcloud/compute/drivers/gridscale.py,module,f22988e7e28f56a9ef78d664e53d621223b1f8b2,2019-07-05,2019-07-05,libcloud/compute/drivers/gridscale.py,0,libcloud/compute/drivers/gridscale.py,False
+libcloud/test/compute/test_ikoula.py,test,74dd726877810bfd7e4e85b822e2228ceac5fe16,2013-12-03,2013-12-03,libcloud/test/compute/test_ikoula.py,0,libcloud/test/compute/test_ikoula.py,False
+libcloud/compute/drivers/ikoula.py,module,74dd726877810bfd7e4e85b822e2228ceac5fe16,2013-12-03,2013-12-03,libcloud/compute/drivers/ikoula.py,0,libcloud/compute/drivers/ikoula.py,False
+libcloud/test/compute/test_kamatera.py,test,bb2e9d0fc53334d8f02e5a135e9d2dc56d0b3028,2020-02-20,2020-02-20,libcloud/test/compute/test_kamatera.py,0,libcloud/test/compute/test_kamatera.py,False
+libcloud/compute/drivers/kamatera.py,module,bb2e9d0fc53334d8f02e5a135e9d2dc56d0b3028,2020-02-20,2020-02-20,libcloud/compute/drivers/kamatera.py,0,libcloud/compute/drivers/kamatera.py,False
+libcloud/test/compute/test_ktucloud.py,test,11e3908b4ee402349aa79132e804c85419eac60e,2012-06-17,2012-06-17,test/compute/test_ktucloud.py,1,test/compute/test_ktucloud.py -> libcloud/test/compute/test_ktucloud.py,False
+libcloud/compute/drivers/ktucloud.py,module,f36e650e6c7b53885e836436fdb113e97ac357ef,2012-06-16,2012-06-16,libcloud/compute/drivers/ktucloud.py,0,libcloud/compute/drivers/ktucloud.py,False
+libcloud/test/compute/test_kubevirt.py,test,da814d8df5d452ed85ebaa6ee65ecb490a0f41fa,2020-03-26,2020-03-26,libcloud/test/compute/test_kubevirt.py,0,libcloud/test/compute/test_kubevirt.py,False
+libcloud/compute/drivers/kubevirt.py,module,da814d8df5d452ed85ebaa6ee65ecb490a0f41fa,2020-03-26,2020-03-26,libcloud/compute/drivers/kubevirt.py,0,libcloud/compute/drivers/kubevirt.py,False
+libcloud/test/compute/test_libvirt_driver.py,test,fff608705e0bb7ad3ecd419e79f7a69f0cb2c559,2016-06-15,2016-06-24,libcloud/test/compute/test_libvirt_driver.py,0,libcloud/test/compute/test_libvirt_driver.py,False
+libcloud/compute/drivers/libvirt_driver.py,module,cf2db973a5f02501c5c47bd5535334a9dc553f1d,2012-02-20,2012-02-20,libcloud/compute/drivers/libvirt_driver.py,0,libcloud/compute/drivers/libvirt_driver.py,False
+libcloud/test/compute/test_linode_v4.py,test,55e5e43ab70d5b3a0c2d829c832e2d0ae8730e48,2020-10-08,2020-10-13,libcloud/test/compute/test_linode_v4.py,0,libcloud/test/compute/test_linode_v4.py,False
+libcloud/common/linode.py,module,feabc5ba91387fe7d735c1d0a9aba7d03b029a8d,2011-09-17,2011-09-17,libcloud/common/linode.py,0,libcloud/common/linode.py,False
+libcloud/test/compute/test_maxihost.py,test,5147c8a9a3916f999a3658e91c5242c0c992b6bb,2019-06-13,2019-06-13,libcloud/test/compute/test_maxihost.py,0,libcloud/test/compute/test_maxihost.py,False
+libcloud/compute/drivers/maxihost.py,module,3a1fe2e52480264c3120117dc10fdaf2890800be,2019-08-28,2019-08-28,libcloud/compute/drivers/maxihost.py,0,libcloud/compute/drivers/maxihost.py,False
+libcloud/test/compute/test_ntta.py,test,aae37ae77c20650c4c5f39ae252a9018cb7d60ed,2017-05-05,2017-05-05,libcloud/test/compute/test_ntta.py,0,libcloud/test/compute/test_ntta.py,False
+libcloud/compute/drivers/ntta.py,module,7118a02cf18b6259f4a0800766606bcf91d73888,2016-02-12,2016-02-12,libcloud/compute/drivers/ntta.py,0,libcloud/compute/drivers/ntta.py,False
+libcloud/test/compute/test_nttcis.py,test,c3091843295b6df7f978e3ab62eaac7bb4e8c387,2018-10-15,2018-10-15,libcloud/test/compute/test_nttcis.py,0,libcloud/test/compute/test_nttcis.py,False
+libcloud/compute/drivers/nttcis.py,module,b80bf325878da701d8bc4ebd55e305c2ed4565b5,2018-07-06,2018-07-06,libcloud/compute/drivers/nttcis.py,0,libcloud/compute/drivers/nttcis.py,False
+libcloud/test/compute/test_onapp.py,test,592c934cd02c5b464fdcd286982732c931796137,2015-03-03,2015-08-01,libcloud/test/compute/test_onapp.py,0,libcloud/test/compute/test_onapp.py,False
+libcloud/compute/drivers/onapp.py,module,592c934cd02c5b464fdcd286982732c931796137,2015-03-03,2015-08-01,libcloud/compute/drivers/onapp.py,0,libcloud/compute/drivers/onapp.py,False
+libcloud/test/compute/test_opennebula.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_opennebula.py,1,test/compute/test_opennebula.py -> libcloud/test/compute/test_opennebula.py,False
+libcloud/compute/drivers/opennebula.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/opennebula.py,0,libcloud/compute/drivers/opennebula.py,False
+libcloud/test/compute/test_openstack.py,test,0569707cd741f147a75168ee5e2bde321e1366e4,2011-09-07,2011-09-07,test/compute/test_openstack.py,1,test/compute/test_openstack.py -> libcloud/test/compute/test_openstack.py,False
+libcloud/compute/drivers/openstack.py,module,0569707cd741f147a75168ee5e2bde321e1366e4,2011-09-07,2011-09-07,libcloud/compute/drivers/openstack.py,0,libcloud/compute/drivers/openstack.py,False
+libcloud/test/compute/test_outscale.py,test,b828f5a5d026f7408a745f234b26f47f0e27130f,2026-07-24,2026-07-24,libcloud/test/compute/test_outscale.py,0,libcloud/test/compute/test_outscale.py,False
+libcloud/compute/drivers/outscale.py,module,e34ccc7c093cfb24e77fb401cddd31e3a80fc410,2020-04-15,2020-07-27,libcloud/compute/drivers/outscale.py,0,libcloud/compute/drivers/outscale.py,False
+libcloud/test/compute/test_ovh.py,test,f6038f6f9f38594d7d544de5b6e6dc78720cd29d,2015-07-07,2015-08-08,libcloud/test/compute/test_runabove.py,1,libcloud/test/compute/test_runabove.py -> libcloud/test/compute/test_ovh.py,False
+libcloud/compute/drivers/ovh.py,module,f6038f6f9f38594d7d544de5b6e6dc78720cd29d,2015-07-07,2015-08-08,libcloud/compute/drivers/runabove.py,1,libcloud/compute/drivers/runabove.py -> libcloud/compute/drivers/ovh.py,False
+libcloud/test/compute/test_rackspace.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_rackspace.py,1,test/compute/test_rackspace.py -> libcloud/test/compute/test_rackspace.py,False
+libcloud/compute/drivers/rackspace.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/rackspace.py,0,libcloud/compute/drivers/rackspace.py,False
+libcloud/test/compute/test_rimuhosting.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_rimuhosting.py,1,test/compute/test_rimuhosting.py -> libcloud/test/compute/test_rimuhosting.py,False
+libcloud/compute/drivers/rimuhosting.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/rimuhosting.py,0,libcloud/compute/drivers/rimuhosting.py,False
+libcloud/test/compute/test_scaleway.py,test,3315e9769403da9a26c27ddca1123b0432d958c4,2018-05-21,2018-06-05,libcloud/test/compute/test_scaleway.py,0,libcloud/test/compute/test_scaleway.py,False
+libcloud/compute/drivers/scaleway.py,module,3315e9769403da9a26c27ddca1123b0432d958c4,2018-05-21,2018-06-05,libcloud/compute/drivers/scaleway.py,0,libcloud/compute/drivers/scaleway.py,False
+libcloud/test/compute/test_ssh_client.py,test,941b812342dd9bff1ff010d20b46f7d94ed4b3ff,2011-10-20,2011-10-20,test/compute/test_ssh_client.py,1,test/compute/test_ssh_client.py -> libcloud/test/compute/test_ssh_client.py,False
+libcloud/compute/ssh.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/ssh.py,0,libcloud/compute/ssh.py,False
+libcloud/test/compute/test_types.py,test,bef1f94cbc2029a19a00745d3fc3470d72a23e61,2015-11-03,2015-12-10,libcloud/test/compute/test_types.py,0,libcloud/test/compute/test_types.py,False
+libcloud/compute/types.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/types.py,0,libcloud/compute/types.py,False
+libcloud/test/compute/test_upcloud.py,test,abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,2017-08-14,2017-09-27,libcloud/test/compute/test_upcloud.py,0,libcloud/test/compute/test_upcloud.py,False
+libcloud/compute/drivers/upcloud.py,module,abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,2017-08-14,2017-09-27,libcloud/compute/drivers/upcloud.py,0,libcloud/compute/drivers/upcloud.py,False
+libcloud/test/compute/test_vcl.py,test,36cafba1bb2b136d90ecf3d152caec03ee3ea7c4,2012-04-13,2012-04-13,test/compute/test_vcl.py,1,test/compute/test_vcl.py -> libcloud/test/compute/test_vcl.py,False
+libcloud/compute/drivers/vcl.py,module,91e7b1bc46dceda30136cb2e2d13dc92f20477db,2012-04-13,2012-04-13,libcloud/compute/drivers/vcl.py,0,libcloud/compute/drivers/vcl.py,False
+libcloud/test/compute/test_vcloud.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_vcloud.py,1,test/compute/test_vcloud.py -> libcloud/test/compute/test_vcloud.py,False
+libcloud/compute/drivers/vcloud.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/vcloud.py,0,libcloud/compute/drivers/vcloud.py,False
+libcloud/test/compute/test_vpsnet.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/compute/test_vpsnet.py,1,test/compute/test_vpsnet.py -> libcloud/test/compute/test_vpsnet.py,False
+libcloud/compute/drivers/vpsnet.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/compute/drivers/vpsnet.py,0,libcloud/compute/drivers/vpsnet.py,False
+libcloud/test/compute/test_vsphere.py,test,0af7603924e9c4aa0a25f8b2b8028989377b189e,2020-08-01,2020-08-02,libcloud/test/compute/test_vsphere.py,0,libcloud/test/compute/test_vsphere.py,False
+libcloud/compute/drivers/vsphere.py,module,,,,,,,
+libcloud/test/compute/test_vultr.py,test,9defdb5e2f6e51161eb5c9f78e6b750a512f05c8,2014-11-09,2014-11-11,libcloud/test/compute/test_vultr.py,0,libcloud/test/compute/test_vultr.py,False
+libcloud/compute/drivers/vultr.py,module,9defdb5e2f6e51161eb5c9f78e6b750a512f05c8,2014-11-09,2014-11-11,libcloud/compute/drivers/vultr.py,0,libcloud/compute/drivers/vultr.py,False
+libcloud/test/compute/test_vultr_v2.py,test,6e5d6662622b94064201d284fdd47b59f4f9ec91,2021-11-26,2021-11-26,libcloud/test/compute/test_vultr_v2.py,0,libcloud/test/compute/test_vultr_v2.py,False
+libcloud/test/container/test_docker.py,test,ef18fbdca6b3e72c6ff53dd2518d2ed68d12226c,2015-12-23,2015-12-23,libcloud/test/container/test_docker.py,0,libcloud/test/container/test_docker.py,False
+libcloud/container/drivers/docker.py,module,ee814b68a669026db1261920132594c728e7bcbe,2015-12-23,2015-12-23,libcloud/container/drivers/docker.py,0,libcloud/container/drivers/docker.py,False
+libcloud/test/container/test_docker_utils.py,test,d29629de79d790995d4435e1b5081bb31f3b7b82,2016-01-11,2016-01-11,libcloud/test/container/test_docker_utils.py,0,libcloud/test/container/test_docker_utils.py,False
+libcloud/container/utils/docker.py,module,223b5178de08b46862d558c81c20d1cd6e5171a7,2016-01-11,2016-01-11,libcloud/container/util/docker.py,1,libcloud/container/util/docker.py -> libcloud/container/utils/docker.py,False
+libcloud/test/container/test_ecs.py,test,f1674debdea969a3ef037c50200fe6451d23ad29,2015-12-28,2015-12-28,libcloud/test/container/test_ecs.py,0,libcloud/test/container/test_ecs.py,False
+libcloud/container/drivers/ecs.py,module,f1674debdea969a3ef037c50200fe6451d23ad29,2015-12-28,2015-12-28,libcloud/container/drivers/ecs.py,0,libcloud/container/drivers/ecs.py,False
+libcloud/test/container/test_gke.py,test,de40af52639c9f638bde30040e0fa19f37194d5c,2017-05-23,2017-05-23,libcloud/test/container/test_gke.py,0,libcloud/test/container/test_gke.py,False
+libcloud/container/drivers/gke.py,module,7949ca3ac7ca70277157e15424e8aa1a11d953c6,2017-05-21,2017-05-21,libcloud/container/drivers/gke.py,0,libcloud/container/drivers/gke.py,False
+libcloud/test/container/test_kubernetes.py,test,936fe42152217e0a35eb3cf52ffe155b518cd8c4,2016-01-13,2016-01-13,libcloud/test/container/test_kubernetes.py,0,libcloud/test/container/test_kubernetes.py,False
+libcloud/container/drivers/kubernetes.py,module,936fe42152217e0a35eb3cf52ffe155b518cd8c4,2016-01-13,2016-01-13,libcloud/container/drivers/kubernetes.py,0,libcloud/container/drivers/kubernetes.py,False
+libcloud/test/container/test_lxd.py,test,192035ff1d9a2d4c11c316235fb3a42406f476a8,2019-11-26,2019-12-23,libcloud/test/container/test_lxd.py,0,libcloud/test/container/test_lxd.py,False
+libcloud/container/drivers/lxd.py,module,192035ff1d9a2d4c11c316235fb3a42406f476a8,2019-11-26,2019-12-23,libcloud/container/drivers/lxd.py,0,libcloud/container/drivers/lxd.py,False
+libcloud/test/container/test_rancher.py,test,d179167ab8d7ff98a19cbd9440d08ea0c496e3cb,2016-10-07,2016-10-08,libcloud/test/container/test_rancher.py,0,libcloud/test/container/test_rancher.py,False
+libcloud/container/drivers/rancher.py,module,8495ea71744394528f30e3e297ea41a2e22574bb,2016-09-27,2016-10-08,libcloud/container/drivers/rancher.py,0,libcloud/container/drivers/rancher.py,False
+libcloud/test/dns/test_auroradns.py,test,a57c8083104765856c33d5fa603f9458e774c4e3,2016-01-07,2016-01-08,libcloud/test/dns/test_auroradns.py,0,libcloud/test/dns/test_auroradns.py,True
+libcloud/dns/drivers/auroradns.py,module,810d3ad9cf9ec599602cb505d8adb240ccedc1ea,2015-07-02,2015-08-26,libcloud/dns/drivers/auroradns.py,0,libcloud/dns/drivers/auroradns.py,True
+libcloud/test/dns/test_base.py,test,daddf453869e83589b79202c5402a85aa1c6663e,2013-09-14,2013-09-14,libcloud/test/dns/test_base.py,0,libcloud/test/dns/test_base.py,False
+libcloud/dns/base.py,module,c4acf6ea318930fbf305ca1a7fb5c321326c6bd4,2011-09-10,2011-09-10,libcloud/dns/base.py,0,libcloud/dns/base.py,False
+libcloud/test/dns/test_buddyns.py,test,d102beefbe25343102c8e551fb50db8e1f745bf4,2016-04-10,2016-04-13,libcloud/test/dns/test_buddyns.py,0,libcloud/test/dns/test_buddyns.py,False
+libcloud/common/buddyns.py,module,d102beefbe25343102c8e551fb50db8e1f745bf4,2016-04-10,2016-04-13,libcloud/common/buddyns.py,0,libcloud/common/buddyns.py,False
+libcloud/test/dns/test_cloudflare.py,test,b85a9b6edda6428d98db7a018b937c1aedf507d7,2015-12-06,2015-12-06,libcloud/test/dns/test_cloudflare.py,0,libcloud/test/dns/test_cloudflare.py,False
+libcloud/dns/drivers/cloudflare.py,module,d3a3a4ab79926e715786113ab42d53310da7b712,2015-11-21,2015-12-06,libcloud/dns/drivers/cloudflare.py,0,libcloud/dns/drivers/cloudflare.py,False
+libcloud/test/dns/test_digitalocean.py,test,a3a5f173fe0992de263caff44bc370b051ecefb6,2015-04-12,2015-06-14,libcloud/test/dns/test_digitalocean.py,0,libcloud/test/dns/test_digitalocean.py,False
+libcloud/dns/drivers/digitalocean.py,module,f50b8d421f4b9b930abddda7b400111070c1f2f8,2015-04-11,2015-06-14,libcloud/dns/drivers/digitalocean.py,0,libcloud/dns/drivers/digitalocean.py,False
+libcloud/test/dns/test_dnsimple.py,test,cacc8a9c9b915b5ab10a4ad59db034bd45d53b22,2015-08-31,2015-09-08,libcloud/test/dns/test_dnsimple.py,0,libcloud/test/dns/test_dnsimple.py,False
+libcloud/dns/drivers/dnsimple.py,module,cacc8a9c9b915b5ab10a4ad59db034bd45d53b22,2015-08-31,2015-09-08,libcloud/dns/drivers/dnsimple.py,0,libcloud/dns/drivers/dnsimple.py,False
+libcloud/test/dns/test_dnspod.py,test,707a725542445b93919eb567a2a3b64bd6222b28,2016-05-15,2016-05-25,libcloud/test/dns/test_dnspod.py,0,libcloud/test/dns/test_dnspod.py,False
+libcloud/common/dnspod.py,module,707a725542445b93919eb567a2a3b64bd6222b28,2016-05-15,2016-05-25,libcloud/common/dnspod.py,0,libcloud/common/dnspod.py,False
+libcloud/test/dns/test_durabledns.py,test,1c1a89f07a366605433fb2940e6df8309d0f7759,2015-07-09,2015-10-09,libcloud/test/dns/test_durabledns.py,0,libcloud/test/dns/test_durabledns.py,False
+libcloud/dns/drivers/durabledns.py,module,1c1a89f07a366605433fb2940e6df8309d0f7759,2015-07-09,2015-10-09,libcloud/dns/drivers/durabledns.py,0,libcloud/dns/drivers/durabledns.py,False
+libcloud/test/dns/test_gandi.py,test,71f97f93cdec0d5df9bf5dafaf0b181eb470aeba,2013-01-31,2013-01-31,libcloud/test/dns/test_gandi.py,0,libcloud/test/dns/test_gandi.py,False
+libcloud/dns/drivers/gandi.py,module,71f97f93cdec0d5df9bf5dafaf0b181eb470aeba,2013-01-31,2013-01-31,libcloud/dns/drivers/gandi.py,0,libcloud/dns/drivers/gandi.py,False
+libcloud/test/dns/test_gandi_live.py,test,3c4f6c7d31c98707c6079bc36add6993b46cb3e2,2019-05-02,2019-05-02,libcloud/test/dns/test_gandi_live.py,0,libcloud/test/dns/test_gandi_live.py,False
+libcloud/dns/drivers/gandi_live.py,module,11a403a275c11d44406c20d71d7adab32d1b4ebd,2019-05-01,2019-05-01,libcloud/dns/drivers/gandi_livedns.py,1,libcloud/dns/drivers/gandi_livedns.py -> libcloud/dns/drivers/gandi_live.py,False
+libcloud/test/dns/test_godaddy.py,test,a3d1103cdee285ba53827d2db0dbf9496b584f9a,2015-11-27,2015-11-27,libcloud/test/dns/test_godaddy.py,0,libcloud/test/dns/test_godaddy.py,False
+libcloud/dns/drivers/godaddy.py,module,b7c6bdcde322ccc2e0eed6c539e1b7b6f32e0b7d,2015-11-25,2015-11-27,libcloud/dns/drivers/godaddy.py,0,libcloud/dns/drivers/godaddy.py,False
+libcloud/test/dns/test_google.py,test,865431320488b4a425171bf618ede7937df6549e,2014-03-26,2014-04-28,libcloud/test/dns/test_google.py,0,libcloud/test/dns/test_google.py,False
+libcloud/dns/drivers/google.py,module,865431320488b4a425171bf618ede7937df6549e,2014-03-26,2014-04-28,libcloud/dns/drivers/google.py,0,libcloud/dns/drivers/google.py,False
+libcloud/test/dns/test_linode_v4.py,test,8d2c9d3baf6f7b062efb9994e42a682982a5243e,2020-10-15,2020-10-16,libcloud/test/dns/test_linode_v4.py,0,libcloud/test/dns/test_linode_v4.py,False
+libcloud/dns/drivers/linode.py,module,347e16943b998af4c43ffa86c170381ad10f300d,2011-09-21,2011-09-21,libcloud/dns/drivers/linode.py,0,libcloud/dns/drivers/linode.py,False
+libcloud/test/dns/test_liquidweb.py,test,b35575f83fa4052c1d450ff2febd313e5f55f978,2015-06-24,2015-09-26,libcloud/test/dns/test_liquidweb.py,0,libcloud/test/dns/test_liquidweb.py,False
+libcloud/dns/drivers/liquidweb.py,module,b35575f83fa4052c1d450ff2febd313e5f55f978,2015-06-24,2015-09-26,libcloud/dns/drivers/liquidweb.py,0,libcloud/dns/drivers/liquidweb.py,False
+libcloud/test/dns/test_luadns.py,test,683f2b4c35992e1d0b120a059f8ee5dc1bcb860c,2016-03-30,2016-03-31,libcloud/test/dns/test_luadns.py,0,libcloud/test/dns/test_luadns.py,False
+libcloud/common/luadns.py,module,683f2b4c35992e1d0b120a059f8ee5dc1bcb860c,2016-03-30,2016-03-31,libcloud/common/luadns.py,0,libcloud/common/luadns.py,False
+libcloud/test/dns/test_nfsn.py,test,e2c9f62da71875b66b119764952db830e0cf809c,2016-03-30,2016-04-01,libcloud/test/dns/test_nfsn.py,0,libcloud/test/dns/test_nfsn.py,False
+libcloud/dns/drivers/nfsn.py,module,e2c9f62da71875b66b119764952db830e0cf809c,2016-03-30,2016-04-01,libcloud/dns/drivers/nfsn.py,0,libcloud/dns/drivers/nfsn.py,False
+libcloud/test/dns/test_nsone.py,test,7a9018b0739cc366babc64bb430291c4a7681fad,2016-03-02,2016-03-21,libcloud/test/dns/test_nsone.py,0,libcloud/test/dns/test_nsone.py,False
+libcloud/common/nsone.py,module,0f278d9037f5c63469497c15a3ffda21503ba2ac,2016-02-22,2016-03-21,libcloud/common/nsone.py,0,libcloud/common/nsone.py,False
+libcloud/test/dns/test_onapp.py,test,bc580377a64cb2cbfe9119ddc0bc449fb418f579,2017-03-26,2017-04-10,libcloud/test/dns/test_onapp.py,0,libcloud/test/dns/test_onapp.py,False
+libcloud/dns/drivers/onapp.py,module,bc580377a64cb2cbfe9119ddc0bc449fb418f579,2017-03-26,2017-04-10,libcloud/dns/drivers/onapp.py,0,libcloud/dns/drivers/onapp.py,False
+libcloud/test/dns/test_pointdns.py,test,763dfb38fc0261c088fb1b4156fa312522ac2c2c,2015-08-31,2015-09-25,libcloud/test/dns/test_pointdns.py,0,libcloud/test/dns/test_pointdns.py,False
+libcloud/dns/drivers/pointdns.py,module,763dfb38fc0261c088fb1b4156fa312522ac2c2c,2015-08-31,2015-09-25,libcloud/dns/drivers/pointdns.py,0,libcloud/dns/drivers/pointdns.py,False
+libcloud/test/dns/test_powerdns.py,test,7034ea8c5f91213ff502a9c2bbcd1e7d9aceb6d9,2016-04-12,2016-04-19,libcloud/test/dns/test_powerdns.py,0,libcloud/test/dns/test_powerdns.py,False
+libcloud/dns/drivers/powerdns.py,module,7034ea8c5f91213ff502a9c2bbcd1e7d9aceb6d9,2016-04-12,2016-04-19,libcloud/dns/drivers/powerdns.py,0,libcloud/dns/drivers/powerdns.py,False
+libcloud/test/dns/test_rackspace.py,test,41a01f63ee0294e6a1ef004a813096f64d89c05c,2011-10-29,2011-10-29,test/dns/test_rackspace.py,1,test/dns/test_rackspace.py -> libcloud/test/dns/test_rackspace.py,False
+libcloud/dns/drivers/rackspace.py,module,41a01f63ee0294e6a1ef004a813096f64d89c05c,2011-10-29,2011-10-29,libcloud/dns/drivers/rackspace.py,0,libcloud/dns/drivers/rackspace.py,False
+libcloud/test/dns/test_rcodezero.py,test,920bdd209f65a3f6a7091e053ff9ae6a93057b02,2019-05-02,2019-05-02,libcloud/test/dns/test_rcodezero.py,0,libcloud/test/dns/test_rcodezero.py,False
+libcloud/dns/drivers/rcodezero.py,module,920bdd209f65a3f6a7091e053ff9ae6a93057b02,2019-05-02,2019-05-02,libcloud/dns/drivers/rcodezero.py,0,libcloud/dns/drivers/rcodezero.py,False
+libcloud/test/dns/test_route53.py,test,860be2ef4e22286920e2f0bfc136aa597a870d6e,2013-01-05,2013-01-05,libcloud/test/dns/test_route53.py,0,libcloud/test/dns/test_route53.py,False
+libcloud/dns/drivers/route53.py,module,eab25f66b7b4f00627484c6ced1ac2ff462f160a,2012-05-14,2012-05-14,libcloud/dns/drivers/route53.py,0,libcloud/dns/drivers/route53.py,False
+libcloud/test/dns/test_vultr.py,test,fd5827af574cdab3b126412cb3150d17b4579bc8,2015-05-12,2015-09-25,libcloud/test/dns/test_vultr.py,0,libcloud/test/dns/test_vultr.py,False
+libcloud/dns/drivers/vultr.py,module,fd5827af574cdab3b126412cb3150d17b4579bc8,2015-05-12,2015-09-25,libcloud/dns/drivers/vultr.py,0,libcloud/dns/drivers/vultr.py,False
+libcloud/test/dns/test_vultr_v2.py,test,6e5d6662622b94064201d284fdd47b59f4f9ec91,2021-11-26,2021-11-26,libcloud/test/dns/test_vultr_v2.py,0,libcloud/test/dns/test_vultr_v2.py,False
+libcloud/test/dns/test_worldwidedns.py,test,4eed2b2d16b48b0ff0993eb152d5ebfba0398ace,2015-08-18,2015-09-07,libcloud/test/dns/test_worldwidedns.py,0,libcloud/test/dns/test_worldwidedns.py,False
+libcloud/dns/drivers/worldwidedns.py,module,4eed2b2d16b48b0ff0993eb152d5ebfba0398ace,2015-08-18,2015-09-07,libcloud/dns/drivers/worldwidedns.py,0,libcloud/dns/drivers/worldwidedns.py,False
+libcloud/test/dns/test_zerigo.py,test,9221cef8cabb19661c3d90341dd7e9a7d33e8271,2011-10-08,2011-10-08,test/dns/test_zerigo.py,1,test/dns/test_zerigo.py -> libcloud/test/dns/test_zerigo.py,False
+libcloud/dns/drivers/zerigo.py,module,93b27ed60cdf51b2f96d720c1962f9944d74bf09,2011-10-07,2011-10-07,libcloud/dns/drivers/zerigo.py,0,libcloud/dns/drivers/zerigo.py,False
+libcloud/test/dns/test_zonomi.py,test,f760e77a512b62f68f6da90b2d24d9559499d2e5,2015-06-23,2015-09-26,libcloud/test/dns/test_zonomi.py,0,libcloud/test/dns/test_zonomi.py,False
+libcloud/dns/drivers/zonomi.py,module,f760e77a512b62f68f6da90b2d24d9559499d2e5,2015-06-23,2015-09-26,libcloud/dns/drivers/zonomi.py,0,libcloud/dns/drivers/zonomi.py,False
+libcloud/test/loadbalancer/test_alb.py,test,3ef8d410d929cadfc88d118323b2f0e3c86efa62,2016-11-01,2016-11-10,libcloud/test/loadbalancer/test_alb.py,0,libcloud/test/loadbalancer/test_alb.py,False
+libcloud/loadbalancer/drivers/alb.py,module,be673ee01dde7ede7772f3a30388aaccbc44e184,2016-10-28,2016-11-10,libcloud/loadbalancer/drivers/alb.py,0,libcloud/loadbalancer/drivers/alb.py,False
+libcloud/test/loadbalancer/test_brightbox.py,test,20049509a6ce81f5c95e42a391de09d801065f29,2011-12-14,2011-12-14,test/loadbalancer/test_brightbox.py,1,test/loadbalancer/test_brightbox.py -> libcloud/test/loadbalancer/test_brightbox.py,False
+libcloud/loadbalancer/drivers/brightbox.py,module,20049509a6ce81f5c95e42a391de09d801065f29,2011-12-14,2011-12-14,libcloud/loadbalancer/drivers/brightbox.py,0,libcloud/loadbalancer/drivers/brightbox.py,False
+libcloud/test/loadbalancer/test_cloudstack.py,test,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,test/loadbalancer/test_cloudstack.py,1,test/loadbalancer/test_cloudstack.py -> libcloud/test/loadbalancer/test_cloudstack.py,False
+libcloud/loadbalancer/drivers/cloudstack.py,module,6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30,2011-06-30,libcloud/loadbalancer/drivers/cloudstack.py,0,libcloud/loadbalancer/drivers/cloudstack.py,False
+libcloud/test/loadbalancer/test_elb.py,test,28f4c965d4234931b2b11c776721a1232bc56960,2013-01-06,2013-01-06,libcloud/test/loadbalancer/test_elb.py,0,libcloud/test/loadbalancer/test_elb.py,False
+libcloud/loadbalancer/drivers/elb.py,module,28f4c965d4234931b2b11c776721a1232bc56960,2013-01-06,2013-01-06,libcloud/loadbalancer/drivers/elb.py,0,libcloud/loadbalancer/drivers/elb.py,False
+libcloud/test/loadbalancer/test_gce.py,test,2115f9f6934e85c3bc36e4b886c0e3ccc181e34e,2013-10-03,2013-10-04,libcloud/test/loadbalancer/test_gce.py,0,libcloud/test/loadbalancer/test_gce.py,False
+libcloud/loadbalancer/drivers/gce.py,module,2115f9f6934e85c3bc36e4b886c0e3ccc181e34e,2013-10-03,2013-10-04,libcloud/loadbalancer/drivers/gce.py,0,libcloud/loadbalancer/drivers/gce.py,False
+libcloud/test/loadbalancer/test_nttcis.py,test,c05f59a2b6463a3074ba1b4c17277b3d4242c2c9,2018-10-21,2018-10-21,libcloud/test/loadbalancer/test_nttcis.py,0,libcloud/test/loadbalancer/test_nttcis.py,False
+libcloud/common/nttcis.py,module,b80bf325878da701d8bc4ebd55e305c2ed4565b5,2018-07-06,2018-07-06,libcloud/common/nttcis.py,0,libcloud/common/nttcis.py,False
+libcloud/test/loadbalancer/test_rackspace.py,test,336783b2e4df87e252108fb988465c6810c1bde6,2011-04-19,2011-04-19,test/resource/lb/test_rackspace.py,2,test/resource/lb/test_rackspace.py -> test/loadbalancer/test_rackspace.py -> libcloud/test/loadbalancer/test_rackspace.py,False
+libcloud/loadbalancer/drivers/rackspace.py,module,336783b2e4df87e252108fb988465c6810c1bde6,2011-04-19,2011-04-19,libcloud/resource/lb/drivers/rackspace.py,1,libcloud/resource/lb/drivers/rackspace.py -> libcloud/loadbalancer/drivers/rackspace.py,False
+libcloud/test/loadbalancer/test_slb.py,test,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/test/loadbalancer/test_slb.py,0,libcloud/test/loadbalancer/test_slb.py,False
+libcloud/loadbalancer/drivers/slb.py,module,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/loadbalancer/drivers/slb.py,0,libcloud/loadbalancer/drivers/slb.py,False
+libcloud/test/storage/test_atmos.py,test,4bfa6074c85b738b02a85d6130e97975d1d2c31c,2011-07-21,2011-07-21,test/storage/test_atmos.py,1,test/storage/test_atmos.py -> libcloud/test/storage/test_atmos.py,False
+libcloud/storage/drivers/atmos.py,module,4bfa6074c85b738b02a85d6130e97975d1d2c31c,2011-07-21,2011-07-21,libcloud/storage/drivers/atmos.py,0,libcloud/storage/drivers/atmos.py,False
+libcloud/test/storage/test_aurora.py,test,f35ff7990f86dbe334d186a692c04d4e3e599e2f,2017-05-05,2017-05-05,libcloud/test/storage/test_aurora.py,0,libcloud/test/storage/test_aurora.py,True
+libcloud/storage/drivers/auroraobjects.py,module,6edeeaff6514ee9d1e8e65ad0dba65a70da0a067,2015-06-29,2015-07-03,libcloud/storage/drivers/auroraobjects.py,0,libcloud/storage/drivers/auroraobjects.py,True
+libcloud/test/storage/test_azure_blobs.py,test,24f34c99c9440523a53e940a346bced551281953,2013-02-08,2013-02-08,libcloud/test/storage/test_azure_blobs.py,0,libcloud/test/storage/test_azure_blobs.py,False
+libcloud/storage/drivers/azure_blobs.py,module,24f34c99c9440523a53e940a346bced551281953,2013-02-08,2013-02-08,libcloud/storage/drivers/azure_blobs.py,0,libcloud/storage/drivers/azure_blobs.py,False
+libcloud/test/storage/test_backblaze_b2.py,test,88c22780e1d546b89a1386133e5f81f9f488139e,2016-01-17,2016-01-17,libcloud/test/storage/test_backblaze_b2.py,2,libcloud/test/storage/test_backblaze_b2.py -> libcloud/data/test_backblaze_b2.py -> libcloud/test/storage/test_backblaze_b2.py,False
+libcloud/storage/drivers/backblaze_b2.py,module,03e52b83aa75d18e1e86802a8202d4ccfb4147c8,2015-12-19,2016-01-10,libcloud/storage/drivers/backblaze_b2.py,0,libcloud/storage/drivers/backblaze_b2.py,False
+libcloud/test/storage/test_base.py,test,71f52856bf7b3b4200387c8a431071fd78f47d31,2011-07-02,2011-07-02,test/storage/test_base.py,1,test/storage/test_base.py -> libcloud/test/storage/test_base.py,False
+libcloud/storage/base.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/storage/base.py,0,libcloud/storage/base.py,False
+libcloud/test/storage/test_cloudfiles.py,test,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,test/storage/test_cloudfiles.py,1,test/storage/test_cloudfiles.py -> libcloud/test/storage/test_cloudfiles.py,False
+libcloud/storage/drivers/cloudfiles.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/storage/drivers/cloudfiles.py,0,libcloud/storage/drivers/cloudfiles.py,False
+libcloud/test/storage/test_digitalocean_spaces.py,test,79052a080f87a436f27701db7429fa7dcb11d433,2017-10-06,2017-10-16,libcloud/test/storage/test_digitalocean_spaces.py,0,libcloud/test/storage/test_digitalocean_spaces.py,False
+libcloud/storage/drivers/digitalocean_spaces.py,module,79052a080f87a436f27701db7429fa7dcb11d433,2017-10-06,2017-10-16,libcloud/storage/drivers/digitalocean_spaces.py,0,libcloud/storage/drivers/digitalocean_spaces.py,False
+libcloud/test/storage/test_dummy.py,test,920bdd209f65a3f6a7091e053ff9ae6a93057b02,2019-05-02,2019-05-02,libcloud/test/storage/test_dummy.py,0,libcloud/test/storage/test_dummy.py,False
+libcloud/storage/drivers/dummy.py,module,80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07,2011-03-07,libcloud/storage/drivers/dummy.py,0,libcloud/storage/drivers/dummy.py,False
+libcloud/test/storage/test_google_storage.py,test,261a554647a8b220ce87155fd05acd8d1dda0914,2011-10-06,2011-10-06,test/storage/test_google_storage.py,1,test/storage/test_google_storage.py -> libcloud/test/storage/test_google_storage.py,False
+libcloud/storage/drivers/google_storage.py,module,5891cd0b2e8308cff274d51c14abc1038a977b2c,2011-10-06,2011-10-06,libcloud/storage/drivers/google_storage.py,0,libcloud/storage/drivers/google_storage.py,False
+libcloud/test/storage/test_local.py,test,a050e296f4e46f63b782751f291f88624296e661,2012-11-07,2012-11-07,libcloud/test/storage/test_local.py,0,libcloud/test/storage/test_local.py,False
+libcloud/storage/drivers/local.py,module,a050e296f4e46f63b782751f291f88624296e661,2012-11-07,2012-11-07,libcloud/storage/drivers/local.py,0,libcloud/storage/drivers/local.py,False
+libcloud/test/storage/test_minio.py,test,028d4cc67c1edda8036f15a553be47d0ce6d4ca2,2020-12-13,2020-12-13,libcloud/test/storage/test_minio.py,0,libcloud/test/storage/test_minio.py,False
+libcloud/storage/drivers/minio.py,module,028d4cc67c1edda8036f15a553be47d0ce6d4ca2,2020-12-13,2020-12-13,libcloud/storage/drivers/minio.py,0,libcloud/storage/drivers/minio.py,False
+libcloud/test/storage/test_ninefold.py,test,2475916e0d17e4b03bb93970b88555a229a5f3c0,2017-05-05,2017-05-05,libcloud/test/storage/test_ninefold.py,0,libcloud/test/storage/test_ninefold.py,False
+libcloud/storage/drivers/ninefold.py,module,4bfa6074c85b738b02a85d6130e97975d1d2c31c,2011-07-21,2011-07-21,libcloud/storage/drivers/ninefold.py,0,libcloud/storage/drivers/ninefold.py,False
+libcloud/test/storage/test_oss.py,test,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/test/storage/test_oss.py,0,libcloud/test/storage/test_oss.py,False
+libcloud/storage/drivers/oss.py,module,e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28,2016-03-12,libcloud/storage/drivers/oss.py,0,libcloud/storage/drivers/oss.py,False
+libcloud/test/storage/test_ovh.py,test,2be789d3cecd13d3378bfd3a5662ae5d630a7a6d,2022-09-06,2022-09-06,libcloud/test/storage/test_ovh.py,0,libcloud/test/storage/test_ovh.py,False
+libcloud/storage/drivers/ovh.py,module,ff9a5aa752705197476d885235f2ade8956911b8,2022-07-28,2022-07-28,libcloud/storage/drivers/ovh.py,0,libcloud/storage/drivers/ovh.py,False
+libcloud/test/storage/test_rgw.py,test,10dae7b35c5595b71c6259ed9761fed59e318684,2016-05-20,2016-05-22,libcloud/test/storage/test_rgw.py,0,libcloud/test/storage/test_rgw.py,False
+libcloud/storage/drivers/rgw.py,module,f81ab6758a59b6e63e421b50e7b0bfe3f94272a5,2016-05-17,2016-05-20,libcloud/storage/drivers/rgw.py,0,libcloud/storage/drivers/rgw.py,False
+libcloud/test/storage/test_s3.py,test,f60e7896c48ac6abf54896fb1125279229931787,2011-04-09,2011-04-09,test/storage/test_s3.py,1,test/storage/test_s3.py -> libcloud/test/storage/test_s3.py,False
+libcloud/storage/drivers/s3.py,module,e18e1e3cfc3e094dfc273527b2ae9aa626fbfe4a,2011-04-07,2011-04-07,libcloud/storage/drivers/s3.py,0,libcloud/storage/drivers/s3.py,False
+libcloud/test/storage/test_scaleway.py,test,00c45c62b8b58309dd4599c5ba9ccee6062c09a0,2021-12-05,2021-12-05,libcloud/test/storage/test_scaleway.py,0,libcloud/test/storage/test_scaleway.py,False
+libcloud/storage/drivers/scaleway.py,module,6ae0ec8404f6b29aa9c2485a98614afb4ae21637,2021-12-05,2021-12-05,libcloud/storage/drivers/scaleway.py,0,libcloud/storage/drivers/scaleway.py,False
+libcloud/test/test_connection.py,test,19884f31adb727f6c4d4aac58381014acac00647,2013-08-08,2013-08-08,libcloud/test/test_connection.py,0,libcloud/test/test_connection.py,False
+libcloud/utils/connection.py,module,5660b33dec344f7a1cd5abc23a0da57a9eeb65c9,2013-07-29,2013-08-01,libcloud/utils/connection.py,0,libcloud/utils/connection.py,False
+libcloud/test/test_http.py,test,67f4be07ae34fea768ccee92149572f4bb23b0b2,2011-03-16,2011-03-16,test/test_httplib_ssl.py,2,test/test_httplib_ssl.py -> libcloud/test/test_httplib_ssl.py -> libcloud/test/test_http.py,False
+libcloud/http.py,module,e89fd0dfbc1165d7d5fcdfadf3a9fbdda10ab699,2011-01-03,2011-01-03,libcloud/httplib_ssl.py,1,libcloud/httplib_ssl.py -> libcloud/http.py,True
+libcloud/test/test_init.py,test,875d0e3bcdc7bc1fae2e11e702f94315a1f4f8db,2015-11-06,2015-11-06,libcloud/test/test_init.py,0,libcloud/test/test_init.py,False
+libcloud/__init__.py,module,65a3520990c29ffb2d52f718d47d401b0ac4f51d,2009-07-26,2009-07-26,py/libcloud/__init__.py,1,py/libcloud/__init__.py -> libcloud/__init__.py,True
+libcloud/test/test_logging_connection.py,test,ed6d012aab1c8bad83f66bf4ed4621b1d5fe0d27,2017-01-18,2017-01-18,libcloud/test/test_logging_connection.py,0,libcloud/test/test_logging_connection.py,False
+libcloud/utils/loggingconnection.py,module,cb0f499590c783382b8b5261439e9415fb869278,2016-03-26,2016-03-26,libcloud/utils/loggingconnection.py,0,libcloud/utils/loggingconnection.py,False
+libcloud/test/test_pricing.py,test,8eb76c008ed42aedae93ac31e88f3c43af721176,2011-03-14,2011-03-14,test/test_pricing.py,1,test/test_pricing.py -> libcloud/test/test_pricing.py,False
+libcloud/pricing.py,module,8eb76c008ed42aedae93ac31e88f3c43af721176,2011-03-14,2011-03-14,libcloud/pricing.py,0,libcloud/pricing.py,False
+libcloud/test/test_utils.py,test,08636c9740b3103fd05c81791f43faeb29920305,2011-03-16,2011-03-16,test/test_utils.py,1,test/test_utils.py -> libcloud/test/test_utils.py,False
+libcloud/utils/__init__.py,module,23bbc25340dfb6db268bf215e6c991c3c4b4c6e3,2011-12-04,2011-12-04,libcloud/utils/__init__.py,0,libcloud/utils/__init__.py,False

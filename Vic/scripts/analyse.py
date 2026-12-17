@@ -5,6 +5,8 @@ Airflow was mined as four test groups (Breeze's unit groups: core, task-sdk, air
 Here they are added up into ONE repository. Writes
   <data>/summary_by_repo.csv          one row per repository: tests, links, pairs, before / same / after and
                                       the checks behind them (copied history, moved-code hints, order inside PRs)
+  <figures>/rq1_*_col.png and .pdf    the three charts below again, one ACM column wide at print size, without
+                                      title, subtitle or note (for the report; the caption says those)
   <figures>/rq1_linking.png and .pdf  one 100% bar per repository: test files linked by name / by code / not linked
   <figures>/rq1_order.png and .pdf    one 100% bar per repository: before / same / after
   <figures>/rq1_order_pr.png and .pdf one 100% bar per repository: the order once the 'same' pairs are split
@@ -41,6 +43,9 @@ from matplotlib.path import Path
 REPOS = {                                               # repository -> mine.py output names in the data folder
     "PyIceberg": ["pyiceberg"],
     "Airflow": ["airflow_core", "airflow_task_sdk", "airflow_ctl", "airflow_providers"],
+    "Superset": ["superset_unit", "superset_core"],
+    "Burr": ["burr"],
+    "libcloud": ["libcloud"],
 }
 RULES = ["same_name", "test_init", "name_as_path", "drop_last_word"]    # step 3.1 name rules, in mine.py's order
 CODE_RULES = ["pytest_coverage", "similar_name", "most_called"]          # step 3.2 code rules, in mine.py's order
@@ -77,6 +82,30 @@ STEP1 = {
                                "airflow-core/tests/unit/dags_with_system_exit"]},
         "patterns": ["test_*.py"],
         "patterns_from": "its python_files; example_*.py only in system/"},
+    "Superset": {
+        "clone": "superset",
+        "where": "tests/unit_tests + superset-core/tests (CI: superset-python-unittest.yml)",
+        "folders": ["tests/unit_tests", "superset-core/tests"],
+        "skip": {"integration": ["tests/integration_tests"],
+                 "testcontainers": ["tests/testcontainers"],
+                 "e2e": ["tests/e2e_extensions"]},
+        "patterns": ["test_*.py", "*_test.py", "*_tests.py"],
+        "patterns_from": "its python_files"},
+    "Burr": {
+        "clone": "burr",
+        "where": "tests/ (CI: python-package.yml)",
+        "folders": ["tests"],
+        "skip": {"persisters": ["tests/integrations/persisters"],             # need databases: own CI job
+                 "bedrock": ["tests/integrations/test_bip0042_bedrock.py"]},  # needs AWS: own CI job
+        "patterns": ["test_*.py", "*_test.py"],
+        "patterns_from": "pytest's default"},
+    "libcloud": {
+        "clone": "libcloud",
+        "where": "libcloud/test (pyproject testpaths; tox)",
+        "folders": ["libcloud/test"],
+        "skip": {"benchmarks": ["libcloud/test/benchmarks"]},                 # tox --ignore
+        "patterns": ["test_*.py", "*_test.py"],
+        "patterns_from": "pytest's default"},
 }
 SKIP_LABELS = list(dict.fromkeys(label for s in STEP1.values() for label in s["skip"]))
 
@@ -163,9 +192,9 @@ STAGES = [
 
 
 def in_folder(path, folder):
-    """True when path lies inside folder; a part of folder may be a shell pattern such as '*'."""
+    """True when path lies inside folder (or is that file); a part of folder may be a shell pattern such as '*'."""
     p, f = path.split("/"), folder.split("/")
-    return len(p) > len(f) and all(fnmatch.fnmatchcase(a, b) for a, b in zip(p, f))
+    return len(p) >= len(f) and all(fnmatch.fnmatchcase(a, b) for a, b in zip(p, f))
 
 
 def why_no_name_link(note):
@@ -255,7 +284,13 @@ FILL = {"before": "#257de0", "same": "#efefef", "after": "#ec4647"}
 INK_ON = {"before": "#ffffff", "same": "#191919", "after": "#ffffff"}
 LEGEND = {"before": "before: test file added first", "same": "same commit", "after": "after: module file added first"}
 PRIMARY, SECONDARY, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
-ORDER_PARTS = [(o, FILL[o], INK_ON[o], LEGEND[o], o) for o in ORDERS]       # (key, fill, ink, legend, short name)
+ORDER_PARTS = ([(o, FILL[o], INK_ON[o], LEGEND[o], o) for o in ORDERS]      # (key, fill, ink, legend, short name)
+               + [("unclear", "#8c8c8c", "#ffffff", "unclear", "unclear")])  # only with merges
+# shorter legend names for the column-width (paper) version
+COLUMN_LEGEND = {LEGEND["before"]: "before (test first)", LEGEND["same"]: "same commit",
+                 LEGEND["after"]: "after (module first)",
+                 "linked by file name (step 3.1)": "by file name", "linked by reading the code (step 3.2)": "by code",
+                 "not linked": "not linked", "unclear": "unclear"}
 LINK_PARTS = [("linked_by_name", "#1757ac", "#ffffff", "linked by file name (step 3.1)", "by name"),
               ("linked_by_code", "#84b9f3", "#191919", "linked by reading the code (step 3.2)", "by code"),
               ("not_linked", "#efefef", "#191919", "not linked", "not linked")]
@@ -277,16 +312,27 @@ def right_rounded(x, y, w, h, rx, ry):
     return Path(verts, codes)
 
 
-def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=None, note=None):
+def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=None, note=None, column=False):
     """One 100% bar per row of summary. summary[row][total] is the whole bar; parts = [(key, fill, ink, legend text,
     short name)], left to right. Left of a bar: the row name in bold and '<n> <unit>' in grey, or labels[row] =
-    (bold text, grey text). note: a grey footnote under the axis."""
+    (bold text, grey text). note: a grey footnote under the axis.
+    column=True: the paper version, one ACM column wide (3.33 in) at print size (7 pt text), no title, subtitle
+    or note (the LaTeX caption says those), short legend names; written as <out_base>_col.pdf / .png."""
     style()
     repos = list(summary)
+    parts = [part for part in parts if any(row.get(part[0]) for row in summary.values())]   # drop empty parts
+    fs, fs_bold = (7, 7.5) if column else (8, 9.5)                   # label / row name font sizes (pt)
+    row_h = 0.42 if column else 0.658                                 # inches per bar row
+    head = 0.27 if column else 0.775                                  # inches for title, subtitle and legend
+    if column:
+        title = subtitle = note = None
     foot = 0.22 if note else 0.0                                      # inches for the footnote
-    fig_h = 0.26 + foot + 0.658 * len(repos) + 0.775                  # axis labels + note + bars + title and legend
-    fig = plt.figure(figsize=(6.4, fig_h))
-    ax = fig.add_axes([0.19, (0.26 + foot) / fig_h, 0.77, 0.658 * len(repos) / fig_h])
+    fig_w = 3.33 if column else 6.4
+    left_frac = 0.205 if column else 0.19
+    fig_h = (0.22 if column else 0.26) + foot + row_h * len(repos) + head   # axis labels + note + bars + head
+    fig = plt.figure(figsize=(fig_w, fig_h))
+    ax = fig.add_axes([left_frac, ((0.22 if column else 0.26) + foot) / fig_h, (0.935 if column else 0.96) - left_frac,
+                       row_h * len(repos) / fig_h])
     ax.set_xlim(0, 100)
     ax.set_ylim(-0.45, len(repos) - 0.25)
     for side in ("top", "right", "left"):
@@ -295,7 +341,7 @@ def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=N
     ax.spines["bottom"].set_linewidth(0.8)
     ax.set_yticks([])
     ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], color=SECONDARY, fontsize=8)
+    ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"], color=SECONDARY, fontsize=fs)
     ax.tick_params(axis="x", length=0, pad=4)
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
@@ -305,11 +351,12 @@ def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=N
     px_x, px_y = box.width / 100, box.height / (len(repos) + 0.2)   # pixels per data unit
     gap = 2 / px_x                                                    # 2 px surface gap between parts
     radius_x, radius_y = 4 / px_x, 4 / px_y                           # 4 px rounded data end
-    height = 0.42
+    height = 0.48 if column else 0.42
+    pad = 3 if column else 6                                          # px padding inside a part
     renderer = fig.canvas.get_renderer()
 
     def text_px(text):
-        t = ax.text(0, 0, text, fontsize=8)
+        t = ax.text(0, 0, text, fontsize=fs)
         w = t.get_window_extent(renderer).width
         t.remove()
         return w
@@ -319,12 +366,12 @@ def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=N
         row = summary[repo]
         bold, grey = (labels or {}).get(repo, (repo, f"{row[total]:,} {unit}"))
         ax.text(-0.02, y + 0.07, bold, transform=ax.get_yaxis_transform(), ha="right", va="bottom",
-                color=PRIMARY, fontsize=9.5, fontweight="bold")
+                color=PRIMARY, fontsize=fs_bold, fontweight="bold")
         ax.text(-0.02, y + 0.03, grey, transform=ax.get_yaxis_transform(), ha="right",
-                va="top", color=SECONDARY, fontsize=8)
+                va="top", color=SECONDARY, fontsize=fs)
         shown = [(fill, ink, name, row[key], 100 * row[key] / row[total])
                  for key, fill, ink, _, name in parts if row[key]]
-        start = 0.0
+        start, small = 0.0, []
         for k, (fill, ink, name, n, share) in enumerate(shown):
             left = start + (gap / 2 if k else 0)
             width = share - (gap / 2 if k else 0) - (gap / 2 if k < len(shown) - 1 else 0)
@@ -334,31 +381,48 @@ def plot_shares(summary, total, unit, parts, title, subtitle, out_base, labels=N
             else:
                 ax.add_patch(Rectangle((left, y - height / 2), width, height, linewidth=0, facecolor=fill))
             full, short = f"{n:,} · {share:.0f}%", f"{share:.0f}%"
-            if text_px(full) + 12 <= width * px_x:                    # 6 px padding on both sides
-                ax.text(left + 6 / px_x, y, full, va="center", fontsize=8, color=ink)
-            elif text_px(short) + 12 <= width * px_x:
-                ax.text(left + 6 / px_x, y, short, va="center", fontsize=8, color=ink)
+            if text_px(full) + 2 * pad <= width * px_x:               # padding on both sides
+                ax.text(left + pad / px_x, y, full, va="center", fontsize=fs, color=ink)
+            elif text_px(short) + 2 * pad <= width * px_x:
+                ax.text(left + pad / px_x, y, short, va="center", fontsize=fs, color=ink)
             else:                                                     # too small: label above, with a leader line
                 label, mid = f"{name}: {full}", left + width / 2
                 ax.plot([mid] * 2, [y + height / 2, y + height / 2 + 0.12], color=AXIS, lw=0.8)
-                if left + text_px(label) / px_x <= 100:
-                    ax.text(left, y + height / 2 + 0.14, label, va="bottom", fontsize=8, color=PRIMARY)
+                if column:                                            # placed after the row (see below)
+                    small.append((left, width, label))
+                elif left + text_px(label) / px_x <= 100:
+                    ax.text(left, y + height / 2 + 0.14, label, va="bottom", fontsize=fs, color=PRIMARY)
                 else:                                                 # would run past the axis: end it at the part
-                    ax.text(left + width, y + height / 2 + 0.14, label, ha="right", va="bottom", fontsize=8,
+                    ax.text(left + width, y + height / 2 + 0.14, label, ha="right", va="bottom", fontsize=fs,
                             color=PRIMARY)
             start += share
+        if len(small) == 1:                                           # column version, one small part: as above
+            sl, sw, label = small[0]
+            if sl + text_px(label) / px_x <= 100:
+                ax.text(sl, y + height / 2 + 0.14, label, va="bottom", fontsize=fs, color=PRIMARY)
+            else:
+                ax.text(sl + sw, y + height / 2 + 0.14, label, ha="right", va="bottom", fontsize=fs, color=PRIMARY)
+        elif small:                                                   # several: one joined label ending at 100%
+            ax.text(100, y + height / 2 + 0.14, "   ".join(l for _, _, l in small), ha="right", va="bottom",
+                    fontsize=fs, color=PRIMARY)
 
-    fig.text(0.02, 1 - 0.1175 / fig_h, title, fontsize=11, color=PRIMARY, fontweight="bold", va="top")
-    fig.text(0.02, 1 - 0.329 / fig_h, subtitle, fontsize=8.5, color=SECONDARY, va="top")
+    if title:
+        fig.text(0.02, 1 - 0.1175 / fig_h, title, fontsize=11, color=PRIMARY, fontweight="bold", va="top")
+    if subtitle:
+        fig.text(0.02, 1 - 0.329 / fig_h, subtitle, fontsize=8.5, color=SECONDARY, va="top")
     if note:
         fig.text(0.02, 0.1 / fig_h, note, fontsize=7.5, color=SECONDARY, va="bottom")
     handles = [Patch(facecolor=fill, edgecolor=AXIS if fill == "#efefef" else fill, linewidth=0.5)
                for _, fill, _, _, _ in parts]
-    fig.legend(handles, [legend for _, _, _, legend, _ in parts], loc="upper left", bbox_to_anchor=(0.19, 1 - 0.47 / fig_h),
-               ncol=len(parts), frameon=False, fontsize=8, labelcolor=SECONDARY, handlelength=1.0,
-               handleheight=1.0, columnspacing=1.6, handletextpad=0.5, borderaxespad=0)
+    names = [COLUMN_LEGEND.get(legend, legend) if column else legend for _, _, _, legend, _ in parts]
+    fig.legend(handles, names, loc="upper left",
+               bbox_to_anchor=((0.0, 1 - 0.04 / fig_h) if column else (0.19, 1 - 0.47 / fig_h)),
+               ncol=len(parts), frameon=False, fontsize=fs, labelcolor=SECONDARY, handlelength=1.0,
+               handleheight=1.0, columnspacing=1.0 if column else 1.6, handletextpad=0.4 if column else 0.5,
+               borderaxespad=0)
+    suffix = "_col" if column else ""
     for ext in ("png", "pdf"):
-        fig.savefig(f"{out_base}.{ext}", dpi=200, facecolor="#ffffff")
+        fig.savefig(f"{out_base}{suffix}.{ext}", dpi=300 if column else 200, facecolor="#ffffff")
     plt.close(fig)
 
 
@@ -433,8 +497,10 @@ def arrow(ax, *points):
 
 
 def plot_stages(counts, commits, out_base):
+    global BOX_W
     style()
     repos = list(counts)
+    BOX_W = 2.15 + NUM_COL * len(repos)                       # room for one number column per repository
 
     def n(key):
         return [counts[r][key] for r in repos]
@@ -597,7 +663,8 @@ def main():
              "Share of test–module pairs, by the commit that first added each file (commit ancestry)")]:
         out_base = os.path.join(args.figures, name)
         plot_shares(summary, total, unit, parts, title, subtitle, out_base)
-        print(f"Saved {out_base}.png and {out_base}.pdf")
+        plot_shares(summary, total, unit, parts, title, subtitle, out_base, column=True)
+        print(f"Saved {out_base}.png/.pdf and {out_base}_col.png/.pdf")
 
     # main-branch order vs the order after looking inside the pull request of the 'same' pairs (step 5)
     rows, labels, unknowns = {}, {}, []
@@ -605,16 +672,17 @@ def main():
         unknown = r["same"] - sum(r[f"same_inside_pr_{o}"] for o in ORDERS)      # copied history or no PR order
         rows[repo + " pr"] = {"pairs": r["pairs"], "before": r["before"] + r["same_inside_pr_before"],
                               "same": r["same_inside_pr_same"] + unknown,
-                              "after": r["after"] + r["same_inside_pr_after"]}
+                              "after": r["after"] + r["same_inside_pr_after"], "unclear": r["unclear"]}
         labels[repo + " pr"] = (repo, f"{r['pairs']:,} pairs")
         unknowns.append(f"{repo} {unknown:,}")
     out_base = os.path.join(args.figures, "rq1_order_pr")
     plot_shares(rows, "pairs", "pairs", ORDER_PARTS, "Order after looking inside the pull request",
                 "Share of test–module pairs: 'same' pairs split by the commits of their pull request",
                 out_base, labels=labels,
-                note="Pairs whose PR could not be checked stay in 'same': " + ", ".join(unknowns)
-                     + " (copied history, no PR number, or file not in the PR)")
-    print(f"Saved {out_base}.png and {out_base}.pdf")
+                note="Not checkable, kept in 'same': " + ", ".join(unknowns)
+                     + " (no PR number, file not in the PR, copied history)")
+    plot_shares(rows, "pairs", "pairs", ORDER_PARTS, "", "", out_base, labels=labels, column=True)
+    print(f"Saved {out_base}.png/.pdf and {out_base}_col.png/.pdf")
 
     heads = {r["repo"]: r["head"] for r in read(os.path.join(args.data, "repo_info.csv"))}
     clones = {repo: os.path.join(args.repos, STEP1[repo]["clone"]) for repo in REPOS}

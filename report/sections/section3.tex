@@ -1,0 +1,38 @@
+\section{Results}
+
+\subsection{Linked test files}
+
+Figure~\ref{fig:linking} shows the number of test files that could be linked to their corresponding modules. With the naming rule alone, more than half of the test files were matched for PyIceberg (83\%), Superset (55\%), libcloud (52\%), while Airflow (41\%) and Burr (48\%) fell below that mark. Airflow and libcloud had the highest match rates using code inspection, at 48\% and 44\% respectively. Combining the two rules, PyIceberg, Airflow and libcloud had a much higher coverage than the other two repositories, which covered only 63\% for Superset and 60\% for Burr. The share of the tests that could not be linked varies widely, from 4\% in libcloud to 37\% in Superset and 40\% in Burr. Both Superset and Burr show a large number of tests that import no module that could be linked, or none with a similar enough name. All later results therefore describe only the linked pairs: 78 in PyIceberg, 1850 in Airflow, 739 in Superset, 25 in Burr and 131 in libcloud.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/rq1_linking_col.pdf}
+  \caption{Test files linked, by linking step}
+  \label{fig:linking}
+\end{figure}
+
+\subsection{Commit order on the main branch}
+
+The research question on the main branch is answered in Figure~\ref{fig:order}. Four out of five projects show that tests and modules were most often added in the same commit (52--65\%). Superset is the exception, where more than half (54\%) of the tests were added afterwards. In none of the projects were tests mostly added before the module, the share was at most 15\% in Airflow and 1--2\% in PyIceberg, Superset, and libcloud. Burr had no tests added before. Even though most of the projects currently use squash merge, libcloud still uses merge commit, which keeps the original commit history, and yet 53\% of its pairs are in the same commit. This suggests that developers often commit a test and its module together, and that squash is not the only reason for the \emph{same} commit pattern. Only Airflow shows a standout share, with 15\% of pairs labelled as \emph{before}. However, 203 of these 277 pairs show signs of moved code: the module file was created later, mostly because of developer reorganization.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/rq1_order_col.pdf}
+  \caption{Commit order on the main branch}
+  \label{fig:order}
+\end{figure}
+
+\subsection{Order inside pull requests}
+
+Figure~\ref{fig:order-pr} shows the result after checking the commits inside each pull request for the \emph{same} pairs. In PyIceberg, Airflow, and Superset, a minority of the \emph{same}-label commits moved to \emph{after} (module first), while only 9 in Airflow and 4 in Superset moved to \emph{before} (test first). Burr and libcloud stay the same in all orders. In PyIceberg, 32 pairs could not be checked, as they belong to the copied history from the Iceberg monorepo, whose pull requests were not copied. Looking inside the pull requests therefore reduced the uncertainty but cannot reveal hidden test-first development.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/rq1_order_pr_col.pdf}
+  \caption{Commit order inside pull requests}
+  \label{fig:order-pr}
+\end{figure}
+
+\newpage % start 3.4 in the next column, below Figures 4 and 5
+\subsection{Validation}
+The validation script found that in 96 of 100 sampled pairs, the test imports its module and uses its classes or functions. The other four were inspected one by one. Three of them still test their module, but in an indirect way. Only one link was wrong, a libcloud test that imports nothing from its module. Re-running the Git commands gave the same result for 99 of the 100 sampled pairs. The one failure is a libcloud pair, because no first commit was found for its module, therefore this pair should not be labelled. As a result, the linking and labelling steps work as we expected. However, this does not truly show that the first commit is when the code was written, so the moved code pairs in Airflow are the limitation of using the first commit, not the error from the labelling.

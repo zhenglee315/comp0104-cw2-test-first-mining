@@ -1,0 +1,30 @@
+% Mining process: horizontal flow, one column wide, two rows, both read left to right.
+% Needs: \usepackage{tikz} \usetikzlibrary{positioning,arrows.meta}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    font=\scriptsize,
+    node distance=6mm and 4mm,
+    stage/.style={draw, rounded corners=2pt, align=center, text width=0.27\columnwidth,
+                  minimum height=1.15cm, inner sep=2pt, fill=gray!8},
+    arr/.style={-{Stealth[length=1.4mm]}, thick},
+    sub/.style={stage, dashed, fill=white}           % runs only on part of the pairs
+]
+% row 1
+\node[stage] (s1) {\textbf{1. Test folders}\\from the build and test automation};
+\node[stage, right=of s1] (s2) {\textbf{2. Test files}\\\texttt{test\_*.py}\\\texttt{*\_test.py}};
+\node[stage, right=of s2] (s3) {\textbf{3. Link}\\each test to one module, by name, else by imports};
+% row 2
+\node[stage, below=of s1] (s4) {\textbf{4. First commit}\\of each file, following renames};
+\node[stage, right=of s4] (s5) {\textbf{5. Order}\\by commit ancestry:\\\emph{before / same / after}};
+\node[sub, right=of s5] (s6) {\textbf{6. Inside the PR}\\\emph{same} pairs only:\\order of the PR's commits};
+% arrows
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3.south) -- ++(0,-3mm) -| (s4.north);
+\draw[arr] (s4) -- (s5);
+\draw[arr, dashed] (s5) -- (s6);
+\end{tikzpicture}
+\caption{Mining process for each repository}
+\label{fig:pipeline}
+\end{figure}
