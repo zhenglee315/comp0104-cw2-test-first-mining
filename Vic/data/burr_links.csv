@@ -1,0 +1,43 @@
+test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
+tests/common/test_async_utils.py,burr/common/async_utils.py,linked,same_name,file,True,,
+tests/core/test_action.py,burr/core/action.py,linked,same_name,file,True,,
+tests/core/test_application.py,burr/core/application.py,linked,same_name,file,True,,
+tests/core/test_graph.py,burr/core/graph.py,linked,same_name,file,True,,
+tests/core/test_graphviz_display.py,,unmatched,,,,,no name rule fits; no candidate: the 2 imported modules are all helpers
+tests/core/test_implementations.py,burr/core/implementations.py,linked,same_name,file,True,,
+tests/core/test_parallelism.py,burr/core/parallelism.py,linked,same_name,file,True,,
+tests/core/test_persistence.py,burr/core/persistence.py,linked,same_name,file,True,,
+tests/core/test_serde.py,burr/core/serde.py,linked,same_name,file,True,,
+tests/core/test_state.py,burr/core/state.py,linked,same_name,file,True,,
+tests/core/test_streaming_early_stop_example.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/core/test_validation.py,burr/core/validation.py,linked,same_name,file,True,,
+tests/integration_tests/test_app.py,,unmatched,,,,"burr/tracking/client.py (calls 1, name 0.0)",no name rule fits; no similar name (best burr/tracking/client.py 0.0); most called burr/tracking/client.py (1 calls)
+tests/integrations/serde/test_langchain.py,burr/integrations/serde/langchain.py,linked,same_name,file,False,,
+tests/integrations/serde/test_pandas.py,burr/integrations/serde/pandas.py,linked,same_name,file,False,,
+tests/integrations/serde/test_pickle.py,burr/integrations/serde/pickle.py,linked,same_name,file,True,,
+tests/integrations/serde/test_pydantic.py,burr/integrations/serde/pydantic.py,linked,same_name,file,True,,
+tests/integrations/test_burr_hamilton.py,burr/integrations/hamilton.py,linked,similar_name,file,True,"burr/integrations/hamilton.py (calls 25, name 0.76)","drop_last_word: found burr/__init__.py, but the test does not import it"
+tests/integrations/test_burr_haystack.py,burr/integrations/haystack.py,linked,similar_name,file,True,"burr/integrations/haystack.py (calls 20, name 0.76); burr/core/application.py (calls 3, name 0.17)","drop_last_word: found burr/__init__.py, but the test does not import it"
+tests/integrations/test_burr_langfuse.py,burr/integrations/langfuse.py,linked,similar_name,file,True,"burr/integrations/langfuse.py (calls 13, name 0.76); burr/visibility/__init__.py (calls 0, name 0.17)","drop_last_word: found burr/__init__.py, but the test does not import it"
+tests/integrations/test_burr_opentelemetry.py,burr/integrations/opentelemetry.py,linked,similar_name,file,True,"burr/integrations/opentelemetry.py (calls 19, name 0.84); burr/tracking/base.py (calls 0, name 0.18); burr/visibility/__init__.py (calls 0, name 0.21)","drop_last_word: found burr/__init__.py, but the test does not import it"
+tests/integrations/test_burr_pydantic.py,burr/integrations/pydantic.py,linked,similar_name,file,True,"burr/integrations/pydantic.py (calls 35, name 0.76); burr/core/application.py (calls 6, name 0.33)","drop_last_word: found burr/__init__.py, but the test does not import it"
+tests/integrations/test_burr_pydantic_future_annotations.py,,unmatched,,,,,"drop_last_word: found burr/__init__.py, but the test does not import it; no candidate: imports none of the modules it can link to"
+tests/integrations/test_burr_ray.py,,unmatched,,,,"burr/core/parallelism.py (calls 1, name 0.21); burr/integrations/ray.py (calls 1, name 0.55)","drop_last_word: found burr/__init__.py, but the test does not import it; no similar name (best burr/integrations/ray.py 0.55); most called burr/core/parallelism.py (1 calls)"
+tests/integrations/test_opentelemetry.py,burr/integrations/opentelemetry.py,linked,same_name,file,True,,
+tests/integrations/test_streamlit.py,burr/integrations/streamlit.py,linked,same_name,file,False,,
+tests/test_apache_release.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_apache_release_email.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_check_asf_headers.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_ci_smoke_server.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_cli_open_when_ready.py,,unmatched,,,,"burr/cli/__main__.py (calls 3, name 0.3)","drop_last_word: found burr/cli/__init__.py, but the test does not import it; no similar name (best burr/cli/__main__.py 0.3); most called burr/cli/__main__.py (3 calls)"
+tests/test_end_to_end.py,,unmatched,,,,"burr/core/parallelism.py (calls 2, name 0.1); burr/lifecycle/base.py (calls 0, name 0.14)",no name rule fits; no similar name (best burr/lifecycle/base.py 0.14); most called burr/core/parallelism.py (2 calls)
+tests/test_milestone_management_preview.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_release_config.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/test_testing.py,burr/testing/__init__.py,linked,same_name,package,True,,
+tests/test_verify_apache_artifacts.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/tracking/test_bip0042_s3_buffering.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/tracking/test_common_models.py,burr/tracking/common/models.py,linked,name_as_path,file,True,,
+tests/tracking/test_local_tracking_client.py,,unmatched,,,,"burr/tracking/common/models.py (calls 17, name 0.07); burr/tracking/__init__.py (calls 5, name 0.55); burr/__init__.py (calls 1, name 0.08); burr/tracking/client.py (calls 1, name 0.44); burr/lifecycle/__init__.py (calls 0, name 0.33); burr/visibility/__init__.py (calls 0, name 0.26)",no name rule fits; no similar name (best burr/tracking/__init__.py 0.55); most called burr/tracking/common/models.py (17 calls)
+tests/tracking/test_mcp_endpoint.py,burr/tracking/server/mcp_endpoint.py,linked,same_name,file,False,,
+tests/tracking/test_server_mount.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+tests/visibility/test_tracing.py,burr/visibility/tracing.py,linked,same_name,file,True,,

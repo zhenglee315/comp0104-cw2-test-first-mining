@@ -46,7 +46,7 @@ edd7ae1ea7bce90a752d542f4d2c5e1210a85a0a,2023-08-14T07:50:54+00:00,2023-09-30T19
 dcc3d9f877d0516597298a32f173733ca1440f7d,2023-12-19T00:53:20+00:00,2023-12-19T00:53:20+00:00,2,2,424,0,False,1,Add name-mapping (#212),1,1
 14c021be0c7ad7570352c9f17077d67010d40e01,2024-03-06T01:41:36+00:00,2024-03-06T01:41:36+00:00,7,6,102,12,False,1,[Bug Fix] cast None `current-snapshot-id` as -1 for Backwards Compatibility (#473),1,0
 6c0d307032608967ccd00cfe72d8815e6e7e01cc,2024-08-02T04:43:31+00:00,2024-08-02T04:43:31+00:00,12,12,242,98,False,1,Use 'strtobool' instead of comparing with a string. (#988),1,1
-d587e6724685744918ecf192724437182ad01abf,2024-09-08T14:53:33+00:00,2024-09-08T14:53:33+00:00,17,17,3400,3126,False,1,Refactoring: Break down very large `table/__init__.py` module (#1144),0,2
+d587e6724685744918ecf192724437182ad01abf,2024-09-08T14:53:33+00:00,2024-09-08T14:53:33+00:00,17,17,3400,3126,False,1,Refactoring: Break down very large `table/__init__.py` module (#1144),0,4
 c68b9b1eb0530c5df2a8b114f6df54b63a8374d8,2025-01-10T22:33:48+00:00,2025-01-10T22:33:48+00:00,6,6,355,8,False,1,Support Location Providers (#1452),1,1
 0a3a8863bbd31ecaca66a1dfa3a668f5740fc228,2025-01-16T14:09:30+00:00,2025-01-16T14:09:30+00:00,10,9,488,2,False,1,Add table statistics (#1285),0,2
 6351066cd6ff525fd25bad2505da71943c8a500c,2025-02-13T20:51:07+00:00,2025-02-13T20:51:07+00:00,5,3,539,7,False,1,Add table upsert support (#1660),1,1
@@ -78,5 +78,6 @@ f403a326b9ac1909f8b34175accbf453bfd62271,2026-10-24T04:50:05+00:00,2026-10-24T04
 aa0a9115a67c7f0ddafa93f6373240067adf00e9,2026-10-24T05:43:40+00:00,2026-10-24T05:43:40+00:00,2,2,323,0,False,1,feat(encryption) [6/N] streaming block encryption (#3969),1,1
 19abbcf1b01d60d9bd6b70a265b07e45811514b3,2026-10-25T17:57:08+00:00,2026-10-25T17:57:08+00:00,4,4,551,0,False,1,feat(encryption): [8/N] encryption manager (#4149),1,1
 9f6c171035ecd35e4f5d7890767450d324f71898,2026-11-10T19:49:28+00:00,2026-11-10T19:49:28+00:00,4,4,145,0,False,1,Parse catalog labels in REST load table and load view responses (#4320),1,1
-e69c6e7153a2c4a39ed669683e116766d7ea6cf4,2026-11-25T19:16:59+00:00,2026-11-25T19:16:59+00:00,4,4,341,3,False,1,Core: Cache manifest and manifest-list bytes per FileIO (#4335),1,1
 d86ec6fe124218520073babdb4ff7ebe83761eac,2026-11-30T21:50:12+00:00,2026-11-30T21:50:12+00:00,2,2,111,1,False,1,Fix UpdateStatistics.remove_statistics overwriting prior queued updates (#4488),1,0
+914974f821277f5809c060aa7fd799879ff137a5,2026-12-14T08:11:52+00:00,2026-12-14T08:11:52+00:00,2,2,100,0,False,1,Keep a partition field that is removed and re-added in one update (#4773),1,0
+ce364445e65d68040706288d9dde02d9b4e46053,2026-12-14T18:09:29+00:00,2026-12-14T18:09:29+00:00,2,2,78,0,False,1,Core: Assert last assigned field ID when adding a schema (#4758),1,0

@@ -5,7 +5,7 @@ tests/avro/test_file.py,pyiceberg/avro/file.py,linked,same_name,file,True,,
 tests/avro/test_reader.py,pyiceberg/avro/reader.py,linked,same_name,file,True,,
 tests/avro/test_resolver.py,pyiceberg/avro/resolver.py,linked,same_name,file,True,,
 tests/avro/test_writer.py,pyiceberg/avro/writer.py,linked,same_name,file,True,,
-tests/catalog/test_base.py,,unmatched,,,,"pyiceberg/catalog/memory.py (calls 2, name 0.2)",no name rule fits; no similar name (best pyiceberg/catalog/memory.py 0.2); most called pyiceberg/catalog/memory.py (2 calls)
+tests/catalog/test_base.py,,unmatched,,,,"pyiceberg/catalog/memory.py (calls 3, name 0.2)",no name rule fits; no similar name (best pyiceberg/catalog/memory.py 0.2); most called pyiceberg/catalog/memory.py (3 calls)
 tests/catalog/test_bigquery_metastore.py,pyiceberg/catalog/bigquery_metastore.py,linked,same_name,file,True,,
 tests/catalog/test_catalog_behaviors.py,pyiceberg/catalog/__init__.py,linked,drop_last_word,package,True,,
 tests/catalog/test_dynamodb.py,pyiceberg/catalog/dynamodb.py,linked,same_name,file,True,,
@@ -24,7 +24,7 @@ tests/encryption/test_key_metadata.py,pyiceberg/encryption/key_metadata.py,linke
 tests/encryption/test_kms.py,pyiceberg/encryption/kms.py,linked,same_name,file,True,,
 tests/encryption/test_manager.py,pyiceberg/encryption/manager.py,linked,same_name,file,True,,
 tests/encryption/test_stream.py,pyiceberg/encryption/stream.py,linked,same_name,file,True,,
-tests/expressions/test_evaluator.py,,unmatched,,,,"pyiceberg/expressions/visitors.py (calls 295, name 0.47); pyiceberg/conversions.py (calls 58, name 0.2)",no name rule fits; no similar name (best pyiceberg/expressions/visitors.py 0.47); most called pyiceberg/expressions/visitors.py (295 calls)
+tests/expressions/test_evaluator.py,,unmatched,,,,"pyiceberg/expressions/visitors.py (calls 321, name 0.47); pyiceberg/conversions.py (calls 65, name 0.2)",no name rule fits; no similar name (best pyiceberg/expressions/visitors.py 0.47); most called pyiceberg/expressions/visitors.py (321 calls)
 tests/expressions/test_expressions.py,pyiceberg/expressions/__init__.py,linked,same_name,package,True,,
 tests/expressions/test_literals.py,pyiceberg/expressions/literals.py,linked,same_name,file,True,,
 tests/expressions/test_parser.py,pyiceberg/expressions/parser.py,linked,same_name,file,True,,
@@ -32,7 +32,7 @@ tests/expressions/test_projection.py,,unmatched,,,,"pyiceberg/expressions/visito
 tests/expressions/test_pyparsing_warning.py,,unmatched,,,,"pyiceberg/expressions/parser.py (calls 0, name 0.43)",no name rule fits; no similar name (best pyiceberg/expressions/parser.py 0.43); most called pyiceberg/expressions/parser.py (0 calls)
 tests/expressions/test_residual_evaluator.py,,unmatched,,,,"pyiceberg/expressions/visitors.py (calls 16, name 0.38); pyiceberg/expressions/literals.py (calls 4, name 0.23)",no name rule fits; no similar name (best pyiceberg/expressions/visitors.py 0.38); most called pyiceberg/expressions/visitors.py (16 calls)
 tests/expressions/test_visitors.py,pyiceberg/expressions/visitors.py,linked,same_name,file,True,,
-tests/io/test_content_cache.py,pyiceberg/io/content_cache.py,linked,same_name,file,True,,
+tests/io/test_content_cache.py,,unmatched,,,,"pyiceberg/io/fsspec.py (calls 1, name 0.11)",no name rule fits; no similar name (best pyiceberg/io/fsspec.py 0.11); most called pyiceberg/io/fsspec.py (1 calls)
 tests/io/test_fileformat.py,pyiceberg/io/fileformat.py,linked,same_name,file,True,,
 tests/io/test_format_writers.py,,unmatched,,,,"pyiceberg/io/fileformat.py (calls 3, name 0.5)",no name rule fits; no similar name (best pyiceberg/io/fileformat.py 0.5); most called pyiceberg/io/fileformat.py (3 calls)
 tests/io/test_fsspec.py,pyiceberg/io/fsspec.py,linked,same_name,file,True,,
@@ -61,8 +61,10 @@ tests/table/test_residual_evaluator_planning.py,,unmatched,,,,,no name rule fits
 tests/table/test_snapshots.py,pyiceberg/table/snapshots.py,linked,same_name,file,True,,
 tests/table/test_sorting.py,pyiceberg/table/sorting.py,linked,same_name,file,True,,
 tests/table/test_statistics.py,pyiceberg/table/statistics.py,linked,same_name,file,True,,
+tests/table/test_update_schema.py,pyiceberg/table/update/schema.py,linked,name_as_path,file,False,,
+tests/table/test_update_spec.py,pyiceberg/table/update/spec.py,linked,name_as_path,file,False,,
 tests/table/test_update_statistics.py,pyiceberg/table/update/statistics.py,linked,name_as_path,file,False,,
-tests/table/test_upsert.py,pyiceberg/table/upsert_util.py,linked,similar_name,file,True,"pyiceberg/table/upsert_util.py (calls 5, name 0.71); pyiceberg/expressions/literals.py (calls 2, name 0.29); pyiceberg/table/snapshots.py (calls 0, name 0.4)",no name rule fits
+tests/table/test_upsert.py,pyiceberg/table/upsert_util.py,linked,similar_name,file,True,"pyiceberg/table/upsert_util.py (calls 8, name 0.71); pyiceberg/expressions/literals.py (calls 2, name 0.29); pyiceberg/table/snapshots.py (calls 0, name 0.4)",no name rule fits
 tests/table/test_validate.py,pyiceberg/table/update/validate.py,linked,same_name,file,True,,
 tests/test_avro_sanitization.py,,unmatched,,,,"pyiceberg/utils/schema_conversion.py (calls 2, name 0.41); pyiceberg/avro/file.py (calls 0, name 0.1)","drop_last_word: found pyiceberg/avro/__init__.py, but the test does not import it; no similar name (best pyiceberg/utils/schema_conversion.py 0.41); most called pyiceberg/utils/schema_conversion.py (2 calls)"
 tests/test_conversions.py,pyiceberg/conversions.py,linked,same_name,file,True,,

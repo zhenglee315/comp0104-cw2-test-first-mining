@@ -1,0 +1,652 @@
+sha,author_date,commit_date,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,message,tests_born,modules_born
+be6b2fe5560829e5b0bae2fb6613a8a32dcf4f69,2016-03-18T06:44:58+00:00,2016-03-18T06:44:58+00:00,143,33,17521,101,False,1,[panoramix] -> [dashed],0,2
+38b8db8051490375d021c51fb76a9f1bdc3ccf1f,2016-08-30T04:55:31+00:00,2016-08-30T04:55:31+00:00,62,15,4268,560,False,1,SQL Lab - A multi-tab SQL editor (#514),0,1
+df89bec712cead1d2e3d3e4fcb300a889524a385,2016-09-23T18:14:38+00:00,2016-09-23T18:14:38+00:00,5,3,218,48,False,1,Infer types. Smart defaults for the visualize window. Basic implementation. (#1134),0,1
+5944643da67acb1ec38ed8d52f9ae6f58d7549ac,2016-10-26T18:09:27+00:00,2016-10-26T18:09:27+00:00,20,8,444,65,False,1,[sqllab] add support for Jinja templating (#1426),0,1
+bce02e3f518237c03273e3ed4d9d1a13d9f8f6a9,2016-11-17T19:58:33+00:00,2016-11-17T19:58:33+00:00,19,14,769,547,False,1,[security] improving the security scheme (#1587),0,1
+c564881867abcda7b8dc354e6e2205371ab0a97c,2017-02-14T00:14:55+00:00,2017-02-14T00:14:55+00:00,11,9,306,223,False,1,Implement caching and dynamic data fetching. (#1466),0,1
+0cc8eff1c3f4296bccf495c9deba01eb73b72b83,2017-02-17T01:28:35+00:00,2017-02-17T01:28:35+00:00,82,13,4012,3861,False,1,[WiP] Deprecate Explore v1 (#2064),0,1
+2969cc9993325acc730b794f9d0d0b07fe1a60ec,2017-03-10T17:11:51+00:00,2017-03-10T17:11:51+00:00,32,32,3781,3573,False,1,"Refactoring Druid & SQLa into a proper ""Connector"" interface (#2362)",0,5
+122891c29b8f46c986207d4903ae584b0ac44a8e,2017-04-05T03:15:19+00:00,2017-04-05T03:15:19+00:00,31,14,656,279,False,1,[sql lab] allow users to save their queries (#2528),0,1
+9af34ba51cdb23a2970e968d0cbdee82778c6799,2017-09-20T19:37:33+00:00,2017-09-20T19:37:33+00:00,92,4,15170,3424,False,1,js translation -- performance improvment (#3390),0,1
+11ea83ecf13edb78877b89ffa73d3fc0575eb0b3,2018-02-27T01:02:41+00:00,2018-02-27T01:02:41+00:00,7,2,158,84,False,1,New Landing Page v1.0 (#4463),0,1
+2bc089ef8dcec5d98a43cb2ec80aacf1cdc706cf,2018-03-12T05:07:51+00:00,2018-03-12T05:07:51+00:00,8,8,46,30,False,1,Added new exception class and start of better exception/error handling (#4514),0,1
+68ba63fcd9e426f2ff43a14fc259afef4a272e38,2018-08-06T22:30:13+00:00,2018-08-06T22:30:13+00:00,55,15,1918,355,False,1,Implement a React-based table editor (#5186),0,1
+8c0551ed4608f086c489a6ab1c7a8afe2efd6ef0,2018-11-08T01:23:52+00:00,2018-11-08T01:23:52+00:00,15,14,256,113,False,1,[SIP-5] Open a new /api/v1/query endpoint that takes query_obj (#6220),0,1
+d427db0a8b5c28bd27f7afc6daf99ff6673c17a5,2018-12-22T18:28:22+00:00,2018-12-22T18:28:22+00:00,19,16,357,205,False,1,[SQL Lab] Allow running multiple statements (#6112),0,1
+8041b63af647e625d6b8f0f8f109ed142e405718,2019-02-06T21:42:42+00:00,2019-02-06T21:42:42+00:00,6,6,694,0,False,1,Backend only tagging system (#6823),0,1
+4ab89dbcf7a4cc1c142c2be6e6eb88fe1d009218,2019-04-03T23:57:59+00:00,2019-04-03T23:57:59+00:00,5,3,584,30,False,1,Celery task for warming up cache (#7148),0,1
+95291facff5c49ce4c63da25ff3efaf4bf101822,2019-06-08T18:27:13+00:00,2019-06-08T18:27:13+00:00,28,28,3058,2575,False,1,Break up db_engine_specs (#7676),0,23
+1ab04190cd6c188f5cfdbaefb9ef39e28e56fae0,2019-07-08T16:38:12+00:00,2019-07-08T16:38:12+00:00,6,5,186,98,False,1,"[log] New, make action log configurable and generic (#7705)",0,1
+b65ab51b63200139947d9ee4b3ba80ef263a3e88,2019-07-23T04:25:16+00:00,2019-07-23T04:25:16+00:00,10,8,679,531,False,1,"[api] [database] New, migrate to new FAB API side by side (#7665)",0,1
+6dc760a054070f57c0ae68f681a0cee45135e6f3,2019-08-27T20:22:18+00:00,2019-08-27T20:22:18+00:00,5,5,141,23,False,1,"Add LogConfigurator, and add logging for CSV export (#8085)",0,1
+783667168bcdf8ca0a8d08e0a579a1b252b9c509,2019-10-06T11:43:45+00:00,2019-10-06T11:43:45+00:00,3,1,70,0,False,1,Add support for Exasol (#8343),0,1
+a757b431645fbc0572ef19e8ee8daab8d6a2bc12,2019-10-28T16:04:14+00:00,2019-10-28T16:04:14+00:00,4,2,83,0,False,1,[db engine] Add support for Elasticsearch (#8441),0,1
+0a3b1212442d306673e619cafc2ca65285fcbfec,2019-10-30T06:24:48+00:00,2019-10-30T06:24:48+00:00,33,33,433,79,False,1,[sql] Fixing datetime SQL literal (#8464),2,0
+763f59fc58ffe4369ddb7a9496914723679d2fa4,2019-11-12T06:42:44+00:00,2019-11-12T06:42:44+00:00,4,2,64,0,False,1,Add support for database engine SAP Hana (#8411),0,1
+e4904144846afb7d8d0433fdc7ca97c49b41d0b4,2019-11-20T15:47:06+00:00,2019-11-20T15:47:06+00:00,38,34,1002,580,False,1,Flask App factory PR #1 (#8418),0,4
+016f202423c69939d7d67f97d9b4507e4448263f,2019-12-18T19:40:45+00:00,2019-12-18T19:40:45+00:00,34,33,929,838,False,1,Refactor Dashboard and Slice models (#8820),0,2
+6537d5ed8c11c061ee966d88b7bce772ac635227,2020-01-03T16:55:39+00:00,2020-01-03T16:55:39+00:00,16,14,434,509,False,1,Replace pandas.DataFrame with PyArrow.Table for nullable int typing (#8733),0,1
+3bedee75d37af0ed137a14e3f739ed3e09cc227d,2020-01-10T15:37:40+00:00,2020-01-10T15:37:40+00:00,4,2,51,0,False,1,Add support for Dremio as a new source (#8939),0,1
+d5dbfc886df196d0357a6e90a75e9e682f939909,2020-01-29T09:51:06+00:00,2020-01-29T09:51:06+00:00,8,6,423,105,False,1,"[database] new, API table metadata (#9002)",0,1
+52c59d689063bfac9cba73b416d2b1bdc6a1275e,2020-03-08T09:13:08+00:00,2020-03-08T09:13:08+00:00,16,16,1435,3,False,1,"[datasets] new, API using command pattern (#9129)",0,6
+c34df6b7b356fc28e3c3a80a975ecdf2de7c0681,2020-03-20T16:32:03+00:00,2020-03-20T16:32:03+00:00,27,27,1473,401,False,1,[dashboard] Refactor API using SIP-35 (#9315),0,5
+f51ab59748a72e57dc3f57084ecb8532e139f30d,2020-03-24T10:05:11+00:00,2020-03-24T10:05:11+00:00,15,15,773,194,False,1,[charts] Refactor API using SIP-35 (#9329),0,6
+ccb22dc976d3ddf5de88ef24ebe4b320c00096b3,2020-03-24T17:24:08+00:00,2020-03-24T17:24:08+00:00,13,12,733,128,False,1,[dataset] columns and metrics API (nested) (#9268),0,1
+c0807c1af7d488b07bb282818b439f9ba20a6f74,2020-04-06T10:18:32+00:00,2020-04-06T10:18:32+00:00,7,7,418,0,False,1,"[query] New, readonly API (#9403)",0,1
+d81f720502375101b43ffe9e2e6c28c0687b00f9,2020-04-15T08:40:14+00:00,2020-04-15T08:40:14+00:00,21,18,1141,13,False,1,[thumbnails] API and celery task for dashboards and charts (#8947),0,2
+01aede0652f15e892a21c3b0c0d88db16e60b1dc,2020-06-17T20:42:13+00:00,2020-06-17T20:42:13+00:00,12,11,440,322,False,1,refactor: Break up superset/views/core.py (#10078),0,1
+318e5347bc6f88119725775baa4ab9a398a6f0b0,2020-07-06T20:12:27+00:00,2020-07-06T20:12:27+00:00,29,28,888,97,False,1,feat: Alerts! allowing users to set SQL-based email alerts with screenshots (#9944),0,2
+b316f723a17f12052d075a5e68d7f0c87afa42b3,2020-07-13T14:21:02+00:00,2020-07-13T14:21:02+00:00,4,4,96,14,False,1,fix(chart-data-api): case insensitive evaluation of filter op (#10299),0,1
+4529812a1000f2ef7d37a8a26310d3d535e503ba,2020-07-16T08:01:56+00:00,2020-07-16T08:01:56+00:00,5,5,114,95,False,1,refactor: database API OpenAPI spec and location (#10303),0,1
+2aaa4d92d9626abd4e7590712cb7452f80578823,2020-08-12T20:28:41+00:00,2020-08-12T20:28:41+00:00,15,13,376,240,False,1,chore: Migrating reports to AuthWebdriverProxy (#10567),0,2
+77a31674125143ab6a84bae2ccf2d2db62a6874e,2020-09-02T16:58:08+00:00,2020-09-02T16:58:08+00:00,18,18,1676,367,False,1,"feat(database): POST, PUT, DELETE API endpoints (#10741)",0,4
+8a3ac70c0644d8d62aee7f75a54b223d33d751d7,2020-09-09T20:37:48+00:00,2020-09-09T20:37:48+00:00,10,10,316,23,False,1,feat(databases): test connection api (#10723),0,1
+fdb26f61314ad03e18feb7b7a9004fc177dd7e7c,2020-10-01T10:46:25+00:00,2020-10-01T10:46:25+00:00,11,11,737,0,False,1,feat: CRUD REST API for CSS Templates (#11114),0,1
+94e23bfc82613bbca9c6d4c55766836597907b3e,2020-10-16T18:10:39+00:00,2020-10-16T18:10:39+00:00,16,13,559,35,False,1,feat: export databases as a ZIP bundle (#11229),0,1
+00e394451f39adddf5678961eacbacf7f0ca70e9,2020-10-22T17:32:08+00:00,2020-10-22T17:32:08+00:00,6,6,391,16,False,1,feat: export datasets as ZIP files (#11332),0,1
+633355ab000823a0a8e1f8737c91db036517eaec,2020-10-22T19:06:58+00:00,2020-10-22T19:06:58+00:00,6,6,294,2,False,1,feat: export charts as ZIP files (#11349),0,1
+c81204aeefcecc97ee8478d41a9f511b0dfc7580,2020-10-23T03:02:40+00:00,2020-10-23T03:02:40+00:00,6,6,370,3,False,1,feat: export dashboards as ZIP files (#11351),0,1
+bd79bd2a54e5b8dc1895e0e56c130ba57f0bb4c8,2020-11-06T09:33:32+00:00,2020-11-06T09:33:32+00:00,2,2,310,0,False,1,feat: new report schedule models (#11550),0,1
+12cb27f5cbbbdf57e7361a991f66fec31d9d3e00,2020-11-12T21:21:01+00:00,2020-11-12T21:21:01+00:00,24,24,2449,11,False,1,feat: new reports models api (#11606),0,8
+7bc353f8a8861ac45b3a64fc6463ed150f634831,2020-11-17T01:11:20+00:00,2020-11-17T01:11:20+00:00,16,16,983,7,False,1,feat: new import commands for dataset and databases (#11670),0,1
+cce716a82165e149988d88c9066de05d8f295bdc,2020-11-17T22:49:33+00:00,2020-11-17T22:49:33+00:00,11,11,450,12,False,1,feat: API endpoints to upload dataset/db (#11728),0,2
+2f4f87795d10c3052b66a6aaface2235d59355ed,2020-11-20T22:20:13+00:00,2020-11-20T22:20:13+00:00,9,9,449,11,False,1,feat: add a command to import charts (#11743),0,1
+25345bea647e1d79de306cc409651ee76d41008b,2020-11-24T00:28:26+00:00,2020-11-24T00:28:26+00:00,10,10,509,3,False,1,feat: add a command to import dashboards (#11749),0,1
+501b9d47c5bce926d6a0de833e7345ee74cc34bf,2020-11-25T06:45:35+00:00,2020-11-25T06:45:35+00:00,19,19,272,23,False,1,feat: API endpoint to import dashboards (#11751),0,1
+f27ebc4be5932ee9733a7635390eabdf4452f67a,2020-11-25T08:50:30+00:00,2020-11-25T08:50:30+00:00,19,19,1499,59,False,1,feat: new reports scheduler (#11711),0,6
+9dd33d556670aae87e706a9df68cee30c3e4cfe6,2020-11-30T13:07:39+00:00,2020-11-30T13:07:39+00:00,10,8,673,7,False,1,feat(saved queries): security perm simplification (#11764),0,1
+77d362d306178ceb1377a615c29798fef440d20f,2020-12-04T15:59:28+00:00,2020-12-04T15:59:28+00:00,7,6,110,24,False,1,fix: Remove expensive logs table migration (#11920),0,1
+4d329071a1651994574c3ad1f26e32b56d9ff810,2020-12-11T04:21:56+00:00,2020-12-11T04:21:56+00:00,64,33,2219,197,False,1,feat(SIP-39): Async query support for charts (#11499),0,2
+5e811a14ef2e2463c8991a9388e6040acd7126f1,2020-12-15T21:44:23+00:00,2020-12-15T21:44:23+00:00,16,11,444,207,False,1,feat: load examples from config instead of code (#12026),0,2
+9b0e6d0cc0c7d533bd430bd848d813864d276a1a,2021-01-11T22:16:42+00:00,2021-01-11T22:16:42+00:00,11,11,753,704,False,1,refactor: from superset.utils.core break down date_parser (#12408),0,1
+e6a76a58d35261efccd1fba8ce05177c13a49020,2021-01-15T13:11:56+00:00,2021-01-15T13:11:56+00:00,6,2,64,1,False,1,feat(db-engine): Add support for Apache Solr (#12403),0,1
+cdea1324f134e92f026cdecd293da3caa8139a7f,2021-01-21T20:52:38+00:00,2021-01-21T20:52:38+00:00,1,1,33,0,False,1,add test_convert_dttm (#12539),1,0
+2dbe92ba2f7a3e9901d46a4bacfea059eb9f8f97,2021-02-15T12:30:13+00:00,2021-02-15T12:30:13+00:00,3,3,93,0,False,1,feat: first step native support Trino (#13105),0,1
+9e2455aab731312111a6b4cc7335dd7baece27dc,2021-02-23T09:50:22+00:00,2021-02-23T09:50:22+00:00,12,12,200,20,False,1,refactor(api): csrf token on the new REST API (#13212),0,1
+0a00153375fb69891c2a9f0115a33cdf5551b2d6,2021-02-24T05:43:47+00:00,2021-02-24T05:43:47+00:00,12,12,339,99,False,1,"feat(chart-data): add rowcount, timegrain and column result types (#13271)",0,1
+892eef1af6a5e61763a8f26f6d2396ff9bda8d11,2021-02-26T20:07:27+00:00,2021-02-26T20:07:27+00:00,4,4,166,1,False,1,feat: add Firebird DB engine spec (#13353),0,1
+bebac5921b4b15c27e77b14109b406616ecb31f0,2021-03-11T21:03:22+00:00,2021-03-11T21:03:22+00:00,4,3,139,0,False,1,feat: add connector for CrateDB (#13152),0,1
+d1e93078f45b30b141620b465f6d81b63fd9c2a7,2021-03-15T18:14:26+00:00,2021-03-15T18:14:26+00:00,14,14,805,27,False,1,fix: delete dataset columns and metrics on the REST API (#13389),0,1
+db57f90a34b86b06cc07f4c8cde33fcdf3245e3e,2021-03-18T03:29:26+00:00,2021-03-18T03:29:26+00:00,10,7,291,2,False,1,feat: better error message when adding DBs (#13601),0,1
+adc247b7e4fade7ef0d68cb07df5e3aa6bf9a677,2021-03-18T09:19:15+00:00,2021-03-18T09:19:15+00:00,2,2,25,1,False,1,feat: add Databricks DB engine spec (#13682),0,1
+55ba47ec2e9bb5dc493dab4e4f11293aef8678d4,2021-03-26T22:22:00+00:00,2021-03-26T22:22:00+00:00,7,7,160,21,False,1,fix(#13734): Properly escape special characters in CSV output  (#13735),1,1
+a49e0b20375a7522c36e85fd964bb1a1495f09d6,2021-04-16T16:01:18+00:00,2021-04-16T16:01:18+00:00,12,11,163,20,False,1,feat: Adding encrypted field factory (#14109),0,1
+e7ad03d44f9ed2e92784b629d854100e919cf8e7,2021-04-23T17:51:47+00:00,2021-04-23T17:51:47+00:00,9,9,511,18,False,1,feat: add endpoint to fetch available DBs (#14208),1,0
+d1d98d81b03035f1047326502151ab70f8a6b43e,2021-05-07T12:31:58+00:00,2021-05-07T12:31:58+00:00,2,2,48,1,False,1,feat(dremio): implement convert_dttm method (#14519),1,0
+31f406a526b1ca8e7a72b8f8429c148636426ef9,2021-05-13T01:32:10+00:00,2021-05-13T01:32:10+00:00,22,20,811,41,False,1,feat: API endpoint to validate databases using separate parameters (#14420),0,1
+2792ddc9b5f8e6d1e7d2cca8d68209bde01a1440,2021-06-21T10:22:23+00:00,2021-06-21T10:22:23+00:00,2,2,715,690,False,1,refactor: move SupersetAppInitializer to specific initialization package (#15278),0,1
+7ad8fd5c98046bb37b699d8345f2825a19ce7e6c,2021-06-30T12:27:54+00:00,2021-06-30T12:27:54+00:00,4,2,46,0,False,1,feat(add Netezza database): Add IBM Netezza support (#15450),0,1
+4f5f9287fc5ec6333bfa398dee4813ed0abd60e7,2021-07-08T15:26:39+00:00,2021-07-08T15:26:39+00:00,8,3,298,54,False,1,feat: validate_parameters for GSheets (#15578),1,0
+2f95f81be760fea8cde64b6130e3f900b7f0746c,2021-07-26T17:58:59+00:00,2021-07-26T17:58:59+00:00,5,5,148,5,False,1,feat: apply post processing to chart data (#15843),0,1
+ea49aa3d2d31d496531f1142fa6a1504b1fe997a,2021-07-28T01:28:24+00:00,2021-07-28T01:28:24+00:00,9,9,345,43,False,1,feat: add timezones to report cron (#15849),1,1
+32d2aa0c404f47abaa270bf1c572fdd26feb16ed,2021-07-28T14:34:39+00:00,2021-07-28T14:34:39+00:00,17,16,744,149,False,1,feat: run extra query on QueryObject and add compare operator for post_processing (#15279),0,1
+f4739f427ebd3edca5754081d44facd5afbc2cb9,2021-07-29T18:05:56+00:00,2021-07-29T18:05:56+00:00,3,3,504,1,False,1,feat: post-processing for pivot table v2 (#15879),1,0
+a786373fffe1a5dc5e2419505f982b14dcc09305,2021-08-02T08:55:31+00:00,2021-08-02T08:55:31+00:00,7,5,261,82,False,1,feat: auto sync table columns when change dataset (#15887),0,1
+2db1615c83c5ebca1eb13283d06efc4e8f607456,2021-08-09T15:39:35+00:00,2021-08-09T15:39:35+00:00,7,4,77,2,False,1,feat: add profiling to Superset pages (#16136),0,1
+b61c34f7c98359526d17d1ce1cfabb34ff59cbda,2021-08-12T08:16:05+00:00,2021-08-12T08:16:05+00:00,6,6,177,15,False,1,fix(viz): deduce metric name if empty (#16194),1,0
+6cd15d54a0ca503b6d050e296d66876383c31365,2021-08-13T12:56:42+00:00,2021-08-13T12:56:42+00:00,7,6,188,49,False,1,refactor: external metadata fetch API (#16193),0,1
+5e472980a6aa286554658c47e3b49589af5f37fc,2021-08-25T00:07:29+00:00,2021-08-25T00:07:29+00:00,2,2,30,1,False,1,feat: add Shillelagh DB engine spec (#16416),0,1
+93c60e40214d69ff7e747cf85f297f90996315f7,2021-08-25T12:51:48+00:00,2021-08-25T12:51:48+00:00,2,2,149,56,False,1,refactor: sql_json view endpoint (#16441),0,1
+359383b5781ad03a8462785cd9b656eb5ad13c39,2021-09-04T15:40:14+00:00,2021-09-04T15:40:14+00:00,5,5,60,4,False,1,feat: Add Aurora Data API engine spec (#16535),0,1
+29b635a0a1846fed30613b5f468bed68c5ed2288,2021-09-13T17:04:59+00:00,2021-09-13T17:04:59+00:00,4,4,467,408,False,1,refactor sql_json view endpoint: move all logic from view to ExecuteSqlCommand (#16682),0,1
+c520eb79b03e533bc189fad4786b09b9435520dd,2021-09-26T18:15:57+00:00,2021-09-26T18:15:57+00:00,25,25,160,60,False,1,refactor: sqllab: move sqllab ralated enumns and utils to more logical place (#16843),0,2
+420eff42b8fc01a1e0a7fe0f74f0b4b018a81960,2021-10-01T16:43:15+00:00,2021-10-01T16:43:15+00:00,5,3,121,0,False,1,feat: add Firebolt DB engine spec (#16903),0,1
+0d0c759cfed3dc72aaca029b5da1db1acfa393a9,2021-10-03T08:15:46+00:00,2021-10-03T08:15:46+00:00,15,15,660,285,False,1,refactor: sql lab command: separate concerns into different modules (#16917),0,1
+c993c5845f8a2ca001ba18d4af988edd3e53e8bf,2021-10-06T14:43:32+00:00,2021-10-06T14:43:32+00:00,3,3,296,18,False,1,fix(BigQuery): explicitly quote columns in select_star (#16822),1,0
+4316fe6ae64522ff5ac31383b378b94be786ad60,2021-10-27T05:42:28+00:00,2021-10-27T05:42:28+00:00,7,5,195,11,False,1,fix(annotataion): handle required fields properly (#17234),1,0
+333b1371f75437e213f1319e506183690bba0705,2021-11-10T06:45:16+00:00,2021-11-10T06:45:16+00:00,30,2,142,57,False,1,feat: Drill ODBC/JDBC Impersonation feature (#17353),1,0
+45480f7ae51ca03a94b3430704ef8cb05b217cd1,2021-11-11T09:41:37+00:00,2021-11-11T09:41:37+00:00,12,12,74,72,False,1,refactor move ChartDataResult enums to common (#17399),0,1
+683d1dab1387067507772c6a783c49a070b65ed2,2021-11-18T17:53:56+00:00,2021-11-18T17:53:56+00:00,11,11,562,329,False,1,refactor(QueryObject):  decouple from superset (#17479),1,1
+8a6ecd3b972322858a67ad6581c7785f0c549bd6,2021-11-21T12:35:46+00:00,2021-11-21T12:35:46+00:00,6,6,162,48,False,1,refactor(QueryContext): add QueryContextFactory (#17495),0,1
+4b7d06c14be34dba47ef4e400d47460a8c805f7d,2021-11-21T14:01:18+00:00,2021-11-21T14:01:18+00:00,4,4,64,20,False,1,refactor(QueryContext): move df methods utils to utils package (#17496),0,1
+66d756955b961ed8dd379783f453d1f2531fad9e,2021-11-22T08:01:01+00:00,2021-11-22T08:01:01+00:00,3,3,495,392,False,1,refactor(QueryContext): separate all processing concerns into QueryContextProcessor (#17497),0,1
+2f2e8fe412296b76cb17094a4c22fe5c3f8bc504,2021-12-01T12:06:49+00:00,2021-12-01T12:06:49+00:00,22,21,1037,0,False,1,feat: Adds a key-value endpoint to store the state of dashboard filters (#17536),0,1
+b2ffa268cd4587d283fd824bea8155d2203db8d1,2021-12-03T10:35:26+00:00,2021-12-03T10:35:26+00:00,7,7,178,77,False,1,fix(sqla): make text clause escaping optional (#17641),2,0
+b7ae7f976a02c7b6f94739eb8a05166d5d7cc23c,2021-12-08T22:51:47+00:00,2021-12-08T22:51:47+00:00,2,2,65,83,False,1,chore: convert feature flag tests to unit tests (#17689),1,0
+3873cdff4de9ccd5170cb0b10212bc34998bb3d0,2021-12-09T17:47:53+00:00,2021-12-09T17:47:53+00:00,3,3,65,55,False,1,feat: convert dataframe tests (#17655),1,0
+fceabf6bc5f9eacb082f321185aa2c1cbe657a40,2021-12-14T00:20:55+00:00,2021-12-14T00:20:55+00:00,6,6,138,1,False,1,fix: import dash with missing immune ID (#17732),1,0
+37cc2c4d1568ac35d145a88ce8e27d8d2d108478,2021-12-15T02:33:52+00:00,2021-12-15T02:33:52+00:00,10,10,512,25,False,1,fix: column extra in import/export (#17738),2,0
+d2d4f8eb447c40a76e619d4cd6dec5ba21a9ea27,2022-01-10T12:42:20+00:00,2022-01-10T12:42:20+00:00,9,6,390,3,False,1,feat: Add support for Azure Data Explorer (Kusto) db engine spec (#17898),1,1
+e53a50a15594e4eeb4914203d016f43847ac4031,2022-01-16T06:32:50+00:00,2022-01-16T06:32:50+00:00,53,53,184,143,False,1,chore(supeset.utils.core): move all database utils to database utils module (#18058),0,1
+810cfc13db666ecb2da8d9e66b06ff6d2524c764,2022-01-19T18:16:15+00:00,2022-01-19T18:16:15+00:00,4,4,38,21,False,1,fix can't use examples helpers on non app context based environment (#18086),0,1
+9e2bc72fb9687eb1d4563fd02853fea6b94a978d,2022-01-19T19:27:16+00:00,2022-01-19T19:27:16+00:00,13,13,1172,947,False,1,chore: split CLI into multiple files (#18082),0,2
+959b15eeca0a1e2e93c1a8688f8629d0f6ee5776,2022-01-20T19:27:57+00:00,2022-01-20T19:27:57+00:00,29,29,1179,129,False,1,feat: Adds a key-value endpoint to store charts form data (#17882),1,1
+f018c826b82591acacd9fc66038f23dfbbdfcf64,2022-01-25T14:14:50+00:00,2022-01-25T14:14:50+00:00,27,26,803,578,False,1,refactor: Moves the Explore form_data endpoint (#18151),0,1
+4ad5ad045a9adb506d14b2c02fdbefc564d25bdb,2022-01-26T00:41:32+00:00,2022-01-26T00:41:32+00:00,31,14,1466,325,False,1,feat: embedded dashboard core (#17530),0,1
+fa11a97585ffa692e097823f04e9d7aa10637286,2022-01-26T18:04:26+00:00,2022-01-26T18:04:26+00:00,4,4,65,9,False,1,fix: remove standalone (#18157),1,0
+8c376548e3cf6464e5710e80120f82227174fcdc,2022-02-01T03:15:42+00:00,2022-02-01T03:15:42+00:00,6,3,338,25,False,1,fix(teradata): LIMIT syntax  (#18240),1,0
+7ad38d5ba158385fe8401067418f08dc58545716,2022-02-02T11:19:58+00:00,2022-02-02T11:19:58+00:00,3,3,344,316,False,1,chore(tests): migrate mssql tests to pytest (#18251),1,0
+8d6aff3e5d9993d1d3d770d64eece44e3cf863c8,2022-02-14T08:44:26+00:00,2022-02-14T08:44:26+00:00,16,16,1364,1002,False,1,refactor: decouple pandas postprocessing operator (#18710),0,14
+30a9d14639fe3072a7886ac201777e62077e532a,2022-02-17T12:05:41+00:00,2022-02-17T12:05:41+00:00,17,17,1324,1098,False,1,refactor: postprocessing move to unit test (#18779),13,0
+38cd69698131bdb47607682f6da6ec319a795d38,2022-02-18T12:15:31+00:00,2022-02-18T12:15:31+00:00,2,2,358,362,False,1,refactor: move date_parser to unittest (#18810),1,0
+0ae1ca7e0269708018c7c4c83f801ccbcc21a0cb,2022-02-23T17:11:10+00:00,2022-02-23T17:11:10+00:00,4,4,217,184,False,1,chore(tests-backend): migrate snowflake and sqlite to unit tests (#18854),2,0
+d01fdad1d8da740af95e32adf2c9fc4bd1da7db5,2022-03-16T23:03:06+00:00,2022-03-16T23:03:06+00:00,12,12,199,70,False,1,feat: add export_related flag (#19215),0,1
+b7a0559aaf5ff4266baf5069b93379fbecfb4a00,2022-03-16T23:15:52+00:00,2022-03-16T23:15:52+00:00,94,72,2942,438,False,1,feat: add permalink to dashboard and explore (#19078),1,4
+4b34817b195fe93aa0bffd211bc978966a4aee4e,2022-03-17T15:58:48+00:00,2022-03-17T15:58:48+00:00,40,35,147,56,False,1,feat(ui): Adding manifest prefix config (#19141),1,0
+51061f0d672abca29f84943acb16a37403f25c2e,2022-03-17T17:51:17+00:00,2022-03-17T17:51:17+00:00,5,5,505,0,False,1,feat: import/export assets commands (#19217),1,1
+82a6811e7ef3b00e5abbead15377481298764891,2022-03-21T17:33:38+00:00,2022-03-21T17:33:38+00:00,6,6,141,7,False,1,fix(presto/trino): Add TIME/TIMESTAMP WITH TIME ZONE (#19263),2,0
+72b9a7fa5b1a0c1d5f9769778280b32501356570,2022-03-21T17:46:56+00:00,2022-03-21T17:46:56+00:00,17,16,540,45,False,1,feat(key-value): add superset metastore cache (#19232),0,1
+b05e7dbf2aa513cd50a20847a858625916579dcb,2022-03-22T15:29:24+00:00,2022-03-22T15:29:24+00:00,7,7,490,14,False,1,feat: API for asset sync (#19220),1,1
+375c03e08407570bcf417acf5f3d25b28843329c,2022-03-23T05:46:28+00:00,2022-03-23T05:46:28+00:00,55,34,1264,769,False,1,feat(advanced analysis): support MultiIndex column in post processing stage (#19116),1,1
+202e34a259eda2619fc08b653df866c0f13c3e58,2022-03-24T07:07:57+00:00,2022-03-24T07:07:57+00:00,2,2,82,1,False,1,feat: add duckdb as DataSource - Fixes #14563 (#19317),0,1
+c7f9060a2fcf84cc2b73af692b15c864676ed557,2022-03-24T17:41:22+00:00,2022-03-24T17:41:22+00:00,20,20,362,2,False,1,feat: import external management columns (#19315),1,0
+f4b71abb2279be4720e8a66999ace62b630fedf3,2022-03-24T19:53:09+00:00,2022-03-24T19:53:09+00:00,39,37,343,366,False,1,feat: introduce hashids permalink keys (#19324),0,1
+63b5e2e4fa0a1f12450a108793896db4fbd43c6d,2022-03-30T05:33:15+00:00,2022-03-30T05:33:15+00:00,9,9,364,41,False,1,perf: improve perf in SIP-68 migration (#19416),1,0
+8e29ec5a6685867ffc035d20999c54c2abe36fb1,2022-03-30T19:34:05+00:00,2022-03-30T19:34:05+00:00,33,21,1015,120,False,1,feat: Embedded dashboard configuration (#19364),0,1
+aa419b811951a5d667fa721f295f7706bfad4680,2022-04-07T00:32:10+00:00,2022-04-07T00:32:10+00:00,2,2,52,6,False,1,fix: check type of url before performing string actions (#19569),1,0
+83c3779a6c3f7cc371dd8b8bf70519ec473954db,2022-04-07T14:27:23+00:00,2022-04-07T14:27:23+00:00,3,2,53,2,False,1,feat: add a `where_in` filter for Jinja2 (#19574),1,0
+3c28cd4625fdeeaeeac3ed730907af1fb86bc86e,2022-04-20T11:48:12+00:00,2022-04-20T11:48:12+00:00,12,5,512,71,False,1,feat: add renameOperator (#19776),1,1
+aff10a7fad0b6a48c578e70d2746d04bdf4d753c,2022-04-29T22:55:58+00:00,2022-04-29T22:55:58+00:00,3,3,71,10,False,1,feat: simplify memoized_func (#19905),1,0
+87a4379d0ac1d6bd1b7c91e22742393271929ed5,2022-05-10T20:25:39+00:00,2022-05-10T20:25:39+00:00,9,8,464,20,False,1,feat: deprecate /superset/validate_sql_json migrate to api v1 (#19935),0,1
+f2881e5bbd6a3efbf3e9c1d62a60cee39c2fa028,2022-05-12T18:03:01+00:00,2022-05-12T18:03:01+00:00,8,8,329,66,False,1,feat: RLS for SQL Lab (#19999),1,0
+ddc01ea7813ef7c02cfc2aee7cbf554a45628f25,2022-05-16T14:58:21+00:00,2022-05-16T14:58:21+00:00,36,29,2095,104,False,1,feat(business-types): initial implementation of SIP-78 (#18794),1,1
+660af409a426806ead2d21fe80bff60c5480c264,2022-05-18T17:11:14+00:00,2022-05-18T17:11:14+00:00,6,6,105,40,False,1,feat: Save column data into json_metadata for all Query executions (#20059),1,0
+64c4226817b04ff598be29b52d8e2c4a679ef70a,2022-05-26T11:45:20+00:00,2022-05-26T11:45:20+00:00,18,18,175,142,False,1,fix(temporary-cache): when user is anonymous (#20181),0,1
+998624b1a5a498343bd7f37b5ca80402ba08e305,2022-06-16T22:53:59+00:00,2022-06-16T22:53:59+00:00,4,4,104,40,False,1,feat: allow setting db UUID (#20412),1,0
+e3e37cb68f4bb2118580f666cd77bb14ac7ff072,2022-06-21T11:22:39+00:00,2022-06-21T11:22:39+00:00,34,34,333,503,False,1,chore: switching out ConnectorRegistry references for DatasourceDAO (#20380),0,1
+f3b289d3c333fe2351e9fbac6fa85b875cb1897c,2022-06-21T13:10:46+00:00,2022-06-21T13:10:46+00:00,3,3,90,2,False,1,fix: ensure column name in description is string (#20340),1,0
+20163361b9d947c1bf5b7f8331bdc64c9aac1169,2022-06-24T11:23:30+00:00,2022-06-24T11:23:30+00:00,10,10,746,2,False,1,feat: Adds the /explore endpoint to the v1 API (#20399),0,2
+c4d2238a1629851b0c044dba3f20c3af4c0a9031,2022-06-27T22:50:35+00:00,2022-06-27T22:50:35+00:00,4,4,43,6,False,1,feat: add Spark Sql DB engine spec and support Spark 3.x (#20462),0,1
+414cc99ca20a314f32c8796895955cf0a98b9785,2022-07-07T01:33:44+00:00,2022-07-07T01:33:44+00:00,3,3,68,7,False,1,fix: datetime.data in series (#20618),1,0
+e60083b45b8953220e54c67544ce2381d7c96f2e,2022-07-18T22:21:38+00:00,2022-07-18T22:21:38+00:00,32,30,656,255,False,1,chore: upgrade SQLAlchemy to 1.4 (#19890),1,0
+f011abae2b1bbcffc4eddb1a88872dea622693fb,2022-07-22T12:14:42+00:00,2022-07-22T12:14:42+00:00,13,10,479,437,False,1,feat: the samples endpoint supports filters and pagination (#20683),0,1
+e739ff507671cfd1892aad2e22fae83425c31851,2022-07-29T15:27:39+00:00,2022-07-29T15:27:39+00:00,2,2,82,3,False,1,feat: allow more HTML tags in report description (#20908),1,0
+bb3871ddaf8835c67d9cb498a2ca99a9a48a1ec3,2022-08-08T19:07:16+00:00,2022-08-08T19:07:16+00:00,5,5,135,10,False,1,feat: per-db add metrics (#20990),1,0
+11bf7b9125eefd93796a46d964c3f027fbc9ce4d,2022-08-22T13:00:02+00:00,2022-08-22T13:00:02+00:00,8,8,154,2,False,1,feat: generate label map on the backend (#21124),1,0
+16032ed3e2b474ac6fba1510f82e6a7e640ce1d1,2022-08-26T22:07:56+00:00,2022-08-26T22:07:56+00:00,9,5,1567,217,False,1,feat: Virtual dataset duplication (#20309),0,1
+14cd8a2160f02884fefbb89717707a7eca50b703,2022-09-09T17:54:39+00:00,2022-09-09T17:54:39+00:00,2,2,42,0,False,1,chore: add test for SPA explore endpoints around missing datasets (#21303),1,0
+e1e9fda72b27f554a68a740c0f5e8d0b27437315,2022-09-13T12:52:21+00:00,2022-09-13T12:52:21+00:00,4,3,113,13,False,1,fix: remove extras from all adhoc_filters controls (#21450),1,0
+f58227a9124866d1db0dcb20947e9bee287ba0fc,2022-10-09T02:45:21+00:00,2022-10-09T02:45:21+00:00,4,4,106,2,False,1,feat: add denylist for db engines (#21486),1,0
+a02a778cc3d0fdf2036884376b53b33444d15c03,2022-10-31T12:32:49+00:00,2022-10-31T12:32:49+00:00,14,13,517,87,False,1,feat(reports): execute as other than selenium user (#21931),0,1
+a9b229dd1dd9cb9dc8166b1392179fcccb4da138,2022-11-02T00:21:17+00:00,2022-11-02T00:21:17+00:00,59,16,1276,237,False,1,feat: support mulitple temporal filters in AdhocFilter and move the Time Section away (#21767),1,1
+ce145c676cbcd3921fce4546a9ea586d0d72fa82,2022-11-14T22:14:24+00:00,2022-11-14T22:14:24+00:00,11,11,273,31,False,1,refactor: use exception status for logging (#21971),1,0
+b32de3dd9eba41dd850fafb35f24d276bd48c32f,2022-11-15T04:57:04+00:00,2022-11-15T04:57:04+00:00,3,3,100,0,False,1,feat: Add a new database driver for Amazon DynamoDB (#22077),1,1
+38a3fbdc33292204bcb28f3e433fda7561035fb6,2022-11-16T18:53:15+00:00,2022-11-16T18:53:15+00:00,5,3,55,56,False,1,feat: use a new official CH driver: clickhouse-connect (#22039),1,0
+394fb2f2d0e05f27ced88e8ff4fc6994696cab68,2022-11-16T18:53:30+00:00,2022-11-16T18:53:30+00:00,6,6,93,22,False,1,fix: slug is empty if filename is non-ASCII (#22118),1,1
+e80e10ec06472deb1156b229eb61522bb5fe6706,2022-11-30T19:13:58+00:00,2022-11-30T19:13:58+00:00,2,1,40,0,False,1,feat: add risingwave.py in db engine specs (#22123),0,1
+5c77f1ad2a317254e476c718b74de639c9fc943a,2022-12-02T18:36:27+00:00,2022-12-02T18:36:27+00:00,10,4,685,69,False,1,feat: add databricks form (#21573),1,0
+aa0cae9b490405ede604804877304b1df6dd08c1,2022-12-14T13:02:31+00:00,2022-12-14T13:02:31+00:00,26,24,1181,412,False,1,feat(thumbnails): add support for user specific thumbs (#22328),2,2
+7d8fff87b55a2276b7e287772a654c3c63f5b2ce,2022-12-21T23:36:40+00:00,2022-12-21T23:36:40+00:00,6,6,455,18,False,1,fix(assets api): import replaces dashboard (#22208),1,0
+ebaad10d6ce72fa9d939833720b44880d5139bb9,2023-01-03T22:22:42+00:00,2023-01-03T22:22:42+00:00,40,39,1905,47,False,1,feat(ssh-tunnelling):  Setup SSH Tunneling Commands for Database Connections  (#21912),0,1
+159dcd7e62e9466e2da4ad81cd25c06770fb4a5e,2023-01-09T20:34:20+00:00,2023-01-09T20:34:20+00:00,21,13,2643,161,False,1,feat(RLS): RESTful apis and react view for RLS (#22325),0,1
+2de19f1d6609aaa5496970ac6fd516c6d8c5915c,2023-01-12T21:49:35+00:00,2023-01-12T21:49:35+00:00,4,4,64,10,False,1,feat: Add logging for ssh tunneling test_connection attempts (#22625),1,0
+6cf434e5c16e8b4e387a79bbf7fca31bab9d96b8,2023-01-27T18:23:10+00:00,2023-01-27T18:23:10+00:00,10,8,153,14,False,1,feat: Add excel export (#22006),0,1
+b94052e438944b34ef30681e976bf1842ba4e0a5,2023-01-30T16:02:34+00:00,2023-01-30T16:02:34+00:00,38,13,1449,869,False,1,chore: migrate /sql_json and /results to apiv1 (#22809),0,2
+cd6fc35f60ce08fcb5594d29db291da4c7b00861,2023-01-31T13:54:07+00:00,2023-01-31T13:54:07+00:00,73,73,1946,1456,False,1,chore(db_engine_specs): clean up column spec logic and add tests (#22871),10,0
+02cd75be8d70d8ab63afa8cb64aab19d9b111c12,2023-02-01T12:45:57+00:00,2023-02-01T12:45:57+00:00,17,8,623,65,False,1,chore: Migrate /superset/tables/* to API v1 (#22501),0,1
+e5a4c78dc7c7bd9ed3b0e201283d726d4eacd0d9,2023-02-15T10:48:24+00:00,2023-02-15T10:48:24+00:00,7,5,518,71,False,1,chore: Migrate /superset/csv/<client_id> to API v1 (#22913),0,1
+434b445e317e407c0bf2e8c9de026694098538ed,2023-02-16T23:43:18+00:00,2023-02-16T23:43:18+00:00,5,5,115,63,False,1,chore: increment statsd as warn (#23041),1,0
+a40c12d63e04811f3a710a862298bfa68dfde3d8,2023-02-21T21:38:23+00:00,2023-02-21T21:38:23+00:00,58,31,4008,286,False,1,feat: Frontend tagging (#20876),0,4
+89576f8a87ff5dada314004c03d5ed4241595d31,2023-02-24T08:45:16+00:00,2023-02-24T08:45:16+00:00,8,7,114,61,False,1,fix(rbac): show objects accessible by database access perm (#23118),0,1
+1b95da7487e25125d780ff28a2146c8d081ace1d,2023-03-14T22:18:18+00:00,2023-03-14T22:18:18+00:00,10,10,148,10,False,1,fix: table schema permissions (#23356),1,0
+8fa77adf9a810d622ea3033e621e3925e503b993,2023-03-18T00:02:25+00:00,2023-03-18T00:02:25+00:00,10,7,329,15,False,1,chore: Hugh/migrate estimate query cost to v1 (#23226),0,1
+b021f6e05db6e620cb0d4f4e58ba57c7035973bd,2023-03-20T19:17:20+00:00,2023-03-20T19:17:20+00:00,4,4,380,13,False,1,feat: add new cache_query_by_user key (#23415),1,0
+adde66785c91880b595333a7adbf13c2fa39c22e,2023-04-23T01:49:32+00:00,2023-04-23T01:49:32+00:00,4,3,598,0,False,1,feat: Add Ocient support (#22812),1,1
+f036adbc4ffca09009a90419afc53ec48e40f15f,2023-05-23T14:33:27+00:00,2023-05-23T14:33:27+00:00,9,3,367,0,False,1,feat: Add StarRocks support (#23209),1,1
+8b0c68c0d2f2bbf2ddafd8dafe3c4e6cc086a6d1,2023-05-24T20:25:02+00:00,2023-05-24T20:25:02+00:00,3,3,42,4,False,1,chore(ssh): Allow users to set TUNNEL_TIMEOUT from config (#24202),1,0
+5af298e1f6526af9a43baf566330ef9108f4c0d4,2023-06-20T11:08:29+00:00,2023-06-20T11:08:29+00:00,14,14,704,66,False,1,chore: Migrate warm up cache endpoint to api v1 (#23853),0,2
+d5f88c18f61cc919a8bdecfa92251d0d4d35abac,2023-06-21T12:21:14+00:00,2023-06-21T12:21:14+00:00,4,4,43,4,False,1,fix(charts): Fix chart load task error handling (#24447),1,0
+93ba4ade099263e926ffdb3d1a2b5ccea186b168,2023-07-07T02:48:33+00:00,2023-07-07T02:48:33+00:00,3,3,106,3,False,1,fix(report): edit without custom width (#24612),1,0
+abb8e28e4914ad46ef50e33934ec97c1e8fcf5b4,2023-07-21T16:33:34+00:00,2023-07-21T16:33:34+00:00,3,3,228,0,False,1,feat: migrate charts on import (#24703),1,0
+3b465114395ff30e2eebe07173236692fb85ab76,2023-07-27T17:17:26+00:00,2023-07-27T17:17:26+00:00,9,7,593,4,False,1,feat(Tags): Allow users to favorite Tags on CRUD Listview page (#24701),1,0
+a1e32dbfa695b22aa7f570b92f3d752d6bd3cbbd,2023-08-11T17:10:49+00:00,2023-08-11T17:10:49+00:00,5,4,1496,2,False,1,feat: command to test DB engine specs (#24918),0,1
+6b660c86a4c3b968dfe297443975e0686f05d9da,2023-08-18T19:21:36+00:00,2023-08-18T19:21:36+00:00,11,7,833,11,False,1,feat: a native SQLAlchemy dialect for Superset (#14225),0,1
+69fb309ec3494307854ecd2df91dc65b65f4c516,2023-08-25T19:16:35+00:00,2023-08-25T19:16:35+00:00,16,11,1109,22,False,1,feat: Update Tags CRUD API (#24839),2,1
+c2a21d2da09dd8e2b8c9c811092007c9fa3ea564,2023-08-27T16:46:39+00:00,2023-08-27T16:46:39+00:00,3,3,125,105,False,1,refactor(pinot): The `python_date_format` for a temporal column was not being passed to `get_timestamp_expr` (#24942),1,0
+749274e635248d2506315c0dd7b7376797c18ae4,2023-09-07T03:09:15+00:00,2023-09-07T03:09:15+00:00,2,2,121,4,False,1,fix: granularity_sqla and GENERIC_CHART_AXES (#25213),1,0
+5ebcd2a5f69d2691f1e6c0ffc4a611c728cf4354,2023-09-21T20:11:59+00:00,2023-09-21T20:11:59+00:00,2,2,36,0,False,1,fix: datetime with timezone excel export (#25318),1,0
+3e63c82eccb3134b211c8341dbea6fecdce34c15,2023-10-03T18:35:28+00:00,2023-10-03T18:35:28+00:00,13,5,376,35,False,1,feat: generic marshmallow error component (#25303),1,0
+549abb542b5d541b4960386d774d13dc74d72347,2023-10-10T11:53:37+00:00,2023-10-10T11:53:37+00:00,3,3,41,1,False,1,fix: REST API CSRF exempt list (#25590),1,0
+c7f8d11a7eca33b7eed187f4e757fd7b9f45f9be,2023-10-25T20:49:32+00:00,2023-10-25T20:49:32+00:00,3,3,92,2,False,1,fix: dataset update uniqueness (#25756),1,0
+5690946b1a97a7d1a8a53e64a5148cd3eaa2f21b,2023-11-02T19:00:11+00:00,2023-11-02T19:00:11+00:00,6,3,507,1,False,1,feat: support databend for superset (#23308),1,1
+97121465ddf772013604ffdb5d7378885bc6ee26,2023-11-21T19:42:10+00:00,2023-11-21T19:42:10+00:00,9,3,459,0,False,1,feat: Add Apache Doris support (#24714),1,1
+b7a9c220e14c6e85840568da4bf87be84b246749,2023-12-02T00:32:08+00:00,2023-12-02T00:32:08+00:00,2,2,68,1,False,1,"fix(Alerts/Reports): allow use of "";"" separator in slack recipient entry (#25894)",1,0
+b287ca7f5b13b9d69a0eedf5b318e0eb2b1ac504,2023-12-04T21:49:38+00:00,2023-12-04T21:49:38+00:00,1,1,27,0,False,1,feat: Create db_engine_spec ibmi.py (#26161),0,1
+60abf7e2af476b3b5b15004c943adea2d46a1a08,2023-12-20T20:55:34+00:00,2023-12-20T20:55:34+00:00,3,3,64,15,False,1,fix(redshift): convert_dttm method for redshift dataset and tests (#26283),1,0
+5eb4e82d278b29f074d0530a473c54215446fbab,2024-01-22T22:05:58+00:00,2024-01-22T22:05:58+00:00,3,3,131,1,False,1,fix(db2): Improving support for ibm db2 connections (#26744),1,0
+c2ab9bba296ca98bf727934d2e50bf5f5b7bf248,2024-01-23T21:44:36+00:00,2024-01-23T21:44:36+00:00,7,4,92,25,False,1,fix: change the validation logic for python_date_format (#25510),1,0
+4f56f5ee84dffc401aced7cd705a2df910072e92,2024-01-26T20:00:27+00:00,2024-01-26T20:00:27+00:00,6,5,108,3,False,1,fix(tags): Filter system tags from the tags list (#26701),0,1
+66bf70172f2cbd24b17b503588f2edbed0a63247,2024-03-06T16:40:41+00:00,2024-03-06T16:40:41+00:00,12,12,404,17,False,1,fix(API): Updating assets via the API should preserve ownership configuration (#27364),1,0
+6a7e5c2faf554c4610d7225fabee51455cf9f9ff,2024-03-12T16:40:48+00:00,2024-03-12T16:40:48+00:00,1,1,72,0,False,1,chore: add unit test for `values_for_column` (#27469),1,0
+3ae74d1f2daf0399434e16145ba585045bff779f,2024-03-26T19:22:14+00:00,2024-03-26T19:22:14+00:00,3,3,62,1,False,1,fix: Provide more inclusive error handling for saved queries (#27644),1,0
+546d48adbb84b1354d6a3d4ae88dbeba0ad14d44,2024-03-28T19:16:17+00:00,2024-03-28T19:16:17+00:00,23,2,929,24,False,1,feat: Adds the ECharts Heatmap chart (#25353),0,1
+9022f5c51949cb5498a1a39ec990da507ce20c74,2024-04-03T02:05:33+00:00,2024-04-03T02:05:33+00:00,46,37,2080,44,False,1,feat(SIP-85): OAuth2 for databases (#27631),3,2
+559605e393c50ea1d2352908bfb9f48026e886ec,2024-04-05T09:41:37+00:00,2024-04-05T09:41:37+00:00,1,1,22,0,False,1,fix: add mariadb engine spec same as MySQL (#27919),0,1
+e9c0ca545fad5530281bbe2b4928aaeeda0dac16,2024-04-16T15:40:27+00:00,2024-04-16T15:40:27+00:00,18,15,441,23,False,1,feat: Slack Avatar integration (#27849),1,2
+de82d90b9c45c41867222dd5bb631eaa8d0705f3,2024-04-23T07:42:19+00:00,2024-04-23T07:42:19+00:00,17,15,930,734,False,1,chore: refactor file upload commands (#28164),2,2
+9a339f08a7f9b04688dfd0e09e8c9fd72b712d76,2024-05-06T14:51:42+00:00,2024-05-06T14:51:42+00:00,29,19,2259,1224,False,1,feat: new Columnar upload form and API (#28192),1,1
+e90246fd1fc27d418c37b864ab4cc63a639d4a97,2024-05-06T15:41:58+00:00,2024-05-06T15:41:58+00:00,50,50,2380,315,False,1,feat(SIP-95): permissions for catalogs (#28317),5,1
+467e612533e977d44f59b11b24e0c805904ea7b6,2024-05-07T13:42:37+00:00,2024-05-07T13:42:37+00:00,7,7,96,28,False,1,fix: Remedy logic for UpdateDatasetCommand uniqueness check (#28341),1,0
+1bf04015c6ba120e9bb7b07380634018ab09f631,2024-05-08T01:28:12+00:00,2024-05-08T01:28:12+00:00,8,7,631,49,False,1,feat(reports): Set a minimum interval for each report's execution (#28176),1,0
+f29e1e4c29a46f7d607cfa59adb8bb21d107091c,2024-05-09T21:41:15+00:00,2024-05-09T21:41:15+00:00,10,9,442,35,False,1,feat: catalog support for Databricks native (#28394),1,0
+56f0fc4ec2a0f92d4956ff1f224a6ed58ed87236,2024-05-20T17:27:22+00:00,2024-05-20T17:27:22+00:00,30,30,431,316,False,1,refactor: Migration of json utilities from core (#28522),1,1
+896fe854dc3865214325cfceea94824ff41a1b6c,2024-06-04T12:35:18+00:00,2024-06-04T12:35:18+00:00,30,3,1061,34,False,1,feat: Adds the ECharts Histogram chart (#28652),1,1
+5e060cef7c0ec197a44b92490eb11c5a39282c92,2024-06-20T21:28:46+00:00,2024-06-20T21:28:46+00:00,6,3,131,10,False,1,feat: add new SQLLAB_FORCE_RUN_ASYNC feature flag (#29231),1,0
+7d6e933348576de375a742b879d01e11c5e92512,2024-07-01T17:22:11+00:00,2024-07-01T17:22:11+00:00,36,36,868,1163,False,1,chore(key-value): convert command to dao (#29344),1,1
+6b73b69b415ec6b6fcbac80a358f4e31c4ed91b9,2024-07-03T16:20:05+00:00,2024-07-03T16:20:05+00:00,3,3,170,0,False,1,"feat(CLI command): Apache Superset ""Factory Reset"" CLI command #27207 (#27221)",0,1
+b4560d442b874c3ee65265c291e4c4afa6885710,2024-07-09T09:26:23+00:00,2024-07-09T09:26:23+00:00,7,2,262,0,False,1,feat(database): Add OceanBase support (#29496),1,1
+e749efcb970a41d8e6282a7cb0a92e4f68453da2,2024-07-09T17:16:40+00:00,2024-07-09T17:16:40+00:00,9,9,236,206,False,1,fix: refactor view error handling into a separate module (#29330),0,1
+ec5bbaa6787829909227dc969d03c3f4b58c9aa7,2024-07-10T08:54:36+00:00,2024-07-10T08:54:36+00:00,7,3,373,0,False,1,feat: add connector for CouchbaseDB (#29225),1,1
+33b934cbb346b464260dc1e2f4218713595a07e1,2024-07-11T15:26:36+00:00,2024-07-11T15:26:36+00:00,18,14,636,109,False,1,fix(Tags filter): Filter assets by tag ID (#29412),1,0
+6dbfe2aab9488d5b35a16b45f873c814d97768f5,2024-07-17T22:14:32+00:00,2024-07-17T22:14:32+00:00,33,22,1666,555,False,1,feat: add slackv2 notification (#29264),1,0
+4c52ecc4d8385a5926e2e642cca5fcf515315d5c,2024-07-31T16:40:23+00:00,2024-07-31T16:40:23+00:00,4,4,123,2,False,1,fix(Dashboard): Copying a Dashboard does not commit the transaction (#29776),0,1
+57e8cd2ba24796307781919bafa1449dec188e56,2024-08-02T17:42:40+00:00,2024-08-02T17:42:40+00:00,9,7,337,77,False,1,fix: pass slack recipients correctly (#29721),1,0
+38d64e8dd2a3e1ec5e67bdbf062054b4188988d8,2024-08-09T00:25:33+00:00,2024-08-09T00:25:33+00:00,3,3,162,61,False,1,fix: add mutator to get_columns_description (#29885),1,0
+103cd3d6f35e9288e317629064bedb6debdf7a69,2024-08-30T17:42:29+00:00,2024-08-30T17:42:29+00:00,6,6,450,45,False,1,feat(GAQ): Add Redis Sentinel Support for Global Async Queries (#29912),0,1
+0415ed34ce4755eb8a04abce38532240e475b190,2024-09-03T23:22:38+00:00,2024-09-03T23:22:38+00:00,16,16,620,29,False,1,feat: allow create/update OAuth2 DB (#30071),2,0
+bdf29cb7c2d61662cbbae8035b5a8cc682140b45,2024-09-13T20:24:19+00:00,2024-09-13T20:24:19+00:00,13,13,1650,886,False,1,chore: organize SQL parsing files (#30258),1,1
+1c56857f0cb3e6a2caaa7d5031c05370e75cc033,2024-10-24T23:24:28+00:00,2024-10-24T23:24:28+00:00,7,2,322,0,False,1,feat(db_engine_specs): added support for Denodo Virtual DataPort (#29927),1,1
+cf5c770adc2bbcf11f4f0edde5c88d2e7bcdf109,2024-12-05T14:14:19+00:00,2024-12-05T14:14:19+00:00,7,2,267,0,False,1,feat: add YDB as a new database engine (#31141),1,1
+21e794a66ffeedd7775748bcef286a6069729c9f,2024-12-13T15:31:10+00:00,2024-12-13T15:31:10+00:00,5,5,147,109,False,1,fix(database import): Gracefully handle error to get catalog schemas (#31437),1,1
+c2d7cf388d386de36e52f7a294e2783ad6539ee6,2025-01-14T14:36:25+00:00,2025-01-14T14:36:25+00:00,7,4,136,14,False,1,feat: Firebolt sqlglot dialect (#31825),0,1
+2874096e2724938e46cd86f3ae386f385379cddf,2025-01-18T00:16:02+00:00,2025-01-18T00:16:02+00:00,27,19,682,229,False,1,refactor(sqllab): migrate share queries via kv by permalink (#29163),0,1
+7db0589340603b03246d9f2f4e37233ece968a14,2025-01-31T18:22:31+00:00,2025-01-31T18:22:31+00:00,13,13,605,276,False,1,fix(thumbnail cache): Enabling force parameter on screenshot/thumbnail cache (#31757),1,0
+9e5876dc1739dfca5c5ffd87719cb71bb2e20b91,2025-01-31T22:36:48+00:00,2025-01-31T22:36:48+00:00,4,2,180,0,False,1,feat: add connector for Parseable (#32052),1,1
+649a0dec6c82d0d0f7631b5ce2bf796aeff53e0c,2025-02-06T20:45:55+00:00,2025-02-06T20:45:55+00:00,6,2,115,0,False,1,feat: add TDengine.py driver to db_engine (#32041),1,1
+389aae270ba3ca9e51ec2834cdef5445a95e8292,2025-02-06T22:33:38+00:00,2025-02-06T22:33:38+00:00,1,1,238,0,False,1,chore: add query context data tests (#32157),1,0
+d79f7b28c272634c48cf13aace45ea2e376ae15e,2025-03-01T00:25:47+00:00,2025-03-01T00:25:47+00:00,22,21,1715,425,False,1,feat: Update database permissions in async mode (#32231),2,1
+89b6d7fb681ed69644c5c5e1a0201209d82518f7,2025-03-10T21:47:57+00:00,2025-03-10T21:47:57+00:00,3,3,138,1,False,1,fix: Log table retention policy (#32572),0,1
+86952393728324041b18afc1e3d7fbc69ea32c21,2025-03-13T13:45:24+00:00,2025-03-13T13:45:24+00:00,5,5,290,61,False,1,feat: `OAuth2StoreTokenCommand` (#32546),1,1
+103fedaf922292567d7082f3febe24d46b1516d3,2025-03-27T17:01:14+00:00,2025-03-27T17:01:14+00:00,3,3,117,1,False,1,fix: use role_model from security manager (#32873),1,0
+662f0fa8f4930dcc400f5b1cf3fcd5ad03ece034,2025-03-31T17:30:21+00:00,2025-03-31T17:30:21+00:00,4,4,84,22,False,1,chore(reports): add task for slack channels warm-up (#32585),0,1
+ade85daee22d4c9752521d96c4482eb887b7ad45,2025-06-02T17:50:12+00:00,2025-06-02T17:50:12+00:00,6,4,780,2,False,1,feat(database): add SingleStore engine specification (#32887),1,1
+a26e1d822a60ef4ac561583b3caf6f96fa5fc7f5,2025-06-04T23:31:41+00:00,2025-06-04T23:31:41+00:00,77,74,488,3133,False,1,chore: remove sqlparse (#33564),0,1
+edc60914f676c1f90b457424c9c49ee3854bdf5c,2025-06-05T02:18:09+00:00,2025-06-05T02:18:09+00:00,8,6,852,112,False,1,chore: 100% test coverage for SQL parsing (#33568),1,0
+404f7c10434ebed27a9d7c8e5636cd3a22a2eed4,2025-06-20T19:05:45+00:00,2025-06-20T19:05:45+00:00,6,6,86,5,False,1,feat: initial Dremio sqlglot dialect (#33847),1,1
+42d9a7877779b597233e870f5045bbada430f0dd,2025-07-15T16:43:08+00:00,2025-07-15T16:43:08+00:00,23,7,2540,391,False,1,feat(theming): Introduce bootstrap-driven Superset theme configurations (#34144),1,1
+b794b192d146c4cd00712ba152dffb3e6002fca9,2025-07-24T20:40:56+00:00,2025-07-24T20:40:56+00:00,6,6,340,4,False,1,fix: return 422 on invalid SQL (#34303),2,0
+e741a3167f10650e5047468b3ed111ad306ea492,2025-07-25T20:26:41+00:00,2025-07-25T20:26:41+00:00,96,36,6401,872,False,1,feat: add a theme CRUD page to manage themes (#34182),1,3
+cb27d5fe8db665feab9ae6bd07cfea02e2205803,2025-08-01T02:27:42+00:00,2025-08-01T02:27:42+00:00,144,142,1429,1120,False,1,chore: proper current_app.config proxy usage (#34345),1,0
+99539c786eac61aab7e54a05aae1d3d826b70bce,2025-08-11T17:49:52+00:00,2025-08-11T17:49:52+00:00,2,2,484,9,False,1,fix(initialization): prevent startup failures when database tables don't   exist (#34584),1,0
+57d0e78d405b57a4d1e2c4b3486ce57916b962c9,2025-08-12T06:09:01+00:00,2025-08-12T06:09:01+00:00,8,4,559,3,False,1,feat: Tiled screenshots in Playwright reports (#34561),1,1
+5309edf3a5ff07b3baac4f18a964345011a080d4,2025-08-12T20:27:48+00:00,2025-08-12T20:27:48+00:00,31,17,2381,541,False,1,feat: Implement UI-based system theme administration (#34560),2,1
+9de1706baaf6be6df7da36b1c1e8af77b1d003ff,2025-08-20T18:22:54+00:00,2025-08-20T18:22:54+00:00,3,3,125,1,False,1,fix: Fix TypeError in Slice.get() method when using filter_by() with BinaryExpression (#34769),1,0
+009b99bfbbbe693d498879c0c3e22efbdc5ed42c,2025-08-21T01:00:06+00:00,2025-08-21T01:00:06+00:00,3,3,190,3,False,1,chore: catch sqlalchemy error (#34768),1,0
+a8be5a5a0caab08c3b3a18606808ec947dd9afe0,2025-08-23T00:25:52+00:00,2025-08-23T00:25:52+00:00,120,41,12309,264,False,1,chore: Extensions architecture POC (#31934),0,4
+0a75bac2a11fdada8b7f2c8c3c1392e75c773cb7,2025-09-02T21:29:07+00:00,2025-09-02T21:29:07+00:00,11,11,500,27,False,1,fix(error-handling): jinja2 error handling improvements (#34803),1,1
+b0d3f0f0d4d2c019d89b0f90e55499acd31a9686,2025-09-03T15:28:59+00:00,2025-09-03T15:28:59+00:00,31,11,972,166,False,1,feat: add customizable brand spinners with theme integration (#34764),0,1
+385471c34d8749b76453ea25bb6b166ea8f5acbb,2025-09-05T23:25:15+00:00,2025-09-05T23:25:15+00:00,2,2,336,21,False,1,fix(utils): ensure webdriver timeout compatibility with urllib3 2.x (#34440),1,0
+a66737cb05c75683fe19595d03cfd5e09c3e9075,2025-09-16T14:11:19+00:00,2025-09-16T14:11:19+00:00,62,6,4599,421,False,1,feat(custom-tooltip): custom tooltip on deck.gl charts (#34276),1,0
+966e231f9421a103ef44f1639fec8459c2d93d7a,2025-09-16T14:52:28+00:00,2025-09-16T14:52:28+00:00,14,10,1232,25,False,1,feat: Add Dashboard Filter Support for Alert Reports (#32196),1,0
+4e093a8e2acd73fae05e8b33e018346c75ba6065,2025-09-30T01:56:35+00:00,2025-09-30T01:56:35+00:00,4,4,395,3,False,1,feat: sqlglot dialect for Pinot (#35333),1,1
+220480b627c43c9ead3207a0f13ba79e56e4f96c,2025-09-30T18:01:31+00:00,2025-09-30T18:01:31+00:00,14,5,1700,455,False,1,feat(theming): add base theme config (#35220),1,0
+cc6a5dc29a45f6c75dcbd2f387d172695ba90926,2025-10-24T23:59:23+00:00,2025-10-24T23:59:23+00:00,23,14,1746,3,False,1,feat(mcp): PR1 - Add MCP service scaffold for Apache Superset (#35163),0,4
+e1455057e77c49ab45c65b210010699e5323b9bf,2025-10-28T17:39:40+00:00,2025-10-28T17:39:40+00:00,18,18,1651,5,False,1,feat(mcp): PR2 - Add chart listing and info tools with core infrastructure (#35835),2,6
+6f50ddf710372e22eac4eef152f7a384ac34f40a,2025-10-30T18:30:15+00:00,2025-10-30T18:30:15+00:00,4,4,122,1,False,1,refactor(explore): extract session ID retrieval into overridable method (#35779),1,0
+fee4e7d8e2920d8a753d9cf897c6c7a9e2628c8e,2025-10-31T15:33:21+00:00,2025-10-31T15:33:21+00:00,106,98,21823,220,False,1,feat(mcp): MCP service implementation (PRs 3-9 consolidated) (#35877),11,21
+21d585d58602a55a044235098ecd89022c6c7a68,2025-11-10T22:47:52+00:00,2025-11-10T22:47:52+00:00,7,5,492,19,False,1,fix(explore): show validation errors in View Query modal (#35969),1,0
+c244e7f8476a8cbbd6dcc41e1dc41c99bd063522,2025-11-12T18:28:09+00:00,2025-11-12T18:28:09+00:00,8,8,314,177,False,1,fix(mcp): simplify health_check tool and refactor system utils (#36063),1,1
+dad469297c79dcbe2d214044aad219fa10ca9fdf,2025-11-17T13:16:25+00:00,2025-11-17T13:16:25+00:00,3,3,188,13,False,1,feat(mcp): add configurable branding for MCP service (#36033),1,0
+28bdec2c79bd9d116d492fe1ce84fea1c9227b6d,2025-11-17T22:05:42+00:00,2025-11-17T22:05:42+00:00,4,4,594,2,False,1,fix(tags): ensure tag creation is compatible with MySQL by avoiding Markup objects (#36075),1,0
+8315804c85c6baeccc4e0c41212a952ed4bd62c4,2025-11-18T09:03:09+00:00,2025-11-18T09:03:09+00:00,3,3,571,42,False,1,fix(cache): apply dashboard filters to non-legacy visualizations  (#36109),1,0
+35f156a1e1d35cbbbb44dc5855da275f223bf0f0,2025-11-20T17:16:59+00:00,2025-11-20T17:16:59+00:00,27,12,3096,71,False,1,feat(streaming): Streaming CSV uploads for over 100k records for constant memory usage (#35478),2,3
+08c1d034790e38b6d891de8dcc34bcad5f9725cc,2025-11-22T01:11:20+00:00,2025-11-22T01:11:20+00:00,2,2,425,6,False,1,fix(screenshots): Only cache thumbnails when image generation succeeds (#36126),1,0
+c966dd4f9e99d1aadc5a8dfbfa65d14f03701ab9,2025-11-25T10:57:53+00:00,2025-11-25T10:57:53+00:00,7,7,344,33,False,1,feat(dashboards): Add config to filter implicit tags in list API (#36246),0,1
+8d5d71199a76906864dfe7d4e562d314c60b49df,2025-11-25T17:21:04+00:00,2025-11-25T17:21:04+00:00,25,24,1177,12,False,1,feat(mcp): Add flexible input parsing to handle double-serialized requests (#36249),1,1
+06a8f4df02818a5f075665c2fb70ce9e990a6c6c,2025-11-25T22:25:24+00:00,2025-11-25T22:25:24+00:00,12,12,657,0,False,1,feat(datasets): add datetime format detection to dataset columns (#36150),1,1
+e4cb84bc02489d756f53b58ad17fa23dbd701028,2025-12-02T17:19:52+00:00,2025-12-02T17:19:52+00:00,4,4,398,3,False,1,feat: DB2 dialect for sqlglot (#36365),1,1
+bb22eb1ca8c14596f502a505e849b50f3eafcefd,2025-12-09T16:59:07+00:00,2025-12-09T16:59:07+00:00,36,35,1034,168,False,1,feat: add option for hash algorithms (#35621),2,0
+683a65488f4a3a6ec4a955b91af105ab2b9d354a,2025-12-11T00:20:50+00:00,2025-12-11T00:20:50+00:00,11,10,774,56,False,1,feat(mcp): Add ResponseCachingMiddleware and Storage (#36497),2,2
+28e3ba749e018839075270665630caed9f5f70a3,2025-12-16T17:39:29+00:00,2025-12-16T17:39:29+00:00,14,14,5534,4,False,1,feat: SQL execution API for Superset (#36529),2,2
+5920cb57eac687f1fa932d34d4a688db71ed97fb,2025-12-19T16:33:10+00:00,2025-12-19T16:33:10+00:00,8,8,533,132,False,1,refactor(extensions): add Pydantic validation for extension configuration (#36767),1,0
+f8cb935105d79bd84891ac45b5ab9640488f3ca4,2025-12-23T18:51:04+00:00,2025-12-23T18:51:04+00:00,13,6,470,57,False,1,feat(reports): add webhook option for notifications (#36127),1,1
+cedc35e39f5b758e35ccb661de425c775bd8792a,2026-01-06T13:58:40+00:00,2026-01-06T13:58:40+00:00,3,3,432,0,False,1,fix(SQLLab): remove error icon displayed when writing Jinja SQL even when the script is correct (#36422),1,0
+861e5cd013e6893f8e89a771667e54c3e4c5df2a,2026-01-07T16:54:11+00:00,2026-01-07T16:54:11+00:00,3,3,239,0,False,1,fix(security): enforce datasource access control in get_samples() (#36550),1,0
+5edaed2e5b6e0467d0a37f77fa73a77e4ee9c167,2026-01-07T17:06:18+00:00,2026-01-07T17:06:18+00:00,4,4,570,18,False,1,fix(alerts): wrong alert trigger with custom query (#35871),1,0
+64ee48f1479e07684b72a2ba844885c1879f70d8,2026-01-07T19:32:45+00:00,2026-01-07T19:32:45+00:00,3,3,169,31,False,1,fix(mcp): use chart.query_context for get_chart_data like the API does (#36937),1,0
+84279acd2fb9a8c87a5534c788ba6e86dd84b414,2026-01-07T23:26:17+00:00,2026-01-07T23:26:17+00:00,26,24,1850,395,False,1,feat(mcp): add unified get_schema tool for schema discovery (#36458),1,3
+4f5789abfe88ca82672e4000ab2df3f7c36f9230,2026-01-12T09:29:54+00:00,2026-01-12T09:29:54+00:00,4,4,230,1,False,1,fix(reports): Use authenticated user as recipient for chart/dashboard reports (#36981),1,0
+d0783da3e55ed235f4ddaa953e648c40215924d0,2026-01-16T17:19:06+00:00,2026-01-16T17:19:06+00:00,5,5,394,17,False,1,fix(mcp): Handle big_number charts and make semantic warnings non-blocking (#37142),1,0
+f4474b2e3e97b0dafbfdcb9fa5ca5850c432efcc,2026-01-17T05:58:41+00:00,2026-01-17T05:58:41+00:00,72,23,3067,172,False,1,feat: Dynamic currency (#36416),2,1
+50d0508a928a562a40bdc32ea129611e14d0d040,2026-01-20T16:30:47+00:00,2026-01-20T16:30:47+00:00,6,6,512,22,False,1,feat(mcp): Add Redis EventStore support for multi-pod deployments (#37216),1,0
+b460ca94c61f85c45c8d4e95491246b1a8bcba8c,2026-01-21T18:54:01+00:00,2026-01-21T18:54:01+00:00,133,66,11447,2123,False,1,feat(docs): auto-generate database documentation from lib.py (#36805),0,9
+dee063a4c5ca2b3a6ab0c20ac1efd944c772587d,2026-01-21T20:42:15+00:00,2026-01-21T20:42:15+00:00,271,35,22938,12569,False,1,feat(examples): Modernize example data loading with Parquet and YAML configs (#36538),1,2
+87bbd54d0aca3b98671e0516e0b2d7a9e66bc3c3,2026-01-22T17:50:05+00:00,2026-01-22T17:50:05+00:00,6,6,377,3,False,1,feat(examples): Transpile virtual dataset SQL on import (#37311),1,0
+290bcc1dbbbd2824639d8d2a405028c339104a6b,2026-01-26T18:19:51+00:00,2026-01-26T18:19:51+00:00,3,3,307,8,False,1,feat(cache): use configurable hash algorithm for flask-caching (#37361),1,0
+73d4332b511f1d2cf70c9eebcbc468a9c28bfcf8,2026-01-26T23:51:35+00:00,2026-01-26T23:51:35+00:00,3,2,250,0,False,1,feat(database): SIP-195 Add MongoDB database engine support (#37368),1,1
+05c23549976ef71c3a7f5d110b5d0377a1344c14,2026-01-31T00:18:34+00:00,2026-01-31T00:18:34+00:00,14,10,2852,1,False,1,feat: AWS Cross-Account IAM Authentication for Aurora (#37585),4,1
+76889c1a69687c56df3f10a5193f0b554e81b87b,2026-02-03T20:29:19+00:00,2026-02-03T20:29:19+00:00,4,2,145,0,False,1,feat(db_engine_specs): add Apache Phoenix and Apache IoTDB engine specs (#37590),0,2
+47db185e3b968fb875d83f06b85b9272b1eff050,2026-02-05T18:59:44+00:00,2026-02-05T18:59:44+00:00,8,8,483,6,False,1,fix(mcp): include x_axis column in query context for series charts with group_by (#37639),1,0
+01ac966b830c5c2e5d4f8a6c4e0c2aa465f0676f,2026-02-06T03:49:37+00:00,2026-02-06T03:49:37+00:00,4,4,792,264,False,1,fix(mcp): remove html.escape to fix ampersand display in chart titles (#37186),1,1
+59dd2fa3857c7d6f745977ec6c3dd0622fc8f22a,2026-02-09T18:45:56+00:00,2026-02-09T18:45:56+00:00,89,67,15538,294,False,1,feat: add global task framework (#36368),3,10
+4dfece9ee54f917d77cee1d69b5b15b617f32395,2026-02-12T15:50:20+00:00,2026-02-12T15:50:20+00:00,23,22,931,508,False,1,feat(mcp): add event_logger instrumentation to MCP tools (#37859),1,0
+6328e5162060fc2f308045fc0129fa2cb32bff8a,2026-02-12T22:12:12+00:00,2026-02-12T22:12:12+00:00,6,6,824,1,False,1,test(examples): add tests for UUID threading and security bypass (#37557),3,0
+f5a5a804e239fa18048be44cbc1025c8b78574cd,2026-02-19T17:15:20+00:00,2026-02-19T17:15:20+00:00,7,3,282,9,False,1,perf(dashboard): skip thumbnail_url computing on single dashboard endpoint (#38015),1,0
+5eb35a47957d95abc13d6391b58c8cc6df3e518c,2026-02-25T00:58:19+00:00,2026-02-25T00:58:19+00:00,6,6,592,4,False,1,fix(reports): validate database field on PUT report schedule (#38084),1,0
+1cd35bb1029287c73f60dcd1a007eb078def848a,2026-02-25T11:01:44+00:00,2026-02-25T11:01:44+00:00,7,7,128,0,False,1,feat(mcp): dynamic feature availability via menus and feature flags (#37964),1,0
+cc1128a404a8ae32b551af2de57bf5a39b6c3169,2026-02-25T17:43:14+00:00,2026-02-25T17:43:14+00:00,7,7,1373,4,False,1,feat(mcp): add response size guard to prevent oversized responses (#37200),2,1
+ae99b19422517fce5a1b4f50fb473ea4991ac170,2026-02-26T13:21:40+00:00,2026-02-26T13:21:40+00:00,5,5,1138,44,False,1,feat(mcp): add detailed JWT error messages and default auth factory fallback (#37972),1,1
+0d5827ac42878de1bc4218017a1ff307a3865fdb,2026-03-04T22:51:22+00:00,2026-03-04T22:51:22+00:00,11,7,490,100,False,1,chore(extensions): unified contribution api and automatic prefixing (#38412),0,1
+84a53eab31c66e3471dc51fe3f488efacbcac5f9,2026-03-06T07:13:47+00:00,2026-03-06T07:13:47+00:00,5,5,1529,49,False,1,"feat(mcp): add pie, pivot table, and mixed timeseries chart creation support (#38375)",1,0
+03ad1789f022e1e581f73c4fe6e6844b30e5e82c,2026-03-06T16:57:03+00:00,2026-03-06T16:57:03+00:00,13,8,864,0,False,1,feat(alerts/reports): external URL warning (#35021),1,2
+3cb00bf116df9d781ab7744e7c87893da0b75556,2026-03-07T00:40:17+00:00,2026-03-07T00:40:17+00:00,7,5,2119,1,False,1,feat(database): add Google Cloud Datastore db engine spec (#37677),1,1
+09e9c6a522ecf3cebb618fec3a965d2b55f298ad,2026-03-12T13:12:59+00:00,2026-03-12T13:12:59+00:00,6,6,610,4,False,1,fix(embedded): prevent double RLS application in virtual datasets (#37395),1,0
+7943af359c2ec8bcc1dbd215278571a89eac4a5c,2026-03-12T16:35:07+00:00,2026-03-12T16:35:07+00:00,22,22,431,36,False,1,feat(mcp): implement RBAC permission checking for MCP tools (#38407),1,0
+48220fb33f82d1a8bc5e1356b0949e65a16fb2f1,2026-03-13T21:02:04+00:00,2026-03-13T21:02:04+00:00,5,5,669,1,False,1,feat(mcp): add save_sql_query tool for SQL Lab saved queries (#38414),1,1
+c2a21915ff3695319d62879050a520726d92c88b,2026-03-20T13:41:54+00:00,2026-03-20T13:41:54+00:00,4,4,346,2,False,1,fix(mcp): fix dashboard slug null and execute_sql encoding error (#38710),1,0
+962abf69047864354645f0754ab0471755246fb2,2026-03-24T12:57:02+00:00,2026-03-24T12:57:02+00:00,2,2,147,1,False,1,fix(sqllab): add authorization check to query cost estimation (#38648),1,0
+811dcb371547e8cb9b8f9587239a1f35d21aa0d7,2026-03-24T17:37:26+00:00,2026-03-24T17:37:26+00:00,11,4,779,12,False,1,feat(api-keys): add API key authentication via FAB SecurityManager (#37973),1,0
+a93e3197161c0eff0a92b6a55c8226b53739aacc,2026-03-25T14:56:59+00:00,2026-03-25T14:56:59+00:00,2,2,328,3,False,1,fix(datasource): align access validation in legacy views (#38647),1,0
+38fdfb4ca2e4fbca5c308898d9c1d5f58e2e7302,2026-03-30T18:23:46+00:00,2026-03-30T18:23:46+00:00,5,4,641,104,False,1,fix(mcp): prevent stale g.user from causing user impersonation across tool calls (#38747),1,0
+9e27d682f69e094ad5faf1bdc4db4981c1fb4e38,2026-04-02T18:55:24+00:00,2026-04-02T18:55:24+00:00,20,11,4357,503,False,1,test(alerts/reports): close backend and frontend test coverage gaps (#38591),3,0
+5f9fc31ae23cc25e7892780ccdcc17ab29bcc61a,2026-04-07T16:07:45+00:00,2026-04-07T16:07:45+00:00,4,4,263,0,False,1,feat(mcp): add get_chart_type_schema tool for on-demand schema discovery (#39142),1,1
+4e0890ee1fb422913aa4a6553cb135e43ebcc7f3,2026-04-08T22:32:46+00:00,2026-04-08T22:32:46+00:00,6,5,10980,13905,False,1,feat(api): Add filter_dashboard_id parameter to apply dashboard filters to chart/data endpoint (#38638),1,1
+6649f35a0d6e5887efe8461ac3eec3167daa1a83,2026-04-09T09:58:06+00:00,2026-04-09T09:58:06+00:00,2,2,93,1,False,1,fix(reports): escape SQL LIKE wildcards in find_by_extra_metadata (#38738),1,0
+68067d7f44f0d8a61990dfd12501ee197e02c9f2,2026-04-09T19:47:00+00:00,2026-04-09T19:47:00+00:00,14,14,452,18,False,1,fix(mcp): handle OAuth-authenticated databases in execute_sql (#39166),0,1
+680cef0ee07bacc9d526a44cf6e098b05ce01f29,2026-04-09T21:30:57+00:00,2026-04-09T21:30:57+00:00,8,8,590,34,False,1,fix(mcp): strip json_metadata and position_json from get_dashboard_info response (#39101),0,1
+c2897312123a753a2feb217c2f73c8f1662c8255,2026-04-16T21:52:53+00:00,2026-04-16T21:52:53+00:00,6,6,373,16,False,1,fix(mcp): prevent LLM from creating new dashboard instead of adding chart to existing one (#39353),1,0
+6948e73ec7b05d2485172b58fd5e902af2f384b3,2026-04-20T21:50:10+00:00,2026-04-20T21:50:10+00:00,6,6,1343,0,False,1,feat(mcp): add get_chart_sql tool and expose chart filters in get_chart_info (#38700),1,1
+11607dde04bcff1927fdea9303593341c83f5926,2026-04-20T22:29:51+00:00,2026-04-20T22:29:51+00:00,7,4,764,2,False,1,feat(sqllab): syntax validation for sqlite-based DB engine specs (#38698),1,1
+151d7d76da2855a7c6c6c83e670e0f367f62a55e,2026-04-21T02:36:03+00:00,2026-04-21T02:36:03+00:00,2,2,76,1,False,1,fix(charts): set g.form_data for metric() Jinja macro on GET chart data endpoint (#39347),1,0
+e6853894ab1c63d8537efcfcaa9c7c19e011ec3e,2026-04-22T00:10:49+00:00,2026-04-22T00:10:49+00:00,11,11,1156,993,False,1,chore(mcp): extract shared chart helpers and ASCII rendering into separate modules (#39438),1,2
+5af17c7976ec28d09b467aac14f49155cb33e9a9,2026-04-22T15:17:15+00:00,2026-04-22T15:17:15+00:00,4,4,278,3,False,1,fix(OpenSearch): OpenSearch dialect for sqlglot (#39538),1,1
+e10918307cb6f750c26b1ac0e2052c0ab96bfb06,2026-04-22T23:01:20+00:00,2026-04-22T23:01:20+00:00,3,3,84,1,False,1,fix(db): Add MariaDB DDL fix for `NOCYCLE` syntax (#37582),1,0
+dae79a6cba1d5c11f9229be54c38bd21770e99e1,2026-04-23T19:50:02+00:00,2026-04-23T19:50:02+00:00,3,3,224,2,False,1,fix(mcp): surface validation errors in generate_chart instead of empty response (#39522),1,0
+0d50fd676be3277a5e783bc50794f482ec773c9f,2026-04-23T20:35:08+00:00,2026-04-23T20:35:08+00:00,27,27,698,242,False,1,fix(mcp): hide user directory metadata from responses (#39576),3,1
+d79eb5842adb389897c21d34cfe52bda3d3b709b,2026-04-24T12:40:39+00:00,2026-04-24T12:40:39+00:00,22,22,1204,64,False,1,fix(mcp): protect data-model metadata from dashboard viewers (#39599),1,0
+ad20285dd6965273b4c7449977c40f6e0f41b1d4,2026-04-25T01:30:43+00:00,2026-04-25T01:30:43+00:00,10,10,395,112,False,1,fix(mcp): sanitize chart config errors and accept field name aliases (#39606),0,1
+2026a1de6a29180529e3a52af0b6131d42a486db,2026-04-25T05:49:03+00:00,2026-04-25T05:49:03+00:00,2,2,154,7,False,1,fix(i18n): Fix menu bar translations not updating on language change (#34565),1,0
+e3e834bbf7b7298edc10720d031e3192ac578fcf,2026-04-29T21:03:16+00:00,2026-04-29T21:03:16+00:00,3,3,442,7,False,1,fix(mcp): fall back to title match when dashboard slug lookup misses (#39567),1,0
+c2b9272f4c9b23c7aeea32d31567d49baff93cc6,2026-04-29T22:06:19+00:00,2026-04-29T22:06:19+00:00,22,22,2781,321,False,1,fix(mcp): sanitize read path output for LLM context (#39738),1,0
+e4fe08ab9effe8c877783288c94e8d07768f999f,2026-04-30T10:47:14+00:00,2026-04-30T10:47:14+00:00,6,6,872,7,False,1,feat(mcp): add generate_bug_report tool with PII sanitization (#39595),1,1
+f29d82b3b1df3e7ce2bed6d8a48fbaf9da31222d,2026-04-30T22:03:41+00:00,2026-04-30T22:03:41+00:00,5,5,1478,0,False,1,feat(mcp): add query_dataset tool to query datasets using semantic layer (#39727),1,1
+cb53745d43ca8f058544eae8354c263781a23623,2026-05-05T16:07:46+00:00,2026-05-05T16:07:46+00:00,141,60,18849,665,False,1,feat: semantic layer extension (#37815),10,10
+4a21a5365f86d63e4f5e89433595c0a60c32d357,2026-05-05T23:12:31+00:00,2026-05-05T23:12:31+00:00,11,10,1595,114,False,1,"fix(mcp): validate column refs in generate_explore_link, update_chart_preview, and update_chart (#39797)",1,1
+4311a15eb2bee9bc842396904e0bc3792c853449,2026-05-08T17:34:34+00:00,2026-05-08T17:34:34+00:00,4,4,296,3,False,1,feat(sqlglot): Vertica dialect (#39969),1,1
+547660dcc42dee4064aaf56c5ad0a286f0a88d6e,2026-05-08T21:35:15+00:00,2026-05-08T21:35:15+00:00,2,2,205,13,False,1,fix(mcp): ASCII chart crashes with NaN when dataset contains null values (#39916),1,0
+3363b481807dff7b6e0444ed8f37e1077e35b679,2026-05-12T16:33:17+00:00,2026-05-12T16:33:17+00:00,2,2,99,1,False,1,fix(spark): register Spark SQLAlchemy dialect so spark:// URIs resolve to SparkEngineSpec (#38299),1,0
+144dae7c43ae3c080511b5273952f6eccfb1b4e4,2026-05-14T17:18:57+00:00,2026-05-14T17:18:57+00:00,4,4,422,0,False,1,fix(dashboard): use datasetUuid instead of datasetId in display controls export/import (SC-104655) (#40008),1,0
+a06e6ea19b0d5b3c269a30d4597ad1939904b3ab,2026-05-15T12:23:39+00:00,2026-05-15T12:23:39+00:00,8,4,315,50,False,1,fix(extensions): add cache headers and strip Vary: Cookie for extension static assets (#40120),1,1
+e6755d508dcb518b46b52a4770b18156e1c1d66e,2026-05-18T02:57:57+00:00,2026-05-18T02:57:57+00:00,2,2,60,1,False,1,fix(rls): align view permission name with REST API canonical name (#33744) (#40145),1,0
+d1d07112aa4fbce77770c6deb6d12ee26c590a48,2026-05-21T12:59:09+00:00,2026-05-21T12:59:09+00:00,18,18,626,89,False,1,feat(mcp): add find_users tool and owner filter columns for listings (#39679),1,1
+09a94fa26b4c0aa1bc97629031de3cd9077caf23,2026-05-27T01:52:37+00:00,2026-05-27T01:52:37+00:00,6,4,315,17,False,1,feat(mcp): return browser-friendly hello page for GET /mcp from browsers (#40309),1,0
+8853ab5c753a1ebe0a4bcc3102146f6a05342a18,2026-05-29T11:31:16+00:00,2026-05-29T11:31:16+00:00,5,5,661,1,False,1,feat(mcp): add get_dashboard_layout companion tool (#40328),1,1
+b2320820b4a2af2e6d6e4f975db500792c5d31c5,2026-05-29T20:08:10+00:00,2026-05-29T20:08:10+00:00,14,14,2148,20,False,1,feat(core): SoftDeleteMixin and restore infrastructure (#39977),1,0
+53e2793bc3c9c0c3ec272ad55e0394507d5cd510,2026-05-29T21:32:33+00:00,2026-05-29T21:32:33+00:00,4,4,177,5,False,1,fix: coerce out-of-bounds nanosecond timestamps to NaT instead of raising (#40127),1,0
+62b4ee3d9e03eaeb8ed6db7d90f1b4e340be7442,2026-05-30T03:46:30+00:00,2026-05-30T03:46:30+00:00,18,18,2027,0,False,1,feat(mcp): add list and get tools for users and roles (#40345),0,2
+d350792d438a60833467a82a00e4d6717a1f5733,2026-05-30T04:20:48+00:00,2026-05-30T04:20:48+00:00,23,22,2151,5,False,1,feat(mcp): add list and get tools for CSS templates and themes (#40343),0,2
+9a79588d35945941f145a2c8ed0c2d0dc83fbe62,2026-05-31T12:06:09+00:00,2026-05-31T12:06:09+00:00,15,2,2278,16,False,1,feat(dashboard): add Rison-encoded URL filter support (#39795),1,1
+63249c8c977ee29cac94b6e3f8781c0c506a8e20,2026-06-01T16:15:38+00:00,2026-06-01T16:15:38+00:00,1,1,93,0,False,1,fix(chart): add regression coverage for UpdateChartCommand ownership (#39997),1,0
+1523d797ca69e3a70aa8b0ea470ba30a6ad5bb95,2026-06-01T20:34:12+00:00,2026-06-01T20:34:12+00:00,3,1,76,2,False,1,chore(deps-dev): bump pyinstrument from 4.4.0 to 5.1.2 (#40377),1,0
+ca8855dc0370a0c7264859b2b093cb7bbfd39e20,2026-06-02T15:31:05+00:00,2026-06-02T15:31:05+00:00,9,9,296,46,False,1,"fix(mcp): generic auth errors, required token expiry, and safer auth logging (#40646)",1,0
+093b43c7a5800ffd9616ca0b0669c5d463b37d3a,2026-06-02T17:32:36+00:00,2026-06-02T17:32:36+00:00,7,7,163,3,False,1,"fix(exports,email,logs): csv formula escaping, subject CRLF stripping, UTC log pruning (#40645)",1,0
+8508af3201c4eafadc77f4368ceefb53ef90b60f,2026-06-02T19:36:32+00:00,2026-06-02T19:36:32+00:00,7,6,383,1,False,1,chore(key_value): prune expired entries from the key-value store (#40663),1,1
+9af6746dbe19af16848517f05cdf92f047b9c254,2026-06-02T23:15:11+00:00,2026-06-02T23:15:11+00:00,4,4,86,4,False,1,fix(models): HTML-escape data-controlled values in dashboard_link and Slice.icons (#40639),1,0
+b9dc9d722e62d2417076272e29c08280ac6c51d2,2026-06-03T07:14:48+00:00,2026-06-03T07:14:48+00:00,5,5,126,0,False,1,fix(export): sanitize user-supplied CSV export filename (charts + SQL Lab) (#40632),1,0
+faa76f6741241db6ffa4ba983ef13b0a27adec0b,2026-06-03T11:55:09+00:00,2026-06-03T11:55:09+00:00,8,4,338,11,False,1,fix(embedding): add optional dataset allowlist to guest tokens (#39302),1,0
+725f5ed2a90ea21cbdbbd1f11551685944aa181a,2026-06-03T11:55:15+00:00,2026-06-03T11:55:15+00:00,26,26,620,72,False,1,"fix(api): enforce per-object ownership validation in chart, dataset, and report commands (#39303)",2,0
+23d18743bdbd4dd289ce3308ff451a2af0c8099a,2026-06-04T17:14:33+00:00,2026-06-04T17:14:33+00:00,2,2,62,1,False,1,fix(deck.gl): strip all JS-executed form_data keys when JavaScript controls are disabled (#40602),1,0
+7d69f76127a4ea3c323ec1920ce8e79c7c27ecf7,2026-06-04T19:04:43+00:00,2026-06-04T19:04:43+00:00,14,14,1461,301,False,1,"fix(mcp): API key authentication for MCP — transport, validation, and RBAC (#39604)",1,1
+0d1b702ce8de75bf3933b6a4748dbb794e27aba1,2026-06-04T19:29:03+00:00,2026-06-04T19:29:03+00:00,4,3,195,0,False,1,feat(extensions): static supply-chain controls — denylist + version policy (#40668),1,0
+6b0d74793991f7815a2ec79012e5ff34a6aba9b3,2026-06-05T23:36:30+00:00,2026-06-05T23:36:30+00:00,12,10,365,381,False,1,fix: cache warmup using WebDriver for reliable authentication (#38449),1,0
+b85a2cdab15a815f71abcf07810b7157164935c4,2026-06-06T00:57:44+00:00,2026-06-06T00:57:44+00:00,11,11,563,7,False,1,fix: ODPS (MaxCompute) data source table preview failed (#38174),1,1
+0a1e51f542af034ba584dc9d57f760fb2cc8c800,2026-06-10T01:30:30+00:00,2026-06-10T01:30:30+00:00,35,8,608,16,False,1,"fix(schemas): tighten guest dataset fields, external_url protocols, ssh creds, prophet bounds (#40640)",1,0
+5a0e3f15ca7fca0516a676f67c50e943b401498d,2026-06-10T16:17:30+00:00,2026-06-10T16:17:30+00:00,11,10,562,0,False,1,feat(embedded): add guest token revocation support (#40671),2,1
+9938ee273f1cc6cc4dc6d8bd43ceba74ca4faa5a,2026-06-12T02:37:13+00:00,2026-06-12T02:37:13+00:00,9,8,724,3,False,1,feat: terminate active sessions when an account is disabled (#40695),1,1
+814b72c6f91b2f917c79bc020c4279cc9531107b,2026-06-12T05:23:10+00:00,2026-06-12T05:23:10+00:00,8,8,616,1,False,1,feat(security): force password change on first use (opt-in) (#40669),1,1
+5fb13f102a37525a45743b1f99fd06b7a7f0575e,2026-06-13T19:26:58+00:00,2026-06-13T19:26:58+00:00,11,10,608,32,False,1,fix(network): validate target hostname in outbound requests (#39301),1,0
+3c6239363b159159b65e874f1ad923ec30343cd2,2026-06-13T20:52:00+00:00,2026-06-13T20:52:00+00:00,3,3,325,5,False,1,fix(db): preserve percent encoding in database passwords (#36783),1,0
+d120b1c2506bedfeea1cbacb8f1179d717400d2e,2026-06-13T23:31:23+00:00,2026-06-13T23:31:23+00:00,5,4,336,0,False,1,feat(security): enforce password complexity policy (min length + common-password blocklist) (#40670),1,1
+9d2f625e5503d759bcf5ee9b059cc3f998b55269,2026-06-15T15:10:08+00:00,2026-06-15T15:10:08+00:00,7,5,975,49,False,1,feat(encrypt): selectable encryption engine + AES-GCM re-encryption migrator (#40654),1,0
+7cb4990403f570ce8aa02973f6c3dd65eba5a835,2026-06-16T03:25:29+00:00,2026-06-16T03:25:29+00:00,5,5,841,11,False,1,feat(mcp): add create_dataset tool to register physical tables as datasets (#40340),1,1
+76e2418f1eab7efd915f7cf335336e5c18bb7ed3,2026-06-18T17:27:53+00:00,2026-06-18T17:27:53+00:00,4,4,290,4,False,1,fix(mcp): add safeguards to ensure all MCP tools are wrapped with mcp_auth_hook (#40412),1,0
+146700642754e65fbc96cabd7b6277c4819d1ec3,2026-06-19T15:50:11+00:00,2026-06-19T15:50:11+00:00,8,8,338,171,False,1,fix(mcp): generate durable explore permalink URL instead of ephemeral form_data_key (#40773),1,0
+919bd35028887803c1722c8ee5267b17d5180853,2026-06-19T17:02:35+00:00,2026-06-19T17:02:35+00:00,12,8,285,20,False,1,chore(deps): bump marshmallow from 3.26.2 to 4.3.0 (#39751),1,1
+dee58595992ea16cb363d64ce5910949a34ba81e,2026-06-23T18:24:38+00:00,2026-06-23T18:24:38+00:00,3,3,101,3,False,1,fix(rls): reject empty or whitespace-only RLS clauses (#41297),1,0
+386893f9f225b283bb567fcc55112f8d1269b67f,2026-06-23T18:25:44+00:00,2026-06-23T18:25:44+00:00,3,3,122,2,False,1,feat(security): record audit metadata on guest token issuance (#41305),1,0
+d8bcc664727fc7887723bee8cdb7a7a977e26f18,2026-06-25T17:41:07+00:00,2026-06-25T17:41:07+00:00,8,8,1433,95,False,1,"feat(mcp): dashboard layout, theme, and CSS control + update_dashboard tool (#40399)",1,1
+2b09b6bc1dfc409653fbc40cc7dd385a815d4c7b,2026-06-26T00:14:11+00:00,2026-06-26T00:14:11+00:00,5,5,339,3,False,1,feat(mcp): list_charts accepts `dashboards` filter (#40397),1,0
+0d43c2c12c30a87a2df21cb97aed3af25a1cb14d,2026-06-26T05:01:39+00:00,2026-06-26T05:01:39+00:00,10,6,885,3,False,1,feat(reports): trigger alerts (#41336),1,1
+a5dbb394e5f80a30e36c626178ad90bfe595d378,2026-06-26T16:41:02+00:00,2026-06-26T16:41:02+00:00,9,9,335,94,False,1,fix(thumbnails): add deduplication to dashboard thumbnail Celery tasks (#38576),1,0
+068a709c1407d0434d1f42164ead42b94bb96336,2026-06-26T19:08:04+00:00,2026-06-26T19:08:04+00:00,9,7,244,9,False,1,fix(config): expose build details (git SHA/build number) to admins only (#41301),2,0
+c11fa206ce32ad5c62f5e202ce61d343bc94e8bf,2026-06-30T17:36:19+00:00,2026-06-30T17:36:19+00:00,7,7,1282,2,False,1,feat(mcp): add duplicate_dashboard tool (#40959),1,1
+bf88c6281495eb0b6db62b001a0b2313b33f04a6,2026-06-30T21:07:49+00:00,2026-06-30T21:07:49+00:00,6,6,1560,22,False,1,feat(mcp): add manage_native_filters tool (#40960),1,1
+2bd9ab4c597b4898e60b58dec2e2997765362f77,2026-06-30T22:16:08+00:00,2026-06-30T22:16:08+00:00,7,6,1324,2,False,1,feat(mcp): add remove_chart_from_dashboard tool (#40958),1,1
+fd9c84be43015ebd3b2f76028b306484434584f8,2026-06-30T22:27:09+00:00,2026-06-30T22:27:09+00:00,5,5,796,2,False,1,feat(mcp): add get_dashboard_datasets tool (#40961),1,1
+bed1034c2f7909d172ba495d18f09bd2f66f1ac5,2026-07-01T18:20:13+00:00,2026-07-01T18:20:13+00:00,200,51,9886,659,False,1,refactor(frontend): centralize subdirectory URL prefixing behind nav helpers (#39925),3,2
+af0a55a4f349c70e965d483fc973ad49127efb3f,2026-07-02T00:20:44+00:00,2026-07-02T00:20:44+00:00,46,18,2356,30,False,1,feat(dashboards): soft-delete and restore (#40128),1,1
+c3f5e997a165eba1c8ddf8edf1e1ad2087a312e8,2026-07-02T04:31:19+00:00,2026-07-02T04:31:19+00:00,41,40,3618,1034,False,1,feat(mcp): chart type plugin registry for extensible generate_chart (#39922),2,1
+2992d7b4c87807d181169709a92df154c3d5c060,2026-07-02T16:26:08+00:00,2026-07-02T16:26:08+00:00,4,3,1124,3,False,1,feat(database): add databricks oauth support (#41421),1,0
+9a24d42d6551571a90facb6d2dc8ff36fa77207b,2026-07-05T21:24:33+00:00,2026-07-05T21:24:33+00:00,2,2,55,2,False,1,fix(chart): Fix heatmap charts when filtering down to one row/colum (#40738),1,0
+a7a051777c2023470eb729e097380d7d5a1a93b2,2026-07-06T17:07:04+00:00,2026-07-06T17:07:04+00:00,48,17,2054,24,False,1,feat(charts): soft-delete and restore (#40129),2,1
+dd0277e1e376509914fb628a63788b44de6192ca,2026-07-07T15:24:02+00:00,2026-07-07T15:24:02+00:00,9,7,1079,41,False,1,feat(mcp): support embedded guest-token authentication (#41003),1,0
+04f8b700d762db56df951a4c746732f347e29a24,2026-07-07T15:57:08+00:00,2026-07-07T15:57:08+00:00,68,37,4183,123,False,1,feat(datasets): soft-delete and restore (#40130),3,1
+fbc24959ab346a097836fd7c4aded5d6d1d6d5d4,2026-07-07T16:51:35+00:00,2026-07-07T16:51:35+00:00,23,23,3555,94,False,1,"feat(mcp): add semantic layer MCP tools (list_metrics, get_table, get_compatible_dimensions, get_compatible_metrics) (#41611)",6,5
+8f4c41176563c094bc91342d4b77089639babe57,2026-07-07T22:35:27+00:00,2026-07-07T22:35:27+00:00,2,2,191,7,False,1,fix(mcp): coerce Role ORM objects to role names in UserInfo schema (#40746),1,0
+98fc8576131cbbcabe9e4222898d2d13e13c14a6,2026-07-08T00:08:40+00:00,2026-07-08T00:08:40+00:00,5,5,1132,43,False,1,feat(cache): warm up native filter option queries (#41531),1,1
+33f0fc93edfa03de88900966af961832a8514a3a,2026-07-08T18:00:03+00:00,2026-07-08T18:00:03+00:00,477,259,28157,18977,False,1,feat: introduce Subject model and entity editors/viewers (#38831),5,4
+e65b2c49d73b4df74d6ea98d1551530f4a66f49d,2026-07-08T19:09:50+00:00,2026-07-08T19:09:50+00:00,5,5,273,10,False,1,fix(marshmallow): add compatibility layer for Flask-AppBuilder with marshmallow 4.x (#35920),1,0
+1fd43ffe52c8ba01ae4246c0f94f95913e481787,2026-07-09T17:58:01+00:00,2026-07-09T17:58:01+00:00,28,26,1136,100,False,1,feat(mcp): scope embedded-guest data reads to the token's dashboards (#41753),2,1
+baff395d9832c2ab8601881f48caa27a7f2d7c86,2026-07-10T00:51:51+00:00,2026-07-10T00:51:51+00:00,12,12,1346,0,False,1,"feat(mcp): add list_themes, get_theme_info, and create_theme tools (#41497)",3,1
+2380d576d5414c941b8b6b69a774122f095eec11,2026-07-10T02:26:41+00:00,2026-07-10T02:26:41+00:00,2,2,97,12,False,1,fix(cli): avoid DetachedInstanceError in compute-thumbnails (#41530),1,0
+a899e1db414f752dff7773150e175e3b7338d014,2026-07-10T02:57:05+00:00,2026-07-10T02:57:05+00:00,58,54,7987,153,False,1,"feat(versioning): entity-version base infrastructure (gated off, dark launch) (#41176)",1,6
+2112fbd379888127285151a1c568a7604f967560,2026-07-10T11:29:34+00:00,2026-07-10T11:29:34+00:00,13,13,544,87,False,1,feat(subjects): add read-only Subject REST API and DAO (#41897),1,1
+5c12f216d5107cefccfa90915ec9b3d5c8d04d0a,2026-07-11T17:47:27+00:00,2026-07-11T17:47:27+00:00,9,9,1002,0,False,1,feat(mcp): add delete_chart and delete_dashboard tools (#41472),2,2
+b641008da6addeec8943d4510b7bffda70f0132e,2026-07-11T17:50:48+00:00,2026-07-11T17:50:48+00:00,4,4,534,187,False,1,fix(versioning): preserve complete multi-flush history (#41940),1,0
+2fac66d1a308036c60203593afb913d5a0593420,2026-07-13T12:44:57+00:00,2026-07-13T12:44:57+00:00,8,8,1060,46,False,1,feat(mcp): add update_dataset_metric tool for editing saved dataset metrics (#40975),1,1
+3c648ca2645f35b02b7c96412930c94410d45fbf,2026-07-13T22:47:09+00:00,2026-07-13T22:47:09+00:00,6,6,284,0,False,1,fix(swagger): support URL prefix via APPLICATION_ROOT in OpenAPI and Swagger UI (#40908),1,1
+bd9ba2426620c73a56222200d3690b61df2c4845,2026-07-14T18:24:12+00:00,2026-07-14T18:24:12+00:00,6,6,223,5,False,1,fix(mcp): add AliasChoices to chart/dashboard/dataset request schemas (#41597),1,0
+d68e84e7315049325a47270777d35adaeb32b6bb,2026-07-14T20:44:41+00:00,2026-07-14T20:44:41+00:00,4,4,256,34,False,1,fix(databricks): classify insufficient-permissions errors as 4xx (#41945),1,0
+f38fff2a19f5ea9488ab3a7543de952bd7760696,2026-07-15T16:30:04+00:00,2026-07-15T16:30:04+00:00,17,17,2627,39,False,1,test(mcp): close systematic test-coverage gaps in mcp_service (#41924),2,0
+8ce6d42942801f9dbc9e6382924424d7d64c6545,2026-07-15T22:51:15+00:00,2026-07-15T22:51:15+00:00,9,9,954,0,False,1,feat(mcp): add restore_chart and restore_dashboard tools (#41842),2,2
+f697a0c24de26891e4827583b34ef7bbf50fc4a2,2026-07-16T05:24:33+00:00,2026-07-16T05:24:33+00:00,1,1,88,0,False,1,test(charts): assert drill-to-detail carries applied filters (#28562) (#41960),1,0
+f3255c46ac8ffa24b57a539132fa9338356db5d5,2026-07-17T20:05:58+00:00,2026-07-17T20:05:58+00:00,13,13,3093,2,False,1,"feat(mcp): add dashboard owner, role, and certification management tools (#41606)",3,3
+73aa8ef280d8e9694b0c10d5fa05fdd01f557b91,2026-07-17T20:13:45+00:00,2026-07-17T20:13:45+00:00,10,9,180,10,False,1,docs(mcp): fix instruction/docstring drift and annotation metadata in mcp_service (#41922),1,0
+6a330c251b323c3c1480640fd721df43a3463e75,2026-07-17T22:25:51+00:00,2026-07-17T22:25:51+00:00,8,3,216,21,False,1,chore(deps): bump redis from 5.3.1 to 8.0.1 (#41813),1,0
+caf017bd0b3636c6a2e19f9a98958866d0a500d5,2026-07-18T18:06:54+00:00,2026-07-18T18:06:54+00:00,22,21,6477,62,False,1,feat(versioning): cross-entity version activity view (#41076),1,1
+00cb3037e76ad304b07447ff6dc734e2b2ed4718,2026-07-21T16:17:00+00:00,2026-07-21T16:17:00+00:00,26,21,3193,20,False,1,"feat(dashboard): export dashboard chart data to Excel (async, S3 + email) (#41133)",4,4
+df34b5d27750215ffddc79e8aa88ded160285c1c,2026-07-21T17:09:28+00:00,2026-07-21T17:09:28+00:00,14,13,1250,7,False,1,fix(drill-detail): paginate Elasticsearch samples via engine cursor (#39509),2,0
+34ebe3d22ad71f475824d9b3e7046f316af8226c,2026-07-21T19:23:56+00:00,2026-07-21T19:23:56+00:00,72,41,9591,139,False,1,feat(extensions): add a Storage API for extensions (#39171),9,8
+cae61b51e123317d3e47bd7ee6c98887102a51dd,2026-07-22T00:05:00+00:00,2026-07-22T00:05:00+00:00,2,2,67,1,False,1,fix(cache): QueryCacheManager.get() should fail open on cache backend errors (#42252),1,0
+c5935b6904d30f7c2a2c20d975876261c62f7e93,2026-07-22T17:06:05+00:00,2026-07-22T17:06:05+00:00,35,19,2475,272,False,1,feat(table/pivot-table): correct non-additive totals/subtotals via DB rollup [SIP-216] (#41184),1,1
+8c5d465a6587db367bdd9063037a9afe7a67cf60,2026-07-22T17:07:52+00:00,2026-07-22T17:07:52+00:00,17,10,1488,3,False,1,feat(datasets): add RLS filter indicator badge to dataset list and explore view (#38807),2,0
+7eceebce1ceaca78b548e705ab3630fa1e9dd687,2026-07-24T18:56:30+00:00,2026-07-24T18:56:30+00:00,6,2,296,7,False,1,feat(dbspec): Support apache datafusion dbspec (#42374),1,1
+5ffdac1871d2b2d5579c13130eecdd499c242c79,2026-07-24T20:32:31+00:00,2026-07-24T20:32:31+00:00,2,2,43,1,False,1,fix(mcp): align pooled screenshot override signature (#42384),1,0
+c65bedf2d760dab5758ccdaefa4bf751cd498f35,2026-07-24T22:30:04+00:00,2026-07-24T22:30:04+00:00,9,6,287,21,False,1,fix(extensions): make LOCAL_EXTENSIONS hot reload reliable in Docker (#40084),1,0
+a73e2485de8e587a17c3ecb33720762ffcf68709,2026-07-28T02:59:11+00:00,2026-07-28T02:59:11+00:00,14,13,1749,30,False,1,feat(versioning): version-history retention cleanup job (#41075),1,1
+069605828d109cfc73b38f0424128eb446fc434c,2026-07-29T12:36:45+00:00,2026-07-29T12:36:45+00:00,38,34,2035,35,False,1,feat(subjects): scope principal listings and default new assets to creator groups (#42472),3,0
+940b670636e4360423035c1a57322fcdf4d018c3,2026-07-29T16:54:37+00:00,2026-07-29T16:54:37+00:00,20,20,2455,28,False,1,"feat(versioning): version-restore engine and endpoints for charts, dashboards, and datasets (#42469)",1,2
+bab40cf437c69336cb19b650ced19d44de0967ed,2026-07-29T22:03:17+00:00,2026-07-29T22:03:17+00:00,2,2,145,0,False,1,fix(errors): downgrade SSH tunnel connection-failure logging to WARNING (SC-115347) (#42538),1,0
+59a5ae0df3ef7fa228c30be825ddb2c5b4c1635f,2026-07-30T16:01:12+00:00,2026-07-30T16:01:12+00:00,21,20,3372,1,False,1,feat(soft-delete): deletion-retention purge of soft-deleted entities (#41549),1,3
+9f66cb566bf1f7baf120ccdc8b408e1c518585d6,2026-08-01T20:03:20+00:00,2026-08-01T20:03:20+00:00,19,8,396,27,False,1,feat(semantic layers): don't show samples tab in explore (#41509),1,0
+06628bbd68ed5c5822e2877eb545db6d20a8f811,2026-08-03T04:59:44+00:00,2026-08-03T04:59:44+00:00,12,9,598,89,False,1,"feat(i18n): serve language packs as versioned, immutable-cacheable scripts (#41780)",1,0
+081515d52fb21d49411b55c9a30ed922996c1c20,2026-08-03T19:07:02+00:00,2026-08-03T19:07:02+00:00,3,3,65,5,False,1,fix(versioning): drop username from version-history attribution (#42711),1,0
+bf34c7f2b479b8aadc5294d941fc58e725f39e26,2026-08-03T19:08:59+00:00,2026-08-03T19:08:59+00:00,9,9,471,46,False,1,fix(versioning): stop filing every operational failure under the migration race (#42709),3,1
+8f10bda68e6167c92533d473328cb1dce736cf0e,2026-08-03T19:21:48+00:00,2026-08-03T19:21:48+00:00,86,28,17454,5847,False,1,feat(soft-delete): Recently Archived view with restore and permanent delete (#41550),0,1
+457cd3487ded7f09c6b260141dc6c2bc25045e4c,2026-08-04T00:27:57+00:00,2026-08-04T00:27:57+00:00,18,16,1612,210,False,1,fix(api): include query lifecycle timing in /api/v1/chart/data response (#37516),1,0
+043163b54c0cbd7423ff9cda28ac24999c3887f5,2026-08-04T23:45:30+00:00,2026-08-04T23:45:30+00:00,8,8,886,36,False,1,fix(mcp): reject unparseable time_range instead of silently matching full table (#42283),1,1
+2f9bde55797627288297207e43d32c0abd9306ec,2026-08-05T03:39:35+00:00,2026-08-05T03:39:35+00:00,5,5,131,2,False,1,fix(sql): preserve quoted-identifier casing for the HANA dialect (#39328) (#42731),1,1
+956231b9eecb10981721113a012873862435a496,2026-08-05T03:40:09+00:00,2026-08-05T03:40:09+00:00,5,5,351,4,False,1,fix(dataset): make post-save column refresh best-effort for Jinja SQL (#42463),1,0
+f65b42408e50318395f2b15313ed221d44bf5b83,2026-08-05T16:31:30+00:00,2026-08-05T16:31:30+00:00,2,2,80,5,False,1,fix(tasks): gate exception_type in task properties behind SHOW_STACKTRACE (#40587),1,0
+32e4e3c6a88455b7861cdc0230cbff97323f9700,2026-08-05T21:30:35+00:00,2026-08-05T21:30:35+00:00,21,19,3418,315,False,1,fix(reports): enforce dashboard readiness and execution budget (#42624),2,1
+9e2cb69a39485a08436949b5c592e42e79cc50a7,2026-08-10T12:14:42+00:00,2026-08-10T12:14:42+00:00,5,5,388,18,False,1,feat(database): identify configured database connection errors (#42996),1,1
+daf1718b448205a9abd3265a2ab5f597c0936ad0,2026-08-10T15:45:20+00:00,2026-08-10T15:45:20+00:00,10,8,614,10,False,1,fix(embedded): redact database errors in API responses to guest users (#42796),1,1
+265269018e07afec5f81ebc5687c88bfdcdd8fe9,2026-08-10T22:56:46+00:00,2026-08-10T22:56:46+00:00,9,6,534,62,False,1,"fix(mcp): require issuer-aware resolver for multi-issuer JWT, fix sanitizer input ordering (#42935)",1,0
+d84a00f3c621ef17dae682e79606c21894b12258,2026-08-11T01:12:08+00:00,2026-08-11T01:12:08+00:00,10,8,1603,48,False,1,feat(dashboard): handle empty chart query context in Excel export (#42284),1,1
+bc436bacad20765cc74183eda8d1dd9e2eb4b91d,2026-08-11T16:35:46+00:00,2026-08-11T16:35:46+00:00,4,4,230,0,False,1,chore(security): warn when legacy encryption engine is configured (#42937),1,0
+2feb6c2bb5540dc552e9decb5da2908e482f57a3,2026-08-11T16:55:36+00:00,2026-08-11T16:55:36+00:00,11,11,2409,257,False,1,refactor(deletion-retention): add declarative purge policies (#42888),1,1
+d570335f6779f859799eae08ab2f693eecbfe819,2026-08-12T02:35:40+00:00,2026-08-12T02:35:40+00:00,8,8,434,20,False,1,"fix: bind permission-sync task to user id, use per-user RLS cache sentinel on parse failure (#42938)",2,0
+8734a232d8c924d6ebaabac936baa59f57202b22,2026-08-12T04:48:37+00:00,2026-08-12T04:48:37+00:00,5,4,2353,33,False,1,fix(reports): apply chart number and currency formatting to tables sent as text (#42820),1,1
+4baf1cf648e34005fa1fc3e9d0facc2aef9e0c3d,2026-08-12T21:42:57+00:00,2026-08-12T21:42:57+00:00,21,19,5659,766,False,1,fix(reports): preserve Slack v1 private-channel text delivery (#42089),1,0
+762fdccfdefa26546e06df84f0acf5eb9f85d970,2026-08-13T16:54:55+00:00,2026-08-13T16:54:55+00:00,12,11,580,68,False,1,fix(oauth2): log database token failures (#42644),1,0
+d0658bacc89daf7edac0006132f3d128deeae66d,2026-08-13T18:05:40+00:00,2026-08-13T18:05:40+00:00,6,6,402,16,False,1,fix(mcp): give concurrent tool calls isolated db sessions (#42629),1,1
+537f0fd2dbe19e6d0fbf136c484150e567b0961f,2026-08-13T21:04:38+00:00,2026-08-13T21:04:38+00:00,27,22,661,17,False,1,fix(sqllab): use dialect-specific quote chars for autocomplete identifiers (#41492),3,0
+edfb009e1c42e9fde46e4c6241a0d16adc0581b9,2026-08-14T20:10:03+00:00,2026-08-14T20:10:03+00:00,8,8,211,9,False,1,fix(mcp): expose query context to Jinja macros (#42822),1,1
+cfd40bdd0d11f9580924bf930f290fe58c993e75,2026-08-17T16:23:19+00:00,2026-08-17T16:23:19+00:00,6,5,596,4,False,1,fix(dashboard): derive filter scope on read instead of serving a stale cache (#43252),1,1
+13eb47a1dabec47560cf7163f420a0e84e1fb6ef,2026-08-18T06:50:25+00:00,2026-08-18T06:50:25+00:00,27,26,693,42,False,1,fix(api): improved request handling and embedded dashboard scoping (#42930),1,0
+086b4af65d473ec3b5e14589491b461fa75acca9,2026-08-18T17:11:27+00:00,2026-08-18T17:11:27+00:00,16,11,974,60,False,1,feat(mcp): per-resource token scopes with user-permission intersection (#42297),1,1
+f99460209678bb66ba957a5781040661f61ac514,2026-08-18T17:22:50+00:00,2026-08-18T17:22:50+00:00,6,5,274,33,False,1,fix(dashboard): align list OpenAPI schema (#43256),1,0
+05842a6350f41bfcd57982b45b34bc8e29d81680,2026-08-21T11:15:17+00:00,2026-08-21T11:15:17+00:00,47,39,1124,34,False,1,feat(metrics): add MEDIAN/STDDEV_SAMP/VAR_SAMP as system-wide aggregates (#42895),2,0
+04017f39568b98ec1c02982df3ebd8609350140d,2026-08-21T19:35:06+00:00,2026-08-21T19:35:06+00:00,8,8,645,23,False,1,fix(sqllab): re-validate access against rendered SQL and tighten cache/permalink scoping (#43394),2,0
+65893113fed648d9791a43748510028495270b06,2026-08-21T19:35:33+00:00,2026-08-21T19:35:33+00:00,16,16,972,41,False,1,fix(import): tighten ownership and validation checks across asset importers (#43393),2,0
+5f3e34908cc0590b5cbdae47e991fe42394e7a70,2026-08-21T22:33:32+00:00,2026-08-21T22:33:32+00:00,9,4,554,61,False,1,fix(charts): surface blocking alerts/reports when archiving a chart (#43402),1,0
+8a323241846f0c8a53e91e2debeef16ee0f30c0c,2026-08-24T15:44:22+00:00,2026-08-24T15:44:22+00:00,19,19,1057,14,False,1,"fix: add missing ownership checks to tag, report-log, and dataset-schema endpoints (#43390)",3,0
+7f1b41444c8ecd8a500eeeb6b3fc3e7b2462dff6,2026-08-24T15:52:45+00:00,2026-08-24T15:52:45+00:00,24,24,1262,72,False,1,fix: add missing access checks to semantic-layer and theme endpoints (#43389),1,0
+3f10d8b1ccb7fdf8e91326a07fd209cfc572a980,2026-08-24T16:09:20+00:00,2026-08-24T16:09:20+00:00,21,9,1959,36,False,1,fix(versioning): suppress automatic chart normalization changes (#43350),1,1
+c980b3a3615938f49c04b370e8463bab8c508a27,2026-08-24T17:58:59+00:00,2026-08-24T17:58:59+00:00,26,23,1324,92,False,1,fix(mcp): tighten auth and request validation edge cases (#43388),1,0
+649d6f1b41fe4a84483ba8f243c50e56ddb4622f,2026-08-25T22:35:00+00:00,2026-08-25T22:35:00+00:00,3,3,99,23,False,1,fix(mcp): defer unknown numeric types to compile (#43131),1,0
+434511cb3768419a06e68370c6fa0e823a38a76e,2026-08-26T18:28:26+00:00,2026-08-26T18:28:26+00:00,6,6,827,9,False,1,fix(mcp): reject unsafe dashboard layout replacements (#43476),1,1
+905a35d05f7b7fe89d3d1b70df7ed884a012bc47,2026-08-27T15:35:36+00:00,2026-08-27T15:35:36+00:00,9,9,1048,216,False,1,fix(mcp): resolve dashboard permalinks (#43482),1,1
+20be48c085814201320e4f37853d49121b27b3e0,2026-08-27T22:06:38+00:00,2026-08-27T22:06:38+00:00,6,6,135,2,False,1,fix(explore): catch TemplateError when validating access for permalinked query datasources (#43605),2,0
+0eda633b45fc90b34c5fe2ccccb90be3d5eca7ee,2026-08-28T18:07:36+00:00,2026-08-28T18:07:36+00:00,13,5,646,46,False,1,fix(dataset): stop a stale edit modal from silently reverting a saved change (#43583),1,0
+2df06dcd571b8ece7d7e879d6a7370ef2488a86c,2026-08-30T18:36:17+00:00,2026-08-30T18:36:17+00:00,21,20,1283,20,False,1,feat(mcp): add feature-gated interactive pivot support (#43480),1,1
+58f17efa6f5c5f781e73f316742971af76c5fad6,2026-09-02T16:00:37+00:00,2026-09-02T16:00:37+00:00,17,17,1798,197,False,1,feat(datasource): headless query API for Explorable datasources (#43527),1,1
+201a33f68f78c21504acd041427198f278c5331a,2026-09-02T17:07:16+00:00,2026-09-02T17:07:16+00:00,5,5,337,10,False,1,fix(charts): reject non-table datasource_type instead of crashing (#43500),1,0
+e8540b7c49583a8ca89cfbcfd95a6a6e6a66a6ed,2026-09-02T20:33:45+00:00,2026-09-02T20:33:45+00:00,23,13,1574,62,False,1,feat(dataset): warn about dependent charts and dashboards before purging an archived dataset (#43724),1,1
+c1822666dace9d74271c7efb9fd1da0d0f65e4b8,2026-09-04T19:35:04+00:00,2026-09-04T19:35:04+00:00,4,2,229,53,False,1,ci: fail when the published OpenAPI spec is stale (#43841),1,0
+c77efa77edf04d57535d0f04d8c4dfc1d71f8227,2026-09-04T22:59:01+00:00,2026-09-04T22:59:01+00:00,16,16,1045,104,False,1,fix(sqla): normalize PostgreSQL date trunc metric units (#42095),1,1
+8fb5b8f2fbce89d14a4d411141ae6467f767c117,2026-09-05T02:21:37+00:00,2026-09-05T02:21:37+00:00,207,127,20665,6445,False,1,feat: migrate Global Async Queries onto the Global Task Framework (#43407),13,8
+485008224719a7b42162429fccb4a910347c532b,2026-09-05T06:16:26+00:00,2026-09-05T06:16:26+00:00,5,5,849,25,False,1,fix(dashboard): don't 500 on inconsistent position_json (#43575),1,0
+c03f3441bd565b9fd5f082d0b875c467eeae441c,2026-09-06T16:55:35+00:00,2026-09-06T16:55:35+00:00,8,8,502,6,False,1,feat(mcp): gauge chart type plugin (#43568),1,1
+7d09490bb828e7f3d5373116e0482a37ed894074,2026-09-07T06:18:34+00:00,2026-09-07T06:18:34+00:00,6,6,514,7,False,1,fix(security): grant SQL Lab query authors an explore access bypass (#39296) (#42590),1,0
+7029c468c4d58b40c695b49c4f2a7806a05f1ddb,2026-09-08T20:37:25+00:00,2026-09-08T20:37:25+00:00,11,10,905,67,False,1,fix(reports): bound CSV transport retries and sanitize failures (#43977),1,1
+fc110d8428f35249a2092778ca0a3e26a2de0b14,2026-09-09T04:55:08+00:00,2026-09-09T04:55:08+00:00,4,3,157,3,False,1,fix(versioning): enforce is_managed_externally on version restore (#44013),1,0
+08e686b5353eb11f9c0fbe04cc05c7ff508d823f,2026-09-09T14:34:50+00:00,2026-09-09T14:34:50+00:00,31,30,3990,579,False,1,fix(mcp): complete Gauge chart support follow-up (#43943),0,1
+0534d569d03588dabaf6a78ca11a06f201b3731e,2026-09-09T16:47:58+00:00,2026-09-09T16:47:58+00:00,6,6,1427,5,False,1,"fix(sqllab): mark early-cancelled query stopped, not stuck running (#43889)",1,0
+1b03ad89fb7a27c36cc9c266d755a6eaf90bb0a4,2026-09-10T23:11:01+00:00,2026-09-10T23:11:01+00:00,7,7,430,4,False,1,feat(mcp): treemap chart type plugin (#43569),0,1
+42c50468644330da1af6afd13cb7986c75454dbc,2026-09-14T21:04:18+00:00,2026-09-14T21:04:18+00:00,15,14,2985,28,False,1,feat(deletion-retention): scheduled pruning policy for the purge audit log (#43490),1,1
+f8abb280d959cf669682f7de05889aafa809f8b0,2026-09-14T22:10:55+00:00,2026-09-14T22:10:55+00:00,3,3,362,46,False,1,fix(versioning): resolve change-record dashboard membership via attachment windows (#44089),1,0
+e797f3def689c9c70c546888aeed01cab9f85608,2026-09-14T22:11:17+00:00,2026-09-14T22:11:17+00:00,3,3,229,7,False,1,fix(views): error-response bodies must carry their message (#44090),1,0
+c83c95faf636d3f0855804c3cc36fbb9de1d34f5,2026-09-14T22:11:28+00:00,2026-09-14T22:11:28+00:00,3,2,399,1,False,1,chore(cli): direct tests for the deletion-retention click entry points; non-zero exit on blocked/not-found force-purge (#44252),1,0
+7f0ca472e4c094c0d7efa73bbabcb988ac75ddcd,2026-09-14T22:11:31+00:00,2026-09-14T22:11:31+00:00,3,3,396,2,False,1,fix(versioning): row-lock the live entity during version restore (#44015),1,0
+ef4281d2fcb854334529d9d7c2f6e82301bb7fa8,2026-09-15T20:20:12+00:00,2026-09-15T20:20:12+00:00,9,7,924,1,False,1,"feat(mcp): add get_dashboard_data for bounded, filter-aware dashboard data (#44113)",1,1
+0049f81407277e6065b90504181ce749637d3116,2026-09-16T09:44:48+00:00,2026-09-16T09:44:48+00:00,30,26,5562,113,False,1,feat(mcp): add typed Gantt chart support (#43737),2,0
+944e92dd5786d34ccd7c5c699bdb605f88fcefd6,2026-09-18T00:45:15+00:00,2026-09-18T00:45:15+00:00,12,11,711,4,False,1,feat(soft-delete): translate unique collisions with soft-deleted rows into restore guidance (#44184),1,1
+fc80a14850e69b09795c3771e9621eba79b9a070,2026-09-18T02:24:57+00:00,2026-09-18T02:24:57+00:00,29,17,3012,36,False,1,feat(mcp): apply native dashboard filters from an MCP client (#44096),2,2
+8947d3b3763528bc0858f5fa015b4469d0b322cb,2026-09-18T18:14:17+00:00,2026-09-18T18:14:17+00:00,11,10,2061,82,False,1,fix(semantic-layers): mask nested and union secrets in layer configuration (#43827),2,1
+00b1a353018339b1e498130b1c13792ef227984c,2026-09-21T13:48:33+00:00,2026-09-21T13:48:33+00:00,6,6,154,0,False,1,fix(shillelagh): disable ATTACH DATABASE on APSW connections (#43991),1,0
+8ec8beecffdf91b1efba4fa121330a2517c355c5,2026-09-21T15:44:07+00:00,2026-09-21T15:44:07+00:00,27,23,2305,179,False,1,fix(reports): enable alert retries with execution safeguards (#44336),1,1
+2ea9ef6cef79ca8967ab9522de2159285464cb17,2026-09-21T16:09:47+00:00,2026-09-21T16:09:47+00:00,14,13,1263,14,False,1,feat(mcp): search dataset descriptions and add an optional per-role dataset scope (#44146),1,1
+774d83b4d639fc5980d9a09c33a2a6bb246a21fe,2026-09-21T19:22:25+00:00,2026-09-21T19:22:25+00:00,17,8,198,194,False,1,fix(sql-lab): remove the ecpg-based PostgreSQL SQL validator (#43020),1,0
+5a2a90b38ab9dd9667f75b82be9ec510c65a9736,2026-09-21T23:36:00+00:00,2026-09-21T23:36:00+00:00,15,15,1127,21,False,1,feat(mcp): bubble chart type plugin (#43572),1,1
+298d776ec56a39105926965eaf218cd085dfd5ad,2026-09-21T23:55:23+00:00,2026-09-21T23:55:23+00:00,9,6,493,14,False,1,fix(dashboard): include semantic views in the dashboard datasets payload so semantic charts render their errors (#44413),1,0
+107a61c4caff142301fff55a6775af40ab7ade66,2026-09-22T17:18:39+00:00,2026-09-22T17:18:39+00:00,5,4,2902,1,False,1,feat(databend): add a sqlglot dialect based on Postgres (#43964),1,1
+350dd0d60ece9f1aff08d3b89b16c89aa4c1fe8a,2026-09-23T00:01:32+00:00,2026-09-23T00:01:32+00:00,11,9,1152,2,False,1,fix(security): delete deprecated permissions left over after upgrades (#44142),1,0
+7a9fe06762b45d104ad098779116afdfee50bf30,2026-09-23T00:39:01+00:00,2026-09-23T00:39:01+00:00,14,13,1002,128,False,1,fix(mcp): stop data tool responses crashing on binary and NaT values (#44495),2,1
+c14ac29f4778ba8e27b3cdb5832c37dfba8d4bdb,2026-09-23T06:25:30+00:00,2026-09-23T06:25:30+00:00,19,18,2598,181,False,1,fix(mcp): complete Treemap round-trip and previews (#44152),1,0
+6323b37f50a0f289e50167ce7b364ff0e0a0f609,2026-09-23T13:35:34+00:00,2026-09-23T13:35:34+00:00,18,8,1666,20,False,1,fix(dashboard): prevent and repair self-nested layout components (#44303),1,1
+a071d23b41fe93d346e0a4eb9491ce1e6556cf82,2026-09-23T18:04:12+00:00,2026-09-23T18:04:12+00:00,25,18,3435,306,False,1,"fix(dashboard): guest sessions, pluggable storage, and streamed downloads for the Excel export (#43805)",2,2
+775f7c5a1fd976e10e6f12f8be44f8a5350e3138,2026-09-23T20:21:47+00:00,2026-09-23T20:21:47+00:00,5,4,126,43,False,1,fix(db2): Use DATE_TRUNC to improve timegrain expressions (#43236),1,0
+181422fc604a8a49a4710e0aafa7a5b1277bbab7,2026-09-25T23:25:39+00:00,2026-09-25T23:25:39+00:00,6,5,762,23,False,1,fix(mcp): return safe argument validation details (#44591),1,1
+25e63b54fd86ebeaa5de1ff1f25342fcbdb1dfb4,2026-09-27T20:56:57+00:00,2026-09-27T20:56:57+00:00,14,13,1114,14,False,1,feat(mcp): add create_dataset_metric and delete_dataset_metric tools (#44580),1,1
+891c2ede0b6b55be8e723df814c2c03e9ce42ea5,2026-09-27T21:48:11+00:00,2026-09-27T21:48:11+00:00,24,17,3028,669,False,1,feat(dashboard): download the Excel export directly when no export storage is configured (#44082),1,1
+593080e1a2c2a1fb99700ee27eec3bf9c0aabdd9,2026-09-29T02:24:52+00:00,2026-09-29T02:24:52+00:00,20,20,2686,8,False,1,"feat(mcp): add update_dataset, delete_dataset and restore_dataset tools (#44337)",3,3
+b65d5482b2cc5d8162a72ea87f0e92a239666bf6,2026-09-29T02:40:32+00:00,2026-09-29T02:40:32+00:00,21,19,286,28,False,1,feat(dataset): support epoch_us python_date_format (#44500),1,0
+b4f79f94f82a2a5e004176682769c2025a830108,2026-09-29T04:34:51+00:00,2026-09-29T04:34:51+00:00,6,3,487,31,False,1,fix(d1): support SQLAlchemy 2 with sqlalchemy-d1 0.2.0 (#44505),1,0
+19ea6b231c7e4a70adb4b0ffe0ea18aec6dcf783,2026-09-29T05:04:50+00:00,2026-09-29T05:04:50+00:00,5,4,110,5,False,1,fix(mcp): hide internal sanitization warnings from input schemas (#44602),1,0
+e65de1fc0f0d99b32e02c4a094c48c7a32fb60a2,2026-09-29T15:05:03+00:00,2026-09-29T15:05:03+00:00,20,19,735,102,False,1,fix(chart-data): roll back db.session after swallowed metadata-DB errors (#44653),1,0
+63c004fe66c5908cad528a97f185962f968caa9b,2026-09-29T22:34:30+00:00,2026-09-29T22:34:30+00:00,16,14,1723,11,False,1,feat(mcp): add a permission-filtered asset catalog tool (#44694),1,1
+fd524f4b217f2dfd5d5f75ca9109413edf9515d7,2026-10-01T02:48:43+00:00,2026-10-01T02:48:43+00:00,22,16,979,51,False,1,fix(sqllab): preserve exact decimals in results and exports (#44739),1,0
+d2101c8dba2d43a275d8d7ccf43bb716f650e74d,2026-10-01T02:49:26+00:00,2026-10-01T02:49:26+00:00,2,2,267,0,False,1,fix(exasol): classify common server errors (#44721),1,0
+a12d1b8e127c94cb536ef8aeb2500596dc843164,2026-10-01T22:30:25+00:00,2026-10-01T22:30:25+00:00,33,30,3881,187,False,1,fix(mcp): enforce tool deadlines without blocking the server (#44581),3,2
+6a832cb210223ce0cf45a63c268a6cf4c7e6aaa5,2026-10-02T01:31:32+00:00,2026-10-02T01:31:32+00:00,10,9,4271,7,False,1,"fix(mcp): enforce dashboard filter scope on dataset, SQL and chart tool calls (#44800)",2,2
+6d97cde59a6ab74cc84db168b2ace0c86feee20a,2026-10-02T05:09:51+00:00,2026-10-02T05:09:51+00:00,19,15,1703,27,False,1,fix(semantic-layers): export/import semantic-view charts by typed reference (#44396),2,1
+3fa06db85b6320364d3a4747aca0447ede179020,2026-10-02T23:50:28+00:00,2026-10-02T23:50:28+00:00,5,5,202,56,False,1,fix(mcp): include feature_availability in instance://metadata resource (#44891),1,0
+2fdf756cf1a6c906070302d7eb630784db0ee831,2026-10-06T00:36:41+00:00,2026-10-06T00:36:41+00:00,5,4,186,26,False,1,fix(mcp): avoid duplicate SQL execution results (#44949),1,0
+05a3d4b880fbf4e7755237620f6de2b29e9f58af,2026-10-06T11:24:56+00:00,2026-10-06T11:24:56+00:00,9,8,1489,0,False,1,feat(mcp): return the Big Number headline from chart and dashboard data (#44948),1,1
+5a2f4c8e80c213fc79e72a9b8d9390c3ce1567a3,2026-10-06T20:48:40+00:00,2026-10-06T20:48:40+00:00,18,17,2599,310,False,1,feat(mcp): add structured dashboard text component management (#44560),2,2
+ae297e910e785bc9da143d14cb8028c75923777b,2026-10-07T18:37:11+00:00,2026-10-07T18:37:11+00:00,2,2,156,9,False,1,fix(permalink): handle concurrent creation of identical dashboard permalinks (#45059),1,0
+0cb498d08f22b60f17aa6a80c73011cf306180f8,2026-10-08T02:01:41+00:00,2026-10-08T02:01:41+00:00,9,8,711,21,False,1,fix(versioning): refuse a chart restore whose datasource no longer exists (#44925),2,0
+34b3d65cc208600e0152017ba0db705a3d2b57bd,2026-10-08T18:43:26+00:00,2026-10-08T18:43:26+00:00,12,11,472,33,False,1,fix(charts): clear perms of charts whose datasource no longer exists (#44926),1,0
+1ebfea28efc1f9de7019ebb46efb83b6a6154958,2026-10-08T22:58:43+00:00,2026-10-08T22:58:43+00:00,86,39,16834,516,False,1,feat: SIP-209 Improved Alerts & Reports (#44992),5,1
+e5c5e918359453aabb13082ec1e34ac4613f3b9a,2026-10-09T04:54:37+00:00,2026-10-09T04:54:37+00:00,83,78,29042,2761,False,1,feat(mcp): add typed Sunburst chart support (#43771),2,2
+99899bd392f8f486024424ae8f7f2864c130cc6c,2026-10-09T17:25:53+00:00,2026-10-09T17:25:53+00:00,8,7,201,86,False,1,fix(date-parser): reject malformed time ranges instead of scanning everything (#45098),1,0
+db7557a7a5818859d4a82da1475db4f38fe9d760,2026-10-11T16:54:52+00:00,2026-10-11T16:54:52+00:00,94,30,9571,126,False,1,feat(mcp): add typed geographic chart generation (#44148),2,2
+726c1ef67c9fc9fa926baf514b3fbf2e126a4087,2026-10-11T17:35:38+00:00,2026-10-11T17:35:38+00:00,2,2,382,39,False,1,fix(impala): cancel pending SQL Lab operations through the live cursor (#44737),1,0
+2747094d4c2799214d15c5158274423151c904f7,2026-10-12T13:15:00+00:00,2026-10-12T13:15:00+00:00,41,34,12637,106,False,1,feat(mcp): add typed Bullet chart support (#43770),1,1
+cd526f9e97d083228ad8a7048ffed11e9c2b71d4,2026-10-12T13:51:32+00:00,2026-10-12T13:51:32+00:00,13,11,107,42,False,1,chore(deps-dev): bump fastmcp from 3.4.7 to 4.0.3 (#44200),1,0
+11b6997a488035cdd050e4f19a9803cdc9c1861d,2026-10-12T21:27:04+00:00,2026-10-12T21:27:04+00:00,9,8,545,7,False,1,fix(dashboard): drop missing semantic-view controls on restore (#45130),1,0
+f774479c990b4638f40cafd182ccc8deee326c78,2026-10-12T22:16:32+00:00,2026-10-12T22:16:32+00:00,9,7,325,5,False,1,fix(mcp): allow chart filtering by dataset ID (#44950),1,0
+59404f47cd3aece6b324b6e91f05981f370937b9,2026-10-12T22:29:04+00:00,2026-10-12T22:29:04+00:00,32,29,4199,238,False,1,feat(mcp): target semantic views in chart tools (#44393),3,1
+962272b6f208af49636c8a60a57ec473e55a2729,2026-10-13T00:02:17+00:00,2026-10-13T00:02:17+00:00,58,54,2520,46,False,1,feat(semantic-layer): allow toggling SEMANTIC_LAYERS at runtime (#45061),2,1
+1b10345f3bf2d2e0873beecb193d540a0c2d8769,2026-10-13T10:02:05+00:00,2026-10-13T10:02:05+00:00,5,5,316,4,False,1,"docs(semantic-layer): write down member identity, grain, NULL and ordering rules in the SDK (#45108)",1,1
+8ace079d8de783a63810193f55709fc13a972b2e,2026-10-13T16:40:08+00:00,2026-10-13T16:40:08+00:00,64,48,9738,33,False,1,feat(semantic-layers): add safe containment result cache (#42760),8,7
+1fced034d3785f3c940cf4a5065b8c9684b94752,2026-10-14T01:18:43+00:00,2026-10-14T01:18:43+00:00,11,8,779,10,False,1,fix(semantic-layer): return 4xx for provider validation errors in chart data (#45110),1,0
+f5404f7eae378a2a0885fb9d13882f2334ee9712,2026-10-14T01:23:39+00:00,2026-10-14T01:23:39+00:00,24,20,1060,90,False,1,fix(semantic-layer): preserve NULL selections in chart filters (#45133),1,0
+e6b1d766183be7b9f704bcc9c2618340ea8ee49f,2026-10-15T07:16:42+00:00,2026-10-15T07:16:42+00:00,27,14,3377,27,False,1,feat(auth): add self-service forgot-password recovery for AUTH_DB (sip-201) (#45277),1,1
+f808b982a59b591359e5fd05bfccfc428bc355b3,2026-10-15T13:17:04+00:00,2026-10-15T13:17:04+00:00,6,6,355,8,False,1,fix(charts): reject query_context missing datasource/queries on save (#44549),1,0
+13bd0cd932632522ddc28d193a1057f8f487691c,2026-10-15T23:04:06+00:00,2026-10-15T23:04:06+00:00,30,24,6575,460,False,1,fix(sql): keep stop and finish outcomes consistent when they race (#45283),2,1
+86e186b5f60e821f13f1653393b566191272c3f5,2026-10-16T15:22:22+00:00,2026-10-16T15:22:22+00:00,4,4,174,22,False,1,fix(tests): stop the unit suite from retaining one Superset app per module (#45364),1,0
+21fad62645aaeb691d7376c3e14a9544deae50ad,2026-10-16T22:59:13+00:00,2026-10-16T22:59:13+00:00,26,19,1580,214,False,1,fix(semantic-layer): resolve grain variants deterministically (#44454),1,1
+e336cd04c3c7d3aed66603cfb21d241a2858c647,2026-10-17T08:59:15+00:00,2026-10-17T08:59:15+00:00,11,9,577,25,False,1,fix(mcp): keep refusal and rejection categories in get_chart_data (#45360),1,0
+f0cfaff78811369431bd146f351782d91269707d,2026-10-19T18:38:22+00:00,2026-10-19T18:38:22+00:00,8,7,2027,84,False,1,fix(sql): decode async SQLExecutor results from the results backend (#45348),1,0
+8e6e91e4dc097046a981475f647d2871ed575bd3,2026-10-19T20:02:06+00:00,2026-10-19T20:02:06+00:00,35,30,2344,281,False,1,feat(semantic-layers): add the provider execution context contract (#45251),1,1
+d36febc96ec75824329fd996cc5b8ec5e9d44862,2026-10-19T21:15:12+00:00,2026-10-19T21:15:12+00:00,4,2,449,7,False,1,fix(versioning): don't record save-path defaults as user changes (#45352),1,0
+973ac9b8efba331e4b76d0d8b506f61ea35bd3a4,2026-10-20T18:29:38+00:00,2026-10-20T18:29:38+00:00,7,7,143,8,False,1,fix(export): honor CSV_EXPORT encoding in streaming CSV exports (#45351),1,0
+488a3c53b45fba895e16e952b9e42ed5f9cac325,2026-10-20T18:35:34+00:00,2026-10-20T18:35:34+00:00,7,3,201,4,False,1,fix(soft-delete): show Recently Archived in the menu to everyone who can open it (#45523),1,0
+e8824351f193a31fce2e5c1afa3a1e99c6da1619,2026-10-21T15:07:13+00:00,2026-10-21T15:07:13+00:00,26,23,1269,88,False,1,fix(mcp): isolate dashboard copies and clarify chart evidence (#45504),1,0
+77ebc0e55f378deee6361decb805fb2e6011e586,2026-10-21T19:42:17+00:00,2026-10-21T19:42:17+00:00,7,7,743,25,False,1,fix(chart): keep dataset_uuid in exports when the dataset is deleted (#44347),1,0
+5dbc8009504d5ff5c865a808b6559b4074559f63,2026-10-26T17:38:05+00:00,2026-10-26T17:38:05+00:00,38,7,484,36,False,1,fix(semantic-layer): use fixed messages for selected metadata failures (#45531),1,0
+a1ddcf989698118e4177b17aab9322a3118f731d,2026-10-27T23:09:51+00:00,2026-10-27T23:09:51+00:00,157,64,47833,1402,False,1,feat(datasets): partition filter mapping (#43870),5,1
+1aceca35ed218288dcf2b20ed09dbc053c204a47,2026-10-28T04:57:14+00:00,2026-10-28T04:57:14+00:00,56,19,5121,326,False,1,feat(DB OAuth2): Allow admins to manage DB OAuth2 tokens (#45676),1,0
+a4b1b7773ae41ed7510c8229780ec3d5fd6c7915,2026-10-29T17:47:08+00:00,2026-10-29T17:47:08+00:00,2,2,405,0,False,1,test(sqllab): cover ClickHouse query error propagation (#45596),1,0
+9e4292ec8c39e31ef7b2f0b006ae7d5a30c74361,2026-10-30T14:16:06+00:00,2026-10-30T14:16:06+00:00,8,5,880,2,False,1,fix(security): scope embedded guest access to SQL Lab query datasources (#45816),1,0
+230a837ec870f85e8646d17610c8a3c5063deb83,2026-11-02T19:00:19+00:00,2026-11-02T19:00:19+00:00,28,25,9246,92,False,1,feat(mcp): discover native filter choices in get_dashboard_info (#45357),1,1
+730016b8614d549205f0c56591ced269e1cd8d0e,2026-11-03T15:55:03+00:00,2026-11-03T15:55:03+00:00,57,16,5277,155,False,1,fix(partition-mapping): stop epoch partition mirroring from dropping rows on hourly/daily keys (#45846),1,1
+239ec06964c81716e06ef1251eec125fadd895bf,2026-11-03T18:49:20+00:00,2026-11-03T18:49:20+00:00,2,2,182,1,False,1,fix(reports): stamp login time on machine-auth sessions (#45876),1,0
+2a8be963a9db77723501ae2f9f763647a302fb0c,2026-11-04T01:10:18+00:00,2026-11-04T01:10:18+00:00,42,36,4856,87,False,1,feat(semantic-layer): define credential readiness and backend errors in the SDK (#45554),1,1
+b573af33a9fc7ce29b59edc0f9566eda0b3b7673,2026-11-04T13:44:47+00:00,2026-11-04T13:44:47+00:00,16,14,3079,78,False,1,fix(impala): end SQL Lab runs that hit a time limit instead of hanging (#45845),2,0
+5b5e95a7e28ff45e89f985acceecf0c8618994d0,2026-11-06T06:36:04+00:00,2026-11-06T06:36:04+00:00,19,17,1776,148,False,1,fix(mcp): record execute_sql runs in query history (#45993),1,0
+c55d723d93d4e7c7efdb4e42bd84f6860b08e95d,2026-11-09T22:26:32+00:00,2026-11-09T22:26:32+00:00,21,20,4843,119,False,1,fix(sqllab): apply RLS and the table denylist to unqualified tables without a schema (#46009),1,0
+5a0e884b30ff71907dd4e83534d1bcb992610581,2026-11-09T22:27:55+00:00,2026-11-09T22:27:55+00:00,8,8,755,34,False,1,fix(dashboard): keep guest identity independent of username value (#45644),1,0
+a131fcb623d88ed9eb7e7a414e226437423d645c,2026-11-09T23:34:17+00:00,2026-11-09T23:34:17+00:00,21,19,2960,48,False,1,feat(mcp): support complete semantic table reselection (#45998),3,1
+d52c31ef689683b4efb2fa866fb2cff5024f9215,2026-11-10T15:11:54+00:00,2026-11-10T15:11:54+00:00,9,8,432,15,False,1,fix(embedded): validate guest token identity fields (#45452),1,0
+bbb6e886fa468096bf0dadea68d65e510f5ac566,2026-11-12T19:17:25+00:00,2026-11-12T19:17:25+00:00,19,14,1367,82,False,1,fix(embedded): close three ways to save an unsafe or inert guest credential (#45869),1,0
+d040ce6459e703c3decdcd15c859e56aca815596,2026-11-13T06:01:58+00:00,2026-11-13T06:01:58+00:00,15,14,674,66,False,1,fix(datasets): list native-filter-only dashboards as dependents (#46045),1,1
+7a9fa30a6144c0d09874d2e7e63a69d0dee1d9be,2026-11-13T12:43:45+00:00,2026-11-13T12:43:45+00:00,19,17,1298,55,False,1,feat(mcp): add bounded governed source discovery (#46120),2,2
+fa847a679b46fb8c01a8391f69a38f74b77d7225,2026-11-13T22:21:06+00:00,2026-11-13T22:21:06+00:00,19,16,1902,27,False,1,feat(mcp): add create/update/delete dataset column tools (#46048),1,1
+32b4d6b54b996e6f6d8111f3aaa1227c2e1e9599,2026-11-18T11:04:29+00:00,2026-11-18T11:04:29+00:00,14,13,997,41,False,1,feat(chart-data): emit StatsD timers for each phase of the chart data API (#45862),1,1
+5e6525e4801485fa64387c3d4d37aa495798bc94,2026-11-18T16:11:05+00:00,2026-11-18T16:11:05+00:00,16,15,1943,17,False,1,fix(mcp): validate temporal SIMPLE filter values before they reach SQL (#46110),1,1
+c8fd105262a362340ef4d6835d7d6a86626a9b29,2026-11-18T22:37:29+00:00,2026-11-18T22:37:29+00:00,14,8,265,119,False,1,fix(semantic-layer): project supported capabilities consistently (#45995),1,1
+3cd09af7d786d1c34a1bb704e2de5f6a4e939be0,2026-11-18T23:52:59+00:00,2026-11-18T23:52:59+00:00,37,10,2366,977,False,1,fix(realtime): authenticate websocket with connection tickets and in-band refresh (#45404),1,1
+51dc7b70b1142c206656807f9c67eb2363711821,2026-11-19T17:29:44+00:00,2026-11-19T17:29:44+00:00,4,3,732,0,False,1,feat(dbspec): add OpenObserve engine spec (#46350),1,1
+8f6df58d9cedfc0d7cb4b12e9dd1131b279d6f28,2026-11-19T21:19:21+00:00,2026-11-19T21:19:21+00:00,5,5,77,4,False,1,fix(permalink): return 404 instead of 500 for an invalid dashboard permalink key (#46332),1,0
+599deaf242505883d474c2d680220bbf25666e83,2026-11-20T06:13:04+00:00,2026-11-20T06:13:04+00:00,32,25,1456,111,False,1,fix(import): explain dashboard import failures and allow retry (#46394),1,1
+ee58454b2a8841619e9f73e0901407ce663963d8,2026-11-21T03:44:47+00:00,2026-11-21T03:44:47+00:00,16,13,777,6,False,1,fix(charts): refuse unsupported charts on semantic views (#46383),1,1
+fa44b5d35ae9b00d42cec8fcef057728bed6c1fb,2026-11-21T05:43:38+00:00,2026-11-21T05:43:38+00:00,12,10,2115,40,False,1,fix(reports): capture dashboard tabs without charts and bound zero-holder waits (#46064),1,1
+7cd6ae43f25daa6fc24aaac0ad41a35b8e40cd09,2026-11-21T17:25:33+00:00,2026-11-21T17:25:33+00:00,12,11,570,15,False,1,feat(mcp): radar chart type plugin (#43571),1,1
+174aa908fbef0cc5e2e913b3c5fbf63166298cc9,2026-11-23T13:22:58+00:00,2026-11-23T13:22:58+00:00,10,9,859,22,False,1,fix(import): resync schema permissions of datasets and charts when asset import renames a database (#46408),2,0
+41e766a7109d85a04121a1bc7546a90a6e3dbe79,2026-11-23T17:55:50+00:00,2026-11-23T17:55:50+00:00,50,20,2209,36,False,1,feat(i18n): translate asset metadata via configurable hook (SIP-161) (#40679),1,1
+b13ab508f089ca4b5b7a9797da66195d26118c2b,2026-11-23T19:45:13+00:00,2026-11-23T19:45:13+00:00,46,28,4487,183,False,1,fix(versioning): show chart archival in dashboard history (#46479),1,1
+a7e486c7d9fdb74ec54eb2469a57f767fab9d9b9,2026-11-25T00:00:14+00:00,2026-11-25T00:00:14+00:00,20,5,2123,232,False,1,fix(datasets): show archived assets in dataset usage (#46523),1,0
+c73c917b389c1caf8e1fdd898ce69fdcac0835f5,2026-11-25T20:39:08+00:00,2026-11-25T20:39:08+00:00,55,35,7576,113,False,1,feat(reports): add native Microsoft Teams alert notifications (#45508),7,7
+9047c17a38e2c58f732dd8d27ee0172126a1a152,2026-11-27T00:11:30+00:00,2026-11-27T00:11:30+00:00,5,4,242,9,False,1,fix(auth): make an administrator-set password force a change at next login (#45702),1,0
+3bfea1e88e089a6e2e2a006bc4339a02ed8bff60,2026-11-27T16:45:18+00:00,2026-11-27T16:45:18+00:00,3,2,204,0,False,1,docs(celery): keep the configured logging in workers with a setup_logging receiver (#46056),1,0
+92a047588abf5c5c821f571f2b01212cb15eb749,2026-11-27T16:47:15+00:00,2026-11-27T16:47:15+00:00,5,2,709,0,False,1,feat(dbspec): add Opteryx engine spec (#46086),1,1
+e81334ca994f8c63ca308a279f4096dd66418131,2026-11-27T16:50:17+00:00,2026-11-27T16:50:17+00:00,122,23,29753,56,False,1,feat(ag-grid-table): add a Tree query mode (#46490),3,3
+74fef296170067484b61c37821ef62e25304628a,2026-11-27T16:52:32+00:00,2026-11-27T16:52:32+00:00,8,6,859,35,False,1,fix(mcp): return safe get_table error codes (#46598),0,1
+01925f604b9cafea8edfe04dd82f45219ec99b30,2026-11-27T16:55:21+00:00,2026-11-27T16:55:21+00:00,31,31,1286,101,False,1,feat(db_engine_specs): complete metadata definitions and add missing unit test suites (#43695),14,0
+54a350cf6aa08a2a6d277151184c34d9d7f14e38,2026-11-30T14:09:26+00:00,2026-11-30T14:09:26+00:00,310,183,87019,10955,False,1,"feat(canvas): Canvas, the document that places widgets (#45022)",24,22
+bd78dbe776eb3f6400064104862be1ffe532c0b1,2026-12-02T01:48:14+00:00,2026-12-02T01:48:14+00:00,10,4,854,8,False,1,feat(materialize): Official Support for Materialize Database (#45651),1,1
+a8ebfcdd7dd7fc5344c0c0cea44ddedfd89ae336,2026-12-03T06:47:28+00:00,2026-12-03T06:47:28+00:00,21,10,973,29,False,1,feat: optional download reason for CSV/XLSX exports (REQUIRE_DOWNLOAD_REASON) (#44499),1,1
+83e0ad5c43c5249e143d4f99385211dac1ca2079,2026-12-03T06:59:52+00:00,2026-12-03T06:59:52+00:00,2,2,127,3,False,1,fix(reports): keep scheduling other reports when one schedule fails (#46548),1,0
+a984caf553d25cba7ff37b5ed0c95b7cf031c517,2026-12-03T08:01:34+00:00,2026-12-03T08:01:34+00:00,30,9,1414,174,False,1,fix(listview): introduce consistent global search and field-specific filtering (#46782),1,1
+d71a64148b96454333c8669e08ba09ddf39bd08b,2026-12-04T07:48:50+00:00,2026-12-04T07:48:50+00:00,9,9,1581,0,False,1,fix(charts): synthesize query_context on chart import (#33615) (#43303),1,1
+ad75b1adf562f3c411a32f568c49c79b3efa5ade,2026-12-04T07:49:36+00:00,2026-12-04T07:49:36+00:00,12,11,746,14,False,1,feat(mcp): heatmap chart type plugin (#43570),1,1
+f750cc1dbd6e53fe39063517331732eb19b77e8e,2026-12-04T07:52:54+00:00,2026-12-04T07:52:54+00:00,25,7,2609,158,False,1,feat(plugin-chart-echarts): add violin display option to Box Plot (#46581),1,1
+2c6750b56fa91f34d077da960f7e2a8419852b02,2026-12-05T03:07:36+00:00,2026-12-05T03:07:36+00:00,3,3,144,5,False,1,fix(charts): surface driver errors raised while releasing a connection as typed errors (#46534),1,0
+159282ef47a3a0832cf4ea71fe205fcc632d681a,2026-12-05T09:46:16+00:00,2026-12-05T09:46:16+00:00,62,45,3813,365,False,1,"feat(semantic-layers): archive, restore and purge semantic views (#46749)",1,0
+333b5abd5b628aec010d4074e32ed4d5ae7ae49e,2026-12-05T18:04:03+00:00,2026-12-05T18:04:03+00:00,21,15,2049,20,False,1,feat(css-templates): import and export CSS templates as .css files (#46651),3,2
+8263bf7713f42ffed8b02d386e62adeb34724f4b,2026-12-05T19:01:15+00:00,2026-12-05T19:01:15+00:00,7,6,486,24,False,1,fix(rls): check access on archived datasets when updating an RLS rule (#46863),1,0
+99022bb9e06c0cf08454813a3017d6b399e8009a,2026-12-07T01:14:49+00:00,2026-12-07T01:14:49+00:00,153,150,8957,863,False,1,fix(mcp): stop sending raw exception text to MCP clients (#46611),3,0
+83b4ea459738f8dc8c4b20688202eda972e88904,2026-12-07T04:51:45+00:00,2026-12-07T04:51:45+00:00,2,2,104,2,False,1,fix(datasource): don't crash external_metadata_by_name when optional … (#46992),1,0
+2909931cc402dd0b0a9629b5b87b387ab2f18c68,2026-12-07T04:52:44+00:00,2026-12-07T04:52:44+00:00,2,2,82,3,False,1,fix(reports): keep pruning report logs when a retention reaches before year 1 (#47019),1,0
+34ce08b9783393aa88a3cb9a8deb54cb626e66bd,2026-12-07T06:52:52+00:00,2026-12-07T06:52:52+00:00,46,32,1965,58,False,1,fix(import): let users skip unrecognized fields so OVERWRITE can be confirmed (#38779) (#46876),1,0
+30318a4f75c297a18538f493676442af0b683f0b,2026-12-07T22:41:47+00:00,2026-12-07T22:41:47+00:00,7,7,1342,0,False,1,fix(reports): end dashboard report screenshots at the content (#46232),2,0
+d53b2c54d9593b5194df8efe821b9ffef31bea5c,2026-12-08T00:09:13+00:00,2026-12-08T00:09:13+00:00,2,2,242,0,False,1,feat(spanner): add time grains and metadata to the Spanner engine spec (#46989),1,1
+4deb5ac31c3a612d3ea4333cc8843d57ea096aa9,2026-12-08T16:31:21+00:00,2026-12-08T16:31:21+00:00,5,5,262,5,False,1,fix(tasks): keep a failed prerequisite until its dependents are failed (#47009),1,0
+1edcd9743f9d14ddb04283263b02b143193c8d62,2026-12-08T18:33:13+00:00,2026-12-08T18:33:13+00:00,29,26,3144,95,False,1,feat(mcp): add duplicate_chart and preserve Mixed chart settings on update (#47081),2,1
+0f384d80998d13aed9a34319ffe53b34397a0603,2026-12-09T22:22:27+00:00,2026-12-09T22:22:27+00:00,5,5,192,15,False,1,refactor(sql): scan stored expressions in linear time (#47112),1,1
+9b48e5a3812b39b98ae624ba7894cf03f08777a6,2026-12-10T04:41:08+00:00,2026-12-10T04:41:08+00:00,7,6,873,0,False,1,feat(cli): add superset doctor to check cache configuration (#47120),2,2
+e9ce921f44eea52839f7196b4b74482d424c5755,2026-12-10T07:08:06+00:00,2026-12-10T07:08:06+00:00,9,5,373,2,False,1,feat(tags): show viewers and last modified on the tag entities page (#47049),1,0
+b9416f35393a30e77c3d301e0269de9fece5b824,2026-12-10T09:16:28+00:00,2026-12-10T09:16:28+00:00,29,26,3535,257,False,1,"feat(mcp): save chart copies from previews, metric replacement, and Mixed time fixes (#47232)",2,1
+06718572fe4bad31f90f427d6c9aa9877ea7fb24,2026-12-10T21:19:54+00:00,2026-12-10T21:19:54+00:00,26,24,3181,12,False,1,feat(mcp): list and restore chart and dashboard versions (#47109),5,5
+0d61e24e55d5d66d52668520422f0fff06099dcd,2026-12-10T23:35:43+00:00,2026-12-10T23:35:43+00:00,5,5,259,81,False,1,fix(sql): register cancellation listeners at startup to stop the deque mutation race (#46933),1,0
+765400d13415afff5190a024b1cae2a23d7d8a40,2026-12-11T18:13:26+00:00,2026-12-11T18:13:26+00:00,10,10,3173,25,False,1,feat(excel): export Explore conditional formatting as native Excel rules (#44664),2,2
+9a780c8c283a6bb65a8b5040062487726aa3597a,2026-12-12T01:50:32+00:00,2026-12-12T01:50:32+00:00,4,4,454,56,False,1,fix(versioning): opening a dashboard no longer stores a version (#47323),1,0
+6641fe7c50434c537ea2cbb5e6e5985f924ba990,2026-12-12T01:51:18+00:00,2026-12-12T01:51:18+00:00,110,81,7659,1403,False,1,feat(semantic-layer): select time grains as query parameters (#46281),0,1
+598fa8fd3fcd5160bf31d275eab5e2cd48e80863,2026-12-12T17:08:30+00:00,2026-12-12T17:08:30+00:00,21,17,2426,85,False,1,feat(mcp): place and move dashboard charts and text tiles (#47240),1,1
+390d3d070d907295935ebdb51a64f1c955c13d3a,2026-12-12T20:59:36+00:00,2026-12-12T20:59:36+00:00,8,3,1963,933,False,1,feat(dbspec): add Cloudflare Workers Analytics Engine support (#46877),1,1
+b2cc2bc99c44379670522b63032de661e4521b03,2026-12-12T23:48:54+00:00,2026-12-12T23:48:54+00:00,47,7,4402,109,False,1,feat(dashboard): preserve active tabs with readable URL names (#47128),1,1
+674f94ac3d50e1963c6bcf126df4c96af7715591,2026-12-15T08:22:44+00:00,2026-12-15T08:22:44+00:00,15,13,369,19,False,1,feat(mcp): add get_chart_performance with the effective cache timeout (#47185),1,1

@@ -1,0 +1,137 @@
+test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
+libcloud/test/common/test_aliyun.py,libcloud/common/aliyun.py,linked,same_name,file,True,,
+libcloud/test/common/test_aws.py,libcloud/common/aws.py,linked,same_name,file,True,,
+libcloud/test/common/test_azure.py,libcloud/common/azure.py,linked,same_name,file,True,,
+libcloud/test/common/test_base.py,libcloud/common/base.py,linked,same_name,file,True,,
+libcloud/test/common/test_base_driver.py,libcloud/common/base.py,linked,drop_last_word,file,True,,
+libcloud/test/common/test_cloudstack.py,libcloud/common/cloudstack.py,linked,same_name,file,True,,
+libcloud/test/common/test_digitalocean_v2.py,libcloud/common/digitalocean.py,linked,drop_last_word,file,True,,
+libcloud/test/common/test_gandi.py,libcloud/common/gandi.py,linked,same_name,file,False,,
+libcloud/test/common/test_gandi_live.py,libcloud/common/gandi_live.py,linked,same_name,file,False,,
+libcloud/test/common/test_google.py,libcloud/common/google.py,linked,same_name,file,True,,
+libcloud/test/common/test_kubernetes.py,libcloud/common/kubernetes.py,linked,same_name,file,True,,
+libcloud/test/common/test_nfsn.py,libcloud/common/nfsn.py,linked,same_name,file,True,,
+libcloud/test/common/test_openstack.py,libcloud/common/openstack.py,linked,same_name,file,True,,
+libcloud/test/common/test_openstack_identity.py,libcloud/common/openstack_identity.py,linked,same_name,file,True,,
+libcloud/test/common/test_osc.py,libcloud/common/osc.py,linked,same_name,file,True,,
+libcloud/test/common/test_ovh.py,libcloud/common/ovh.py,linked,same_name,file,False,,
+libcloud/test/common/test_retry_limit.py,libcloud/utils/retry.py,linked,drop_last_word,file,True,,
+libcloud/test/common/test_types.py,libcloud/common/types.py,linked,same_name,file,True,,
+libcloud/test/common/test_upcloud.py,libcloud/common/upcloud.py,linked,same_name,file,True,,
+libcloud/test/compute/test_abiquo.py,libcloud/compute/drivers/abiquo.py,linked,similar_name,file,True,"libcloud/compute/drivers/abiquo.py (calls 10, name 1.0); libcloud/common/abiquo.py (calls 3, name 1.0)",same_name: several modules fit 'abiquo'
+libcloud/test/compute/test_auroracompute.py,libcloud/compute/drivers/auroracompute.py,linked,same_name,file,True,,
+libcloud/test/compute/test_azure.py,,ambiguous,,,,"libcloud/compute/providers.py (calls 1, name 0.29); libcloud/security.py (calls 0, name 0.31)",same_name: several modules fit 'azure'; no similar name (best libcloud/security.py 0.31); most called libcloud/compute/providers.py (1 calls)
+libcloud/test/compute/test_azure_arm.py,libcloud/compute/drivers/azure_arm.py,linked,similar_name,file,True,"libcloud/compute/drivers/azure_arm.py (calls 12, name 1.0); libcloud/common/exceptions.py (calls 1, name 0.11); libcloud/compute/providers.py (calls 1, name 0.33); libcloud/utils/iso8601.py (calls 0, name 0.0)",same_name: several modules fit 'azure_arm'
+libcloud/test/compute/test_base.py,libcloud/compute/base.py,linked,same_name,file,True,,
+libcloud/test/compute/test_brightbox.py,libcloud/compute/drivers/brightbox.py,linked,similar_name,file,True,"libcloud/compute/drivers/brightbox.py (calls 3, name 1.0)",same_name: several modules fit 'brightbox'
+libcloud/test/compute/test_cloudscale.py,libcloud/compute/drivers/cloudscale.py,linked,same_name,file,True,,
+libcloud/test/compute/test_cloudsigma_v1_0.py,libcloud/compute/drivers/cloudsigma.py,linked,similar_name,file,True,"libcloud/utils/misc.py (calls 4, name 0.11); libcloud/compute/drivers/cloudsigma.py (calls 0, name 0.8)",drop_last_word: several modules fit 'cloudsigma'
+libcloud/test/compute/test_cloudsigma_v2_0.py,libcloud/compute/drivers/cloudsigma.py,linked,similar_name,file,True,"libcloud/compute/drivers/cloudsigma.py (calls 0, name 0.8)",drop_last_word: several modules fit 'cloudsigma'
+libcloud/test/compute/test_cloudstack.py,libcloud/compute/drivers/cloudstack.py,linked,similar_name,file,True,"libcloud/compute/drivers/cloudstack.py (calls 3, name 1.0); libcloud/compute/providers.py (calls 2, name 0.32)",same_name: several modules fit 'cloudstack'
+libcloud/test/compute/test_deployment.py,libcloud/compute/deployment.py,linked,same_name,file,True,,
+libcloud/test/compute/test_digitalocean_v2.py,libcloud/compute/drivers/digitalocean.py,linked,similar_name,file,True,"libcloud/compute/drivers/digitalocean.py (calls 1, name 0.89); libcloud/common/digitalocean.py (calls 0, name 0.89); libcloud/http.py (calls 0, name 0.11); libcloud/utils/iso8601.py (calls 0, name 0.18)",drop_last_word: several modules fit 'digitalocean'
+libcloud/test/compute/test_dimensiondata_v2_3.py,libcloud/common/dimensiondata.py,linked,similar_name,file,True,"libcloud/utils/xml.py (calls 47, name 0.1); libcloud/common/dimensiondata.py (calls 38, name 0.84); libcloud/compute/drivers/dimensiondata.py (calls 8, name 0.84)",drop_last_word: several modules fit 'dimensiondata'
+libcloud/test/compute/test_ec2.py,libcloud/compute/drivers/ec2.py,linked,same_name,file,True,,
+libcloud/test/compute/test_ecs.py,libcloud/compute/drivers/ecs.py,linked,similar_name,file,True,"libcloud/compute/drivers/ecs.py (calls 1, name 1.0)",same_name: several modules fit 'ecs'
+libcloud/test/compute/test_equinixmetal.py,libcloud/compute/drivers/equinixmetal.py,linked,same_name,file,True,,
+libcloud/test/compute/test_exoscale.py,libcloud/compute/drivers/exoscale.py,linked,same_name,file,True,,
+libcloud/test/compute/test_gandi.py,libcloud/compute/drivers/gandi.py,linked,similar_name,file,True,"libcloud/compute/drivers/gandi.py (calls 2, name 1.0); libcloud/common/gandi.py (calls 0, name 1.0)",same_name: several modules fit 'gandi'
+libcloud/test/compute/test_gce.py,libcloud/compute/drivers/gce.py,linked,similar_name,file,True,"libcloud/compute/drivers/gce.py (calls 7, name 1.0); libcloud/common/google.py (calls 0, name 0.44)",same_name: several modules fit 'gce'
+libcloud/test/compute/test_gig_g8.py,libcloud/common/gig_g8.py,linked,similar_name,file,True,"libcloud/common/gig_g8.py (calls 2, name 1.0); libcloud/compute/drivers/gig_g8.py (calls 1, name 1.0)",same_name: several modules fit 'gig_g8'
+libcloud/test/compute/test_gridscale.py,libcloud/compute/drivers/gridscale.py,linked,similar_name,file,True,"libcloud/compute/drivers/gridscale.py (calls 1, name 1.0); libcloud/utils/iso8601.py (calls 0, name 0.25)",same_name: several modules fit 'gridscale'
+libcloud/test/compute/test_ikoula.py,libcloud/compute/drivers/ikoula.py,linked,same_name,file,True,,
+libcloud/test/compute/test_kamatera.py,libcloud/compute/drivers/kamatera.py,linked,same_name,file,True,,
+libcloud/test/compute/test_ktucloud.py,libcloud/compute/drivers/ktucloud.py,linked,similar_name,file,True,"libcloud/compute/drivers/ktucloud.py (calls 1, name 1.0)",same_name: several modules fit 'ktucloud'
+libcloud/test/compute/test_kubevirt.py,libcloud/compute/drivers/kubevirt.py,linked,same_name,file,True,,
+libcloud/test/compute/test_libvirt_driver.py,libcloud/compute/drivers/libvirt_driver.py,linked,same_name,file,True,,
+libcloud/test/compute/test_linode_v4.py,libcloud/common/linode.py,linked,similar_name,file,True,"libcloud/common/linode.py (calls 2, name 0.8); libcloud/compute/drivers/linode.py (calls 1, name 0.8)",drop_last_word: several modules fit 'linode'
+libcloud/test/compute/test_maxihost.py,libcloud/compute/drivers/maxihost.py,linked,similar_name,file,True,"libcloud/compute/drivers/maxihost.py (calls 1, name 1.0)",same_name: several modules fit 'maxihost'
+libcloud/test/compute/test_ntta.py,libcloud/compute/drivers/ntta.py,linked,same_name,file,True,,
+libcloud/test/compute/test_nttcis.py,libcloud/compute/drivers/nttcis.py,linked,similar_name,file,True,"libcloud/utils/xml.py (calls 47, name 0.0); libcloud/compute/drivers/nttcis.py (calls 8, name 1.0); libcloud/common/nttcis.py (calls 6, name 1.0)",same_name: several modules fit 'nttcis'
+libcloud/test/compute/test_onapp.py,libcloud/compute/drivers/onapp.py,linked,similar_name,file,True,"libcloud/compute/drivers/onapp.py (calls 1, name 1.0)",same_name: several modules fit 'onapp'
+libcloud/test/compute/test_opennebula.py,libcloud/compute/drivers/opennebula.py,linked,same_name,file,True,,
+libcloud/test/compute/test_openstack.py,libcloud/compute/drivers/openstack.py,linked,similar_name,file,True,"libcloud/compute/drivers/openstack.py (calls 25, name 1.0); libcloud/pricing.py (calls 5, name 0.25); libcloud/compute/providers.py (calls 3, name 0.33); libcloud/common/base.py (calls 0, name 0.15); libcloud/common/exceptions.py (calls 0, name 0.32); libcloud/common/openstack_identity.py (calls 0, name 0.67); libcloud/utils/iso8601.py (calls 0, name 0.12)",same_name: several modules fit 'openstack'
+libcloud/test/compute/test_outscale.py,libcloud/compute/drivers/outscale.py,linked,same_name,file,True,,
+libcloud/test/compute/test_ovh.py,libcloud/compute/drivers/ovh.py,linked,similar_name,file,True,"libcloud/compute/drivers/ovh.py (calls 8, name 1.0); libcloud/common/exceptions.py (calls 1, name 0.15); libcloud/http.py (calls 0, name 0.29)",same_name: several modules fit 'ovh'
+libcloud/test/compute/test_rackspace.py,libcloud/compute/drivers/rackspace.py,linked,similar_name,file,True,"libcloud/compute/providers.py (calls 1, name 0.22); libcloud/pricing.py (calls 1, name 0.25); libcloud/compute/drivers/rackspace.py (calls 0, name 1.0)",same_name: several modules fit 'rackspace'
+libcloud/test/compute/test_rimuhosting.py,libcloud/compute/drivers/rimuhosting.py,linked,same_name,file,True,,
+libcloud/test/compute/test_scaleway.py,libcloud/compute/drivers/scaleway.py,linked,similar_name,file,True,"libcloud/compute/drivers/scaleway.py (calls 1, name 1.0); libcloud/common/exceptions.py (calls 0, name 0.11); libcloud/utils/iso8601.py (calls 0, name 0.13)",same_name: several modules fit 'scaleway'
+libcloud/test/compute/test_ssh_client.py,libcloud/compute/ssh.py,linked,drop_last_word,file,True,,
+libcloud/test/compute/test_types.py,libcloud/compute/types.py,linked,same_name,file,True,,
+libcloud/test/compute/test_upcloud.py,libcloud/compute/drivers/upcloud.py,linked,similar_name,file,True,"libcloud/compute/drivers/upcloud.py (calls 4, name 1.0); libcloud/compute/providers.py (calls 1, name 0.38)",same_name: several modules fit 'upcloud'
+libcloud/test/compute/test_vcl.py,libcloud/compute/drivers/vcl.py,linked,same_name,file,True,,
+libcloud/test/compute/test_vcloud.py,libcloud/compute/drivers/vcloud.py,linked,same_name,file,True,,
+libcloud/test/compute/test_vpsnet.py,libcloud/compute/drivers/vpsnet.py,linked,same_name,file,True,,
+libcloud/test/compute/test_vsphere.py,libcloud/compute/drivers/vsphere.py,linked,same_name,file,True,,
+libcloud/test/compute/test_vultr.py,libcloud/compute/drivers/vultr.py,linked,similar_name,file,True,"libcloud/compute/drivers/vultr.py (calls 1, name 1.0)",same_name: several modules fit 'vultr'
+libcloud/test/compute/test_vultr_v2.py,libcloud/compute/drivers/vultr.py,linked,similar_name,file,True,"libcloud/compute/drivers/vultr.py (calls 1, name 0.77); libcloud/common/vultr.py (calls 0, name 0.77)",drop_last_word: several modules fit 'vultr'
+libcloud/test/container/test_docker.py,libcloud/container/drivers/docker.py,linked,similar_name,file,True,"libcloud/container/drivers/docker.py (calls 1, name 1.0); libcloud/container/base.py (calls 0, name 0.2)",same_name: several modules fit 'docker'
+libcloud/test/container/test_docker_utils.py,libcloud/container/utils/docker.py,linked,similar_name,file,True,"libcloud/container/utils/docker.py (calls 1, name 0.67)",drop_last_word: several modules fit 'docker'
+libcloud/test/container/test_ecs.py,libcloud/container/drivers/ecs.py,linked,similar_name,file,True,"libcloud/container/base.py (calls 5, name 0.29); libcloud/container/drivers/ecs.py (calls 1, name 1.0); libcloud/container/utils/docker.py (calls 0, name 0.22)",same_name: several modules fit 'ecs'
+libcloud/test/container/test_gke.py,libcloud/container/drivers/gke.py,linked,same_name,file,True,,
+libcloud/test/container/test_kubernetes.py,libcloud/container/drivers/kubernetes.py,linked,similar_name,file,True,"libcloud/container/drivers/kubernetes.py (calls 33, name 1.0); libcloud/container/base.py (calls 1, name 0.29)",same_name: several modules fit 'kubernetes'
+libcloud/test/container/test_lxd.py,libcloud/container/drivers/lxd.py,linked,same_name,file,True,,
+libcloud/test/container/test_rancher.py,libcloud/container/drivers/rancher.py,linked,same_name,file,True,,
+libcloud/test/dns/test_auroradns.py,libcloud/dns/drivers/auroradns.py,linked,same_name,file,True,,
+libcloud/test/dns/test_base.py,libcloud/dns/base.py,linked,same_name,file,True,,
+libcloud/test/dns/test_buddyns.py,libcloud/common/buddyns.py,linked,similar_name,file,True,"libcloud/common/buddyns.py (calls 4, name 1.0); libcloud/dns/drivers/buddyns.py (calls 1, name 1.0)",same_name: several modules fit 'buddyns'
+libcloud/test/dns/test_cloudflare.py,libcloud/dns/drivers/cloudflare.py,linked,same_name,file,True,,
+libcloud/test/dns/test_digitalocean.py,libcloud/dns/drivers/digitalocean.py,linked,similar_name,file,True,"libcloud/dns/drivers/digitalocean.py (calls 1, name 1.0); libcloud/common/digitalocean.py (calls 0, name 1.0); libcloud/http.py (calls 0, name 0.12)",same_name: several modules fit 'digitalocean'
+libcloud/test/dns/test_dnsimple.py,libcloud/dns/drivers/dnsimple.py,linked,similar_name,file,True,"libcloud/dns/drivers/dnsimple.py (calls 1, name 1.0)",same_name: several modules fit 'dnsimple'
+libcloud/test/dns/test_dnspod.py,libcloud/common/dnspod.py,linked,similar_name,file,True,"libcloud/common/dnspod.py (calls 4, name 1.0); libcloud/dns/drivers/dnspod.py (calls 1, name 1.0)",same_name: several modules fit 'dnspod'
+libcloud/test/dns/test_durabledns.py,libcloud/dns/drivers/durabledns.py,linked,similar_name,file,True,"libcloud/dns/drivers/durabledns.py (calls 4, name 1.0)",same_name: several modules fit 'durabledns'
+libcloud/test/dns/test_gandi.py,libcloud/dns/drivers/gandi.py,linked,similar_name,file,True,"libcloud/dns/drivers/gandi.py (calls 1, name 1.0)",same_name: several modules fit 'gandi'
+libcloud/test/dns/test_gandi_live.py,libcloud/dns/drivers/gandi_live.py,linked,similar_name,file,True,"libcloud/dns/drivers/gandi_live.py (calls 1, name 1.0); libcloud/common/gandi_live.py (calls 0, name 1.0)",same_name: several modules fit 'gandi_live'
+libcloud/test/dns/test_godaddy.py,libcloud/dns/drivers/godaddy.py,linked,same_name,file,True,,
+libcloud/test/dns/test_google.py,libcloud/dns/drivers/google.py,linked,similar_name,file,True,"libcloud/dns/drivers/google.py (calls 1, name 1.0); libcloud/common/google.py (calls 0, name 1.0)",same_name: several modules fit 'google'
+libcloud/test/dns/test_linode_v4.py,libcloud/dns/drivers/linode.py,linked,similar_name,file,True,"libcloud/dns/drivers/linode.py (calls 1, name 0.8)",drop_last_word: several modules fit 'linode'
+libcloud/test/dns/test_liquidweb.py,libcloud/dns/drivers/liquidweb.py,linked,similar_name,file,True,"libcloud/dns/drivers/liquidweb.py (calls 1, name 1.0)",same_name: several modules fit 'liquidweb'
+libcloud/test/dns/test_luadns.py,libcloud/common/luadns.py,linked,similar_name,file,True,"libcloud/common/luadns.py (calls 4, name 1.0); libcloud/dns/drivers/luadns.py (calls 1, name 1.0)",same_name: several modules fit 'luadns'
+libcloud/test/dns/test_nfsn.py,libcloud/dns/drivers/nfsn.py,linked,similar_name,file,True,"libcloud/dns/drivers/nfsn.py (calls 1, name 1.0)",same_name: several modules fit 'nfsn'
+libcloud/test/dns/test_nsone.py,libcloud/common/nsone.py,linked,similar_name,file,True,"libcloud/common/nsone.py (calls 4, name 1.0); libcloud/dns/drivers/nsone.py (calls 1, name 1.0)",same_name: several modules fit 'nsone'
+libcloud/test/dns/test_onapp.py,libcloud/dns/drivers/onapp.py,linked,similar_name,file,True,"libcloud/dns/drivers/onapp.py (calls 1, name 1.0); libcloud/common/exceptions.py (calls 0, name 0.27)",same_name: several modules fit 'onapp'
+libcloud/test/dns/test_pointdns.py,libcloud/dns/drivers/pointdns.py,linked,similar_name,file,True,"libcloud/dns/drivers/pointdns.py (calls 1, name 1.0)",same_name: several modules fit 'pointdns'
+libcloud/test/dns/test_powerdns.py,libcloud/dns/drivers/powerdns.py,linked,same_name,file,True,,
+libcloud/test/dns/test_rackspace.py,libcloud/dns/drivers/rackspace.py,linked,similar_name,file,True,"libcloud/loadbalancer/base.py (calls 1, name 0.46); libcloud/dns/drivers/rackspace.py (calls 0, name 1.0)",same_name: several modules fit 'rackspace'
+libcloud/test/dns/test_rcodezero.py,libcloud/dns/drivers/rcodezero.py,linked,same_name,file,True,,
+libcloud/test/dns/test_route53.py,libcloud/dns/drivers/route53.py,linked,same_name,file,True,,
+libcloud/test/dns/test_vultr.py,libcloud/dns/drivers/vultr.py,linked,similar_name,file,True,"libcloud/dns/drivers/vultr.py (calls 1, name 1.0)",same_name: several modules fit 'vultr'
+libcloud/test/dns/test_vultr_v2.py,libcloud/dns/drivers/vultr.py,linked,similar_name,file,True,"libcloud/dns/drivers/vultr.py (calls 1, name 0.77)",drop_last_word: several modules fit 'vultr'
+libcloud/test/dns/test_worldwidedns.py,libcloud/dns/drivers/worldwidedns.py,linked,similar_name,file,True,"libcloud/dns/drivers/worldwidedns.py (calls 1, name 1.0); libcloud/common/worldwidedns.py (calls 0, name 1.0)",same_name: several modules fit 'worldwidedns'
+libcloud/test/dns/test_zerigo.py,libcloud/dns/drivers/zerigo.py,linked,same_name,file,True,,
+libcloud/test/dns/test_zonomi.py,libcloud/dns/drivers/zonomi.py,linked,similar_name,file,True,"libcloud/dns/drivers/zonomi.py (calls 1, name 1.0)",same_name: several modules fit 'zonomi'
+libcloud/test/loadbalancer/test_alb.py,libcloud/loadbalancer/drivers/alb.py,linked,same_name,file,True,,
+libcloud/test/loadbalancer/test_brightbox.py,libcloud/loadbalancer/drivers/brightbox.py,linked,similar_name,file,True,"libcloud/loadbalancer/base.py (calls 3, name 0.15); libcloud/loadbalancer/drivers/brightbox.py (calls 1, name 1.0); libcloud/loadbalancer/types.py (calls 0, name 0.14)",same_name: several modules fit 'brightbox'
+libcloud/test/loadbalancer/test_cloudstack.py,libcloud/loadbalancer/drivers/cloudstack.py,linked,similar_name,file,True,"libcloud/loadbalancer/base.py (calls 3, name 0.14); libcloud/loadbalancer/drivers/cloudstack.py (calls 1, name 1.0); libcloud/loadbalancer/providers.py (calls 1, name 0.32); libcloud/loadbalancer/types.py (calls 0, name 0.13)",same_name: several modules fit 'cloudstack'
+libcloud/test/loadbalancer/test_elb.py,libcloud/loadbalancer/drivers/elb.py,linked,same_name,file,True,,
+libcloud/test/loadbalancer/test_gce.py,libcloud/loadbalancer/drivers/gce.py,linked,similar_name,file,True,"libcloud/loadbalancer/drivers/gce.py (calls 1, name 1.0); libcloud/common/google.py (calls 0, name 0.44); libcloud/compute/drivers/gce.py (calls 0, name 1.0)",same_name: several modules fit 'gce'
+libcloud/test/loadbalancer/test_ninefold.py,,ambiguous,,,,"libcloud/loadbalancer/providers.py (calls 1, name 0.24); libcloud/loadbalancer/types.py (calls 0, name 0.15)",same_name: several modules fit 'ninefold'; no similar name (best libcloud/loadbalancer/providers.py 0.24); most called libcloud/loadbalancer/providers.py (1 calls)
+libcloud/test/loadbalancer/test_nttcis.py,libcloud/common/nttcis.py,linked,similar_name,file,True,"libcloud/loadbalancer/base.py (calls 9, name 0.2); libcloud/common/nttcis.py (calls 8, name 1.0); libcloud/loadbalancer/drivers/nttcis.py (calls 2, name 1.0); libcloud/loadbalancer/types.py (calls 0, name 0.36)",same_name: several modules fit 'nttcis'
+libcloud/test/loadbalancer/test_rackspace.py,libcloud/loadbalancer/drivers/rackspace.py,linked,similar_name,file,True,"libcloud/loadbalancer/drivers/rackspace.py (calls 22, name 1.0); libcloud/loadbalancer/base.py (calls 20, name 0.46); libcloud/loadbalancer/types.py (calls 0, name 0.14)",same_name: several modules fit 'rackspace'
+libcloud/test/loadbalancer/test_slb.py,libcloud/loadbalancer/drivers/slb.py,linked,same_name,file,True,,
+libcloud/test/storage/test_atmos.py,libcloud/storage/drivers/atmos.py,linked,same_name,file,True,,
+libcloud/test/storage/test_aurora.py,libcloud/storage/drivers/auroraobjects.py,linked,similar_name,file,True,"libcloud/storage/drivers/auroraobjects.py (calls 0, name 0.63)",no name rule fits
+libcloud/test/storage/test_azure_blobs.py,libcloud/storage/drivers/azure_blobs.py,linked,same_name,file,True,,
+libcloud/test/storage/test_backblaze_b2.py,libcloud/storage/drivers/backblaze_b2.py,linked,same_name,file,True,,
+libcloud/test/storage/test_base.py,libcloud/storage/base.py,linked,same_name,file,True,,
+libcloud/test/storage/test_cloudfiles.py,libcloud/storage/drivers/cloudfiles.py,linked,same_name,file,True,,
+libcloud/test/storage/test_digitalocean_spaces.py,libcloud/storage/drivers/digitalocean_spaces.py,linked,same_name,file,True,,
+libcloud/test/storage/test_dummy.py,libcloud/storage/drivers/dummy.py,linked,similar_name,file,True,"libcloud/storage/drivers/dummy.py (calls 1, name 1.0)",same_name: several modules fit 'dummy'
+libcloud/test/storage/test_google_storage.py,libcloud/storage/drivers/google_storage.py,linked,same_name,file,True,,
+libcloud/test/storage/test_local.py,libcloud/storage/drivers/local.py,linked,same_name,file,True,,
+libcloud/test/storage/test_minio.py,libcloud/storage/drivers/minio.py,linked,same_name,file,True,,
+libcloud/test/storage/test_ninefold.py,libcloud/storage/drivers/ninefold.py,linked,similar_name,file,True,"libcloud/storage/drivers/ninefold.py (calls 1, name 1.0)",same_name: several modules fit 'ninefold'
+libcloud/test/storage/test_oss.py,libcloud/storage/drivers/oss.py,linked,same_name,file,True,,
+libcloud/test/storage/test_ovh.py,libcloud/storage/drivers/ovh.py,linked,similar_name,file,True,"libcloud/storage/drivers/ovh.py (calls 0, name 1.0); libcloud/storage/drivers/s3.py (calls 0, name 0.0)",same_name: several modules fit 'ovh'
+libcloud/test/storage/test_rgw.py,libcloud/storage/drivers/rgw.py,linked,same_name,file,True,,
+libcloud/test/storage/test_s3.py,libcloud/storage/drivers/s3.py,linked,same_name,file,True,,
+libcloud/test/storage/test_scaleway.py,libcloud/storage/drivers/scaleway.py,linked,similar_name,file,True,"libcloud/storage/drivers/s3.py (calls 0, name 0.2); libcloud/storage/drivers/scaleway.py (calls 0, name 1.0)",same_name: several modules fit 'scaleway'
+libcloud/test/test_connection.py,libcloud/utils/connection.py,linked,same_name,file,False,,
+libcloud/test/test_file_fixtures.py,,unmatched,,,,"libcloud/common/base.py (calls 1, name 0.12)",no name rule fits; no similar name (best libcloud/common/base.py 0.12); most called libcloud/common/base.py (1 calls)
+libcloud/test/test_http.py,libcloud/http.py,linked,same_name,file,True,,
+libcloud/test/test_init.py,libcloud/__init__.py,linked,test_init,package,True,,
+libcloud/test/test_logging_connection.py,libcloud/utils/loggingconnection.py,linked,similar_name,file,True,"libcloud/utils/loggingconnection.py (calls 4, name 0.97); libcloud/__init__.py (calls 3, name 0.15); libcloud/common/base.py (calls 3, name 0.09); libcloud/http.py (calls 0, name 0.09)","drop_last_word: found libcloud/utils/logging.py, but the test does not import it"
+libcloud/test/test_pricing.py,libcloud/pricing.py,linked,same_name,file,True,,
+libcloud/test/test_response_classes.py,,unmatched,,,,"libcloud/common/base.py (calls 7, name 0.2); libcloud/http.py (calls 1, name 0.1)",no name rule fits; no similar name (best libcloud/common/base.py 0.2); most called libcloud/common/base.py (7 calls)
+libcloud/test/test_types.py,,ambiguous,,,,,same_name: several modules fit 'types'; no candidate: the 1 imported modules are all helpers
+libcloud/test/test_utils.py,libcloud/utils/__init__.py,linked,same_name,package,False,,

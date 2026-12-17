@@ -91,9 +91,13 @@ def list_files(repo, src_dirs, test_dirs, patterns, exclude_dirs):
             tests.append(path)
 
     test_set = set(tests)
+    # a test folder INSIDE a source folder (libcloud: libcloud/test in libcloud) holds test helpers, not modules;
+    # a test folder that is also a source folder (Beam: tests next to the code) keeps its modules
+    helper_dirs = [t for t in test_dirs if not any(is_excluded(s, [t]) for s in src_dirs)]
     modules = []
     for path in git(repo, "ls-tree", "-r", "--name-only", "HEAD", "--", *src_dirs).splitlines():
-        if path.endswith(".py") and path not in test_set and not is_excluded(path, exclude_dirs):
+        if (path.endswith(".py") and path not in test_set and not is_excluded(path, exclude_dirs)
+                and not is_excluded(path, helper_dirs)):
             modules.append(path)
 
     return sorted(tests), sorted(modules)

@@ -1,44 +1,61 @@
-# Vic · RQ1 mining: PyIceberg and Airflow
+# Vic · RQ1 mining: 5 Apache Python repositories
 
 `scripts/mine.py` answers RQ1 for one repository: **is each Python test file created before, in the same commit as, or after
 the module it tests?** `scripts/analyse.py` adds the runs up per repository and makes the tables and figures.
-Mined so far: Apache PyIceberg (HEAD `c7f78348`) and Apache Airflow (HEAD `3d1c1143`, its four Breeze unit-test groups).
+`scripts/validate.py` samples pairs and checks whether each test imports its module and re-runs the Git commands.
+
+Mined repositories (all at freeze date **16 December 2026**):
+
+| Repository | Clone | HEAD | Commits | Merges | Test files | Pairs |
+|---|---|---|---|---|---|---|
+| PyIceberg | `iceberg-python` | `41b37e9f` | 3,480 | 0 | 92 | 78 |
+| Airflow | `airflow` | `97004ce7` | 44,093 | 1,116 | 2,057 | 1,850 |
+| Superset | `superset` | `a7cfda2e` | 25,418 | 204 | 1,174 | 739 |
+| Burr | `burr` | `d24be40a` | 1,066 | 8 | 42 | 25 |
+| libcloud | `libcloud` | `590aaf2b` | 10,704 | 1,333 | 136 | 131 |
 
 ```
 Vic/
 ├── README.md
 ├── scripts/
 │   ├── mine.py          one run = one repository (or one test group): steps 1-7 below, writes 4 CSVs
-│   └── analyse.py       all runs -> summary table, stage counts, left-out list, figures
+│   ├── analyse.py       all runs -> summary table, stage counts, left-out list, figures
+│   └── validate.py      sample pairs, check linking + labelling
 ├── data/
 │   ├── repo_info.csv                       HEAD, commit and merge counts per clone
 │   ├── pyiceberg_{links,history,commits,pairs}.csv
 │   ├── airflow_{core,task_sdk,ctl,providers}_{links,history,commits,pairs}.csv
+│   ├── superset_{unit,core}_{links,history,commits,pairs}.csv
+│   ├── burr_{links,history,commits,pairs}.csv
+│   ├── libcloud_{links,history,commits,pairs}.csv
 │   ├── summary_by_repo.csv                 one row per repository (numbers for the results table)
 │   ├── stage_counts.csv                    files kept / left out at every step, with the flag that marks them
 │   └── filtered_out.csv                    every file of the test folders that is not in a pair, with its flag
 ├── figures/             (png + pdf)
-    ├── rq1_linking      test files linked by name / by code / not linked
-    ├── rq1_order        test-module pairs: before / same / after
-    ├── rq1_order_pr     main-branch order vs order with the PR detail
-    └── stage_counts     the method as a flow diagram with the counts and flags of every step
+│   ├── rq1_linking      test files linked by name / by code / not linked
+│   ├── rq1_order        test-module pairs: before / same / after
+│   ├── rq1_order_pr     main-branch order vs order with the PR detail
+│   └── stage_counts     the method as a flow diagram with the counts and flags of every step
 └── results/             earlier runs (6-7 Dec: PyIceberg before step 3.2, Airflow core trial); kept because
                          MATCH.md links to them. Current numbers are in data/.
 ```
 
-## Results so far
+## Results (16 December 2026)
 
 | Repository | Test files | Linked (pairs) | before | same | after | with PR detail: before / same / after |
 |---|---|---|---|---|---|---|
-| PyIceberg | 90 | 77 | 1 (1%) | 51 (66%) | 25 (32%) | 1 / 48 / 28 |
-| Airflow | 1,987 | 1,864 | 269 (14%) | 1,214 (65%) | 381 (20%) | 278 / 1,001 / 585 |
+| PyIceberg | 92 | 78 | 1 (1%) | 50 (64%) | 27 (35%) | 1 / 47 / 30 |
+| Airflow | 2,057 | 1,850 | 277 (15%) | 1,199 (65%) | 374 (20%) | 286 / 984 / 580 |
+| Superset | 1,174 | 739 | 6 (1%) | 333 (45%) | 400 (54%) | 10 / 271 / 458 |
+| Burr | 42 | 25 | 0 (0%) | 13 (52%) | 12 (48%) | 0 / 13 / 12 |
+| libcloud | 136 | 131 | 3 (2%) | 70 (53%) | 56 (43%) | 3 / 70 / 56 (+1 unclear, 1 missing) |
 
 Read with care:
-- PyIceberg: 50 of 77 pairs are in history copied from the old apache/iceberg monorepo (`transplant`); without them 1 / 19 / 7.
-- Airflow `before`: 190 of 269 have a moved-code hint. Most are the 2020 provider moves (AIP-21): the old module stayed as a
+- PyIceberg: 50 of 78 pairs are in history copied from the old apache/iceberg monorepo (`transplant`); without them 1 / 18 / 9.
+- Airflow `before`: 203 of 277 have a moved-code hint. Most are the 2020 provider moves (AIP-21): the old module stayed as a
   deprecation stub, so Git sees the provider module as a new file while the moved test keeps its old birth → a fake `before`.
-  Option for the group: copy detection (`git log -C`).
-- 62 links made by reading the code (step 3.2) and 124 linked tests that do not import their module need a hand check.
+- Superset: 435 test files (37%) could not be linked. The highest "after" share (54%) among the five repos.
+- Burr and libcloud: most `same` pairs could not be checked inside the PR (`no_pr`), because commits lack `(#N)` references.
 
 ## The method (group design) and where it is in mine.py
 
@@ -63,8 +80,15 @@ Python 3.12; run from the team repository root. `uv sync --locked` installs ever
 uv sync --locked && source .venv/bin/activate
 git clone https://github.com/apache/iceberg-python.git repos/iceberg-python
 git clone --single-branch --branch main --no-tags https://github.com/apache/airflow.git repos/airflow
-git -C repos/iceberg-python checkout c7f78348      # our HEADs, to get exactly our numbers
-git -C repos/airflow checkout 3d1c1143
+git clone --single-branch --branch master --no-tags https://github.com/apache/superset.git repos/superset
+git clone https://github.com/apache/burr.git repos/burr
+git clone https://github.com/apache/libcloud.git repos/libcloud
+# Check out our freeze-date HEADs to get exactly our numbers:
+git -C repos/iceberg-python checkout 41b37e9f
+git -C repos/airflow checkout 97004ce7
+git -C repos/superset checkout a7cfda2e
+git -C repos/burr checkout d24be40a
+git -C repos/libcloud checkout 590aaf2b
 ```
 
 **PyIceberg** (about 10 s):
@@ -87,14 +111,51 @@ M=../../Vic/scripts/mine.py; D=../../Vic/data
 out() { echo --links-out $D/airflow_$1_links.csv --history-out $D/airflow_$1_history.csv \
              --commits-out $D/airflow_$1_commits.csv --pairs-out $D/airflow_$1_pairs.csv; }
 run() { g=$1; shift; python3 $M --repo . --pattern 'test_*.py' --same-package --pr-order "$@" $(out $g); }
-run ctl      --src airflow-ctl/src/airflowctl  --tests airflow-ctl/tests/airflow_ctl
-run task_sdk --src task-sdk/src/airflow/sdk    --tests task-sdk/tests/task_sdk
-run core     --src airflow-core/src/airflow    --tests airflow-core/tests/unit \
+run ctl      --src airflow-ctl/src  --tests airflow-ctl/tests
+run task_sdk --src task-sdk/src/airflow/sdk  --tests task-sdk/tests
+run core     --src airflow-core/src  --tests airflow-core/tests/unit \
   --exclude airflow-core/tests/unit/_internals airflow-core/tests/unit/dags \
             airflow-core/tests/unit/dags_corrupted airflow-core/tests/unit/dags_with_system_exit
-run providers --src providers/*/src/airflow/providers providers/*/*/src/airflow/providers \
-  --tests providers/*/tests/unit providers/*/*/tests/unit
+run providers --src providers  --tests providers \
+  --exclude 'providers/*/tests/system' 'providers/*/*/tests/system' \
+            'providers/*/tests/integration' 'providers/*/*/tests/integration'
 cd ../..
+```
+
+**Superset**, two groups (CI: `superset-python-unittest.yml`). `--pattern` adds `*_tests.py` (Superset's pytest `python_files`).
+
+```bash
+python3 Vic/scripts/mine.py --repo repos/superset --src superset --tests tests/unit_tests \
+  --pattern 'test_*.py' '*_test.py' '*_tests.py' \
+  --links-out Vic/data/superset_unit_links.csv --history-out Vic/data/superset_unit_history.csv \
+  --commits-out Vic/data/superset_unit_commits.csv --pairs-out Vic/data/superset_unit_pairs.csv \
+  --pr-order
+
+python3 Vic/scripts/mine.py --repo repos/superset --src superset-core/src --tests superset-core/tests \
+  --pattern 'test_*.py' '*_test.py' '*_tests.py' \
+  --links-out Vic/data/superset_core_links.csv --history-out Vic/data/superset_core_history.csv \
+  --commits-out Vic/data/superset_core_commits.csv --pairs-out Vic/data/superset_core_pairs.csv \
+  --pr-order
+```
+
+**Burr** (CI: `python-package.yml`):
+
+```bash
+python3 Vic/scripts/mine.py --repo repos/burr --src burr --tests tests \
+  --exclude tests/integrations/persisters tests/integrations/test_bip0042_bedrock.py \
+  --links-out Vic/data/burr_links.csv --history-out Vic/data/burr_history.csv \
+  --commits-out Vic/data/burr_commits.csv --pairs-out Vic/data/burr_pairs.csv \
+  --pr-order
+```
+
+**libcloud** (pyproject `testpaths`; tox):
+
+```bash
+python3 Vic/scripts/mine.py --repo repos/libcloud --src libcloud --tests libcloud/test \
+  --exclude libcloud/test/benchmarks \
+  --links-out Vic/data/libcloud_links.csv --history-out Vic/data/libcloud_history.csv \
+  --commits-out Vic/data/libcloud_commits.csv --pairs-out Vic/data/libcloud_pairs.csv \
+  --pr-order
 ```
 
 **Tables and figures** (needs the clones for the step 1-2 counts; without them it writes only the summary and the bar charts):
@@ -117,7 +178,7 @@ To add a repository: add it to `REPOS` (output names) and `STEP1` (test folders,
 | `--same-package` | link a test only to modules of its own package (folders above the first `src/` or `tests/`) |
 | `--helper-share` | a module imported by more than this share of all test files is a helper, default 0.10 |
 | `--name-cutoff` | step 3.2 name similarity needed to link, default 0.6 |
-| `--coverage` | pytest-cov JSON with per-test contexts: step 3.2 first picks the module the test runs most (not used yet) |
+| `--coverage` | pytest-cov JSON with per-test contexts: step 3.2 first picks the module the test runs most (not used) |
 | `--fallback` | after 3.2 finds no similar name: `unmatched` (default) or `most_called` |
 | `--rename-threshold` | min % of content kept to count as a rename, default 50 (Git's default) |
 | `--copied-until` | last commit of copied (transplanted) history; PyIceberg: `b44b00a9` |
@@ -126,45 +187,6 @@ To add a repository: add it to `REPOS` (output names) and `STEP1` (test folders,
 | `--links-out`, `--history-out`, `--commits-out`, `--pairs-out` | where to save each CSV |
 
 After `--pr-order` the clone holds `refs/pr/*` labels: count commits with `git rev-list --count HEAD`, **never `--all`**.
-
-## Flags: what is left out, and why
-
-Every file in the test folders is either in a pair or in `data/filtered_out.csv`
-(PyIceberg 138 = 77 + 61; Airflow 4,312 = 1,864 + 2,448). `analyse.py` checks this on every run.
-
-| Step | Flag | Meaning | PyIceberg | Airflow |
-|---|---|---|---|---|
-| 1 | `not_python` | not a Python file (test data) | 14 | 235 |
-| 1 | `skipped_folder` | in a folder the unit tests skip (detail: integration, benchmark, notebooks, system, test DAGs) | 29 | 1,057 |
-| 2 | `init_file` | `__init__.py` | 0 | 841 |
-| 2 | `conftest` | `conftest.py` | 1 | 143 |
-| 2 | `not_test_name` | other file not named like a test (helpers, mocks) | 4 | 49 |
-| 3.2 | `only_helpers` | imports only helper modules | 2 | 16 |
-| 3.2 | `imports_none` | imports no module it can link to | 0 | 33 |
-| 3.2 | `no_similar_name` | best name similarity < 0.6 | 11 | 74 |
-
-For step 3.2 rows the detail column also gives `link_status` (`unmatched` / `ambiguous`), why step 3.1 passed the test on
-(`no_name_rule`, `several_fit`, `not_imported`) and the best candidate. `stage_counts.csv` has every count with a `flag`
-column: a flag above, or `<column>=<value>` of a mine.py CSV (e.g. `link_rule=similar_name`, `pr_order=not_found`).
-
-## Moved-code hints (step 6)
-
-A file can look new when its code was only moved into it from another file (e.g. `deletion_vector.py` cut out of `puffin.py`
-in `01a86f98`, so its test looks older: a fake `before`). These columns point to pairs to **check by hand**; they never change a label.
-
-| Column | True when, in the birth commit of the module / test … |
-|---|---|
-| `module_keyword_hint`, `test_keyword_hint` | the message contains move, split, extract, refactor, break down, rename or consolidat… |
-| `module_lines_hint`, `test_lines_hint` | another `.py` file in the source / test folders lost ≥ 30% of the new file's lines (and ≥ 10 lines) |
-| `module_lines_from`, `test_lines_from` | which files lost lines |
-
-## Order inside the PR (step 7)
-
-Squash merges turn all commits of a PR into one commit on `main`, so a test and module written in the same PR always look `same`.
-For each `same` pair outside copied history: PR number = the `(#N)` at the end of the message → fetch `refs/pull/<N>/head` →
-walk the PR's own commits oldest first (following renames) → `pr_order` = `before` / `same` / `after` by ancestry.
-Other values: `no_pr` (no `(#N)`), `no_ref` (fetch failed), `not_found` (file not added in the PR's commits).
-Limits: GitHub keeps only the PR's last push, and commits are still snapshots.
 
 ## CSV columns
 
@@ -183,10 +205,3 @@ similarity. `link_note` = why a test was not linked by name / not linked at all.
 
 Only commit hashes, dates (UTC), file paths, change counts and the **first line** of commit messages (later lines can contain names,
 e.g. `Co-authored-by`). No author names or emails are read into the output.
-
-## Choices the group should agree on
-
-- Copy detection (`git -C`) for the fake `before` from moved code (Airflow providers), or keep renames only and report it.
-- Step 3.2: run pytest coverage (`--coverage`)? Require the chosen module to be called at least once? Keep `ambiguous` apart from `unmatched`?
-- Rename cut-off (50%), moved-code hint thresholds (30% / 10 lines), helper share (10%), name cut-off (0.6).
-- Hand check: all `before`, all 62 code links, a random sample of the rest.
