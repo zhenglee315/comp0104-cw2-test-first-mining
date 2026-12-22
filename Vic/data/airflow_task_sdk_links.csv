@@ -1,113 +1,113 @@
 test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
-task-sdk/tests/task_sdk/api/test_client.py,task-sdk/src/airflow/sdk/api/client.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/api/client.py (calls 15, name 1.0); task-sdk/src/airflow/sdk/timezone.py (calls 13, name 0.43)",same_name: several modules fit 'client'
-task-sdk/tests/task_sdk/bases/test_branch.py,task-sdk/src/airflow/sdk/bases/branch.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_decorator.py,task-sdk/src/airflow/sdk/bases/decorator.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_hook.py,task-sdk/src/airflow/sdk/bases/hook.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/bases/test_notifier.py,task-sdk/src/airflow/sdk/bases/notifier.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_operator.py,task-sdk/src/airflow/sdk/bases/operator.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_resumablejobmixin.py,task-sdk/src/airflow/sdk/bases/resumablejobmixin.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_sensor.py,task-sdk/src/airflow/sdk/bases/sensor.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_skipmixin.py,task-sdk/src/airflow/sdk/bases/skipmixin.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/bases/test_xcom.py,task-sdk/src/airflow/sdk/execution_time/xcom.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/serde/__init__.py (calls 2, name 0.0); task-sdk/src/airflow/sdk/execution_time/task_runner.py (calls 1, name 0.0); task-sdk/src/airflow/sdk/types.py (calls 1, name 0.0); task-sdk/src/airflow/sdk/execution_time/xcom.py (calls 0, name 1.0)",same_name: several modules fit 'xcom'
-task-sdk/tests/task_sdk/coordinators/executable/test_bundle_reader.py,task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py (calls 26, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py (calls 1, name 0.17)",no name rule fits
-task-sdk/tests/task_sdk/coordinators/executable/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py (calls 49, name 1.0); task-sdk/src/airflow/sdk/coordinators/_subprocess.py (calls 0, name 0.09); task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 0, name 1.0); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
-task-sdk/tests/task_sdk/coordinators/executable/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 6, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py (calls 1, name 0.31); task-sdk/src/airflow/sdk/coordinators/executable/_dag_importer.py (calls 1, name 0.96); task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py (calls 1, name 0.35)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
-task-sdk/tests/task_sdk/coordinators/java/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/java/coordinator.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/java/coordinator.py (calls 73, name 1.0); task-sdk/src/airflow/sdk/coordinators/_subprocess.py (calls 0, name 0.09); task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 0, name 1.0); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
-task-sdk/tests/task_sdk/coordinators/java/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 2, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/_dag_importer.py (calls 2, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/__init__.py (calls 0, name 0.12)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
-task-sdk/tests/task_sdk/coordinators/java/test_jar_manifest.py,task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py (calls 10, name 0.96)",no name rule fits
-task-sdk/tests/task_sdk/coordinators/node/test_bundle_reader.py,task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py (calls 63, name 0.96)",no name rule fits
-task-sdk/tests/task_sdk/coordinators/node/test_coordinator.py,task-sdk/src/airflow/sdk/coordinators/node/coordinator.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/node/coordinator.py (calls 26, name 1.0); task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py (calls 1, name 0.24); task-sdk/src/airflow/sdk/coordinators/_subprocess.py (calls 0, name 0.09); task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 0, name 1.0)",same_name: several modules fit 'coordinator'
-task-sdk/tests/task_sdk/coordinators/node/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 3, name 0.96); task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py (calls 1, name 0.31); task-sdk/src/airflow/sdk/coordinators/node/_dag_importer.py (calls 1, name 0.96); task-sdk/src/airflow/sdk/coordinators/java/_dag_importer.py (calls 0, name 0.96); task-sdk/src/airflow/sdk/coordinators/node/__init__.py (calls 0, name 0.25); task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 0, name 0.35)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
-task-sdk/tests/task_sdk/coordinators/sidecar/jobs/test_xcom.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/jobs/xcom.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_sidecar/jobs/xcom.py (calls 16, name 1.0); task-sdk/src/airflow/sdk/coordinators/_sidecar/context.py (calls 5, name 0.36); task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py (calls 2, name 0.18); task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py (calls 0, name 0.67)",same_name: several modules fit 'xcom'
-task-sdk/tests/task_sdk/coordinators/sidecar/test_app.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/app.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/coordinators/sidecar/test_breaker.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/breaker.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/coordinators/sidecar/test_client.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py (calls 20, name 0.18); task-sdk/src/airflow/sdk/coordinators/_sidecar/app.py (calls 2, name 0.0); task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py (calls 2, name 1.0); task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py (calls 1, name 0.31); task-sdk/src/airflow/sdk/api/client.py (calls 0, name 1.0); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.12)",same_name: several modules fit 'client'
-task-sdk/tests/task_sdk/coordinators/sidecar/test_comms.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py (calls 0, name 1.0)",same_name: several modules fit 'comms'
-task-sdk/tests/task_sdk/coordinators/sidecar/test_process.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/coordinators/sidecar/test_task.py,task-sdk/src/airflow/sdk/coordinators/_sidecar/task.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/coordinators/test_dag_importer.py,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 7, name 0.35); task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 6, name 0.96)","drop_last_word: found task-sdk/src/airflow/sdk/definitions/dag.py, but the test does not import it"
-task-sdk/tests/task_sdk/coordinators/test_subprocess.py,task-sdk/src/airflow/sdk/coordinators/_subprocess.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/coordinators/_subprocess.py (calls 65, name 0.95); task-sdk/src/airflow/sdk/serde/__init__.py (calls 6, name 0.4); task-sdk/src/airflow/sdk/coordinators/_sidecar/jobs/xcom.py (calls 4, name 0.14); task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py (calls 3, name 0.13); task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py (calls 2, name 0.82); task-sdk/src/airflow/sdk/coordinators/_sidecar/task.py (calls 2, name 0.14); task-sdk/src/airflow/sdk/coordinators/_sidecar/context.py (calls 1, name 0.24); task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 1, name 0.19); task-sdk/src/airflow/sdk/api/client.py (calls 0, name 0.25); task-sdk/src/airflow/sdk/coordinators/_dag_importer.py (calls 0, name 0.26); task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py (calls 0, name 0.25); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.5)",no name rule fits
-task-sdk/tests/task_sdk/definitions/_internal/test_decorators.py,task-sdk/src/airflow/sdk/definitions/_internal/decorators.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/definitions/_internal/decorators.py (calls 1, name 1.0)",same_name: several modules fit 'decorators'
-task-sdk/tests/task_sdk/definitions/_internal/test_expandinput.py,task-sdk/src/airflow/sdk/definitions/_internal/expandinput.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/_internal/test_fingerprint.py,task-sdk/src/airflow/sdk/definitions/_internal/fingerprint.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/_internal/test_loop.py,task-sdk/src/airflow/sdk/definitions/_internal/loop.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/definitions/_internal/loop.py (calls 19, name 1.0)",same_name: several modules fit 'loop'
-task-sdk/tests/task_sdk/definitions/_internal/test_templater.py,task-sdk/src/airflow/sdk/definitions/_internal/templater.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/decorators/test_condition.py,task-sdk/src/airflow/sdk/definitions/decorators/condition.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/decorators/test_mapped.py,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
-task-sdk/tests/task_sdk/definitions/decorators/test_result.py,,unmatched,,,,"task-sdk/src/airflow/sdk/definitions/_internal/loop.py (calls 2, name 0.2)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/definitions/_internal/loop.py 0.2); most called task-sdk/src/airflow/sdk/definitions/_internal/loop.py (2 calls)
-task-sdk/tests/task_sdk/definitions/decorators/test_setup_teardown.py,task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py (calls 4, name 1.0)",same_name: several modules fit 'setup_teardown'
-task-sdk/tests/task_sdk/definitions/decorators/test_task_group.py,task-sdk/src/airflow/sdk/definitions/decorators/task_group.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/task_handlers/test_loader.py,task-sdk/src/airflow/sdk/definitions/task_handlers/loader.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/task_handlers/test_task_handlers.py,task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py,linked,same_name,package,True,,
-task-sdk/tests/task_sdk/definitions/test_asset.py,task-sdk/src/airflow/sdk/definitions/asset/__init__.py,linked,same_name,package,True,,
-task-sdk/tests/task_sdk/definitions/test_asset_access_control.py,task-sdk/src/airflow/sdk/definitions/asset/access_control.py,linked,name_as_path,file,True,,
-task-sdk/tests/task_sdk/definitions/test_asset_decorators.py,task-sdk/src/airflow/sdk/definitions/asset/decorators.py,linked,name_as_path,file,True,,
-task-sdk/tests/task_sdk/definitions/test_callback.py,task-sdk/src/airflow/sdk/definitions/callback.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_connection.py,task-sdk/src/airflow/sdk/definitions/connection.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/test_context.py,task-sdk/src/airflow/sdk/definitions/context.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/definitions/context.py (calls 12, name 1.0)",same_name: several modules fit 'context'
-task-sdk/tests/task_sdk/definitions/test_dag.py,task-sdk/src/airflow/sdk/definitions/dag.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/test_deadline.py,task-sdk/src/airflow/sdk/definitions/deadline.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_iterableoperator.py,task-sdk/src/airflow/sdk/definitions/iterableoperator.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_iterate.py,,unmatched,,,,"task-sdk/src/airflow/sdk/bases/sensor.py (calls 0, name 0.31)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/bases/sensor.py 0.31); most called task-sdk/src/airflow/sdk/bases/sensor.py (0 calls)
-task-sdk/tests/task_sdk/definitions/test_macros.py,task-sdk/src/airflow/sdk/execution_time/macros.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_mappedoperator.py,task-sdk/src/airflow/sdk/definitions/mappedoperator.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_mixins.py,task-sdk/src/airflow/sdk/definitions/_internal/mixins.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/test_module_loading.py,task-sdk/src/airflow/sdk/module_loading.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/test_operator_resources.py,task-sdk/src/airflow/sdk/definitions/operator_resources.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_param.py,task-sdk/src/airflow/sdk/definitions/param.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_partition_mappers.py,task-sdk/src/airflow/sdk/definitions/partition_mappers/__init__.py,linked,same_name,package,False,,
-task-sdk/tests/task_sdk/definitions/test_retry_policy.py,task-sdk/src/airflow/sdk/definitions/retry_policy.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_taskgroup.py,task-sdk/src/airflow/sdk/definitions/taskgroup.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_template.py,task-sdk/src/airflow/sdk/definitions/template.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_variables.py,,unmatched,,,,"task-sdk/src/airflow/sdk/configuration.py (calls 1, name 0.18); task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py (calls 0, name 0.38)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py 0.38); most called task-sdk/src/airflow/sdk/configuration.py (1 calls)
-task-sdk/tests/task_sdk/definitions/test_wait_policy.py,task-sdk/src/airflow/sdk/definitions/partition_mappers/wait_policy.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/test_xcom_arg.py,task-sdk/src/airflow/sdk/definitions/xcom_arg.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/timetables/test__cron.py,task-sdk/src/airflow/sdk/definitions/timetables/_cron.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/definitions/timetables/test_assets.py,task-sdk/src/airflow/sdk/definitions/timetables/assets.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/definitions/timetables/test_events.py,task-sdk/src/airflow/sdk/definitions/timetables/events.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/docs/test_docs_inventory.py,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
-task-sdk/tests/task_sdk/docs/test_public_api.py,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
-task-sdk/tests/task_sdk/execution_time/schema/test_integration.py,,unmatched,,,,"task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (calls 1, name 0.24); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.19)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/schema/__init__.py 0.24); most called task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (1 calls)
-task-sdk/tests/task_sdk/execution_time/schema/test_migrator.py,,ambiguous,,,,"task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (calls 36, name 0.29); task-sdk/src/airflow/sdk/execution_time/schema/versions/__init__.py (calls 0, name 0.25)",same_name: several modules fit 'migrator'; no similar name (best task-sdk/src/airflow/sdk/execution_time/schema/__init__.py 0.29); most called task-sdk/src/airflow/sdk/execution_time/schema/__init__.py (36 calls)
-task-sdk/tests/task_sdk/execution_time/test_bundles.py,task-sdk/src/airflow/sdk/execution_time/bundles.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_cache.py,task-sdk/src/airflow/sdk/execution_time/cache.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/execution_time/test_callback_supervisor.py,task-sdk/src/airflow/sdk/execution_time/callback_supervisor.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_comms.py,,ambiguous,,,,"task-sdk/src/airflow/sdk/timezone.py (calls 1, name 0.15)",same_name: several modules fit 'comms'; no similar name (best task-sdk/src/airflow/sdk/timezone.py 0.15); most called task-sdk/src/airflow/sdk/timezone.py (1 calls)
-task-sdk/tests/task_sdk/execution_time/test_connection_test_supervisor.py,task-sdk/src/airflow/sdk/execution_time/connection_test_supervisor.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_context.py,task-sdk/src/airflow/sdk/definitions/context.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/definitions/asset/__init__.py (calls 77, name 0.17); task-sdk/src/airflow/sdk/timezone.py (calls 17, name 0.4); task-sdk/src/airflow/sdk/definitions/connection.py (calls 6, name 0.47); task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py (calls 3, name 0.29); task-sdk/src/airflow/sdk/plugins_manager.py (calls 1, name 0.18); task-sdk/src/airflow/sdk/definitions/context.py (calls 0, name 1.0); task-sdk/src/airflow/sdk/execution_time/cache.py (calls 0, name 0.33); task-sdk/src/airflow/sdk/state.py (calls 0, name 0.33)",same_name: several modules fit 'context'
-task-sdk/tests/task_sdk/execution_time/test_context_cache.py,,ambiguous,,,,"task-sdk/src/airflow/sdk/execution_time/cache.py (calls 28, name 0.56); task-sdk/src/airflow/sdk/definitions/connection.py (calls 6, name 0.35); task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py (calls 3, name 0.2)",drop_last_word: several modules fit 'context'; no similar name (best task-sdk/src/airflow/sdk/execution_time/cache.py 0.56); most called task-sdk/src/airflow/sdk/execution_time/cache.py (28 calls)
-task-sdk/tests/task_sdk/execution_time/test_coordinator.py,task-sdk/src/airflow/sdk/execution_time/coordinator.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/execution_time/coordinator.py (calls 36, name 1.0); task-sdk/src/airflow/sdk/configuration.py (calls 5, name 0.5); task-sdk/src/airflow/sdk/coordinators/python.py (calls 5, name 0.24); task-sdk/src/airflow/sdk/execution_time/supervisor.py (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
-task-sdk/tests/task_sdk/execution_time/test_email_backend.py,task-sdk/src/airflow/sdk/execution_time/email_backend.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_executor.py,task-sdk/src/airflow/sdk/execution_time/executor.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_hitl.py,task-sdk/src/airflow/sdk/execution_time/hitl.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_lazy_sequence.py,task-sdk/src/airflow/sdk/execution_time/lazy_sequence.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_loop.py,task-sdk/src/airflow/sdk/definitions/_internal/loop.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/execution_time/task_runner.py (calls 5, name 0.0); task-sdk/src/airflow/sdk/definitions/_internal/loop.py (calls 2, name 1.0); task-sdk/src/airflow/sdk/serde/__init__.py (calls 1, name 0.0); task-sdk/src/airflow/sdk/execution_time/lazy_sequence.py (calls 0, name 0.12); task-sdk/src/airflow/sdk/execution_time/loop.py (calls 0, name 1.0)",same_name: several modules fit 'loop'
-task-sdk/tests/task_sdk/execution_time/test_python_coordinator.py,task-sdk/src/airflow/sdk/coordinators/python.py,linked,drop_last_word,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_request_handlers.py,task-sdk/src/airflow/sdk/execution_time/request_handlers.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_run_task_handler.py,,unmatched,,,,"task-sdk/src/airflow/sdk/execution_time/task_runner.py (calls 1, name 0.59); task-sdk/src/airflow/sdk/coordinators/python.py (calls 0, name 0.09)",no name rule fits; no similar name (best task-sdk/src/airflow/sdk/execution_time/task_runner.py 0.59); most called task-sdk/src/airflow/sdk/execution_time/task_runner.py (1 calls)
-task-sdk/tests/task_sdk/execution_time/test_secrets.py,task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py,linked,same_name,package,True,,
-task-sdk/tests/task_sdk/execution_time/test_sentry.py,task-sdk/src/airflow/sdk/execution_time/sentry/__init__.py,linked,same_name,package,True,,
-task-sdk/tests/task_sdk/execution_time/test_supervisor.py,task-sdk/src/airflow/sdk/execution_time/supervisor.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_supervisor_schemas_name_type_sync.py,,unmatched,,,,,"drop_last_word: found task-sdk/src/airflow/sdk/execution_time/supervisor.py, but the test does not import it; no candidate: the 1 imported modules are all helpers"
-task-sdk/tests/task_sdk/execution_time/test_task_mapping.py,task-sdk/src/airflow/sdk/execution_time/task_mapping.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_task_runner.py,task-sdk/src/airflow/sdk/execution_time/task_runner.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_timeout.py,task-sdk/src/airflow/sdk/execution_time/timeout.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/execution_time/test_tracing.py,task-sdk/src/airflow/sdk/execution_time/tracing.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/importers/test_python_importer.py,task-sdk/src/airflow/sdk/importers/python_importer.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/importers/test_registry.py,task-sdk/src/airflow/sdk/definitions/task_handlers/registry.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/importers/test_zip_importer.py,task-sdk/src/airflow/sdk/importers/zip_importer.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/importers/yaml_importer/test_builder_validation.py,,unmatched,,,,"task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py (calls 9, name 0.55); task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py (calls 6, name 0.19); task-sdk/src/airflow/sdk/importers/base.py (calls 1, name 0.18); task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py (calls 1, name 0.23)","drop_last_word: found task-sdk/src/airflow/sdk/importers/yaml_importer/builder.py, but the test does not import it; no similar name (best task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py 0.55); most called task-sdk/src/airflow/sdk/definitions/task_handlers/declaration.py (9 calls)"
-task-sdk/tests/task_sdk/importers/yaml_importer/test_coercion.py,task-sdk/src/airflow/sdk/importers/yaml_importer/coercion.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/importers/yaml_importer/test_importer.py,task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/importers/yaml_importer/test_migrator.py,task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py,linked,similar_name,file,True,"task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py (calls 19, name 1.0); task-sdk/src/airflow/sdk/importers/yaml_importer/models/__init__.py (calls 1, name 0.29)",same_name: several modules fit 'migrator'
-task-sdk/tests/task_sdk/importers/yaml_importer/test_parser.py,task-sdk/src/airflow/sdk/importers/yaml_importer/parser.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/io/test_path.py,task-sdk/src/airflow/sdk/io/path.py,linked,same_name,file,False,,
-task-sdk/tests/task_sdk/serde/test_serde.py,task-sdk/src/airflow/sdk/serde/__init__.py,linked,same_name,package,True,,
-task-sdk/tests/task_sdk/serde/test_serializers.py,task-sdk/src/airflow/sdk/serde/serializers/__init__.py,linked,same_name,package,False,,
-task-sdk/tests/task_sdk/test_configuration.py,task-sdk/src/airflow/sdk/configuration.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_crypto.py,task-sdk/src/airflow/sdk/crypto.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_exceptions.py,task-sdk/src/airflow/sdk/exceptions.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_lineage.py,task-sdk/src/airflow/sdk/lineage.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_log.py,task-sdk/src/airflow/sdk/log.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_plugins_manager.py,task-sdk/src/airflow/sdk/plugins_manager.py,linked,same_name,file,True,,
-task-sdk/tests/task_sdk/test_providers_manager_runtime.py,task-sdk/src/airflow/sdk/providers_manager_runtime.py,linked,same_name,file,True,,
+F0002,F0001,linked,similar_name,file,True,"F0001 (calls 15, name 1.0); F0003 (calls 13, name 0.43)",same_name: several modules fit 'client'
+F0005,F0004,linked,same_name,file,True,,
+F0007,F0006,linked,same_name,file,True,,
+F0009,F0008,linked,same_name,file,False,,
+F0011,F0010,linked,same_name,file,True,,
+F0013,F0012,linked,same_name,file,True,,
+F0015,F0014,linked,same_name,file,True,,
+F0017,F0016,linked,same_name,file,True,,
+F0019,F0018,linked,same_name,file,True,,
+F0021,F0020,linked,similar_name,file,True,"F0022 (calls 2, name 0.0); F0023 (calls 1, name 0.0); F0024 (calls 1, name 0.0); F0020 (calls 0, name 1.0)",same_name: several modules fit 'xcom'
+F0026,F0025,linked,similar_name,file,True,"F0025 (calls 26, name 0.96); F0027 (calls 1, name 0.17)",no name rule fits
+F0028,F0027,linked,similar_name,file,True,"F0027 (calls 49, name 1.0); F0029 (calls 0, name 0.09); F0030 (calls 0, name 1.0); F0031 (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
+F0033,F0032,linked,similar_name,file,True,"F0032 (calls 6, name 0.96); F0025 (calls 1, name 0.31); F0035 (calls 1, name 0.96); F0027 (calls 1, name 0.35)","drop_last_word: found F0034, but the test does not import it"
+F0037,F0036,linked,similar_name,file,True,"F0036 (calls 73, name 1.0); F0029 (calls 0, name 0.09); F0030 (calls 0, name 1.0); F0031 (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
+F0038,F0032,linked,similar_name,file,True,"F0032 (calls 2, name 0.96); F0039 (calls 2, name 0.96); F0040 (calls 0, name 0.12)","drop_last_word: found F0034, but the test does not import it"
+F0042,F0041,linked,similar_name,file,True,"F0041 (calls 10, name 0.96)",no name rule fits
+F0044,F0043,linked,similar_name,file,True,"F0043 (calls 63, name 0.96)",no name rule fits
+F0046,F0045,linked,similar_name,file,True,"F0045 (calls 26, name 1.0); F0043 (calls 1, name 0.24); F0029 (calls 0, name 0.09); F0030 (calls 0, name 1.0)",same_name: several modules fit 'coordinator'
+F0047,F0032,linked,similar_name,file,True,"F0032 (calls 3, name 0.96); F0043 (calls 1, name 0.31); F0048 (calls 1, name 0.96); F0039 (calls 0, name 0.96); F0049 (calls 0, name 0.25); F0030 (calls 0, name 0.35)","drop_last_word: found F0034, but the test does not import it"
+F0051,F0050,linked,similar_name,file,True,"F0050 (calls 16, name 1.0); F0052 (calls 5, name 0.36); F0053 (calls 2, name 0.18); F0054 (calls 0, name 0.67)",same_name: several modules fit 'xcom'
+F0056,F0055,linked,same_name,file,True,,
+F0058,F0057,linked,same_name,file,True,,
+F0060,F0059,linked,similar_name,file,True,"F0054 (calls 20, name 0.18); F0055 (calls 2, name 0.0); F0059 (calls 2, name 1.0); F0053 (calls 1, name 0.31); F0001 (calls 0, name 1.0); F0031 (calls 0, name 0.12)",same_name: several modules fit 'client'
+F0061,F0054,linked,similar_name,file,True,"F0054 (calls 0, name 1.0)",same_name: several modules fit 'comms'
+F0062,F0053,linked,same_name,file,True,,
+F0064,F0063,linked,same_name,file,True,,
+F0065,F0032,linked,similar_name,file,True,"F0030 (calls 7, name 0.35); F0032 (calls 6, name 0.96)","drop_last_word: found F0034, but the test does not import it"
+F0066,F0029,linked,similar_name,file,True,"F0029 (calls 65, name 0.95); F0022 (calls 6, name 0.4); F0050 (calls 4, name 0.14); F0054 (calls 3, name 0.13); F0053 (calls 2, name 0.82); F0063 (calls 2, name 0.14); F0052 (calls 1, name 0.24); F0030 (calls 1, name 0.19); F0001 (calls 0, name 0.25); F0032 (calls 0, name 0.26); F0059 (calls 0, name 0.25); F0031 (calls 0, name 0.5)",no name rule fits
+F0068,F0067,linked,similar_name,file,True,"F0067 (calls 1, name 1.0)",same_name: several modules fit 'decorators'
+F0070,F0069,linked,same_name,file,True,,
+F0072,F0071,linked,same_name,file,True,,
+F0074,F0073,linked,similar_name,file,True,"F0073 (calls 19, name 1.0)",same_name: several modules fit 'loop'
+F0076,F0075,linked,same_name,file,True,,
+F0078,F0077,linked,same_name,file,False,,
+F0079,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
+F0080,,unmatched,,,,"F0073 (calls 2, name 0.2)",no name rule fits; no similar name (best F0073 0.2); most called F0073 (2 calls)
+F0082,F0081,linked,similar_name,file,True,"F0081 (calls 4, name 1.0)",same_name: several modules fit 'setup_teardown'
+F0084,F0083,linked,same_name,file,False,,
+F0086,F0085,linked,same_name,file,False,,
+F0088,F0087,linked,same_name,package,True,,
+F0090,F0089,linked,same_name,package,True,,
+F0092,F0091,linked,name_as_path,file,True,,
+F0094,F0093,linked,name_as_path,file,True,,
+F0096,F0095,linked,same_name,file,True,,
+F0098,F0097,linked,same_name,file,False,,
+F0100,F0099,linked,similar_name,file,True,"F0099 (calls 12, name 1.0)",same_name: several modules fit 'context'
+F0101,F0034,linked,same_name,file,False,,
+F0103,F0102,linked,same_name,file,True,,
+F0105,F0104,linked,same_name,file,True,,
+F0106,,unmatched,,,,"F0016 (calls 0, name 0.31)",no name rule fits; no similar name (best F0016 0.31); most called F0016 (0 calls)
+F0108,F0107,linked,same_name,file,True,,
+F0110,F0109,linked,same_name,file,True,,
+F0112,F0111,linked,same_name,file,False,,
+F0114,F0113,linked,same_name,file,False,,
+F0116,F0115,linked,same_name,file,True,,
+F0118,F0117,linked,same_name,file,True,,
+F0120,F0119,linked,same_name,package,False,,
+F0122,F0121,linked,same_name,file,True,,
+F0124,F0123,linked,same_name,file,True,,
+F0126,F0125,linked,same_name,file,True,,
+F0127,,unmatched,,,,"F0129 (calls 1, name 0.18); F0128 (calls 0, name 0.38)",no name rule fits; no similar name (best F0128 0.38); most called F0129 (1 calls)
+F0131,F0130,linked,same_name,file,True,,
+F0133,F0132,linked,same_name,file,True,,
+F0135,F0134,linked,same_name,file,True,,
+F0137,F0136,linked,same_name,file,False,,
+F0139,F0138,linked,same_name,file,True,,
+F0140,,unmatched,,,,,no name rule fits; no candidate: imports none of the modules it can link to
+F0141,,unmatched,,,,,no name rule fits; no candidate: the 1 imported modules are all helpers
+F0142,,unmatched,,,,"F0143 (calls 1, name 0.24); F0031 (calls 0, name 0.19)",no name rule fits; no similar name (best F0143 0.24); most called F0143 (1 calls)
+F0144,,ambiguous,,,,"F0143 (calls 36, name 0.29); F0145 (calls 0, name 0.25)",same_name: several modules fit 'migrator'; no similar name (best F0143 0.29); most called F0143 (36 calls)
+F0147,F0146,linked,same_name,file,True,,
+F0149,F0148,linked,same_name,file,False,,
+F0151,F0150,linked,same_name,file,True,,
+F0152,,ambiguous,,,,"F0003 (calls 1, name 0.15)",same_name: several modules fit 'comms'; no similar name (best F0003 0.15); most called F0003 (1 calls)
+F0154,F0153,linked,same_name,file,True,,
+F0155,F0099,linked,similar_name,file,True,"F0089 (calls 77, name 0.17); F0003 (calls 17, name 0.4); F0097 (calls 6, name 0.47); F0128 (calls 3, name 0.29); F0156 (calls 1, name 0.18); F0099 (calls 0, name 1.0); F0148 (calls 0, name 0.33); F0157 (calls 0, name 0.33)",same_name: several modules fit 'context'
+F0158,,ambiguous,,,,"F0148 (calls 28, name 0.56); F0097 (calls 6, name 0.35); F0128 (calls 3, name 0.2)",drop_last_word: several modules fit 'context'; no similar name (best F0148 0.56); most called F0148 (28 calls)
+F0159,F0030,linked,similar_name,file,True,"F0030 (calls 36, name 1.0); F0129 (calls 5, name 0.5); F0160 (calls 5, name 0.24); F0031 (calls 0, name 0.19)",same_name: several modules fit 'coordinator'
+F0162,F0161,linked,same_name,file,True,,
+F0164,F0163,linked,same_name,file,True,,
+F0166,F0165,linked,same_name,file,True,,
+F0168,F0167,linked,same_name,file,True,,
+F0169,F0073,linked,similar_name,file,True,"F0023 (calls 5, name 0.0); F0073 (calls 2, name 1.0); F0022 (calls 1, name 0.0); F0167 (calls 0, name 0.12); F0170 (calls 0, name 1.0)",same_name: several modules fit 'loop'
+F0171,F0160,linked,drop_last_word,file,True,,
+F0173,F0172,linked,same_name,file,True,,
+F0174,,unmatched,,,,"F0023 (calls 1, name 0.59); F0160 (calls 0, name 0.09)",no name rule fits; no similar name (best F0023 0.59); most called F0023 (1 calls)
+F0175,F0128,linked,same_name,package,True,,
+F0177,F0176,linked,same_name,package,True,,
+F0178,F0031,linked,same_name,file,True,,
+F0179,,unmatched,,,,,"drop_last_word: found F0031, but the test does not import it; no candidate: the 1 imported modules are all helpers"
+F0181,F0180,linked,same_name,file,True,,
+F0182,F0023,linked,same_name,file,True,,
+F0184,F0183,linked,same_name,file,True,,
+F0186,F0185,linked,same_name,file,True,,
+F0188,F0187,linked,same_name,file,True,,
+F0190,F0189,linked,same_name,file,False,,
+F0192,F0191,linked,same_name,file,False,,
+F0193,,unmatched,,,,"F0195 (calls 9, name 0.55); F0087 (calls 6, name 0.19); F0196 (calls 1, name 0.18); F0197 (calls 1, name 0.23)","drop_last_word: found F0194, but the test does not import it; no similar name (best F0195 0.55); most called F0195 (9 calls)"
+F0199,F0198,linked,same_name,file,True,,
+F0200,F0197,linked,same_name,file,True,,
+F0202,F0201,linked,similar_name,file,True,"F0201 (calls 19, name 1.0); F0203 (calls 1, name 0.29)",same_name: several modules fit 'migrator'
+F0205,F0204,linked,same_name,file,False,,
+F0207,F0206,linked,same_name,file,False,,
+F0208,F0022,linked,same_name,package,True,,
+F0210,F0209,linked,same_name,package,False,,
+F0211,F0129,linked,same_name,file,True,,
+F0213,F0212,linked,same_name,file,True,,
+F0215,F0214,linked,same_name,file,True,,
+F0217,F0216,linked,same_name,file,True,,
+F0219,F0218,linked,same_name,file,True,,
+F0220,F0156,linked,same_name,file,True,,
+F0222,F0221,linked,same_name,file,True,,
