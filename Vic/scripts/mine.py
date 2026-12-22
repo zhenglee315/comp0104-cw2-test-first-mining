@@ -20,7 +20,8 @@ Built one step at a time. Steps done so far:
                  --same-package: a test links only to modules of its own package (monorepos: one Airflow provider)
   Step 3  BORN   commit where each linked file was first added, following renames (one git log -M pass)
                  saved to --history-out (one row per file: birth commit, dates, first name, rename chain)
-  Step 4  DETAILS  each birth commit read with PyDriller (size, Python files, merge, first message line)
+  Step 4  DETAILS  each birth commit read with PyDriller (size, Python files, merge, keyword/PR hints
+                 derived from the first message line; the line itself is never kept)
                  saved to --commits-out (one row per birth commit)
   Step 5  ORDER  each linked pair: same / before / after / unclear, by commit ancestry (git merge-base --is-ancestor)
                  saved to --pairs-out (one row per pair: both birth commits, author dates, renames, order)
@@ -36,7 +37,10 @@ Example (PyIceberg):
       --exclude tests/integration tests/benchmark tests/notebooks
 
 Needs: Tree-sitter for step 2 (python3 -m pip install tree-sitter tree-sitter-python), PyDriller for step 4.
-Reads only the repo's history and file contents. Collects no author names or emails.
+Reads only the repo's history and file contents. Collects no author names or emails. Commit messages are
+read only to derive a move-keyword flag and a PR number at step 4; the raw message text is never stored,
+written to a CSV, or printed. Timestamps are kept at day precision in outputs; only the day-gap used to
+derive gap_days/dates_agree is computed from full commit timestamps, which are not themselves exported.
 """
 
 import argparse
@@ -639,13 +643,16 @@ def history_rows(rows, births):
 # Step 4: details of each BIRTH commit, read with PyDriller
 #
 #   Step 3 tells us WHERE each file was born. Step 4 looks inside that commit to see WHAT KIND of commit it was:
-#   how big (files / lines), how many Python files, merge or not, the first line of its message.
+#   how big (files / lines), how many Python files, merge or not.
 #   Several files share one birth commit, so we read each birth commit only once.
-#   Only the FIRST line of the message is kept: later lines can hold names (Co-authored-by, Signed-off-by).
-#   Author name / email are never read into the output.
+#   The first line of the message is read ONLY to derive two flags on the spot (a move-keyword hit, and a
+#   PR number from a trailing "(#N)"). The message text itself is discarded immediately afterwards: it is
+#   never stored on the returned row, never written to a CSV, and never printed. Author name / email are
+#   never read into the output. author_date / commit_date keep full precision here only so that step 6 can
+#   derive a day-level gap_days/dates_agree; they are not themselves written to --commits-out.
 # ---------------------------------------------------------------------------
 def commit_details(repo, hist):
-    """One row per birth commit: dates, size, merge, first message line, and which of our files were born there."""
+    """One row per birth commit: dates, size, merge, message-derived flags, and which files were born there."""
     from pydriller import Repository          # imported here so steps 1-3 also run without PyDriller
     from datetime import timezone              # dates saved in UTC: comparable, and no author time zone kept
 
@@ -660,6 +667,8 @@ def commit_details(repo, hist):
         changes = [{"type": f.change_type.name, "path": f.new_path or f.old_path, "old_path": f.old_path,
                     "added": f.added_lines, "deleted": f.deleted_lines} for f in c.modified_files]
         py_files = sum(1 for f in changes if (f["path"] or "").endswith(".py"))
+        subject = c.msg.splitlines()[0] if c.msg else ""     # read transiently; never stored below
+        pr_found = PR_NUMBER.search(subject)
         out.append({"sha": c.hash,
                     "author_date": c.author_date.astimezone(timezone.utc).isoformat(),
                     "commit_date": c.committer_date.astimezone(timezone.utc).isoformat(),
@@ -669,7 +678,8 @@ def commit_details(repo, hist):
                     "lines_deleted": c.deletions,
                     "merge": c.merge,
                     "parents": len(c.parents),
-                    "message": c.msg.splitlines()[0] if c.msg else "",
+                    "keyword_hint": bool(MOVE_WORDS.search(subject)),
+                    "pr_number_in_message": pr_found and pr_found.group(1),
                     "tests_born": born[c.hash]["tests"],
                     "modules_born": born[c.hash]["modules"],
                     "_changes": changes})           # per-file changes, used by step 6 hints (not saved to CSV)
@@ -783,11 +793,12 @@ def add_flags(repo, pairs, commits, copied_until, src_dirs=(), test_dirs=()):
         p["transplant"] = (is_copied(p["test_sha"]) or is_copied(p["module_sha"])) if copied_until else None
         p["test_commit_files"] = t["files_changed"]
         p["module_commit_files"] = m["files_changed"]
-        # hints for the manual check (they never change the order label)
-        p["module_keyword_hint"] = bool(MOVE_WORDS.search(m["message"]))
+        # hints for the manual check (they never change the order label); keyword_hint was derived from the
+        # commit message at step 4 and the message itself was discarded there, so it is never read here.
+        p["module_keyword_hint"] = m["keyword_hint"]
         p["module_lines_from"] = moved_lines_from(m["_changes"], p["module_first_path"], src_dirs)
         p["module_lines_hint"] = bool(p["module_lines_from"])
-        p["test_keyword_hint"] = bool(MOVE_WORDS.search(t["message"]))
+        p["test_keyword_hint"] = t["keyword_hint"]
         p["test_lines_from"] = moved_lines_from(t["_changes"], p["test_first_path"], test_dirs)
         p["test_lines_hint"] = bool(p["test_lines_from"])
     return pairs
@@ -798,7 +809,8 @@ def add_flags(repo, pairs, commits, copied_until, src_dirs=(), test_dirs=()):
 #
 #   Squash merge turns all commits of a PR into ONE commit on main, so step 5 can only say 'same'.
 #   GitHub keeps a copy of each PR's own commits in the same repo as refs/pull/<N>/head.
-#     1. PR number = the "(#N)" at the end of the birth commit's message (GitHub adds it on squash merge)
+#     1. PR number = the "(#N)" at the end of the birth commit's message (GitHub adds it on squash merge);
+#        this was already extracted at step 4, which read the message only transiently and never kept it
 #     2. fetch refs/pull/<N>/head into our clone as refs/pr/<N>   (main and HEAD do not move)
 #     3. the PR's own commits = on refs/pr/<N> but not on main before the squash  (refs/pr/<N> ^<squash>^)
 #     4. walk them oldest first, like step 3: first commit that ADDS the test file / the module file
@@ -852,13 +864,16 @@ def pr_births(repo, ref, squash_sha, rename_threshold):
 
 
 def pr_order(repo, pairs, commits, remote, rename_threshold):
-    """Add pr_number, pr_commits, pr_test_sha, pr_module_sha, pr_order to the 'same' pairs (in place)."""
-    message = {c["sha"]: c["message"] for c in commits}
+    """Add pr_number, pr_commits, pr_test_sha, pr_module_sha, pr_order to the 'same' pairs (in place).
+
+    The PR number was already extracted from the birth commit's message at step 4 (commit_details), which
+    discarded the message itself; this step only reads that derived pr_number_in_message field.
+    """
+    pr_number = {c["sha"]: c["pr_number_in_message"] for c in commits}
     todo = [p for p in pairs if p["order"] == "same" and p.get("transplant") is not True]
     for p in todo:
-        found = PR_NUMBER.search(message.get(p["test_sha"], ""))
-        p["pr_number"] = found and found.group(1)
-        if not found:
+        p["pr_number"] = pr_number.get(p["test_sha"])
+        if not p["pr_number"]:
             p["pr_order"] = "no_pr"
     fetched = fetch_prs(repo, remote, sorted({p["pr_number"] for p in todo if p["pr_number"]}, key=int))
     for p in todo:
@@ -1011,10 +1026,13 @@ def main():
     print(f"  merge commits: {sum(1 for c in commits if c['merge'])}")
     print("  biggest:")
     for c in sorted(commits, key=lambda c: -c["files_changed"])[:3]:
-        print(f"    {c['files_changed']:4} files  {c['sha'][:8]} {c['author_date'][:10]}  {c['message'][:60]}")
+        print(f"    {c['files_changed']:4} files  {c['sha'][:8]} {c['author_date'][:10]}")
     if args.commits_out:
-        save_csv(commits, args.commits_out, ["sha", "author_date", "commit_date", "files_changed", "py_files_changed",
-                                             "lines_added", "lines_deleted", "merge", "parents", "message",
+        # author_date/commit_date (full UTC timestamps) and the raw message are kept only in memory, for
+        # step 6's gap_days/dates_agree and keyword/PR derivation; neither is written out here.
+        save_csv(commits, args.commits_out, ["sha", "files_changed", "py_files_changed",
+                                             "lines_added", "lines_deleted", "merge", "parents",
+                                             "keyword_hint", "pr_number_in_message",
                                              "tests_born", "modules_born"])
         print(f"\n  Saved {len(commits)} rows to {args.commits_out}")
 

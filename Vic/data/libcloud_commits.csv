@@ -1,151 +1,151 @@
-sha,author_date,commit_date,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,message,tests_born,modules_born
-65a3520990c29ffb2d52f718d47d401b0ac4f51d,2009-07-26T21:50:10+00:00,2009-07-26T21:50:10+00:00,11,10,677,0,False,1,"move src to py, and put a teaser for the ruby kids",0,1
-e89fd0dfbc1165d7d5fcdfadf3a9fbdda10ab699,2011-01-03T02:38:23+00:00,2011-01-03T02:38:23+00:00,3,3,223,13,False,1,SSL Certificate Name Verification,0,1
-80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,2011-03-07T23:44:06+00:00,2011-03-07T23:44:06+00:00,217,92,21792,0,False,1,Merge storage_api branch.,10,17
-8eb76c008ed42aedae93ac31e88f3c43af721176,2011-03-14T03:04:10+00:00,2011-03-14T03:04:10+00:00,3,2,143,0,False,1,Add pricing module.,1,1
-f8232df601eff4634a2256f47386f87aa99d0002,2011-03-16T05:35:57+00:00,2011-03-16T05:35:57+00:00,1,1,44,0,False,1,Add tests for deployment.,1,0
-08636c9740b3103fd05c81791f43faeb29920305,2011-03-16T06:13:43+00:00,2011-03-16T06:13:43+00:00,1,1,74,0,False,1,Add tests for some util functions.,1,0
-67f4be07ae34fea768ccee92149572f4bb23b0b2,2011-03-16T17:03:12+00:00,2011-03-16T17:03:12+00:00,1,1,99,0,False,1,Add tests for httplib ssl stuff.,1,0
-9a0bc9d1e6e1886437a901c2d013a8b7b0099133,2011-03-24T19:52:40+00:00,2011-03-24T19:52:40+00:00,15,4,2343,3,False,1,Add Gandi.net compute driver.,1,1
-8a3f2dbf97b89eabd9c769c10c10f90792d59168,2011-04-07T19:44:25+00:00,2011-04-07T19:44:25+00:00,1,1,30,0,False,1,Add module with aws utility functions,0,1
-e18e1e3cfc3e094dfc273527b2ae9aa626fbfe4a,2011-04-07T20:41:26+00:00,2011-04-07T20:41:26+00:00,3,3,239,0,False,1,Start working on Amazon S3 driver.,0,1
-f60e7896c48ac6abf54896fb1125279229931787,2011-04-09T20:28:28+00:00,2011-04-09T20:28:28+00:00,6,2,211,5,False,1,Start working on S3 tests.,1,0
-336783b2e4df87e252108fb988465c6810c1bde6,2011-04-19T19:49:28+00:00,2011-04-19T19:49:28+00:00,24,14,2243,82,False,1,Import Load Balancers support.,1,1
-6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,2011-06-30T12:26:18+00:00,2011-06-30T12:26:18+00:00,48,15,995,2,False,1,Add Ninefold.com compute and load-balancer driver.,3,3
-71f52856bf7b3b4200387c8a431071fd78f47d31,2011-07-02T19:22:48+00:00,2011-07-02T19:22:48+00:00,2,2,73,2,False,1,1. Default connection class for StorageDriver should be ConnectionUserAndKey,1,0
-4bfa6074c85b738b02a85d6130e97975d1d2c31c,2011-07-21T01:07:26+00:00,2011-07-21T01:07:26+00:00,13,8,1148,7,False,1,Add Ninefold storage driver. Patch has been contributed by Benno Rice and is,1,2
-0569707cd741f147a75168ee5e2bde321e1366e4,2011-09-07T11:58:16+00:00,2011-09-07T11:58:16+00:00,30,13,1276,1219,False,1,Rackspace driver now inherits from the OpenStack one instead of doing it,1,2
-c4acf6ea318930fbf305ca1a7fb5c321326c6bd4,2011-09-10T22:23:19+00:00,2011-09-10T22:23:19+00:00,3,3,190,0,False,1,Start stubbing out DNS api.,0,1
-feabc5ba91387fe7d735c1d0a9aba7d03b029a8d,2011-09-17T20:27:59+00:00,2011-09-17T20:27:59+00:00,2,2,42,21,False,1,Start moving common linode stuff into common/linode.py,0,1
-347e16943b998af4c43ffa86c170381ad10f300d,2011-09-21T10:45:39+00:00,2011-09-21T10:45:39+00:00,1,1,100,0,False,1,Start working on Linode DNS driver.,0,1
-17e0f14931dd64cecc03689b8d2a65812e1e9bd9,2011-10-05T08:48:23+00:00,2011-10-05T08:48:23+00:00,11,3,1099,149,False,1,Add some extra methods to Gandi compute driver. This patch has been contributed by Aymeric Barantal <mric at gandi dot net> and is part of LIBCLOUD-115.,0,1
-5891cd0b2e8308cff274d51c14abc1038a977b2c,2011-10-06T09:28:31+00:00,2011-10-06T09:28:31+00:00,3,3,138,0,False,1,Add Google Storage storage driver.,0,1
-261a554647a8b220ce87155fd05acd8d1dda0914,2011-10-06T11:17:27+00:00,2011-10-06T11:17:27+00:00,1,1,43,0,False,1,Add Google Storage storage tests. Tests are based on the S3 ones.,1,0
-93b27ed60cdf51b2f96d720c1962f9944d74bf09,2011-10-07T20:24:34+00:00,2011-10-07T20:24:34+00:00,3,3,116,1,False,1,Add basic skeleton for Zerigo DNS driver.,0,1
-9221cef8cabb19661c3d90341dd7e9a7d33e8271,2011-10-08T21:26:12+00:00,2011-10-08T21:26:12+00:00,2,1,354,0,False,1,Add tests for Zerigo DNS driver.,1,0
-941b812342dd9bff1ff010d20b46f7d94ed4b3ff,2011-10-20T00:02:07+00:00,2011-10-20T00:02:07+00:00,1,1,41,0,False,1,Add a test case for ParamikoSSHClient.,1,0
-41a01f63ee0294e6a1ef004a813096f64d89c05c,2011-10-29T23:03:22+00:00,2011-10-29T23:03:22+00:00,23,6,1078,4,False,1,"Add a new DNS driver for Rackspace Cloud DNS (US, UK).",1,1
-23bbc25340dfb6db268bf215e6c991c3c4b4c6e3,2011-12-04T01:59:15+00:00,2011-12-04T01:59:15+00:00,52,51,484,343,False,1,Re-organize libcloud.utils modules and create a new libcloud.utils package.,0,1
-20049509a6ce81f5c95e42a391de09d801065f29,2011-12-14T06:14:01+00:00,2011-12-14T06:14:01+00:00,11,6,462,70,False,1,Add Brightbox.net LoadBalancer driver. This patch has been contributed by Tim,1,1
-cf2db973a5f02501c5c47bd5535334a9dc553f1d,2012-02-20T06:19:29+00:00,2012-02-20T06:19:29+00:00,3,3,121,1,False,1,Start working on libvirt driver.,0,1
-36cafba1bb2b136d90ecf3d152caec03ee3ea7c4,2012-04-13T02:04:48+00:00,2012-04-13T02:04:48+00:00,14,3,1555,2,False,1,Add VCL cloud compute driver - ,1,0
-91e7b1bc46dceda30136cb2e2d13dc92f20477db,2012-04-13T03:05:58+00:00,2012-04-13T03:05:58+00:00,1,1,321,0,False,1,Forgot to add this file.,0,1
-eab25f66b7b4f00627484c6ced1ac2ff462f160a,2012-05-14T16:45:56+00:00,2012-05-14T16:45:56+00:00,3,3,209,3,False,1,Add work in progress version of Route53 DNS driver. Part of,0,1
-911a759a88b64009c6f9510684f348f53d05c672,2012-05-25T23:35:32+00:00,2012-05-25T23:35:32+00:00,4,3,52,6,False,1,Add a timeout of 10 seconds to OpenStackAuthConnection class. This patch has,1,0
-f36e650e6c7b53885e836436fdb113e97ac357ef,2012-06-16T04:33:34+00:00,2012-06-16T04:33:34+00:00,19,2,112,0,False,1,Add new compute driver for KT UCloud (http://home.ucloud.olleh.com/main.kt),0,1
-11e3908b4ee402349aa79132e804c85419eac60e,2012-06-17T03:41:03+00:00,2012-06-17T03:41:03+00:00,1,1,102,0,False,1,Forgot to add this file.,1,0
-a050e296f4e46f63b782751f291f88624296e661,2012-11-07T04:11:06+00:00,2012-11-07T04:11:06+00:00,7,5,927,1,False,1,"Add a new ""local storage"" storage driver. Contributed by Mahendra M, part of LIBCLOUD-252.",1,1
-860be2ef4e22286920e2f0bfc136aa597a870d6e,2013-01-05T23:35:44+00:00,2013-01-05T23:35:44+00:00,12,3,584,38,False,1,Add / finish Route53 driver (add all of the non-read functionality and tests).,1,0
-28f4c965d4234931b2b11c776721a1232bc56960,2013-01-06T18:05:23+00:00,2013-01-06T18:05:23+00:00,9,4,410,1,False,1,Add a new driver for AWS Elastic Load Balancing service.,1,1
-2e8361d8d378c43a316d159acd7975ae19ea0725,2013-01-25T05:48:36+00:00,2013-01-25T05:48:36+00:00,44,6,2333,1,False,1,Add new compute driver for Abiquo provider (http://www.abiquo.com/).,1,1
-71f97f93cdec0d5df9bf5dafaf0b181eb470aeba,2013-01-31T02:41:40+00:00,2013-01-31T02:41:40+00:00,20,7,1127,130,False,1,Also perform pep8 cleanup on existing gandi compute tests.,2,1
-24f34c99c9440523a53e940a346bced551281953,2013-02-08T11:48:21+00:00,2013-02-08T11:48:21+00:00,14,6,2289,6,False,1,Add new driver for Windows Azure Storage with support for block and page,1,2
-53469dd408a8ac911232046a4df80b12bfdcc720,2013-03-09T04:24:36+00:00,2013-03-09T04:24:36+00:00,3,3,175,1,False,1,Start working on Digital Ocean driver.,0,1
-b0782175a3546bbd0dae67f383c0f6884e8a1c94,2013-07-12T19:57:20+00:00,2013-07-12T23:37:13+00:00,75,8,8039,0,False,1,Add new driver for Google Compute Engine.,2,2
-5660b33dec344f7a1cd5abc23a0da57a9eeb65c9,2013-07-29T19:28:50+00:00,2013-08-01T12:30:03+00:00,4,3,145,0,False,1,Add cli utility for updating pricing file.,0,1
-19884f31adb727f6c4d4aac58381014acac00647,2013-08-08T12:39:13+00:00,2013-08-08T12:39:13+00:00,3,2,96,2,False,1,Fix a regression introduced in 0.13.0 and make sure to include,1,0
-daddf453869e83589b79202c5402a85aa1c6663e,2013-09-14T21:07:16+00:00,2013-09-14T21:07:16+00:00,2,2,229,0,False,1,Add methods for exporting Libcloud Zone to BIND zone format.,1,0
-2115f9f6934e85c3bc36e4b886c0e3ccc181e34e,2013-10-03T20:44:29+00:00,2013-10-04T15:23:49+00:00,48,9,3341,243,False,1,GCE Loadbalancer Support and improvements in the compute,1,1
-4792717965671b8d976745edf436e8a58edd1919,2013-11-20T15:34:23+00:00,2013-11-20T15:59:25+00:00,7,6,122,52,False,1,Add new driver for Exoscale driver based on the CloudStack one.,1,1
-74dd726877810bfd7e4e85b822e2228ceac5fe16,2013-12-03T17:18:05+00:00,2013-12-03T17:18:05+00:00,4,4,63,0,False,1,Add new driver for Ikoula public cloud (http://express.ikoula.co.uk/cloudstack).,1,1
-4d40ecd328db72143fab75d940aaa047b68b7a22,2013-11-07T12:02:32+00:00,2014-01-29T15:50:23+00:00,47,14,6990,161,False,1,"Add a new driver, tests and documentation for CloudSigma API v2.0.",1,0
-865431320488b4a425171bf618ede7937df6549e,2014-03-26T16:29:34+00:00,2014-04-28T13:54:12+00:00,13,4,569,1,False,1,Add support for Google DNS API.,1,1
-cd1671941951d262e901a098d32693302330166e,2014-08-10T16:18:36+00:00,2014-08-13T11:27:45+00:00,23,12,2306,846,False,1,"Refactor OpenStack identity (auth) code and classes, make it more flexible,",1,1
-9defdb5e2f6e51161eb5c9f78e6b750a512f05c8,2014-11-09T02:57:14+00:00,2014-11-11T10:20:09+00:00,11,5,342,0,False,1,Add Vultr compute driver,1,1
-7bb56899ed76cbae162c6264eddfde3602756f0c,2015-03-05T14:08:08+00:00,2015-03-06T14:58:12+00:00,2,2,277,40,False,1,Refactor AWS v4 signing into smaller tested functions,1,0
-349cdc84c319bf524ae2ca3b7bfbcef35f0413a7,2015-03-05T21:39:34+00:00,2015-03-10T08:42:08+00:00,5,4,62,0,False,1,LIBCLOUD-641: The Aurora Compute libcloud driver,1,1
-92fa28608843eab9277d0434263b5e4d89224eb8,2015-02-01T18:14:08+00:00,2015-03-29T11:57:45+00:00,45,3,1326,41,False,1,Add support for DigitalOcean's APIv2 and use it by default while maintaining,1,0
-4d51ede113df6a16f55e1027726fe858aff1e8d5,2015-04-27T21:32:22+00:00,2015-05-24T15:08:14+00:00,21,5,731,0,False,1,Packet bare metal cloud provider integration,1,1
-f50b8d421f4b9b930abddda7b400111070c1f2f8,2015-04-11T01:26:18+00:00,2015-06-14T10:05:57+00:00,4,4,390,0,False,1,DigitalOceanDNSDriver implementation.,0,2
-a3a5f173fe0992de263caff44bc370b051ecefb6,2015-04-12T01:57:29+00:00,2015-06-14T10:05:58+00:00,28,6,537,40,False,1,Added unit tests and common/DigitalOceanBaseDriver - Added 'common' to FIXTURES_ROOT for FileFixtures in test/common - Modified DigitalOceanBaseDriver from compute/drivers/digitalocean into common/digitalocean to support v1 and v2 by initialization - Added dns/driver/digitalocean tests - Added common/digitalocean tests,2,0
-6edeeaff6514ee9d1e8e65ad0dba65a70da0a067,2015-06-29T19:33:39+00:00,2015-07-03T07:38:19+00:00,5,3,117,0,False,1,LIBCLOUD-719: AuroraObjects storage driver,0,1
-fe81fef807d0f26b0fe94d55aa59b6979d133ae8,2015-05-06T19:02:17+00:00,2015-07-19T09:16:26+00:00,12,11,339,32,False,1,Retry on rate limit and connection timeout.,1,0
-592c934cd02c5b464fdcd286982732c931796137,2015-03-03T15:55:43+00:00,2015-08-01T09:37:37+00:00,13,7,861,0,False,1,Add Onapp IaaS platform support,1,1
-f6038f6f9f38594d7d544de5b6e6dc78720cd29d,2015-07-07T23:45:27+00:00,2015-08-08T18:25:37+00:00,22,7,710,0,False,1,Added RunAbove's Compute driver with tests and docs.,1,2
-b90c56106930dedbe526ffb18fb34661c0fcb0de,2015-08-26T07:24:10+00:00,2015-08-26T07:24:10+00:00,13,6,981,300,False,1,[LIBCLOUD-737] Started a load balancer driver for the Dimension Data VIP functionality.,0,1
-810d3ad9cf9ec599602cb505d8adb240ccedc1ea,2015-07-02T19:57:01+00:00,2015-08-26T19:31:34+00:00,7,5,349,1,False,1,LIBCLOUD-735: Implementation of AuroraDNS driver,0,1
-4eed2b2d16b48b0ff0993eb152d5ebfba0398ace,2015-08-18T11:27:10+00:00,2015-09-07T21:05:18+00:00,15,6,1307,0,False,1,[Libcloud-732] Add implementation for World Wide DNS provider,1,1
-cacc8a9c9b915b5ab10a4ad59db034bd45d53b22,2015-08-31T22:20:41+00:00,2015-09-08T19:38:17+00:00,15,6,785,0,False,1,[LIBCLOUD-739] Add DNSimple provider implementation,1,1
-763dfb38fc0261c088fb1b4156fa312522ac2c2c,2015-08-31T22:21:02+00:00,2015-09-25T16:39:46+00:00,18,6,1036,0,False,1,[LIBCLOUD-740] Add Point DNS provider implementation,1,1
-fd5827af574cdab3b126412cb3150d17b4579bc8,2015-05-12T16:19:00+00:00,2015-09-25T18:27:49+00:00,15,6,949,0,False,1,[LIBCLOUD-745] Add Vultr DNS provider implementation,1,1
-b35575f83fa4052c1d450ff2febd313e5f55f978,2015-06-24T00:02:50+00:00,2015-09-25T22:17:45+00:00,22,6,1116,0,False,1,[LIBCLOUD-746] Add LiquidWeb DNS provider implementation,1,1
-f760e77a512b62f68f6da90b2d24d9559499d2e5,2015-06-23T16:44:39+00:00,2015-09-26T20:21:32+00:00,22,6,1059,0,False,1,[LIBCLOUD-747] Add Zonomi DNS provider implementation,1,1
-1c1a89f07a366605433fb2940e6df8309d0f7759,2015-07-09T20:52:29+00:00,2015-10-09T14:00:41+00:00,34,6,1853,0,False,1,[LIBCLOUD-748] Add Durable DNS provider implementation.,1,1
-875d0e3bcdc7bc1fae2e11e702f94315a1f4f8db,2015-11-06T18:48:02+00:00,2015-11-06T18:48:02+00:00,1,1,61,0,False,1,Add tests for libcloud initialization and debug mode.,1,0
-b7c6bdcde322ccc2e0eed6c539e1b7b6f32e0b7d,2015-11-24T22:33:51+00:00,2015-11-27T06:30:09+00:00,3,3,195,1,False,1,initial driver class for godaddy DNS,0,1
-a3d1103cdee285ba53827d2db0dbf9496b584f9a,2015-11-27T03:28:23+00:00,2015-11-27T06:30:11+00:00,10,2,2495,38,False,1,"Added support for the GoDaddy driver to purchase domains, list records, add and update records, cancel domains, check availability, validate purchase requests",1,0
-d3a3a4ab79926e715786113ab42d53310da7b712,2015-11-21T15:57:46+00:00,2015-12-06T05:00:29+00:00,3,3,319,0,False,1,Add WIP CloudFlare driver.,0,1
-b85a9b6edda6428d98db7a018b937c1aedf507d7,2015-12-06T04:34:34+00:00,2015-12-06T05:32:52+00:00,12,2,1026,4,False,1,Add tests for the CloudFlare DNS diver.,1,0
-bef1f94cbc2029a19a00745d3fc3470d72a23e61,2015-11-03T11:12:34+00:00,2015-12-10T15:15:20+00:00,6,4,144,52,False,1,Turn states into strings in types.py,1,0
-ee814b68a669026db1261920132594c728e7bcbe,2015-12-23T00:01:04+00:00,2015-12-23T00:01:04+00:00,6,5,618,2,False,1,WIP driver for docker,0,1
-ef18fbdca6b3e72c6ff53dd2518d2ed68d12226c,2015-12-23T03:35:49+00:00,2015-12-23T03:35:49+00:00,11,2,869,38,False,1,"Tests for the docker engine, based on a 1.91 running instance. Added docstrings for docker class.",1,0
-f1674debdea969a3ef037c50200fe6451d23ad29,2015-12-28T09:57:09+00:00,2015-12-28T09:57:09+00:00,9,4,471,8,False,1,An additional driver to demonstrate the cluster capabilities. driver is WIP. The Amazon ECS driver,1,1
-81a8dbc324f870444e980aee523fea48fc37cbcc,2015-12-22T08:21:06+00:00,2016-01-05T22:29:27+00:00,3,3,109,33,False,1,"Implemented LazyObject class, which provides a .lazy class method. The lazy class method returns a Proxy object that subclasses the target object class. Upon accessing the proxy object in any way, the object is initialized.",1,0
-a57c8083104765856c33d5fa603f9458e774c4e3,2016-01-07T15:55:49+00:00,2016-01-08T13:08:06+00:00,3,2,65,1,False,1,auroradns: Properly parse TTL as extra data,1,0
-03e52b83aa75d18e1e86802a8202d4ccfb4147c8,2015-12-19T16:59:44+00:00,2016-01-10T15:54:37+00:00,3,3,327,0,False,1,Initial commit of W.I.P. implementation of Backblaze B2 storage driver.,0,1
-223b5178de08b46862d558c81c20d1cd6e5171a7,2016-01-10T23:23:17+00:00,2016-01-10T23:23:17+00:00,5,2,505,1,False,1,Added a utility class for the Docker Hub (and therefore docker registry v2 API hosts),0,1
-d29629de79d790995d4435e1b5081bb31f3b7b82,2016-01-11T01:59:51+00:00,2016-01-11T01:59:51+00:00,12,5,1198,398,False,1,"refactor the docker hub client to inherit from a registry api client, updated docs with examples and renamed the package to utils",1,0
-936fe42152217e0a35eb3cf52ffe155b518cd8c4,2016-01-13T03:46:08+00:00,2016-01-13T03:46:08+00:00,12,5,707,0,False,1,"Start of a kubernetes server running against an unauthenticated host, also with support for basic http auth",1,1
-88c22780e1d546b89a1386133e5f81f9f488139e,2016-01-17T18:03:33+00:00,2016-01-17T18:21:16+00:00,8,1,259,0,False,1,Add some initial basic tests for Backblaze B2 storage driver.,1,0
-fcae68d666122e0344bcf2f5071c5f3e7b90f7c1,2015-08-14T14:52:52+00:00,2016-01-22T14:59:51+00:00,4,4,235,1,False,1,"API calls to list locations, node sizes, node image publishers, node image",0,1
-2e3437163ba865fc8e2be6ea351c5e2eb87a20e8,2015-08-21T16:00:39+00:00,2016-01-22T14:59:52+00:00,6,3,307,5,False,1,Initial test fixtures for Azure ARM compute driver.,1,0
-7118a02cf18b6259f4a0800766606bcf91d73888,2016-02-11T23:19:29+00:00,2016-02-12T00:15:19+00:00,28,9,1062,77,False,1,"Added full list of Dimension Data regions and partners. Added drivers for BSNL, Med-1, Indosat, Cisco CCS, NTT America, Internet Solutions and documentation to boot",0,1
-e6002e0ad443b9762f7a5e6187aeb4617e2874e8,2015-12-28T01:13:45+00:00,2016-03-12T21:28:15+00:00,72,17,7198,0,False,1,[LIBCLOUD-802] Add drivers for Aliyun cloud,4,4
-0f278d9037f5c63469497c15a3ffda21503ba2ac,2016-02-22T15:15:29+00:00,2016-03-21T10:20:31+00:00,3,3,290,0,False,1,adds dns support for ns1 provider,0,1
-7a9018b0739cc366babc64bb430291c4a7681fad,2016-03-02T10:49:36+00:00,2016-03-21T10:20:31+00:00,3,1,35,0,False,1,adds unittest for nsone dns driver,1,0
-cb0f499590c783382b8b5261439e9415fb869278,2016-03-26T09:38:48+00:00,2016-03-26T09:38:48+00:00,2,2,220,190,False,1,Move logging connection classes to another module -why don't people just use a logging proxy instead? so much easier!,0,1
-683f2b4c35992e1d0b120a059f8ee5dc1bcb860c,2016-03-29T23:51:53+00:00,2016-03-30T22:46:24+00:00,17,3,793,0,False,1,adds dns support for luadns,1,1
-e2c9f62da71875b66b119764952db830e0cf809c,2016-03-30T13:46:00+00:00,2016-03-31T22:33:33+00:00,14,7,616,1,False,1,add NearlyFreeSpeech.net DNS driver,2,2
-d102beefbe25343102c8e551fb50db8e1f745bf4,2016-04-10T04:40:09+00:00,2016-04-12T22:31:18+00:00,14,5,420,0,False,1,adds dns support for BuddyDNS,1,1
-3ccd2e71b314ba63c3df9f43635c92d996b5fed8,2016-04-15T19:02:24+00:00,2016-04-15T19:02:39+00:00,1,1,59,0,False,1,Add failing regression test case for timeout argument preservation on the,1,0
-7034ea8c5f91213ff502a9c2bbcd1e7d9aceb6d9,2016-04-12T22:23:21+00:00,2016-04-18T17:04:54+00:00,10,5,801,0,False,1,add PowerDNS driver,1,1
-f81ab6758a59b6e63e421b50e7b0bfe3f94272a5,2016-05-17T09:07:17+00:00,2016-05-20T08:57:13+00:00,4,4,145,82,False,1,Add Ceph S3 RGW storage drivers,0,1
-10dae7b35c5595b71c6259ed9761fed59e318684,2016-05-20T15:14:11+00:00,2016-05-22T10:06:05+00:00,1,1,73,0,False,1,Ceph S3 RGW storage drivers tests,1,0
-707a725542445b93919eb567a2a3b64bd6222b28,2016-05-15T23:57:47+00:00,2016-05-25T12:37:30+00:00,16,4,890,0,False,1,adding dns support for dnspod provider,1,1
-fff608705e0bb7ad3ecd419e79f7a69f0cb2c559,2016-06-16T00:15:21+00:00,2016-06-24T04:27:46+00:00,1,1,59,0,False,1,adding tests for libvirt,1,0
-d8100961f0ac5ff2051dcfe8e56ad5fce81a257d,2016-10-05T18:44:38+00:00,2016-10-06T22:23:34+00:00,5,5,139,100,False,1,Replace RunAbove code by OVH,1,0
-8495ea71744394528f30e3e297ea41a2e22574bb,2016-09-28T03:12:46+00:00,2016-10-08T02:29:22+00:00,3,3,651,0,False,1,initial push,0,1
-d179167ab8d7ff98a19cbd9440d08ea0c496e3cb,2016-10-08T00:46:15+00:00,2016-10-08T02:29:22+00:00,15,2,2667,3,False,1,everything is perfect; add tests,1,0
-be673ee01dde7ede7772f3a30388aaccbc44e184,2016-10-28T13:58:58+00:00,2016-11-10T00:31:25+00:00,3,3,298,0,False,1,- AWS ALB driver with basic get methods,0,1
-3ef8d410d929cadfc88d118323b2f0e3c86efa62,2016-11-01T15:35:26+00:00,2016-11-10T00:31:25+00:00,8,2,305,2,False,1,- AWS ALB driver tests for get methods,1,0
-bb1b810444ba33c11c1bac52151d00477a500123,2016-11-15T21:15:09+00:00,2016-11-15T21:15:09+00:00,17,7,4506,127,False,1,Unit tests for 2.3,1,0
-c6ad7015a7adb181b867c6b1e848262d2ba52cf3,2016-11-22T12:50:41+00:00,2016-11-22T12:50:41+00:00,9,4,436,1,False,1,An initial implementation for the cloudscale.ch API.,1,1
-ed6d012aab1c8bad83f66bf4ed4621b1d5fe0d27,2017-01-18T03:24:53+00:00,2017-01-18T03:24:53+00:00,1,1,47,0,False,1,create a test to prove LIBCLOUD-887 is a bug,1,0
-bc580377a64cb2cbfe9119ddc0bc449fb418f579,2017-03-25T18:39:49+00:00,2017-04-10T02:39:15+00:00,15,5,730,0,False,1,Added DNS driver for OnApp,1,1
-2475916e0d17e4b03bb93970b88555a229a5f3c0,2017-05-05T09:39:40+00:00,2017-05-05T09:39:40+00:00,1,1,32,0,False,1,add tests for ninefold,1,0
-aae37ae77c20650c4c5f39ae252a9018cb7d60ed,2017-05-05T09:50:50+00:00,2017-05-05T09:50:50+00:00,3,3,84,0,False,1,add tests for dimension data partner drivers,1,0
-f35ff7990f86dbe334d186a692c04d4e3e599e2f,2017-05-05T09:57:33+00:00,2017-05-05T09:57:33+00:00,2,2,30,1,False,1,Add tests for aurora,1,0
-7949ca3ac7ca70277157e15424e8aa1a11d953c6,2017-05-21T17:36:39+00:00,2017-05-21T17:36:39+00:00,1,1,153,0,False,1,update,0,1
-de40af52639c9f638bde30040e0fa19f37194d5c,2017-05-23T16:47:18+00:00,2017-05-23T16:47:18+00:00,7,5,156,45,False,1,gke moving along,1,0
-abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,2017-08-14T11:03:29+00:00,2017-09-27T03:04:33+00:00,17,5,1840,0,False,1,New compute driver for UpCloud,2,2
-79052a080f87a436f27701db7429fa7dcb11d433,2017-10-06T19:59:48+00:00,2017-10-16T06:24:58+00:00,4,4,227,0,False,1,[LIBCLOUD-955] Add DigitalOcean Spaces support.,1,1
-3315e9769403da9a26c27ddca1123b0432d958c4,2018-05-21T19:11:26+00:00,2018-06-05T16:06:03+00:00,28,7,1489,2,False,1,Scaleway Compute Driver (squashed),1,1
-b80bf325878da701d8bc4ebd55e305c2ed4565b5,2018-07-06T19:23:42+00:00,2018-07-06T19:23:42+00:00,6,6,6557,1,False,1,added nttcis modules to libcloud/common and libcloud/drivers and passed connection test,0,2
-c3091843295b6df7f978e3ab62eaac7bb4e8c387,2018-10-15T21:04:56+00:00,2018-10-15T21:04:56+00:00,110,4,4768,13,False,1,completed ntt tests...starting on rst docs,1,0
-c05f59a2b6463a3074ba1b4c17277b3d4242c2c9,2018-10-21T16:49:17+00:00,2018-10-21T16:49:17+00:00,7,7,679,5,False,1,"Added examples to the test/compute/examples/nttcis directory.  Start working on loadbalancer test, test_nttcis.py",1,0
-11a403a275c11d44406c20d71d7adab32d1b4ebd,2019-05-01T23:33:36+00:00,2019-05-01T23:33:36+00:00,2,2,360,0,False,1,add first pass at gandi livedns implementation,0,2
-920bdd209f65a3f6a7091e053ff9ae6a93057b02,2019-05-02T17:22:02+00:00,2019-05-02T17:22:02+00:00,156,60,5785,614,False,1,Merge upstream,2,1
-3c4f6c7d31c98707c6079bc36add6993b46cb3e2,2019-05-03T04:21:18+00:00,2019-05-03T04:21:18+00:00,16,4,319,44,False,1,"add test for gandi live driver, update driver to pass tests",2,0
-5147c8a9a3916f999a3658e91c5242c0c992b6bb,2019-06-13T20:02:36+00:00,2019-06-13T20:02:36+00:00,6,2,210,2,False,1,"Add unit tests for listing images, sizes, locations and nodes",1,0
-f22988e7e28f56a9ef78d664e53d621223b1f8b2,2019-07-05T14:58:00+00:00,2019-07-05T14:58:00+00:00,33,7,2735,1,False,1,Add a new driver supporting the gridscale platform,1,1
-7b49fda0efc74cc69218f6d09c34e144162fd56d,2019-08-12T13:15:26+00:00,2019-08-12T13:31:53+00:00,2,2,99,27,False,1,Add unit test for Azure header value formatting,1,0
-3a1fe2e52480264c3120117dc10fdaf2890800be,2019-08-28T16:01:19+00:00,2019-08-28T16:01:19+00:00,4,4,262,0,False,1,Maxihost driver implementation,0,1
-192035ff1d9a2d4c11c316235fb3a42406f476a8,2019-11-26T14:16:43+00:00,2019-12-23T14:28:41+00:00,22,6,2015,1,False,1,Add LXD driver & tests,1,1
-5f4eb13b4edbb50441506160b5609bf552a05754,2020-02-03T23:12:21+00:00,2020-02-04T10:25:46+00:00,4,4,356,241,False,1,Add support for the cert and bearer token based authentication to the,0,1
-72bfabd45a7f454acb1c919b9784ee4deb9b844c,2020-02-04T21:24:39+00:00,2020-02-04T21:24:39+00:00,3,3,105,74,False,1,Move common kubernetes auth test code in a shared module and also run,1,0
-bb2e9d0fc53334d8f02e5a135e9d2dc56d0b3028,2020-02-20T16:06:07+00:00,2020-02-20T16:06:07+00:00,15,6,1523,1,False,1,WIP,1,1
-3fa8c814a1818e3b388873fdd885166b60ebe020,2020-03-19T19:58:40+00:00,2020-03-19T19:58:40+00:00,29,5,801,1,False,1,Implement g8 provider for libcloud,1,1
-da814d8df5d452ed85ebaa6ee65ecb490a0f41fa,2020-03-26T00:39:55+00:00,2020-03-26T00:39:55+00:00,17,6,2295,4,False,1,Add Kubevirt driver & tests,1,1
-d4fa5055f62ac8141940a6edb35ae848d56bfe9b,2020-04-07T15:05:32+00:00,2020-07-27T12:13:39+00:00,2,2,687,0,False,1,added an osc signature class and some unit tests for it,1,1
-e34ccc7c093cfb24e77fb401cddd31e3a80fc410,2020-04-15T19:34:59+00:00,2020-07-27T12:13:59+00:00,2,2,756,0,False,1,outscale sdk replacement start,0,1
-0af7603924e9c4aa0a25f8b2b8028989377b189e,2020-08-01T12:35:27+00:00,2020-08-02T15:02:02+00:00,8,2,238,27,False,1,Add tests to driver,1,0
-55e5e43ab70d5b3a0c2d829c832e2d0ae8730e48,2020-10-08T19:06:54+00:00,2020-10-13T10:19:24+00:00,21,1,2848,0,False,1,Add tests for Linode's APIv4 driver,1,0
-8d2c9d3baf6f7b062efb9994e42a682982a5243e,2020-10-15T19:35:59+00:00,2020-10-16T11:20:21+00:00,13,3,899,10,False,1,Add DNS Driver for Linode APIV4,1,0
-028d4cc67c1edda8036f15a553be47d0ce6d4ca2,2020-12-13T15:41:03+00:00,2020-12-13T15:56:24+00:00,4,4,133,0,False,1,Add WIP MinIO storage driver.,1,1
-6e5d6662622b94064201d284fdd47b59f4f9ec91,2021-11-26T11:32:33+00:00,2021-11-26T11:32:33+00:00,732,654,141462,122366,False,1,Merge trunk,2,1
-6ae0ec8404f6b29aa9c2485a98614afb4ae21637,2021-12-05T00:26:50+00:00,2021-12-05T00:27:09+00:00,2,2,96,0,False,1,"Add ScalewayStorageDriver, ScalewayConnectionAWS4 and correspoding regions",0,1
-00c45c62b8b58309dd4599c5ba9ccee6062c09a0,2021-12-05T01:06:28+00:00,2021-12-05T01:06:28+00:00,1,1,56,0,False,1,Add simple test for scalewa storage driver,1,0
-ff9a5aa752705197476d885235f2ade8956911b8,2022-07-28T12:12:42+00:00,2022-07-28T12:12:42+00:00,3,3,91,1,False,1,Add a new OVH driver for storage,0,1
-2be789d3cecd13d3378bfd3a5662ae5d630a7a6d,2022-09-06T10:32:46+00:00,2022-09-06T10:32:46+00:00,1,1,57,0,False,1,Add tests to OVH storage driver,1,0
-39274c62711756b8873db053aed664fe77825dd6,2023-08-21T20:24:56+00:00,2023-08-23T08:41:27+00:00,2,2,33,1,False,1,Make classes inheriting from Type hashable,1,0
-b828f5a5d026f7408a745f234b26f47f0e27130f,2026-07-24T11:40:53+00:00,2026-07-24T11:40:53+00:00,1,1,348,0,False,1,Add tests for outscale,1,0
+sha,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,keyword_hint,pr_number_in_message,tests_born,modules_born
+65a3520990c29ffb2d52f718d47d401b0ac4f51d,11,10,677,0,False,1,True,,0,1
+e89fd0dfbc1165d7d5fcdfadf3a9fbdda10ab699,3,3,223,13,False,1,False,,0,1
+80ccbfe5a5fbc85062d96efacebcf8609f6fc9d7,217,92,21792,0,False,1,False,,10,17
+8eb76c008ed42aedae93ac31e88f3c43af721176,3,2,143,0,False,1,False,,1,1
+f8232df601eff4634a2256f47386f87aa99d0002,1,1,44,0,False,1,False,,1,0
+08636c9740b3103fd05c81791f43faeb29920305,1,1,74,0,False,1,False,,1,0
+67f4be07ae34fea768ccee92149572f4bb23b0b2,1,1,99,0,False,1,False,,1,0
+9a0bc9d1e6e1886437a901c2d013a8b7b0099133,15,4,2343,3,False,1,False,,1,1
+8a3f2dbf97b89eabd9c769c10c10f90792d59168,1,1,30,0,False,1,False,,0,1
+e18e1e3cfc3e094dfc273527b2ae9aa626fbfe4a,3,3,239,0,False,1,False,,0,1
+f60e7896c48ac6abf54896fb1125279229931787,6,2,211,5,False,1,False,,1,0
+336783b2e4df87e252108fb988465c6810c1bde6,24,14,2243,82,False,1,False,,1,1
+6761b76ea101b6e6b7b8f7c38b65c9c8e4a76d2d,48,15,995,2,False,1,False,,3,3
+71f52856bf7b3b4200387c8a431071fd78f47d31,2,2,73,2,False,1,False,,1,0
+4bfa6074c85b738b02a85d6130e97975d1d2c31c,13,8,1148,7,False,1,False,,1,2
+0569707cd741f147a75168ee5e2bde321e1366e4,30,13,1276,1219,False,1,False,,1,2
+c4acf6ea318930fbf305ca1a7fb5c321326c6bd4,3,3,190,0,False,1,False,,0,1
+feabc5ba91387fe7d735c1d0a9aba7d03b029a8d,2,2,42,21,False,1,True,,0,1
+347e16943b998af4c43ffa86c170381ad10f300d,1,1,100,0,False,1,False,,0,1
+17e0f14931dd64cecc03689b8d2a65812e1e9bd9,11,3,1099,149,False,1,False,,0,1
+5891cd0b2e8308cff274d51c14abc1038a977b2c,3,3,138,0,False,1,False,,0,1
+261a554647a8b220ce87155fd05acd8d1dda0914,1,1,43,0,False,1,False,,1,0
+93b27ed60cdf51b2f96d720c1962f9944d74bf09,3,3,116,1,False,1,False,,0,1
+9221cef8cabb19661c3d90341dd7e9a7d33e8271,2,1,354,0,False,1,False,,1,0
+941b812342dd9bff1ff010d20b46f7d94ed4b3ff,1,1,41,0,False,1,False,,1,0
+41a01f63ee0294e6a1ef004a813096f64d89c05c,23,6,1078,4,False,1,False,,1,1
+23bbc25340dfb6db268bf215e6c991c3c4b4c6e3,52,51,484,343,False,1,False,,0,1
+20049509a6ce81f5c95e42a391de09d801065f29,11,6,462,70,False,1,False,,1,1
+cf2db973a5f02501c5c47bd5535334a9dc553f1d,3,3,121,1,False,1,False,,0,1
+36cafba1bb2b136d90ecf3d152caec03ee3ea7c4,14,3,1555,2,False,1,False,,1,0
+91e7b1bc46dceda30136cb2e2d13dc92f20477db,1,1,321,0,False,1,False,,0,1
+eab25f66b7b4f00627484c6ced1ac2ff462f160a,3,3,209,3,False,1,False,,0,1
+911a759a88b64009c6f9510684f348f53d05c672,4,3,52,6,False,1,False,,1,0
+f36e650e6c7b53885e836436fdb113e97ac357ef,19,2,112,0,False,1,False,,0,1
+11e3908b4ee402349aa79132e804c85419eac60e,1,1,102,0,False,1,False,,1,0
+a050e296f4e46f63b782751f291f88624296e661,7,5,927,1,False,1,False,,1,1
+860be2ef4e22286920e2f0bfc136aa597a870d6e,12,3,584,38,False,1,False,,1,0
+28f4c965d4234931b2b11c776721a1232bc56960,9,4,410,1,False,1,False,,1,1
+2e8361d8d378c43a316d159acd7975ae19ea0725,44,6,2333,1,False,1,False,,1,1
+71f97f93cdec0d5df9bf5dafaf0b181eb470aeba,20,7,1127,130,False,1,False,,2,1
+24f34c99c9440523a53e940a346bced551281953,14,6,2289,6,False,1,False,,1,2
+53469dd408a8ac911232046a4df80b12bfdcc720,3,3,175,1,False,1,False,,0,1
+b0782175a3546bbd0dae67f383c0f6884e8a1c94,75,8,8039,0,False,1,False,,2,2
+5660b33dec344f7a1cd5abc23a0da57a9eeb65c9,4,3,145,0,False,1,False,,0,1
+19884f31adb727f6c4d4aac58381014acac00647,3,2,96,2,False,1,False,,1,0
+daddf453869e83589b79202c5402a85aa1c6663e,2,2,229,0,False,1,False,,1,0
+2115f9f6934e85c3bc36e4b886c0e3ccc181e34e,48,9,3341,243,False,1,False,,1,1
+4792717965671b8d976745edf436e8a58edd1919,7,6,122,52,False,1,False,,1,1
+74dd726877810bfd7e4e85b822e2228ceac5fe16,4,4,63,0,False,1,False,,1,1
+4d40ecd328db72143fab75d940aaa047b68b7a22,47,14,6990,161,False,1,False,,1,0
+865431320488b4a425171bf618ede7937df6549e,13,4,569,1,False,1,False,,1,1
+cd1671941951d262e901a098d32693302330166e,23,12,2306,846,False,1,True,,1,1
+9defdb5e2f6e51161eb5c9f78e6b750a512f05c8,11,5,342,0,False,1,False,,1,1
+7bb56899ed76cbae162c6264eddfde3602756f0c,2,2,277,40,False,1,True,,1,0
+349cdc84c319bf524ae2ca3b7bfbcef35f0413a7,5,4,62,0,False,1,False,,1,1
+92fa28608843eab9277d0434263b5e4d89224eb8,45,3,1326,41,False,1,False,,1,0
+4d51ede113df6a16f55e1027726fe858aff1e8d5,21,5,731,0,False,1,False,,1,1
+f50b8d421f4b9b930abddda7b400111070c1f2f8,4,4,390,0,False,1,False,,0,2
+a3a5f173fe0992de263caff44bc370b051ecefb6,28,6,537,40,False,1,False,,2,0
+6edeeaff6514ee9d1e8e65ad0dba65a70da0a067,5,3,117,0,False,1,False,,0,1
+fe81fef807d0f26b0fe94d55aa59b6979d133ae8,12,11,339,32,False,1,False,,1,0
+592c934cd02c5b464fdcd286982732c931796137,13,7,861,0,False,1,False,,1,1
+f6038f6f9f38594d7d544de5b6e6dc78720cd29d,22,7,710,0,False,1,False,,1,2
+b90c56106930dedbe526ffb18fb34661c0fcb0de,13,6,981,300,False,1,False,,0,1
+810d3ad9cf9ec599602cb505d8adb240ccedc1ea,7,5,349,1,False,1,False,,0,1
+4eed2b2d16b48b0ff0993eb152d5ebfba0398ace,15,6,1307,0,False,1,False,,1,1
+cacc8a9c9b915b5ab10a4ad59db034bd45d53b22,15,6,785,0,False,1,False,,1,1
+763dfb38fc0261c088fb1b4156fa312522ac2c2c,18,6,1036,0,False,1,False,,1,1
+fd5827af574cdab3b126412cb3150d17b4579bc8,15,6,949,0,False,1,False,,1,1
+b35575f83fa4052c1d450ff2febd313e5f55f978,22,6,1116,0,False,1,False,,1,1
+f760e77a512b62f68f6da90b2d24d9559499d2e5,22,6,1059,0,False,1,False,,1,1
+1c1a89f07a366605433fb2940e6df8309d0f7759,34,6,1853,0,False,1,False,,1,1
+875d0e3bcdc7bc1fae2e11e702f94315a1f4f8db,1,1,61,0,False,1,False,,1,0
+b7c6bdcde322ccc2e0eed6c539e1b7b6f32e0b7d,3,3,195,1,False,1,False,,0,1
+a3d1103cdee285ba53827d2db0dbf9496b584f9a,10,2,2495,38,False,1,False,,1,0
+d3a3a4ab79926e715786113ab42d53310da7b712,3,3,319,0,False,1,False,,0,1
+b85a9b6edda6428d98db7a018b937c1aedf507d7,12,2,1026,4,False,1,False,,1,0
+bef1f94cbc2029a19a00745d3fc3470d72a23e61,6,4,144,52,False,1,False,,1,0
+ee814b68a669026db1261920132594c728e7bcbe,6,5,618,2,False,1,False,,0,1
+ef18fbdca6b3e72c6ff53dd2518d2ed68d12226c,11,2,869,38,False,1,False,,1,0
+f1674debdea969a3ef037c50200fe6451d23ad29,9,4,471,8,False,1,False,,1,1
+81a8dbc324f870444e980aee523fea48fc37cbcc,3,3,109,33,False,1,False,,1,0
+a57c8083104765856c33d5fa603f9458e774c4e3,3,2,65,1,False,1,False,,1,0
+03e52b83aa75d18e1e86802a8202d4ccfb4147c8,3,3,327,0,False,1,False,,0,1
+223b5178de08b46862d558c81c20d1cd6e5171a7,5,2,505,1,False,1,False,,0,1
+d29629de79d790995d4435e1b5081bb31f3b7b82,12,5,1198,398,False,1,True,,1,0
+936fe42152217e0a35eb3cf52ffe155b518cd8c4,12,5,707,0,False,1,False,,1,1
+88c22780e1d546b89a1386133e5f81f9f488139e,8,1,259,0,False,1,False,,1,0
+fcae68d666122e0344bcf2f5071c5f3e7b90f7c1,4,4,235,1,False,1,False,,0,1
+2e3437163ba865fc8e2be6ea351c5e2eb87a20e8,6,3,307,5,False,1,False,,1,0
+7118a02cf18b6259f4a0800766606bcf91d73888,28,9,1062,77,False,1,False,,0,1
+e6002e0ad443b9762f7a5e6187aeb4617e2874e8,72,17,7198,0,False,1,False,,4,4
+0f278d9037f5c63469497c15a3ffda21503ba2ac,3,3,290,0,False,1,False,,0,1
+7a9018b0739cc366babc64bb430291c4a7681fad,3,1,35,0,False,1,False,,1,0
+cb0f499590c783382b8b5261439e9415fb869278,2,2,220,190,False,1,True,,0,1
+683f2b4c35992e1d0b120a059f8ee5dc1bcb860c,17,3,793,0,False,1,False,,1,1
+e2c9f62da71875b66b119764952db830e0cf809c,14,7,616,1,False,1,False,,2,2
+d102beefbe25343102c8e551fb50db8e1f745bf4,14,5,420,0,False,1,False,,1,1
+3ccd2e71b314ba63c3df9f43635c92d996b5fed8,1,1,59,0,False,1,False,,1,0
+7034ea8c5f91213ff502a9c2bbcd1e7d9aceb6d9,10,5,801,0,False,1,False,,1,1
+f81ab6758a59b6e63e421b50e7b0bfe3f94272a5,4,4,145,82,False,1,False,,0,1
+10dae7b35c5595b71c6259ed9761fed59e318684,1,1,73,0,False,1,False,,1,0
+707a725542445b93919eb567a2a3b64bd6222b28,16,4,890,0,False,1,False,,1,1
+fff608705e0bb7ad3ecd419e79f7a69f0cb2c559,1,1,59,0,False,1,False,,1,0
+d8100961f0ac5ff2051dcfe8e56ad5fce81a257d,5,5,139,100,False,1,False,,1,0
+8495ea71744394528f30e3e297ea41a2e22574bb,3,3,651,0,False,1,False,,0,1
+d179167ab8d7ff98a19cbd9440d08ea0c496e3cb,15,2,2667,3,False,1,False,,1,0
+be673ee01dde7ede7772f3a30388aaccbc44e184,3,3,298,0,False,1,False,,0,1
+3ef8d410d929cadfc88d118323b2f0e3c86efa62,8,2,305,2,False,1,False,,1,0
+bb1b810444ba33c11c1bac52151d00477a500123,17,7,4506,127,False,1,False,,1,0
+c6ad7015a7adb181b867c6b1e848262d2ba52cf3,9,4,436,1,False,1,False,,1,1
+ed6d012aab1c8bad83f66bf4ed4621b1d5fe0d27,1,1,47,0,False,1,False,,1,0
+bc580377a64cb2cbfe9119ddc0bc449fb418f579,15,5,730,0,False,1,False,,1,1
+2475916e0d17e4b03bb93970b88555a229a5f3c0,1,1,32,0,False,1,False,,1,0
+aae37ae77c20650c4c5f39ae252a9018cb7d60ed,3,3,84,0,False,1,False,,1,0
+f35ff7990f86dbe334d186a692c04d4e3e599e2f,2,2,30,1,False,1,False,,1,0
+7949ca3ac7ca70277157e15424e8aa1a11d953c6,1,1,153,0,False,1,False,,0,1
+de40af52639c9f638bde30040e0fa19f37194d5c,7,5,156,45,False,1,True,,1,0
+abbd9bb63f8b1295bc67fbcf8f271f89ed79e4d6,17,5,1840,0,False,1,False,,2,2
+79052a080f87a436f27701db7429fa7dcb11d433,4,4,227,0,False,1,False,,1,1
+3315e9769403da9a26c27ddca1123b0432d958c4,28,7,1489,2,False,1,False,,1,1
+b80bf325878da701d8bc4ebd55e305c2ed4565b5,6,6,6557,1,False,1,False,,0,2
+c3091843295b6df7f978e3ab62eaac7bb4e8c387,110,4,4768,13,False,1,False,,1,0
+c05f59a2b6463a3074ba1b4c17277b3d4242c2c9,7,7,679,5,False,1,False,,1,0
+11a403a275c11d44406c20d71d7adab32d1b4ebd,2,2,360,0,False,1,False,,0,2
+920bdd209f65a3f6a7091e053ff9ae6a93057b02,156,60,5785,614,False,1,False,,2,1
+3c4f6c7d31c98707c6079bc36add6993b46cb3e2,16,4,319,44,False,1,False,,2,0
+5147c8a9a3916f999a3658e91c5242c0c992b6bb,6,2,210,2,False,1,False,,1,0
+f22988e7e28f56a9ef78d664e53d621223b1f8b2,33,7,2735,1,False,1,False,,1,1
+7b49fda0efc74cc69218f6d09c34e144162fd56d,2,2,99,27,False,1,False,,1,0
+3a1fe2e52480264c3120117dc10fdaf2890800be,4,4,262,0,False,1,False,,0,1
+192035ff1d9a2d4c11c316235fb3a42406f476a8,22,6,2015,1,False,1,False,,1,1
+5f4eb13b4edbb50441506160b5609bf552a05754,4,4,356,241,False,1,False,,0,1
+72bfabd45a7f454acb1c919b9784ee4deb9b844c,3,3,105,74,False,1,True,,1,0
+bb2e9d0fc53334d8f02e5a135e9d2dc56d0b3028,15,6,1523,1,False,1,False,,1,1
+3fa8c814a1818e3b388873fdd885166b60ebe020,29,5,801,1,False,1,False,,1,1
+da814d8df5d452ed85ebaa6ee65ecb490a0f41fa,17,6,2295,4,False,1,False,,1,1
+d4fa5055f62ac8141940a6edb35ae848d56bfe9b,2,2,687,0,False,1,False,,1,1
+e34ccc7c093cfb24e77fb401cddd31e3a80fc410,2,2,756,0,False,1,False,,0,1
+0af7603924e9c4aa0a25f8b2b8028989377b189e,8,2,238,27,False,1,False,,1,0
+55e5e43ab70d5b3a0c2d829c832e2d0ae8730e48,21,1,2848,0,False,1,False,,1,0
+8d2c9d3baf6f7b062efb9994e42a682982a5243e,13,3,899,10,False,1,False,,1,0
+028d4cc67c1edda8036f15a553be47d0ce6d4ca2,4,4,133,0,False,1,False,,1,1
+6e5d6662622b94064201d284fdd47b59f4f9ec91,732,654,141462,122366,False,1,False,,2,1
+6ae0ec8404f6b29aa9c2485a98614afb4ae21637,2,2,96,0,False,1,False,,0,1
+00c45c62b8b58309dd4599c5ba9ccee6062c09a0,1,1,56,0,False,1,False,,1,0
+ff9a5aa752705197476d885235f2ade8956911b8,3,3,91,1,False,1,False,,0,1
+2be789d3cecd13d3378bfd3a5662ae5d630a7a6d,1,1,57,0,False,1,False,,1,0
+39274c62711756b8873db053aed664fe77825dd6,2,2,33,1,False,1,False,,1,0
+b828f5a5d026f7408a745f234b26f47f0e27130f,1,1,348,0,False,1,False,,1,0
