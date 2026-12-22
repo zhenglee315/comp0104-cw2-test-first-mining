@@ -1,10 +1,10 @@
 test_path,module_path,link_status,link_rule,module_kind,imports_module,candidates,link_note
-superset-core/tests/semantic_layers/test_conformance.py,,unmatched,,,,,no name rule fits; no candidate: the 4 imported modules are all helpers
-superset-core/tests/semantic_layers/test_errors.py,superset-core/src/superset_core/semantic_layers/errors.py,linked,same_name,file,True,,
-superset-core/tests/semantic_layers/test_execution_context.py,,unmatched,,,,,no name rule fits; no candidate: the 2 imported modules are all helpers
-superset-core/tests/semantic_layers/test_grain_selection.py,,unmatched,,,,,no name rule fits; no candidate: the 3 imported modules are all helpers
-superset-core/tests/semantic_layers/test_provider_boundary.py,,unmatched,,,,,no name rule fits; no candidate: the 2 imported modules are all helpers
-superset-core/tests/semantic_layers/test_registration.py,,unmatched,,,,,no name rule fits; no candidate: the 7 imported modules are all helpers
-superset-core/tests/semantic_layers/test_transport.py,superset-core/src/superset_core/semantic_layers/transport.py,linked,same_name,file,True,,
-superset-core/tests/semantic_layers/test_types.py,,ambiguous,,,,,same_name: several modules fit 'types'; no candidate: the 1 imported modules are all helpers
-superset-core/tests/semantic_layers/test_view.py,superset-core/src/superset_core/semantic_layers/view.py,linked,same_name,file,True,,
+F0001,,unmatched,,,,,no name rule fits; no candidate: the 4 imported modules are all helpers
+F0003,F0002,linked,same_name,file,True,,
+F0004,,unmatched,,,,,no name rule fits; no candidate: the 2 imported modules are all helpers
+F0005,,unmatched,,,,,no name rule fits; no candidate: the 3 imported modules are all helpers
+F0006,,unmatched,,,,,no name rule fits; no candidate: the 2 imported modules are all helpers
+F0007,,unmatched,,,,,no name rule fits; no candidate: the 7 imported modules are all helpers
+F0009,F0008,linked,same_name,file,True,,
+F0010,,ambiguous,,,,,same_name: several modules fit 'types'; no candidate: the 1 imported modules are all helpers
+F0012,F0011,linked,same_name,file,True,,

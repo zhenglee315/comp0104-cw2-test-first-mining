@@ -22,13 +22,21 @@ Two checks on a fixed random sample (seed below), so anyone can repeat them:
    it often jumped to unrelated files, e.g. small __init__.py files, so it is not a reliable reference.)
 
 Output: data/validation_links.csv, data/validation_labels.csv, data/validation_summary.csv.
-Only file paths, commit hashes and labels are written (no author names, e-mails or messages).
+pairs.csv carries mine.py's surrogate ids, not real commit hashes or paths (see mine.py's docstring);
+this script needs the real values to check the real repo, so for each project it loads the matching
+data/<prefix>_ids.json sidecar (written by mine.py's --id-map-out, local only, never committed) to
+translate surrogate ids back to real values for its own checks only. A project with no sidecar is
+skipped, with a warning, rather than silently checking against values that cannot match anything.
+The real values are then translated back to that run's surrogate ids before being written to
+validation_links.csv/validation_labels.csv, so no author names, e-mails, messages, real commit
+hashes or real paths are written (validation_summary.csv never had any identifiers in it).
 
 Run from the project root:  python3 scripts/validate.py
 """
 import ast
 import csv
 import glob
+import json
 import os
 import random
 import subprocess
@@ -77,6 +85,31 @@ def load_pairs():
         with open(path, newline="") as f:
             pairs[prefix].extend(csv.DictReader(f))
     return pairs
+
+
+def load_id_map(prefix):
+    """Reverse map (surrogate id -> real value) from the local-only data/<prefix>_ids.json mine.py
+    can write with --id-map-out. None if that sidecar is not present for this project."""
+    path = os.path.join(DATA, f"{prefix}_ids.json")
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        ids = json.load(f)
+    return {"paths": {v: k for k, v in ids["paths"].items()},
+            "shas": {v: k for k, v in ids["shas"].items()}}
+
+
+def deanonymise(row, id_map):
+    """pairs.csv's test_sha/module_sha/*_path columns are this run's surrogate ids; translate them
+    back to real values so the checks below can look the real repo up. The row returned here is
+    used only to run those checks -- validation_links.csv/validation_labels.csv keep the original
+    surrogate ids from `row`, never these real values."""
+    row = dict(row)
+    for col in ("test_path", "module_path", "test_first_path", "module_first_path"):
+        row[col] = id_map["paths"].get(row.get(col), row.get(col))
+    for col in ("test_sha", "module_sha"):
+        row[col] = id_map["shas"].get(row.get(col), row.get(col))
+    return row
 
 
 # ---------------------------------------------------------------- 1. link check
@@ -179,6 +212,9 @@ def check_label(repo, row):
 # ---------------------------------------------------------------- main
 
 def save(rows, name):
+    if not rows:
+        print(f"nothing to write for {name} (every project skipped, see warnings above)", file=sys.stderr)
+        return
     path = os.path.join(DATA, name)
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -194,10 +230,15 @@ def main():
     for prefix, (name, folder) in PROJECTS.items():
         repo = os.path.join(REPOS, folder)
         rows = pairs[prefix]
+        id_map = load_id_map(prefix)
+        if rows and id_map is None:
+            print(f"  {name}: skipping, no data/{prefix}_ids.json -- re-run mine.py with --id-map-out "
+                  "to get real identifiers back for validation", file=sys.stderr)
+            continue
         sample = rng.sample(rows, min(SAMPLE_PER_REPO, len(rows)))
         for r in sample:
             link_rows.append({"repo": name, "test_path": r["test_path"], "module_path": r["module_path"],
-                              "link_rule": r["link_rule"], **check_link(repo, r)})
+                              "link_rule": r["link_rule"], **check_link(repo, deanonymise(r, id_map))})
         # label sample: the same random pairs plus every 'before' pair (no duplicates)
         chosen = {(r["test_path"], r["module_path"]): ("random", r) for r in sample}
         for r in rows:
@@ -209,7 +250,8 @@ def main():
             label_rows.append({"repo": name, "sampled_as": why, "test_path": r["test_path"],
                                "module_path": r["module_path"], "order": r["order"],
                                "test_sha": r["test_sha"], "module_sha": r["module_sha"],
-                               "moved_code_hint": r.get("module_lines_hint", ""), **check_label(repo, r)})
+                               "moved_code_hint": r.get("module_lines_hint", ""),
+                               **check_label(repo, deanonymise(r, id_map))})
         print(file=sys.stderr)
     save(link_rows, "validation_links.csv")
     save(label_rows, "validation_labels.csv")

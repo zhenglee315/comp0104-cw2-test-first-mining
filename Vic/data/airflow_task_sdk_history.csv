@@ -1,194 +1,194 @@
 path,role,first_add_sha,first_add_author_date,first_add_commit_date,first_path,renames,rename_chain,readded
-task-sdk/tests/task_sdk/api/test_client.py,test,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/tests/api/test_client.py,1,task_sdk/tests/api/test_client.py -> task-sdk/tests/task_sdk/api/test_client.py,False
-task-sdk/src/airflow/sdk/api/client.py,module,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/src/airflow/sdk/api/client.py,1,task_sdk/src/airflow/sdk/api/client.py -> task-sdk/src/airflow/sdk/api/client.py,False
-task-sdk/tests/task_sdk/bases/test_branch.py,test,c7cbced12678ca1c6b2b1dcbcdf83eec2b1897d7,2026-03-03,2026-03-03,task-sdk/tests/task_sdk/bases/test_branch.py,0,task-sdk/tests/task_sdk/bases/test_branch.py,False
-task-sdk/src/airflow/sdk/bases/branch.py,module,c7cbced12678ca1c6b2b1dcbcdf83eec2b1897d7,2026-03-03,2026-03-03,task-sdk/src/airflow/sdk/bases/branch.py,0,task-sdk/src/airflow/sdk/bases/branch.py,False
-task-sdk/tests/task_sdk/bases/test_decorator.py,test,bca0183ad93af13281e60c79956c82f72a43b4dc,2025-12-01,2025-12-01,task-sdk/tests/task_sdk/bases/test_decorator.py,0,task-sdk/tests/task_sdk/bases/test_decorator.py,False
-task-sdk/src/airflow/sdk/bases/decorator.py,module,4e49adc02c3c55f54172c2e09095205a2cdd35c1,2021-03-12,2021-03-12,airflow/decorators/base.py,2,airflow/decorators/base.py -> airflow-core/src/airflow/decorators/base.py -> task-sdk/src/airflow/sdk/bases/decorator.py,False
-task-sdk/tests/task_sdk/bases/test_hook.py,test,2bcd450e84426fd678b3fa2e4a15757af234e98a,2023-11-03,2023-11-03,tests/hooks/test_base.py,2,tests/hooks/test_base.py -> airflow-core/tests/unit/hooks/test_base.py -> task-sdk/tests/task_sdk/bases/test_hook.py,False
-task-sdk/src/airflow/sdk/bases/hook.py,module,ea5d5c3ea3c94ff01dcdd2a80a69eacf56d4ab4f,2025-07-02,2025-07-02,task-sdk/src/airflow/sdk/bases/hook.py,0,task-sdk/src/airflow/sdk/bases/hook.py,False
-task-sdk/tests/task_sdk/bases/test_notifier.py,test,a7e1cb2fbfc684508f4b832527ae2371f99ad37d,2023-01-04,2023-01-04,tests/notifications/test_basenotifier.py,3,tests/notifications/test_basenotifier.py -> airflow-core/tests/unit/notifications/test_basenotifier.py -> task-sdk/tests/task_sdk/definitions/test_notifier.py -> task-sdk/tests/task_sdk/bases/test_notifier.py,False
-task-sdk/src/airflow/sdk/bases/notifier.py,module,a7e1cb2fbfc684508f4b832527ae2371f99ad37d,2023-01-04,2023-01-04,airflow/notifications/basenotifier.py,3,airflow/notifications/basenotifier.py -> airflow-core/src/airflow/notifications/basenotifier.py -> task-sdk/src/airflow/sdk/definitions/notifier.py -> task-sdk/src/airflow/sdk/bases/notifier.py,False
-task-sdk/tests/task_sdk/bases/test_operator.py,test,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/tests/defintions/test_baseoperator.py,4,task_sdk/tests/defintions/test_baseoperator.py -> task_sdk/tests/definitions/test_baseoperator.py -> task-sdk/tests/task_sdk/definitions/test_baseoperator.py -> task-sdk/tests/task_sdk/bases/test_baseoperator.py -> task-sdk/tests/task_sdk/bases/test_operator.py,False
-task-sdk/src/airflow/sdk/bases/operator.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/definitions/baseoperator.py,3,task_sdk/src/airflow/sdk/definitions/baseoperator.py -> task-sdk/src/airflow/sdk/definitions/baseoperator.py -> task-sdk/src/airflow/sdk/bases/baseoperator.py -> task-sdk/src/airflow/sdk/bases/operator.py,False
-task-sdk/tests/task_sdk/bases/test_resumablejobmixin.py,test,fd9241cdf0bb64d5b3c4619be83619db62671824,2026-05-28,2026-05-28,task-sdk/tests/task_sdk/bases/test_resumablemixin.py,1,task-sdk/tests/task_sdk/bases/test_resumablemixin.py -> task-sdk/tests/task_sdk/bases/test_resumablejobmixin.py,False
-task-sdk/src/airflow/sdk/bases/resumablejobmixin.py,module,fd9241cdf0bb64d5b3c4619be83619db62671824,2026-05-28,2026-05-28,task-sdk/src/airflow/sdk/bases/resumablemixin.py,1,task-sdk/src/airflow/sdk/bases/resumablemixin.py -> task-sdk/src/airflow/sdk/bases/resumablejobmixin.py,False
-task-sdk/tests/task_sdk/bases/test_sensor.py,test,347c98cd8c285b7b8ca3a8a626be89d16a572bbf,2025-03-28,2025-03-28,task-sdk/tests/task_sdk/definitions/sensors/test_base.py,1,task-sdk/tests/task_sdk/definitions/sensors/test_base.py -> task-sdk/tests/task_sdk/bases/test_sensor.py,False
-task-sdk/src/airflow/sdk/bases/sensor.py,module,347c98cd8c285b7b8ca3a8a626be89d16a572bbf,2025-03-28,2025-03-28,task-sdk/src/airflow/sdk/definitions/sensors/base.py,1,task-sdk/src/airflow/sdk/definitions/sensors/base.py -> task-sdk/src/airflow/sdk/bases/sensor.py,False
-task-sdk/tests/task_sdk/bases/test_skipmixin.py,test,c7cbced12678ca1c6b2b1dcbcdf83eec2b1897d7,2026-03-03,2026-03-03,task-sdk/tests/task_sdk/bases/test_skipmixin.py,0,task-sdk/tests/task_sdk/bases/test_skipmixin.py,False
-task-sdk/src/airflow/sdk/bases/skipmixin.py,module,c7cbced12678ca1c6b2b1dcbcdf83eec2b1897d7,2026-03-03,2026-03-03,task-sdk/src/airflow/sdk/bases/skipmixin.py,0,task-sdk/src/airflow/sdk/bases/skipmixin.py,False
-task-sdk/tests/task_sdk/bases/test_xcom.py,test,c44bff4d45da96989ada6f340c2370aa14040fc7,2025-08-26,2025-08-26,task-sdk/tests/task_sdk/bases/test_xcom.py,0,task-sdk/tests/task_sdk/bases/test_xcom.py,False
-task-sdk/src/airflow/sdk/execution_time/xcom.py,module,91b0f610ab109f39e27a5a00d9f6d5bf590b47ff,2025-03-17,2025-03-17,task-sdk/src/airflow/sdk/execution_time/xcom.py,0,task-sdk/src/airflow/sdk/execution_time/xcom.py,False
-task-sdk/tests/task_sdk/coordinators/executable/test_bundle_reader.py,test,46d3c59dfeccf7b57626c6f88678fa9694d99599,2026-10-08,2026-10-08,task-sdk/tests/task_sdk/coordinators/executable/test_bundle_reader.py,0,task-sdk/tests/task_sdk/coordinators/executable/test_bundle_reader.py,False
-task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py,module,46d3c59dfeccf7b57626c6f88678fa9694d99599,2026-10-08,2026-10-08,task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py,0,task-sdk/src/airflow/sdk/coordinators/executable/_bundle_reader.py,False
-task-sdk/tests/task_sdk/coordinators/executable/test_coordinator.py,test,0cb0cb98a9f7b692aa9348dbf9f0d3c411d61505,2026-06-03,2026-06-03,task-sdk/tests/task_sdk/coordinators/executable/test_coordinator.py,0,task-sdk/tests/task_sdk/coordinators/executable/test_coordinator.py,False
-task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py,module,0cb0cb98a9f7b692aa9348dbf9f0d3c411d61505,2026-06-03,2026-06-03,task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py,0,task-sdk/src/airflow/sdk/coordinators/executable/coordinator.py,False
-task-sdk/tests/task_sdk/coordinators/executable/test_dag_importer.py,test,46d3c59dfeccf7b57626c6f88678fa9694d99599,2026-10-08,2026-10-08,task-sdk/tests/task_sdk/coordinators/executable/test_dag_importer.py,0,task-sdk/tests/task_sdk/coordinators/executable/test_dag_importer.py,False
-task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,module,e0202f40c783413c2b63b64e649c33f28f9d98f3,2026-10-05,2026-10-05,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,0,task-sdk/src/airflow/sdk/coordinators/_dag_importer.py,False
-task-sdk/tests/task_sdk/coordinators/java/test_coordinator.py,test,f08e118476e7e042deed52d9faaea8e7fc1601b9,2026-05-28,2026-05-28,task-sdk/tests/task_sdk/coordinators/java/test_coordinator.py,0,task-sdk/tests/task_sdk/coordinators/java/test_coordinator.py,False
-task-sdk/src/airflow/sdk/coordinators/java/coordinator.py,module,f08e118476e7e042deed52d9faaea8e7fc1601b9,2026-05-28,2026-05-28,task-sdk/src/airflow/sdk/coordinators/java/coordinator.py,0,task-sdk/src/airflow/sdk/coordinators/java/coordinator.py,False
-task-sdk/tests/task_sdk/coordinators/java/test_dag_importer.py,test,5aa12d3765faf75f930fabd067d56af3432a7458,2026-10-06,2026-10-06,task-sdk/tests/task_sdk/coordinators/java/test_dag_importer.py,0,task-sdk/tests/task_sdk/coordinators/java/test_dag_importer.py,False
-task-sdk/tests/task_sdk/coordinators/java/test_jar_manifest.py,test,5aa12d3765faf75f930fabd067d56af3432a7458,2026-10-06,2026-10-06,task-sdk/tests/task_sdk/coordinators/java/test_jar_manifest.py,0,task-sdk/tests/task_sdk/coordinators/java/test_jar_manifest.py,False
-task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py,module,5aa12d3765faf75f930fabd067d56af3432a7458,2026-10-06,2026-10-06,task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py,0,task-sdk/src/airflow/sdk/coordinators/java/_jar_manifest.py,False
-task-sdk/tests/task_sdk/coordinators/node/test_bundle_reader.py,test,b4d012936c5abe5f6b9b68eff085f98f30018370,2026-09-14,2026-09-14,task-sdk/tests/task_sdk/coordinators/node/test_bundle_reader.py,0,task-sdk/tests/task_sdk/coordinators/node/test_bundle_reader.py,False
-task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py,module,b4d012936c5abe5f6b9b68eff085f98f30018370,2026-09-14,2026-09-14,task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py,0,task-sdk/src/airflow/sdk/coordinators/node/_bundle_reader.py,False
-task-sdk/tests/task_sdk/coordinators/node/test_coordinator.py,test,9b6f6d30b1b6bb4a1f64518a2f3f91dbbc1610ad,2026-06-28,2026-06-29,task-sdk/tests/task_sdk/coordinators/node/test_coordinator.py,0,task-sdk/tests/task_sdk/coordinators/node/test_coordinator.py,False
-task-sdk/src/airflow/sdk/coordinators/node/coordinator.py,module,9b6f6d30b1b6bb4a1f64518a2f3f91dbbc1610ad,2026-06-28,2026-06-29,task-sdk/src/airflow/sdk/coordinators/node/coordinator.py,0,task-sdk/src/airflow/sdk/coordinators/node/coordinator.py,False
-task-sdk/tests/task_sdk/coordinators/node/test_dag_importer.py,test,74698a57c68a3d2a5c77e2d6110a0e9c42c58fad,2026-10-06,2026-10-06,task-sdk/tests/task_sdk/coordinators/node/test_dag_importer.py,0,task-sdk/tests/task_sdk/coordinators/node/test_dag_importer.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/jobs/test_xcom.py,test,30f51ff2d4bb33a736de58c5119a6abd9450744d,2026-11-12,2026-11-12,task-sdk/tests/task_sdk/coordinators/test_xcom_backend.py,1,task-sdk/tests/task_sdk/coordinators/test_xcom_backend.py -> task-sdk/tests/task_sdk/coordinators/sidecar/jobs/test_xcom.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/jobs/xcom.py,module,30f51ff2d4bb33a736de58c5119a6abd9450744d,2026-11-12,2026-11-12,task-sdk/src/airflow/sdk/coordinators/_xcom_backend.py,1,task-sdk/src/airflow/sdk/coordinators/_xcom_backend.py -> task-sdk/src/airflow/sdk/coordinators/_sidecar/jobs/xcom.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_app.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_app.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_app.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/app.py,module,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/src/airflow/sdk/coordinators/_sidecar/app.py,0,task-sdk/src/airflow/sdk/coordinators/_sidecar/app.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_breaker.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_breaker.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_breaker.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/breaker.py,module,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/src/airflow/sdk/coordinators/_sidecar/breaker.py,0,task-sdk/src/airflow/sdk/coordinators/_sidecar/breaker.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_client.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_client.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_client.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py,module,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py,0,task-sdk/src/airflow/sdk/coordinators/_sidecar/client.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_comms.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_comms.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_comms.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py,module,1e92c8b1eb81912d998d3f0782d98e86aa3858c7,2026-12-10,2026-12-10,task-sdk/src/airflow/sdk/coordinators/_sidecar_comms.py,1,task-sdk/src/airflow/sdk/coordinators/_sidecar_comms.py -> task-sdk/src/airflow/sdk/coordinators/_sidecar/comms.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_process.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_process.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_process.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py,module,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py,0,task-sdk/src/airflow/sdk/coordinators/_sidecar/process.py,False
-task-sdk/tests/task_sdk/coordinators/sidecar/test_task.py,test,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/tests/task_sdk/coordinators/sidecar/test_task.py,0,task-sdk/tests/task_sdk/coordinators/sidecar/test_task.py,False
-task-sdk/src/airflow/sdk/coordinators/_sidecar/task.py,module,d5e701a8bcaa4ebe766a5c9d9e3b079348d62e79,2026-12-15,2026-12-15,task-sdk/src/airflow/sdk/coordinators/_sidecar/task.py,0,task-sdk/src/airflow/sdk/coordinators/_sidecar/task.py,False
-task-sdk/tests/task_sdk/coordinators/test_dag_importer.py,test,e0202f40c783413c2b63b64e649c33f28f9d98f3,2026-10-05,2026-10-05,task-sdk/tests/task_sdk/coordinators/test_dag_importer.py,0,task-sdk/tests/task_sdk/coordinators/test_dag_importer.py,False
-task-sdk/tests/task_sdk/coordinators/test_subprocess.py,test,23a3c33c18958eff7d626595afc6d3a21db40bd6,2026-06-03,2026-06-03,task-sdk/tests/task_sdk/coordinators/test_subprocess.py,0,task-sdk/tests/task_sdk/coordinators/test_subprocess.py,False
-task-sdk/src/airflow/sdk/coordinators/_subprocess.py,module,23a3c33c18958eff7d626595afc6d3a21db40bd6,2026-06-03,2026-06-03,task-sdk/src/airflow/sdk/coordinators/_subprocess.py,0,task-sdk/src/airflow/sdk/coordinators/_subprocess.py,False
-task-sdk/tests/task_sdk/definitions/_internal/test_decorators.py,test,55928b9da60cab415adba90831e14c5b77b52714,2022-09-06,2022-09-06,tests/utils/test_preexisting_python_virtualenv_decorator.py,2,tests/utils/test_preexisting_python_virtualenv_decorator.py -> airflow-core/tests/unit/utils/test_preexisting_python_virtualenv_decorator.py -> task-sdk/tests/task_sdk/definitions/_internal/test_decorators.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/decorators.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/definitions/decorators.py,2,task_sdk/src/airflow/sdk/definitions/decorators.py -> task_sdk/src/airflow/sdk/definitions/_internal/decorators.py -> task-sdk/src/airflow/sdk/definitions/_internal/decorators.py,False
-task-sdk/tests/task_sdk/definitions/_internal/test_expandinput.py,test,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/tests/task_sdk/definitions/_internal/test_expandinput.py,0,task-sdk/tests/task_sdk/definitions/_internal/test_expandinput.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/expandinput.py,module,aaaea355d3adf430204d01f8fdb3bfafbd7c2bd9,2025-02-06,2025-02-06,task_sdk/src/airflow/sdk/definitions/_internal/expandinput.py,1,task_sdk/src/airflow/sdk/definitions/_internal/expandinput.py -> task-sdk/src/airflow/sdk/definitions/_internal/expandinput.py,False
-task-sdk/tests/task_sdk/definitions/_internal/test_fingerprint.py,test,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/tests/task_sdk/definitions/_internal/test_fingerprint.py,0,task-sdk/tests/task_sdk/definitions/_internal/test_fingerprint.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/fingerprint.py,module,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/src/airflow/sdk/definitions/_internal/fingerprint.py,0,task-sdk/src/airflow/sdk/definitions/_internal/fingerprint.py,False
-task-sdk/tests/task_sdk/definitions/_internal/test_loop.py,test,9bc8cad3f8439d847ae7bdd5d2e8fb62afe9e812,2026-10-10,2026-10-10,task-sdk/tests/task_sdk/definitions/_internal/test_loop.py,0,task-sdk/tests/task_sdk/definitions/_internal/test_loop.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/loop.py,module,9bc8cad3f8439d847ae7bdd5d2e8fb62afe9e812,2026-10-10,2026-10-10,task-sdk/src/airflow/sdk/definitions/_internal/loop.py,0,task-sdk/src/airflow/sdk/definitions/_internal/loop.py,False
-task-sdk/tests/task_sdk/definitions/_internal/test_templater.py,test,a7e1cb2fbfc684508f4b832527ae2371f99ad37d,2023-01-04,2023-01-04,tests/template/test_templater.py,4,tests/template/test_templater.py -> task_sdk/tests/defintions/test_templater.py -> task_sdk/tests/defintions/_internal/test_templater.py -> task_sdk/tests/definitions/_internal/test_templater.py -> task-sdk/tests/task_sdk/definitions/_internal/test_templater.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/templater.py,module,a7e1cb2fbfc684508f4b832527ae2371f99ad37d,2023-01-04,2023-01-04,airflow/template/templater.py,3,airflow/template/templater.py -> task_sdk/src/airflow/sdk/definitions/templater.py -> task_sdk/src/airflow/sdk/definitions/_internal/templater.py -> task-sdk/src/airflow/sdk/definitions/_internal/templater.py,False
-task-sdk/tests/task_sdk/definitions/decorators/test_condition.py,test,b2effc62787bb2a8e3a36aa52ab726d3a80ba83d,2024-08-05,2024-08-05,tests/decorators/test_condition.py,2,tests/decorators/test_condition.py -> airflow-core/tests/unit/decorators/test_condition.py -> task-sdk/tests/task_sdk/definitions/decorators/test_condition.py,False
-task-sdk/src/airflow/sdk/definitions/decorators/condition.py,module,b2effc62787bb2a8e3a36aa52ab726d3a80ba83d,2024-08-05,2024-08-05,airflow/decorators/condition.py,2,airflow/decorators/condition.py -> airflow-core/src/airflow/decorators/condition.py -> task-sdk/src/airflow/sdk/definitions/decorators/condition.py,False
-task-sdk/tests/task_sdk/definitions/decorators/test_setup_teardown.py,test,d0fba865aed1fc21d82f0a61cddb1fa0bd4b7d0a,2023-02-27,2023-02-27,tests/decorators/test_setup_teardown.py,2,tests/decorators/test_setup_teardown.py -> airflow-core/tests/unit/decorators/test_setup_teardown.py -> task-sdk/tests/task_sdk/definitions/decorators/test_setup_teardown.py,False
-task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py,module,d0fba865aed1fc21d82f0a61cddb1fa0bd4b7d0a,2023-02-27,2023-02-27,airflow/decorators/setup_teardown.py,2,airflow/decorators/setup_teardown.py -> airflow-core/src/airflow/decorators/setup_teardown.py -> task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py,False
-task-sdk/tests/task_sdk/definitions/decorators/test_task_group.py,test,86d5b27f92207571ebe0c29a42c42abbf6f8cb8c,2025-04-08,2025-04-08,task-sdk/tests/task_sdk/definitions/decorators/test_task_group.py,0,task-sdk/tests/task_sdk/definitions/decorators/test_task_group.py,False
-task-sdk/src/airflow/sdk/definitions/decorators/task_group.py,module,da897c926112c2bfdc8418e7235c9c7170649ae4,2021-04-01,2021-04-01,airflow/decorators/task_group.py,2,airflow/decorators/task_group.py -> airflow-core/src/airflow/decorators/task_group.py -> task-sdk/src/airflow/sdk/definitions/decorators/task_group.py,False
-task-sdk/tests/task_sdk/definitions/task_handlers/test_loader.py,test,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/tests/task_sdk/definitions/task_handlers/test_loader.py,0,task-sdk/tests/task_sdk/definitions/task_handlers/test_loader.py,False
-task-sdk/src/airflow/sdk/definitions/task_handlers/loader.py,module,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/src/airflow/sdk/definitions/task_handlers/loader.py,0,task-sdk/src/airflow/sdk/definitions/task_handlers/loader.py,False
-task-sdk/tests/task_sdk/definitions/task_handlers/test_task_handlers.py,test,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/tests/task_sdk/definitions/task_handlers/test_task_handlers.py,0,task-sdk/tests/task_sdk/definitions/task_handlers/test_task_handlers.py,False
-task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py,module,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py,0,task-sdk/src/airflow/sdk/definitions/task_handlers/__init__.py,False
-task-sdk/tests/task_sdk/definitions/test_asset.py,test,ede7cb27fd39e233889d127490a2255df8c5d27d,2024-09-30,2024-09-30,tests/assets/tests_asset.py,4,tests/assets/tests_asset.py -> tests/assets/test_asset.py -> task_sdk/tests/defintions/test_asset.py -> task_sdk/tests/definitions/test_asset.py -> task-sdk/tests/task_sdk/definitions/test_asset.py,False
-task-sdk/src/airflow/sdk/definitions/asset/__init__.py,module,a0f3353c471e4d9a2cd4b23f0c358d0ae908580a,2024-11-20,2024-11-20,task_sdk/src/airflow/sdk/definitions/asset/__init__.py,1,task_sdk/src/airflow/sdk/definitions/asset/__init__.py -> task-sdk/src/airflow/sdk/definitions/asset/__init__.py,False
-task-sdk/tests/task_sdk/definitions/test_asset_access_control.py,test,678d1dd0ce9c566a8ada8f2d299bdbfd91142bd2,2026-05-20,2026-05-20,task-sdk/tests/task_sdk/definitions/test_asset_access_control.py,0,task-sdk/tests/task_sdk/definitions/test_asset_access_control.py,False
-task-sdk/src/airflow/sdk/definitions/asset/access_control.py,module,678d1dd0ce9c566a8ada8f2d299bdbfd91142bd2,2026-05-20,2026-05-20,task-sdk/src/airflow/sdk/definitions/asset/access_control.py,0,task-sdk/src/airflow/sdk/definitions/asset/access_control.py,False
-task-sdk/tests/task_sdk/definitions/test_asset_decorators.py,test,b3362f841f31b5629f09f619cfa2d69e7199493a,2024-11-14,2024-11-14,tests/decorators/test_assets.py,3,tests/decorators/test_assets.py -> task_sdk/tests/defintions/test_asset_decorators.py -> task_sdk/tests/definitions/test_asset_decorators.py -> task-sdk/tests/task_sdk/definitions/test_asset_decorators.py,False
-task-sdk/src/airflow/sdk/definitions/asset/decorators.py,module,b3362f841f31b5629f09f619cfa2d69e7199493a,2024-11-14,2024-11-14,airflow/decorators/assets.py,2,airflow/decorators/assets.py -> task_sdk/src/airflow/sdk/definitions/asset/decorators.py -> task-sdk/src/airflow/sdk/definitions/asset/decorators.py,False
-task-sdk/tests/task_sdk/definitions/test_callback.py,test,5f62e838e2fd4f3c0c592271d68b2cd598d81c62,2025-11-18,2025-11-19,task-sdk/tests/task_sdk/definitions/test_callback.py,0,task-sdk/tests/task_sdk/definitions/test_callback.py,False
-task-sdk/src/airflow/sdk/definitions/callback.py,module,5f62e838e2fd4f3c0c592271d68b2cd598d81c62,2025-11-18,2025-11-19,task-sdk/src/airflow/sdk/definitions/callback.py,0,task-sdk/src/airflow/sdk/definitions/callback.py,False
-task-sdk/tests/task_sdk/definitions/test_connection.py,test,387126a15246e8f90712297b633a54890a01e04f,2025-03-06,2025-03-06,task_sdk/tests/definitions/test_connections.py,2,task_sdk/tests/definitions/test_connections.py -> task-sdk/tests/task_sdk/definitions/test_connections.py -> task-sdk/tests/task_sdk/definitions/test_connection.py,False
-task-sdk/src/airflow/sdk/definitions/connection.py,module,4de24a18d0b917685e523bf20f997e8a2ea25135,2024-12-19,2024-12-19,task_sdk/src/airflow/sdk/definitions/connection.py,1,task_sdk/src/airflow/sdk/definitions/connection.py -> task-sdk/src/airflow/sdk/definitions/connection.py,False
-task-sdk/tests/task_sdk/definitions/test_context.py,test,04806231e4411f37faa3d97f7b9e9fe2c0409303,2025-01-09,2025-01-09,task_sdk/tests/defintions/test_contextmanager.py,3,task_sdk/tests/defintions/test_contextmanager.py -> task_sdk/tests/defintions/test_context.py -> task_sdk/tests/definitions/test_context.py -> task-sdk/tests/task_sdk/definitions/test_context.py,False
-task-sdk/src/airflow/sdk/definitions/context.py,module,521410f03cbe776a0fa1f96a5b572a17908cc327,2025-01-09,2025-01-09,task_sdk/src/airflow/sdk/definitions/context.py,1,task_sdk/src/airflow/sdk/definitions/context.py -> task-sdk/src/airflow/sdk/definitions/context.py,False
-task-sdk/tests/task_sdk/definitions/test_dag.py,test,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/tests/defintions/test_dag.py,2,task_sdk/tests/defintions/test_dag.py -> task_sdk/tests/definitions/test_dag.py -> task-sdk/tests/task_sdk/definitions/test_dag.py,False
-task-sdk/src/airflow/sdk/definitions/dag.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/definitions/dag.py,1,task_sdk/src/airflow/sdk/definitions/dag.py -> task-sdk/src/airflow/sdk/definitions/dag.py,False
-task-sdk/tests/task_sdk/definitions/test_deadline.py,test,a3295a88eb5dca89c6194b36481447a08af42bfd,2025-06-02,2025-06-02,task-sdk/tests/task_sdk/definitions/test_deadline.py,0,task-sdk/tests/task_sdk/definitions/test_deadline.py,False
-task-sdk/src/airflow/sdk/definitions/deadline.py,module,a3295a88eb5dca89c6194b36481447a08af42bfd,2025-06-02,2025-06-02,task-sdk/src/airflow/sdk/definitions/deadline.py,0,task-sdk/src/airflow/sdk/definitions/deadline.py,False
-task-sdk/tests/task_sdk/definitions/test_iterableoperator.py,test,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/tests/task_sdk/definitions/test_iterableoperator.py,0,task-sdk/tests/task_sdk/definitions/test_iterableoperator.py,False
-task-sdk/src/airflow/sdk/definitions/iterableoperator.py,module,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/src/airflow/sdk/definitions/iterableoperator.py,0,task-sdk/src/airflow/sdk/definitions/iterableoperator.py,False
-task-sdk/tests/task_sdk/definitions/test_macros.py,test,b2a244bb1353ca072f15371fa317396486466071,2025-01-07,2025-01-07,task_sdk/tests/defintions/test_macros.py,2,task_sdk/tests/defintions/test_macros.py -> task_sdk/tests/definitions/test_macros.py -> task-sdk/tests/task_sdk/definitions/test_macros.py,False
-task-sdk/src/airflow/sdk/execution_time/macros.py,module,b2a244bb1353ca072f15371fa317396486466071,2025-01-07,2025-01-07,task_sdk/src/airflow/sdk/definitions/macros.py,2,task_sdk/src/airflow/sdk/definitions/macros.py -> task-sdk/src/airflow/sdk/definitions/macros.py -> task-sdk/src/airflow/sdk/execution_time/macros.py,False
-task-sdk/tests/task_sdk/definitions/test_mappedoperator.py,test,d1b2a4465387e9414e6c15f8df85591136a7784b,2025-01-21,2025-01-21,task_sdk/tests/defintions/test_mappedoperator.py,2,task_sdk/tests/defintions/test_mappedoperator.py -> task_sdk/tests/definitions/test_mappedoperator.py -> task-sdk/tests/task_sdk/definitions/test_mappedoperator.py,False
-task-sdk/src/airflow/sdk/definitions/mappedoperator.py,module,d1b2a4465387e9414e6c15f8df85591136a7784b,2025-01-21,2025-01-21,task_sdk/src/airflow/sdk/definitions/mappedoperator.py,1,task_sdk/src/airflow/sdk/definitions/mappedoperator.py -> task-sdk/src/airflow/sdk/definitions/mappedoperator.py,False
-task-sdk/tests/task_sdk/definitions/test_mixins.py,test,016ce9948625a556093b0182439aa50314c651da,2023-06-26,2023-06-26,tests/models/test_taskmixin.py,4,tests/models/test_taskmixin.py -> task_sdk/tests/defintions/test_minxins.py -> task_sdk/tests/definitions/test_minxins.py -> task_sdk/tests/definitions/test_mixins.py -> task-sdk/tests/task_sdk/definitions/test_mixins.py,False
-task-sdk/src/airflow/sdk/definitions/_internal/mixins.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/definitions/mixins.py,2,task_sdk/src/airflow/sdk/definitions/mixins.py -> task_sdk/src/airflow/sdk/definitions/_internal/mixins.py -> task-sdk/src/airflow/sdk/definitions/_internal/mixins.py,False
-task-sdk/tests/task_sdk/definitions/test_module_loading.py,test,871dc8aadcc1dc2b3615f5ad6b1ad950a617641c,2025-08-18,2025-08-18,task-sdk/tests/task_sdk/definitions/test_module_loading.py,0,task-sdk/tests/task_sdk/definitions/test_module_loading.py,False
-task-sdk/src/airflow/sdk/module_loading.py,module,871dc8aadcc1dc2b3615f5ad6b1ad950a617641c,2025-08-18,2025-08-18,task-sdk/src/airflow/sdk/module_loading.py,0,task-sdk/src/airflow/sdk/module_loading.py,False
-task-sdk/tests/task_sdk/definitions/test_operator_resources.py,test,6b308446eae2f83bf379f976c7d7801aa53370a3,2022-02-10,2022-02-10,tests/utils/test_operator_resources.py,2,tests/utils/test_operator_resources.py -> airflow-core/tests/unit/utils/test_operator_resources.py -> task-sdk/tests/task_sdk/definitions/test_operator_resources.py,False
-task-sdk/src/airflow/sdk/definitions/operator_resources.py,module,348f25f08af2c02627cec04453564edd2fb69fa3,2016-07-19,2016-07-19,airflow/utils/operator_resources.py,2,airflow/utils/operator_resources.py -> airflow-core/src/airflow/utils/operator_resources.py -> task-sdk/src/airflow/sdk/definitions/operator_resources.py,False
-task-sdk/tests/task_sdk/definitions/test_param.py,test,03c4966df412272d1769e25379b221faf86ac2f7,2025-01-31,2025-01-31,task_sdk/tests/definitions/test_param.py,1,task_sdk/tests/definitions/test_param.py -> task-sdk/tests/task_sdk/definitions/test_param.py,False
-task-sdk/src/airflow/sdk/definitions/param.py,module,03c4966df412272d1769e25379b221faf86ac2f7,2025-01-31,2025-01-31,task_sdk/src/airflow/sdk/definitions/param.py,1,task_sdk/src/airflow/sdk/definitions/param.py -> task-sdk/src/airflow/sdk/definitions/param.py,False
-task-sdk/tests/task_sdk/definitions/test_partition_mappers.py,test,365ea553add6b94cec1510d435f1bc0d5561911b,2026-06-05,2026-06-05,task-sdk/tests/task_sdk/definitions/test_partition_mappers.py,0,task-sdk/tests/task_sdk/definitions/test_partition_mappers.py,False
-task-sdk/src/airflow/sdk/definitions/partition_mappers/__init__.py,module,8064eb91d02deaa8e5d4cb8c9cf21e537fa78acf,2026-02-17,2026-02-17,task-sdk/src/airflow/sdk/definitions/partition_mappers/__init__.py,0,task-sdk/src/airflow/sdk/definitions/partition_mappers/__init__.py,False
-task-sdk/tests/task_sdk/definitions/test_retry_policy.py,test,f83f645ba8a35bd8c12e0d96a105e420b9ca62f5,2026-05-02,2026-05-02,task-sdk/tests/task_sdk/definitions/test_retry_policy.py,0,task-sdk/tests/task_sdk/definitions/test_retry_policy.py,False
-task-sdk/src/airflow/sdk/definitions/retry_policy.py,module,f83f645ba8a35bd8c12e0d96a105e420b9ca62f5,2026-05-02,2026-05-02,task-sdk/src/airflow/sdk/definitions/retry_policy.py,0,task-sdk/src/airflow/sdk/definitions/retry_policy.py,False
-task-sdk/tests/task_sdk/definitions/test_taskgroup.py,test,88cef4f5986cd7798c463cd4444bfbf4257b1470,2025-04-01,2025-04-01,task-sdk/tests/task_sdk/definitions/test_taskgroup.py,0,task-sdk/tests/task_sdk/definitions/test_taskgroup.py,False
-task-sdk/src/airflow/sdk/definitions/taskgroup.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/definitions/taskgroup.py,1,task_sdk/src/airflow/sdk/definitions/taskgroup.py -> task-sdk/src/airflow/sdk/definitions/taskgroup.py,False
-task-sdk/tests/task_sdk/definitions/test_template.py,test,521410f03cbe776a0fa1f96a5b572a17908cc327,2025-01-09,2025-01-09,task_sdk/tests/defintions/test_template.py,2,task_sdk/tests/defintions/test_template.py -> task_sdk/tests/definitions/test_template.py -> task-sdk/tests/task_sdk/definitions/test_template.py,False
-task-sdk/src/airflow/sdk/definitions/template.py,module,521410f03cbe776a0fa1f96a5b572a17908cc327,2025-01-09,2025-01-09,task_sdk/src/airflow/sdk/definitions/template.py,1,task_sdk/src/airflow/sdk/definitions/template.py -> task-sdk/src/airflow/sdk/definitions/template.py,False
-task-sdk/tests/task_sdk/definitions/test_wait_policy.py,test,15173321dea456541386fbf488a0fe453621d6f8,2026-06-12,2026-06-12,task-sdk/tests/task_sdk/definitions/test_wait_policy.py,0,task-sdk/tests/task_sdk/definitions/test_wait_policy.py,False
-task-sdk/src/airflow/sdk/definitions/partition_mappers/wait_policy.py,module,15173321dea456541386fbf488a0fe453621d6f8,2026-06-12,2026-06-12,task-sdk/src/airflow/sdk/definitions/partition_mappers/wait_policy.py,0,task-sdk/src/airflow/sdk/definitions/partition_mappers/wait_policy.py,False
-task-sdk/tests/task_sdk/definitions/test_xcom_arg.py,test,aaaea355d3adf430204d01f8fdb3bfafbd7c2bd9,2025-02-06,2025-02-06,task_sdk/tests/definitions/test_xcom_arg.py,1,task_sdk/tests/definitions/test_xcom_arg.py -> task-sdk/tests/task_sdk/definitions/test_xcom_arg.py,False
-task-sdk/src/airflow/sdk/definitions/xcom_arg.py,module,d1b2a4465387e9414e6c15f8df85591136a7784b,2025-01-21,2025-01-21,task_sdk/src/airflow/sdk/definitions/xcom_arg.py,1,task_sdk/src/airflow/sdk/definitions/xcom_arg.py -> task-sdk/src/airflow/sdk/definitions/xcom_arg.py,False
-task-sdk/tests/task_sdk/definitions/timetables/test__cron.py,test,4b407142e59fae4f14b0ddcf7b4c8c4b2e634575,2026-06-07,2026-06-07,task-sdk/tests/task_sdk/definitions/timetables/test__cron.py,0,task-sdk/tests/task_sdk/definitions/timetables/test__cron.py,False
-task-sdk/src/airflow/sdk/definitions/timetables/_cron.py,module,f3af770842dd810ac8b4b6c0ea88ec2b5d5c902e,2025-12-03,2025-12-03,task-sdk/src/airflow/sdk/definitions/timetables/_cron.py,0,task-sdk/src/airflow/sdk/definitions/timetables/_cron.py,False
-task-sdk/tests/task_sdk/definitions/timetables/test_assets.py,test,3ac1e4f7f2e72deaf152b524908ad16a9d320813,2026-10-12,2026-10-12,task-sdk/tests/task_sdk/definitions/timetables/test_assets.py,0,task-sdk/tests/task_sdk/definitions/timetables/test_assets.py,False
-task-sdk/src/airflow/sdk/definitions/timetables/assets.py,module,f3af770842dd810ac8b4b6c0ea88ec2b5d5c902e,2025-12-03,2025-12-03,task-sdk/src/airflow/sdk/definitions/timetables/assets.py,0,task-sdk/src/airflow/sdk/definitions/timetables/assets.py,False
-task-sdk/tests/task_sdk/definitions/timetables/test_events.py,test,9262d5829a233987e6c75afa5c8848cb99500d36,2026-12-10,2026-12-11,task-sdk/tests/task_sdk/definitions/timetables/test_events.py,0,task-sdk/tests/task_sdk/definitions/timetables/test_events.py,False
-task-sdk/src/airflow/sdk/definitions/timetables/events.py,module,f3af770842dd810ac8b4b6c0ea88ec2b5d5c902e,2025-12-03,2025-12-03,task-sdk/src/airflow/sdk/definitions/timetables/events.py,0,task-sdk/src/airflow/sdk/definitions/timetables/events.py,False
-task-sdk/tests/task_sdk/execution_time/test_bundles.py,test,1a67bf46b5560bbe9ad30cbbb40ac96f0a8ce9f0,2026-09-30,2026-09-30,task-sdk/tests/task_sdk/execution_time/test_bundles.py,0,task-sdk/tests/task_sdk/execution_time/test_bundles.py,False
-task-sdk/src/airflow/sdk/execution_time/bundles.py,module,1a67bf46b5560bbe9ad30cbbb40ac96f0a8ce9f0,2026-09-30,2026-09-30,task-sdk/src/airflow/sdk/execution_time/bundles.py,0,task-sdk/src/airflow/sdk/execution_time/bundles.py,False
-task-sdk/tests/task_sdk/execution_time/test_cache.py,test,dc8ad0caf4da663daf39305070813d0801ebc147,2023-08-10,2023-08-10,tests/secrets/test_cache.py,2,tests/secrets/test_cache.py -> airflow-core/tests/unit/secrets/test_cache.py -> task-sdk/tests/task_sdk/execution_time/test_cache.py,False
-task-sdk/src/airflow/sdk/execution_time/cache.py,module,ccde83cc599586a8723058303f98b7a6219a70c8,2025-05-05,2025-05-05,task-sdk/src/airflow/sdk/execution_time/cache.py,0,task-sdk/src/airflow/sdk/execution_time/cache.py,False
-task-sdk/tests/task_sdk/execution_time/test_callback_supervisor.py,test,ec6700db07791a8aef0fa184c8ee16a28b0da4c7,2026-04-14,2026-04-14,task-sdk/tests/task_sdk/execution_time/test_callback_supervisor.py,0,task-sdk/tests/task_sdk/execution_time/test_callback_supervisor.py,False
-task-sdk/src/airflow/sdk/execution_time/callback_supervisor.py,module,ec6700db07791a8aef0fa184c8ee16a28b0da4c7,2026-04-14,2026-04-14,task-sdk/src/airflow/sdk/execution_time/callback_supervisor.py,0,task-sdk/src/airflow/sdk/execution_time/callback_supervisor.py,False
-task-sdk/tests/task_sdk/execution_time/test_connection_test_supervisor.py,test,8e1667e00416732ad4cc021e4a5a7dfa972aa8a4,2026-06-03,2026-06-03,task-sdk/tests/task_sdk/execution_time/test_connection_test_supervisor.py,0,task-sdk/tests/task_sdk/execution_time/test_connection_test_supervisor.py,False
-task-sdk/src/airflow/sdk/execution_time/connection_test_supervisor.py,module,8e1667e00416732ad4cc021e4a5a7dfa972aa8a4,2026-06-03,2026-06-03,task-sdk/src/airflow/sdk/execution_time/connection_test_supervisor.py,0,task-sdk/src/airflow/sdk/execution_time/connection_test_supervisor.py,False
-task-sdk/tests/task_sdk/execution_time/test_context.py,test,4de24a18d0b917685e523bf20f997e8a2ea25135,2024-12-19,2024-12-19,task_sdk/tests/execution_time/test_context.py,1,task_sdk/tests/execution_time/test_context.py -> task-sdk/tests/task_sdk/execution_time/test_context.py,False
-task-sdk/tests/task_sdk/execution_time/test_coordinator.py,test,f08e118476e7e042deed52d9faaea8e7fc1601b9,2026-05-28,2026-05-28,task-sdk/tests/task_sdk/execution_time/test_coordinator.py,0,task-sdk/tests/task_sdk/execution_time/test_coordinator.py,False
-task-sdk/src/airflow/sdk/execution_time/coordinator.py,module,f08e118476e7e042deed52d9faaea8e7fc1601b9,2026-05-28,2026-05-28,task-sdk/src/airflow/sdk/execution_time/coordinator.py,0,task-sdk/src/airflow/sdk/execution_time/coordinator.py,False
-task-sdk/tests/task_sdk/execution_time/test_email_backend.py,test,f7dec02b2a9d88e886d0d3b2fd1919edbf2ff8af,2026-07-20,2026-07-20,task-sdk/tests/task_sdk/execution_time/test_email_backend.py,0,task-sdk/tests/task_sdk/execution_time/test_email_backend.py,False
-task-sdk/src/airflow/sdk/execution_time/email_backend.py,module,f7dec02b2a9d88e886d0d3b2fd1919edbf2ff8af,2026-07-20,2026-07-20,task-sdk/src/airflow/sdk/execution_time/email_backend.py,0,task-sdk/src/airflow/sdk/execution_time/email_backend.py,False
-task-sdk/tests/task_sdk/execution_time/test_executor.py,test,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/tests/task_sdk/execution_time/test_executor.py,0,task-sdk/tests/task_sdk/execution_time/test_executor.py,False
-task-sdk/src/airflow/sdk/execution_time/executor.py,module,ba57961e830b70979c2a2f30c6df80d284c8ecac,2026-12-11,2026-12-11,task-sdk/src/airflow/sdk/execution_time/executor.py,0,task-sdk/src/airflow/sdk/execution_time/executor.py,False
-task-sdk/tests/task_sdk/execution_time/test_hitl.py,test,d3dbc28effaee0e02f0d419b150c11d708d53377,2025-07-11,2025-07-11,task-sdk/tests/task_sdk/execution_time/test_hitl.py,0,task-sdk/tests/task_sdk/execution_time/test_hitl.py,False
-task-sdk/src/airflow/sdk/execution_time/hitl.py,module,d3dbc28effaee0e02f0d419b150c11d708d53377,2025-07-11,2025-07-11,task-sdk/src/airflow/sdk/execution_time/hitl.py,0,task-sdk/src/airflow/sdk/execution_time/hitl.py,False
-task-sdk/tests/task_sdk/execution_time/test_lazy_sequence.py,test,58c736a197b15949210faea705132f74a65b8eec,2025-05-01,2025-05-01,task-sdk/tests/task_sdk/execution_time/test_lazy_sequence.py,0,task-sdk/tests/task_sdk/execution_time/test_lazy_sequence.py,False
-task-sdk/src/airflow/sdk/execution_time/lazy_sequence.py,module,aaaea355d3adf430204d01f8fdb3bfafbd7c2bd9,2025-02-06,2025-02-06,task_sdk/src/airflow/sdk/execution_time/lazy_sequence.py,1,task_sdk/src/airflow/sdk/execution_time/lazy_sequence.py -> task-sdk/src/airflow/sdk/execution_time/lazy_sequence.py,False
-task-sdk/tests/task_sdk/execution_time/test_loop.py,test,551d54bdaeefeb992839a39ff5ee7fc185f2686b,2026-10-10,2026-10-10,task-sdk/tests/task_sdk/execution_time/test_loop.py,0,task-sdk/tests/task_sdk/execution_time/test_loop.py,False
-task-sdk/tests/task_sdk/execution_time/test_python_coordinator.py,test,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/tests/task_sdk/execution_time/test_python_coordinator.py,0,task-sdk/tests/task_sdk/execution_time/test_python_coordinator.py,False
-task-sdk/src/airflow/sdk/coordinators/python.py,module,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/src/airflow/sdk/coordinators/python.py,0,task-sdk/src/airflow/sdk/coordinators/python.py,False
-task-sdk/tests/task_sdk/execution_time/test_request_handlers.py,test,feea09d6107bc877c675e00c91b3d42d234502d5,2026-06-25,2026-06-25,task-sdk/tests/task_sdk/execution_time/test_request_handlers.py,0,task-sdk/tests/task_sdk/execution_time/test_request_handlers.py,False
-task-sdk/src/airflow/sdk/execution_time/request_handlers.py,module,6dcfb1a7c704180f2a6ed18e1cc7f783d8c40536,2026-04-23,2026-04-23,task-sdk/src/airflow/sdk/execution_time/request_handlers.py,0,task-sdk/src/airflow/sdk/execution_time/request_handlers.py,False
-task-sdk/tests/task_sdk/execution_time/test_secrets.py,test,ae0a330f01dd57d40232a21a59b078d8c94f4bd9,2025-10-14,2025-10-14,task-sdk/tests/task_sdk/execution_time/test_secrets.py,0,task-sdk/tests/task_sdk/execution_time/test_secrets.py,False
-task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py,module,ae0a330f01dd57d40232a21a59b078d8c94f4bd9,2025-10-14,2025-10-14,task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py,0,task-sdk/src/airflow/sdk/execution_time/secrets/__init__.py,False
-task-sdk/tests/task_sdk/execution_time/test_sentry.py,test,101f1accecc9c259d477f647f1312e2b03e81df2,2025-11-04,2025-11-04,task-sdk/tests/task_sdk/execution_time/test_sentry.py,0,task-sdk/tests/task_sdk/execution_time/test_sentry.py,False
-task-sdk/src/airflow/sdk/execution_time/sentry/__init__.py,module,101f1accecc9c259d477f647f1312e2b03e81df2,2025-11-04,2025-11-04,task-sdk/src/airflow/sdk/execution_time/sentry/__init__.py,0,task-sdk/src/airflow/sdk/execution_time/sentry/__init__.py,False
-task-sdk/tests/task_sdk/execution_time/test_supervisor.py,test,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/tests/execution_time/test_supervisor.py,1,task_sdk/tests/execution_time/test_supervisor.py -> task-sdk/tests/task_sdk/execution_time/test_supervisor.py,False
-task-sdk/src/airflow/sdk/execution_time/supervisor.py,module,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/src/airflow/sdk/execution_time/supervisor.py,1,task_sdk/src/airflow/sdk/execution_time/supervisor.py -> task-sdk/src/airflow/sdk/execution_time/supervisor.py,False
-task-sdk/tests/task_sdk/execution_time/test_task_mapping.py,test,c441e4bf12f78c8846330fd6a37d02641f64e163,2026-01-20,2026-01-20,task-sdk/tests/task_sdk/execution_time/test_task_mapping.py,0,task-sdk/tests/task_sdk/execution_time/test_task_mapping.py,False
-task-sdk/src/airflow/sdk/execution_time/task_mapping.py,module,c441e4bf12f78c8846330fd6a37d02641f64e163,2026-01-20,2026-01-20,task-sdk/src/airflow/sdk/execution_time/task_mapping.py,0,task-sdk/src/airflow/sdk/execution_time/task_mapping.py,False
-task-sdk/tests/task_sdk/execution_time/test_task_runner.py,test,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/tests/execution_time/test_task_runner.py,1,task_sdk/tests/execution_time/test_task_runner.py -> task-sdk/tests/task_sdk/execution_time/test_task_runner.py,False
-task-sdk/src/airflow/sdk/execution_time/task_runner.py,module,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/src/airflow/sdk/execution_time/task_runner.py,1,task_sdk/src/airflow/sdk/execution_time/task_runner.py -> task-sdk/src/airflow/sdk/execution_time/task_runner.py,False
-task-sdk/tests/task_sdk/execution_time/test_timeout.py,test,8e1667e00416732ad4cc021e4a5a7dfa972aa8a4,2026-06-03,2026-06-03,task-sdk/tests/task_sdk/execution_time/test_timeout.py,0,task-sdk/tests/task_sdk/execution_time/test_timeout.py,False
-task-sdk/src/airflow/sdk/execution_time/timeout.py,module,b22b1a6492433ff67d7d4bf8d5ef98f7d2d4a81f,2025-08-06,2025-08-06,task-sdk/src/airflow/sdk/execution_time/timeout.py,0,task-sdk/src/airflow/sdk/execution_time/timeout.py,False
-task-sdk/tests/task_sdk/execution_time/test_tracing.py,test,1a67bf46b5560bbe9ad30cbbb40ac96f0a8ce9f0,2026-09-30,2026-09-30,task-sdk/tests/task_sdk/execution_time/test_tracing.py,0,task-sdk/tests/task_sdk/execution_time/test_tracing.py,False
-task-sdk/src/airflow/sdk/execution_time/tracing.py,module,1a67bf46b5560bbe9ad30cbbb40ac96f0a8ce9f0,2026-09-30,2026-09-30,task-sdk/src/airflow/sdk/execution_time/tracing.py,0,task-sdk/src/airflow/sdk/execution_time/tracing.py,False
-task-sdk/tests/task_sdk/importers/test_python_importer.py,test,1f5d7691663016c898718768991a2dae522b4475,2026-09-14,2026-09-14,task-sdk/tests/task_sdk/importers/test_python_importer.py,0,task-sdk/tests/task_sdk/importers/test_python_importer.py,False
-task-sdk/src/airflow/sdk/importers/python_importer.py,module,1f5d7691663016c898718768991a2dae522b4475,2026-09-14,2026-09-14,task-sdk/src/airflow/sdk/importers/python_importer.py,0,task-sdk/src/airflow/sdk/importers/python_importer.py,False
-task-sdk/tests/task_sdk/importers/test_registry.py,test,1f5d7691663016c898718768991a2dae522b4475,2026-09-14,2026-09-14,task-sdk/tests/task_sdk/importers/test_registry.py,0,task-sdk/tests/task_sdk/importers/test_registry.py,False
-task-sdk/src/airflow/sdk/definitions/task_handlers/registry.py,module,76f290f3f8092b31dda05f419c7c24f156263091,2026-11-04,2026-11-04,task-sdk/src/airflow/sdk/definitions/task_handlers/registry.py,0,task-sdk/src/airflow/sdk/definitions/task_handlers/registry.py,False
-task-sdk/tests/task_sdk/importers/test_zip_importer.py,test,1f5d7691663016c898718768991a2dae522b4475,2026-09-14,2026-09-14,task-sdk/tests/task_sdk/importers/test_zip_importer.py,0,task-sdk/tests/task_sdk/importers/test_zip_importer.py,False
-task-sdk/src/airflow/sdk/importers/zip_importer.py,module,1f5d7691663016c898718768991a2dae522b4475,2026-09-14,2026-09-14,task-sdk/src/airflow/sdk/importers/zip_importer.py,0,task-sdk/src/airflow/sdk/importers/zip_importer.py,False
-task-sdk/tests/task_sdk/importers/yaml_importer/test_coercion.py,test,500ada04edb0aece241dbd345365295ed3769261,2026-12-09,2026-12-09,task-sdk/tests/task_sdk/importers/yaml_importer/test_coercion.py,0,task-sdk/tests/task_sdk/importers/yaml_importer/test_coercion.py,False
-task-sdk/src/airflow/sdk/importers/yaml_importer/coercion.py,module,500ada04edb0aece241dbd345365295ed3769261,2026-12-09,2026-12-09,task-sdk/src/airflow/sdk/importers/yaml_importer/coercion.py,0,task-sdk/src/airflow/sdk/importers/yaml_importer/coercion.py,False
-task-sdk/tests/task_sdk/importers/yaml_importer/test_importer.py,test,72568207e57d76847eff22b09308648c3e7102c5,2026-10-13,2026-10-13,task-sdk/tests/task_sdk/importers/yaml_importer/test_importer.py,0,task-sdk/tests/task_sdk/importers/yaml_importer/test_importer.py,False
-task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py,module,72568207e57d76847eff22b09308648c3e7102c5,2026-10-13,2026-10-13,task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py,0,task-sdk/src/airflow/sdk/importers/yaml_importer/importer.py,False
-task-sdk/tests/task_sdk/importers/yaml_importer/test_migrator.py,test,337642574a653e54f111ff675adce0adc49ed918,2026-10-12,2026-10-12,task-sdk/tests/task_sdk/importers/yaml_importer/test_migrator.py,0,task-sdk/tests/task_sdk/importers/yaml_importer/test_migrator.py,False
-task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py,module,337642574a653e54f111ff675adce0adc49ed918,2026-10-12,2026-10-12,task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py,0,task-sdk/src/airflow/sdk/importers/yaml_importer/migrator.py,False
-task-sdk/tests/task_sdk/importers/yaml_importer/test_parser.py,test,337642574a653e54f111ff675adce0adc49ed918,2026-10-12,2026-10-12,task-sdk/tests/task_sdk/importers/yaml_importer/test_parser.py,0,task-sdk/tests/task_sdk/importers/yaml_importer/test_parser.py,False
-task-sdk/src/airflow/sdk/importers/yaml_importer/parser.py,module,337642574a653e54f111ff675adce0adc49ed918,2026-10-12,2026-10-12,task-sdk/src/airflow/sdk/importers/yaml_importer/parser.py,0,task-sdk/src/airflow/sdk/importers/yaml_importer/parser.py,False
-task-sdk/tests/task_sdk/io/test_path.py,test,e84c177f747f728ae52eeaa2c665ef6a4627c5af,2025-04-09,2025-04-09,task-sdk/tests/task_sdk/io/test_path.py,0,task-sdk/tests/task_sdk/io/test_path.py,False
-task-sdk/src/airflow/sdk/io/path.py,module,e84c177f747f728ae52eeaa2c665ef6a4627c5af,2025-04-09,2025-04-09,task-sdk/src/airflow/sdk/io/path.py,0,task-sdk/src/airflow/sdk/io/path.py,False
-task-sdk/tests/task_sdk/serde/test_serde.py,test,aefa482051ec249f42095286a0fe4cf0eec1f6f4,2022-12-09,2022-12-09,tests/serialization/test_serde.py,2,tests/serialization/test_serde.py -> airflow-core/tests/unit/serialization/test_serde.py -> task-sdk/tests/task_sdk/serde/test_serde.py,False
-task-sdk/src/airflow/sdk/serde/__init__.py,module,aefa482051ec249f42095286a0fe4cf0eec1f6f4,2022-12-09,2022-12-09,airflow/serialization/serde.py,2,airflow/serialization/serde.py -> airflow-core/src/airflow/serialization/serde.py -> task-sdk/src/airflow/sdk/serde/__init__.py,False
-task-sdk/tests/task_sdk/serde/test_serializers.py,test,aefa482051ec249f42095286a0fe4cf0eec1f6f4,2022-12-09,2022-12-09,tests/serialization/serializers/test_serializers.py,2,tests/serialization/serializers/test_serializers.py -> airflow-core/tests/unit/serialization/serializers/test_serializers.py -> task-sdk/tests/task_sdk/serde/test_serializers.py,False
-task-sdk/src/airflow/sdk/serde/serializers/__init__.py,module,3af4d289cd21b90442af92add71513434c07e6a2,2025-12-17,2025-12-17,task-sdk/src/airflow/sdk/serde/serializers/__init__.py,0,task-sdk/src/airflow/sdk/serde/serializers/__init__.py,False
-task-sdk/tests/task_sdk/test_configuration.py,test,4c63306945f71477b46483ac36ab435dfded2db5,2026-03-30,2026-03-30,task-sdk/tests/task_sdk/test_configuration.py,0,task-sdk/tests/task_sdk/test_configuration.py,False
-task-sdk/src/airflow/sdk/configuration.py,module,bb732ebcf4aee7ee1fcd708c4528723c9ae7df18,2025-11-20,2025-11-20,task-sdk/src/airflow/sdk/configuration.py,0,task-sdk/src/airflow/sdk/configuration.py,False
-task-sdk/tests/task_sdk/test_crypto.py,test,a7120d28383ec9a3dee0c78b0237982a9c4ee49e,2026-01-20,2026-01-20,task-sdk/tests/task_sdk/test_crypto.py,0,task-sdk/tests/task_sdk/test_crypto.py,False
-task-sdk/src/airflow/sdk/crypto.py,module,a7120d28383ec9a3dee0c78b0237982a9c4ee49e,2026-01-20,2026-01-20,task-sdk/src/airflow/sdk/crypto.py,0,task-sdk/src/airflow/sdk/crypto.py,False
-task-sdk/tests/task_sdk/test_exceptions.py,test,d4d83acd60db59aa75ecab2292721dd40dfaa42a,2026-04-28,2026-04-28,task-sdk/tests/task_sdk/test_exceptions.py,0,task-sdk/tests/task_sdk/test_exceptions.py,False
-task-sdk/src/airflow/sdk/exceptions.py,module,d8c7d28411bea04ae5771fc1e2973d92eb0a144e,2024-10-30,2024-10-30,task_sdk/src/airflow/sdk/exceptions.py,1,task_sdk/src/airflow/sdk/exceptions.py -> task-sdk/src/airflow/sdk/exceptions.py,False
-task-sdk/tests/task_sdk/test_lineage.py,test,cd68840691bafd9d71dd6f20ad1d03576d451120,2024-07-16,2024-07-16,tests/lineage/test_hook.py,4,tests/lineage/test_hook.py -> airflow-core/tests/unit/lineage/test_hook.py -> task-sdk/tests/task_sdk/test_lineage.py -> airflow-core/tests/unit/lineage/test_hook.py -> task-sdk/tests/task_sdk/test_lineage.py,False
-task-sdk/src/airflow/sdk/lineage.py,module,cd68840691bafd9d71dd6f20ad1d03576d451120,2024-07-16,2024-07-16,airflow/lineage/hook.py,4,airflow/lineage/hook.py -> airflow-core/src/airflow/lineage/hook.py -> task-sdk/src/airflow/sdk/lineage.py -> airflow-core/src/airflow/lineage/hook.py -> task-sdk/src/airflow/sdk/lineage.py,False
-task-sdk/tests/task_sdk/test_log.py,test,ef87426904c6bde23139b773b802fbafe3f858d2,2026-05-19,2026-05-19,task-sdk/tests/task_sdk/test_log.py,0,task-sdk/tests/task_sdk/test_log.py,True
-task-sdk/src/airflow/sdk/log.py,module,75de1d877108ee9859fd4c57054d6775daa27256,2024-11-14,2024-11-14,task_sdk/src/airflow/sdk/log.py,1,task_sdk/src/airflow/sdk/log.py -> task-sdk/src/airflow/sdk/log.py,False
-task-sdk/tests/task_sdk/test_plugins_manager.py,test,49789f2846e06c25fe7b78505e0f6ea1a4fa874b,2026-08-29,2026-08-29,task-sdk/tests/task_sdk/test_plugins_manager.py,0,task-sdk/tests/task_sdk/test_plugins_manager.py,False
-task-sdk/src/airflow/sdk/plugins_manager.py,module,ee81f933d6dc2e6482ae4e2463d558425dc93cd9,2026-01-06,2026-01-06,task-sdk/src/airflow/sdk/plugins_manager.py,0,task-sdk/src/airflow/sdk/plugins_manager.py,False
-task-sdk/tests/task_sdk/test_providers_manager_runtime.py,test,c93cb32db735eb7c16c2ebce044a5795ff9c5ed7,2026-01-19,2026-01-19,task-sdk/tests/task_sdk/test_providers_manager_runtime.py,0,task-sdk/tests/task_sdk/test_providers_manager_runtime.py,False
-task-sdk/src/airflow/sdk/providers_manager_runtime.py,module,c93cb32db735eb7c16c2ebce044a5795ff9c5ed7,2026-01-19,2026-01-19,task-sdk/src/airflow/sdk/providers_manager_runtime.py,0,task-sdk/src/airflow/sdk/providers_manager_runtime.py,False
+F0002,test,C0001,2024-11-14,2024-11-14,F0223,1,F0223 -> F0002,False
+F0001,module,C0001,2024-11-14,2024-11-14,F0224,1,F0224 -> F0001,False
+F0005,test,C0002,2026-03-03,2026-03-03,F0005,0,F0005,False
+F0004,module,C0002,2026-03-03,2026-03-03,F0004,0,F0004,False
+F0007,test,C0003,2025-12-01,2025-12-01,F0007,0,F0007,False
+F0006,module,C0004,2021-03-12,2021-03-12,F0225,2,F0225 -> F0226 -> F0006,False
+F0009,test,C0005,2023-11-03,2023-11-03,F0227,2,F0227 -> F0228 -> F0009,False
+F0008,module,C0006,2025-07-02,2025-07-02,F0008,0,F0008,False
+F0011,test,C0007,2023-01-04,2023-01-04,F0229,3,F0229 -> F0230 -> F0231 -> F0011,False
+F0010,module,C0007,2023-01-04,2023-01-04,F0232,3,F0232 -> F0233 -> F0234 -> F0010,False
+F0013,test,C0008,2024-10-30,2024-10-30,F0235,4,F0235 -> F0236 -> F0237 -> F0238 -> F0013,False
+F0012,module,C0008,2024-10-30,2024-10-30,F0239,3,F0239 -> F0240 -> F0241 -> F0012,False
+F0015,test,C0009,2026-05-28,2026-05-28,F0242,1,F0242 -> F0015,False
+F0014,module,C0009,2026-05-28,2026-05-28,F0243,1,F0243 -> F0014,False
+F0017,test,C0010,2025-03-28,2025-03-28,F0244,1,F0244 -> F0017,False
+F0016,module,C0010,2025-03-28,2025-03-28,F0245,1,F0245 -> F0016,False
+F0019,test,C0002,2026-03-03,2026-03-03,F0019,0,F0019,False
+F0018,module,C0002,2026-03-03,2026-03-03,F0018,0,F0018,False
+F0021,test,C0011,2025-08-26,2025-08-26,F0021,0,F0021,False
+F0020,module,C0012,2025-03-17,2025-03-17,F0020,0,F0020,False
+F0026,test,C0013,2026-10-08,2026-10-08,F0026,0,F0026,False
+F0025,module,C0013,2026-10-08,2026-10-08,F0025,0,F0025,False
+F0028,test,C0014,2026-06-03,2026-06-03,F0028,0,F0028,False
+F0027,module,C0014,2026-06-03,2026-06-03,F0027,0,F0027,False
+F0033,test,C0013,2026-10-08,2026-10-08,F0033,0,F0033,False
+F0032,module,C0015,2026-10-05,2026-10-05,F0032,0,F0032,False
+F0037,test,C0016,2026-05-28,2026-05-28,F0037,0,F0037,False
+F0036,module,C0016,2026-05-28,2026-05-28,F0036,0,F0036,False
+F0038,test,C0017,2026-10-06,2026-10-06,F0038,0,F0038,False
+F0042,test,C0017,2026-10-06,2026-10-06,F0042,0,F0042,False
+F0041,module,C0017,2026-10-06,2026-10-06,F0041,0,F0041,False
+F0044,test,C0018,2026-09-14,2026-09-14,F0044,0,F0044,False
+F0043,module,C0018,2026-09-14,2026-09-14,F0043,0,F0043,False
+F0046,test,C0019,2026-06-28,2026-06-29,F0046,0,F0046,False
+F0045,module,C0019,2026-06-28,2026-06-29,F0045,0,F0045,False
+F0047,test,C0020,2026-10-06,2026-10-06,F0047,0,F0047,False
+F0051,test,C0021,2026-11-12,2026-11-12,F0246,1,F0246 -> F0051,False
+F0050,module,C0021,2026-11-12,2026-11-12,F0247,1,F0247 -> F0050,False
+F0056,test,C0022,2026-12-15,2026-12-15,F0056,0,F0056,False
+F0055,module,C0022,2026-12-15,2026-12-15,F0055,0,F0055,False
+F0058,test,C0022,2026-12-15,2026-12-15,F0058,0,F0058,False
+F0057,module,C0022,2026-12-15,2026-12-15,F0057,0,F0057,False
+F0060,test,C0022,2026-12-15,2026-12-15,F0060,0,F0060,False
+F0059,module,C0022,2026-12-15,2026-12-15,F0059,0,F0059,False
+F0061,test,C0022,2026-12-15,2026-12-15,F0061,0,F0061,False
+F0054,module,C0023,2026-12-10,2026-12-10,F0248,1,F0248 -> F0054,False
+F0062,test,C0022,2026-12-15,2026-12-15,F0062,0,F0062,False
+F0053,module,C0022,2026-12-15,2026-12-15,F0053,0,F0053,False
+F0064,test,C0022,2026-12-15,2026-12-15,F0064,0,F0064,False
+F0063,module,C0022,2026-12-15,2026-12-15,F0063,0,F0063,False
+F0065,test,C0015,2026-10-05,2026-10-05,F0065,0,F0065,False
+F0066,test,C0024,2026-06-03,2026-06-03,F0066,0,F0066,False
+F0029,module,C0024,2026-06-03,2026-06-03,F0029,0,F0029,False
+F0068,test,C0025,2022-09-06,2022-09-06,F0249,2,F0249 -> F0250 -> F0068,False
+F0067,module,C0008,2024-10-30,2024-10-30,F0251,2,F0251 -> F0252 -> F0067,False
+F0070,test,C0026,2026-12-11,2026-12-11,F0070,0,F0070,False
+F0069,module,C0027,2025-02-06,2025-02-06,F0253,1,F0253 -> F0069,False
+F0072,test,C0026,2026-12-11,2026-12-11,F0072,0,F0072,False
+F0071,module,C0026,2026-12-11,2026-12-11,F0071,0,F0071,False
+F0074,test,C0028,2026-10-10,2026-10-10,F0074,0,F0074,False
+F0073,module,C0028,2026-10-10,2026-10-10,F0073,0,F0073,False
+F0076,test,C0007,2023-01-04,2023-01-04,F0254,4,F0254 -> F0255 -> F0256 -> F0257 -> F0076,False
+F0075,module,C0007,2023-01-04,2023-01-04,F0258,3,F0258 -> F0259 -> F0260 -> F0075,False
+F0078,test,C0029,2024-08-05,2024-08-05,F0261,2,F0261 -> F0262 -> F0078,False
+F0077,module,C0029,2024-08-05,2024-08-05,F0263,2,F0263 -> F0264 -> F0077,False
+F0082,test,C0030,2023-02-27,2023-02-27,F0265,2,F0265 -> F0266 -> F0082,False
+F0081,module,C0030,2023-02-27,2023-02-27,F0267,2,F0267 -> F0268 -> F0081,False
+F0084,test,C0031,2025-04-08,2025-04-08,F0084,0,F0084,False
+F0083,module,C0032,2021-04-01,2021-04-01,F0269,2,F0269 -> F0270 -> F0083,False
+F0086,test,C0033,2026-11-04,2026-11-04,F0086,0,F0086,False
+F0085,module,C0033,2026-11-04,2026-11-04,F0085,0,F0085,False
+F0088,test,C0033,2026-11-04,2026-11-04,F0088,0,F0088,False
+F0087,module,C0033,2026-11-04,2026-11-04,F0087,0,F0087,False
+F0090,test,C0034,2024-09-30,2024-09-30,F0271,4,F0271 -> F0272 -> F0273 -> F0274 -> F0090,False
+F0089,module,C0035,2024-11-20,2024-11-20,F0275,1,F0275 -> F0089,False
+F0092,test,C0036,2026-05-20,2026-05-20,F0092,0,F0092,False
+F0091,module,C0036,2026-05-20,2026-05-20,F0091,0,F0091,False
+F0094,test,C0037,2024-11-14,2024-11-14,F0276,3,F0276 -> F0277 -> F0278 -> F0094,False
+F0093,module,C0037,2024-11-14,2024-11-14,F0279,2,F0279 -> F0280 -> F0093,False
+F0096,test,C0038,2025-11-18,2025-11-19,F0096,0,F0096,False
+F0095,module,C0038,2025-11-18,2025-11-19,F0095,0,F0095,False
+F0098,test,C0039,2025-03-06,2025-03-06,F0281,2,F0281 -> F0282 -> F0098,False
+F0097,module,C0040,2024-12-19,2024-12-19,F0283,1,F0283 -> F0097,False
+F0100,test,C0041,2025-01-09,2025-01-09,F0284,3,F0284 -> F0285 -> F0286 -> F0100,False
+F0099,module,C0042,2025-01-09,2025-01-09,F0287,1,F0287 -> F0099,False
+F0101,test,C0008,2024-10-30,2024-10-30,F0288,2,F0288 -> F0289 -> F0101,False
+F0034,module,C0008,2024-10-30,2024-10-30,F0290,1,F0290 -> F0034,False
+F0103,test,C0043,2025-06-02,2025-06-02,F0103,0,F0103,False
+F0102,module,C0043,2025-06-02,2025-06-02,F0102,0,F0102,False
+F0105,test,C0026,2026-12-11,2026-12-11,F0105,0,F0105,False
+F0104,module,C0026,2026-12-11,2026-12-11,F0104,0,F0104,False
+F0108,test,C0044,2025-01-07,2025-01-07,F0291,2,F0291 -> F0292 -> F0108,False
+F0107,module,C0044,2025-01-07,2025-01-07,F0293,2,F0293 -> F0294 -> F0107,False
+F0110,test,C0045,2025-01-21,2025-01-21,F0295,2,F0295 -> F0296 -> F0110,False
+F0109,module,C0045,2025-01-21,2025-01-21,F0297,1,F0297 -> F0109,False
+F0112,test,C0046,2023-06-26,2023-06-26,F0298,4,F0298 -> F0299 -> F0300 -> F0301 -> F0112,False
+F0111,module,C0008,2024-10-30,2024-10-30,F0302,2,F0302 -> F0303 -> F0111,False
+F0114,test,C0047,2025-08-18,2025-08-18,F0114,0,F0114,False
+F0113,module,C0047,2025-08-18,2025-08-18,F0113,0,F0113,False
+F0116,test,C0048,2022-02-10,2022-02-10,F0304,2,F0304 -> F0305 -> F0116,False
+F0115,module,C0049,2016-07-19,2016-07-19,F0306,2,F0306 -> F0307 -> F0115,False
+F0118,test,C0050,2025-01-31,2025-01-31,F0308,1,F0308 -> F0118,False
+F0117,module,C0050,2025-01-31,2025-01-31,F0309,1,F0309 -> F0117,False
+F0120,test,C0051,2026-06-05,2026-06-05,F0120,0,F0120,False
+F0119,module,C0052,2026-02-17,2026-02-17,F0119,0,F0119,False
+F0122,test,C0053,2026-05-02,2026-05-02,F0122,0,F0122,False
+F0121,module,C0053,2026-05-02,2026-05-02,F0121,0,F0121,False
+F0124,test,C0054,2025-04-01,2025-04-01,F0124,0,F0124,False
+F0123,module,C0008,2024-10-30,2024-10-30,F0310,1,F0310 -> F0123,False
+F0126,test,C0042,2025-01-09,2025-01-09,F0311,2,F0311 -> F0312 -> F0126,False
+F0125,module,C0042,2025-01-09,2025-01-09,F0313,1,F0313 -> F0125,False
+F0131,test,C0055,2026-06-12,2026-06-12,F0131,0,F0131,False
+F0130,module,C0055,2026-06-12,2026-06-12,F0130,0,F0130,False
+F0133,test,C0027,2025-02-06,2025-02-06,F0314,1,F0314 -> F0133,False
+F0132,module,C0045,2025-01-21,2025-01-21,F0315,1,F0315 -> F0132,False
+F0135,test,C0056,2026-06-07,2026-06-07,F0135,0,F0135,False
+F0134,module,C0057,2025-12-03,2025-12-03,F0134,0,F0134,False
+F0137,test,C0058,2026-10-12,2026-10-12,F0137,0,F0137,False
+F0136,module,C0057,2025-12-03,2025-12-03,F0136,0,F0136,False
+F0139,test,C0059,2026-12-10,2026-12-11,F0139,0,F0139,False
+F0138,module,C0057,2025-12-03,2025-12-03,F0138,0,F0138,False
+F0147,test,C0060,2026-09-30,2026-09-30,F0147,0,F0147,False
+F0146,module,C0060,2026-09-30,2026-09-30,F0146,0,F0146,False
+F0149,test,C0061,2023-08-10,2023-08-10,F0316,2,F0316 -> F0317 -> F0149,False
+F0148,module,C0062,2025-05-05,2025-05-05,F0148,0,F0148,False
+F0151,test,C0063,2026-04-14,2026-04-14,F0151,0,F0151,False
+F0150,module,C0063,2026-04-14,2026-04-14,F0150,0,F0150,False
+F0154,test,C0064,2026-06-03,2026-06-03,F0154,0,F0154,False
+F0153,module,C0064,2026-06-03,2026-06-03,F0153,0,F0153,False
+F0155,test,C0040,2024-12-19,2024-12-19,F0318,1,F0318 -> F0155,False
+F0159,test,C0016,2026-05-28,2026-05-28,F0159,0,F0159,False
+F0030,module,C0016,2026-05-28,2026-05-28,F0030,0,F0030,False
+F0162,test,C0065,2026-07-20,2026-07-20,F0162,0,F0162,False
+F0161,module,C0065,2026-07-20,2026-07-20,F0161,0,F0161,False
+F0164,test,C0026,2026-12-11,2026-12-11,F0164,0,F0164,False
+F0163,module,C0026,2026-12-11,2026-12-11,F0163,0,F0163,False
+F0166,test,C0066,2025-07-11,2025-07-11,F0166,0,F0166,False
+F0165,module,C0066,2025-07-11,2025-07-11,F0165,0,F0165,False
+F0168,test,C0067,2025-05-01,2025-05-01,F0168,0,F0168,False
+F0167,module,C0027,2025-02-06,2025-02-06,F0319,1,F0319 -> F0167,False
+F0169,test,C0068,2026-10-10,2026-10-10,F0169,0,F0169,False
+F0171,test,C0033,2026-11-04,2026-11-04,F0171,0,F0171,False
+F0160,module,C0033,2026-11-04,2026-11-04,F0160,0,F0160,False
+F0173,test,C0069,2026-06-25,2026-06-25,F0173,0,F0173,False
+F0172,module,C0070,2026-04-23,2026-04-23,F0172,0,F0172,False
+F0175,test,C0071,2025-10-14,2025-10-14,F0175,0,F0175,False
+F0128,module,C0071,2025-10-14,2025-10-14,F0128,0,F0128,False
+F0177,test,C0072,2025-11-04,2025-11-04,F0177,0,F0177,False
+F0176,module,C0072,2025-11-04,2025-11-04,F0176,0,F0176,False
+F0178,test,C0001,2024-11-14,2024-11-14,F0320,1,F0320 -> F0178,False
+F0031,module,C0001,2024-11-14,2024-11-14,F0321,1,F0321 -> F0031,False
+F0181,test,C0073,2026-01-20,2026-01-20,F0181,0,F0181,False
+F0180,module,C0073,2026-01-20,2026-01-20,F0180,0,F0180,False
+F0182,test,C0001,2024-11-14,2024-11-14,F0322,1,F0322 -> F0182,False
+F0023,module,C0001,2024-11-14,2024-11-14,F0323,1,F0323 -> F0023,False
+F0184,test,C0064,2026-06-03,2026-06-03,F0184,0,F0184,False
+F0183,module,C0074,2025-08-06,2025-08-06,F0183,0,F0183,False
+F0186,test,C0060,2026-09-30,2026-09-30,F0186,0,F0186,False
+F0185,module,C0060,2026-09-30,2026-09-30,F0185,0,F0185,False
+F0188,test,C0075,2026-09-14,2026-09-14,F0188,0,F0188,False
+F0187,module,C0075,2026-09-14,2026-09-14,F0187,0,F0187,False
+F0190,test,C0075,2026-09-14,2026-09-14,F0190,0,F0190,False
+F0189,module,C0033,2026-11-04,2026-11-04,F0189,0,F0189,False
+F0192,test,C0075,2026-09-14,2026-09-14,F0192,0,F0192,False
+F0191,module,C0075,2026-09-14,2026-09-14,F0191,0,F0191,False
+F0199,test,C0076,2026-12-09,2026-12-09,F0199,0,F0199,False
+F0198,module,C0076,2026-12-09,2026-12-09,F0198,0,F0198,False
+F0200,test,C0077,2026-10-13,2026-10-13,F0200,0,F0200,False
+F0197,module,C0077,2026-10-13,2026-10-13,F0197,0,F0197,False
+F0202,test,C0078,2026-10-12,2026-10-12,F0202,0,F0202,False
+F0201,module,C0078,2026-10-12,2026-10-12,F0201,0,F0201,False
+F0205,test,C0078,2026-10-12,2026-10-12,F0205,0,F0205,False
+F0204,module,C0078,2026-10-12,2026-10-12,F0204,0,F0204,False
+F0207,test,C0079,2025-04-09,2025-04-09,F0207,0,F0207,False
+F0206,module,C0079,2025-04-09,2025-04-09,F0206,0,F0206,False
+F0208,test,C0080,2022-12-09,2022-12-09,F0324,2,F0324 -> F0325 -> F0208,False
+F0022,module,C0080,2022-12-09,2022-12-09,F0326,2,F0326 -> F0327 -> F0022,False
+F0210,test,C0080,2022-12-09,2022-12-09,F0328,2,F0328 -> F0329 -> F0210,False
+F0209,module,C0081,2025-12-17,2025-12-17,F0209,0,F0209,False
+F0211,test,C0082,2026-03-30,2026-03-30,F0211,0,F0211,False
+F0129,module,C0083,2025-11-20,2025-11-20,F0129,0,F0129,False
+F0213,test,C0084,2026-01-20,2026-01-20,F0213,0,F0213,False
+F0212,module,C0084,2026-01-20,2026-01-20,F0212,0,F0212,False
+F0215,test,C0085,2026-04-28,2026-04-28,F0215,0,F0215,False
+F0214,module,C0008,2024-10-30,2024-10-30,F0330,1,F0330 -> F0214,False
+F0217,test,C0086,2024-07-16,2024-07-16,F0331,4,F0331 -> F0332 -> F0217 -> F0332 -> F0217,False
+F0216,module,C0086,2024-07-16,2024-07-16,F0333,4,F0333 -> F0334 -> F0216 -> F0334 -> F0216,False
+F0219,test,C0087,2026-05-19,2026-05-19,F0219,0,F0219,True
+F0218,module,C0001,2024-11-14,2024-11-14,F0335,1,F0335 -> F0218,False
+F0220,test,C0088,2026-08-29,2026-08-29,F0220,0,F0220,False
+F0156,module,C0089,2026-01-06,2026-01-06,F0156,0,F0156,False
+F0222,test,C0090,2026-01-19,2026-01-19,F0222,0,F0222,False
+F0221,module,C0090,2026-01-19,2026-01-19,F0221,0,F0221,False
