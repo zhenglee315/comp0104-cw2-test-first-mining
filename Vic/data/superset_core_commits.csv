@@ -1,5 +1,5 @@
-sha,author_date,commit_date,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,message,tests_born,modules_born
-cb53745d43ca8f058544eae8354c263781a23623,2026-05-05T16:07:46+00:00,2026-05-05T16:07:46+00:00,141,60,18849,665,False,1,feat: semantic layer extension (#37815),0,1
-489a02e3ea332c665a064efcb1203d194839e0f5,2026-10-09T01:04:35+00:00,2026-10-09T01:04:35+00:00,24,18,1513,70,False,1,fix(semantic-layer): fail incomplete or unverified semantic query results (#44832),1,1
-a55b236a5be4fa4c4472afd964961aa44e8c7716,2026-10-10T22:19:40+00:00,2026-10-10T22:19:40+00:00,4,4,243,45,False,1,fix(semantic-layer): fetch view metadata once per query (#45104),1,0
-2a8be963a9db77723501ae2f9f763647a302fb0c,2026-11-04T01:10:18+00:00,2026-11-04T01:10:18+00:00,42,36,4856,87,False,1,feat(semantic-layer): define credential readiness and backend errors in the SDK (#45554),1,1
+sha,files_changed,py_files_changed,lines_added,lines_deleted,merge,parents,keyword_hint,pr_number_in_message,tests_born,modules_born
+cb53745d43ca8f058544eae8354c263781a23623,141,60,18849,665,False,1,False,37815,0,1
+489a02e3ea332c665a064efcb1203d194839e0f5,24,18,1513,70,False,1,False,44832,1,1
+a55b236a5be4fa4c4472afd964961aa44e8c7716,4,4,243,45,False,1,False,45104,1,0
+2a8be963a9db77723501ae2f9f763647a302fb0c,42,36,4856,87,False,1,False,45554,1,1
