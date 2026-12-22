@@ -35,3 +35,7 @@ __pycache__/
 
 # Private versioned RQ1 compute memoization (not immutable run archives).
 /Wilson/results/.cache/
+
+# mine.py --id-map-out: this run's surrogate id -> real sha/path/PR number map, for validate.py's
+# own re-verification against the real repo. Never commit or submit this file.
+/Vic/data/*_ids.json

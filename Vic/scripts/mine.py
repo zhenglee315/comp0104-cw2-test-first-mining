@@ -41,6 +41,15 @@ Reads only the repo's history and file contents. Collects no author names or ema
 read only to derive a move-keyword flag and a PR number at step 4; the raw message text is never stored,
 written to a CSV, or printed. Timestamps are kept at day precision in outputs; only the day-gap used to
 derive gap_days/dates_agree is computed from full commit timestamps, which are not themselves exported.
+
+Every CSV written out replaces real commit hashes, file paths and PR numbers with per-run surrogate ids
+(F0001.../C0001.../PR0001...), each assigned the first time its real value is seen so that rows can still
+be joined within this run's own files. The real values are still used internally, e.g. for the git
+ancestry checks and the GitHub PR fetches; they are simply never written to a CSV. This anonymising is
+scoped to the exported files, not the console log, which stays in real git terms for manual review while
+the repo is cloned locally. --id-map-out writes this run's id -> real value mapping to a separate JSON
+file, so validate.py can translate the committed CSVs back to real git terms to re-run its own checks;
+that file is the one place the real values are written down, so it must never be committed or submitted.
 """
 
 import argparse
@@ -902,6 +911,49 @@ def pr_order(repo, pairs, commits, remote, rename_threshold):
 
 
 # ---------------------------------------------------------------------------
+# Anonymising the export boundary: real commit hashes, file paths and PR numbers are needed
+# internally (git ancestry, PR fetches) but must not reach a CSV, since each one can be used to
+# look up a public commit/PR and its author. Every real value gets a surrogate id THE FIRST TIME
+# IT IS SEEN and keeps that same id after, so pairs/history/commits rows can still be joined on it.
+# ---------------------------------------------------------------------------
+class SurrogateIds:
+    def __init__(self, prefix):
+        self.prefix = prefix
+        self.ids = {}
+
+    def __call__(self, value):
+        if not value:
+            return value
+        if value not in self.ids:
+            self.ids[value] = f"{self.prefix}{len(self.ids) + 1:04d}"
+        return self.ids[value]
+
+
+def scrub_known_paths(text, path_id):
+    """Replace any already-registered real path found inside a free-text field (candidates,
+    link_note) with its surrogate id. Only safe where every path that can appear is already
+    registered before this runs (true for links.csv: see the pre-registration in main())."""
+    if not text:
+        return text
+    for real, surrogate in path_id.ids.items():
+        if real in text:
+            text = text.replace(real, surrogate)
+    return text
+
+
+def anon_lines_from(text, path_id):
+    """module_lines_from / test_lines_from look like 'a/b.py -120; c/d.py -40': anonymise the
+    real donor paths the same way as every other path column (registering them if new)."""
+    if not text:
+        return text
+    parts = []
+    for item in text.split("; "):
+        path, _, n = item.rpartition(" -")
+        parts.append(f"{path_id(path)} -{n}")
+    return "; ".join(parts)
+
+
+# ---------------------------------------------------------------------------
 # Helper: save a list of dicts as a CSV file (empty cell for None)
 # ---------------------------------------------------------------------------
 def save_csv(rows, path, columns):
@@ -948,13 +1000,22 @@ def main():
                     help="step 7: for 'same' pairs, fetch the GitHub PR copy (refs/pull/<N>/head) and order the files inside the PR")
     ap.add_argument("--pr-remote", default="origin",
                     help="where to fetch PR copies from: remote name or URL, default origin")
+    ap.add_argument("--id-map-out",
+                    help="local-only JSON file with this run's surrogate id -> real sha/path/PR number map, "
+                         "for validate.py's own re-verification against the real repo. Never commit or submit "
+                         "this file: it is the one place the real values this run anonymised are written down.")
     args = ap.parse_args()
 
     head = git(args.repo, "rev-parse", "HEAD").strip()
     print(f"HEAD: {head}")
 
+    # exported CSVs get this run's surrogate ids instead of real hashes/paths/PR numbers (see module docstring)
+    path_id, sha_id, pr_id = SurrogateIds("F"), SurrogateIds("C"), SurrogateIds("PR")
+
     # Step 1
     tests, modules = list_files(args.repo, args.src, args.tests, args.pattern, args.exclude)
+    for p in tests + modules:                   # register every path up front: covers candidates/link_note text too
+        path_id(p)
     print(f"Step 1: {len(tests)} test files, {len(modules)} module files")
     print("  first 3 tests:  ", tests[:3])
     print("  first 3 modules:", modules[:3])
@@ -996,7 +1057,11 @@ def main():
           " (column imports_module)")
 
     if args.links_out:
-        save_csv(rows, args.links_out, ["test_path", "module_path", "link_status", "link_rule", "module_kind",
+        anon = [dict(r, test_path=path_id(r["test_path"]), module_path=path_id(r["module_path"]),
+                     candidates=scrub_known_paths(r.get("candidates"), path_id),
+                     link_note=scrub_known_paths(r.get("link_note"), path_id))
+                for r in rows]
+        save_csv(anon, args.links_out, ["test_path", "module_path", "link_status", "link_rule", "module_kind",
                                         "imports_module", "candidates", "link_note"])
         print(f"\n  Saved {len(rows)} rows to {args.links_out}")
 
@@ -1014,7 +1079,11 @@ def main():
     for h in sorted(hist, key=lambda h: -(h["renames"] or 0))[:3]:
         print(f"    {h['renames']}x  {h['rename_chain']}  (born {h['first_add_sha'][:8]} {h['first_add_author_date']})")
     if args.history_out:
-        save_csv(hist, args.history_out, ["path", "role", "first_add_sha", "first_add_author_date",
+        anon = [dict(h, path=path_id(h["path"]), first_add_sha=sha_id(h["first_add_sha"]),
+                     first_path=path_id(h["first_path"]),
+                     rename_chain=" -> ".join(path_id(n) for n in h["rename_chain"].split(" -> ") if n))
+                for h in hist]
+        save_csv(anon, args.history_out, ["path", "role", "first_add_sha", "first_add_author_date",
                                           "first_add_commit_date", "first_path", "renames", "rename_chain", "readded"])
         print(f"\n  Saved {len(hist)} rows to {args.history_out}")
 
@@ -1029,8 +1098,12 @@ def main():
         print(f"    {c['files_changed']:4} files  {c['sha'][:8]} {c['author_date'][:10]}")
     if args.commits_out:
         # author_date/commit_date (full UTC timestamps) and the raw message are kept only in memory, for
-        # step 6's gap_days/dates_agree and keyword/PR derivation; neither is written out here.
-        save_csv(commits, args.commits_out, ["sha", "files_changed", "py_files_changed",
+        # step 6's gap_days/dates_agree and keyword/PR derivation; neither is written out here. sha and
+        # pr_number_in_message are real git/GitHub identifiers, so the export gets this run's surrogate
+        # ids instead (shared with history.csv/pairs.csv, so rows still join across the three files).
+        anon = [dict(c, sha=sha_id(c["sha"]), pr_number_in_message=pr_id(c["pr_number_in_message"]))
+                for c in commits]
+        save_csv(anon, args.commits_out, ["sha", "files_changed", "py_files_changed",
                                              "lines_added", "lines_deleted", "merge", "parents",
                                              "keyword_hint", "pr_number_in_message",
                                              "tests_born", "modules_born"])
@@ -1088,7 +1161,17 @@ def main():
                   f"{p['test_path'].split('/')[-1]}")
 
     if args.pairs_out:
-        save_csv(pairs, args.pairs_out, ["test_path", "module_path", "link_rule", "module_kind", "test_sha", "module_sha",
+        # test_sha/module_sha/pr_test_sha/pr_module_sha, the *_path columns and pr_number are all real
+        # git/GitHub identifiers; anonymise them with the same surrogate ids used in history.csv/commits.csv
+        anon = [dict(p, test_path=path_id(p["test_path"]), module_path=path_id(p["module_path"]),
+                     test_sha=sha_id(p["test_sha"]), module_sha=sha_id(p["module_sha"]),
+                     test_first_path=path_id(p["test_first_path"]), module_first_path=path_id(p["module_first_path"]),
+                     module_lines_from=anon_lines_from(p.get("module_lines_from"), path_id),
+                     test_lines_from=anon_lines_from(p.get("test_lines_from"), path_id),
+                     pr_number=pr_id(p.get("pr_number")),
+                     pr_test_sha=sha_id(p.get("pr_test_sha")), pr_module_sha=sha_id(p.get("pr_module_sha")))
+                for p in pairs]
+        save_csv(anon, args.pairs_out, ["test_path", "module_path", "link_rule", "module_kind", "test_sha", "module_sha",
                                          "test_author_date", "module_author_date", "test_renames", "module_renames", "order",
                                          "gap_days", "dates_agree", "transplant", "test_commit_files", "module_commit_files",
                                          "test_first_path", "module_first_path",
@@ -1096,6 +1179,11 @@ def main():
                                          "test_keyword_hint", "test_lines_hint", "test_lines_from",
                                          "pr_number", "pr_commits", "pr_test_sha", "pr_module_sha", "pr_order"])
         print(f"\n  Saved {len(pairs)} rows to {args.pairs_out}")
+
+    if args.id_map_out:
+        with open(args.id_map_out, "w") as f:
+            json.dump({"paths": path_id.ids, "shas": sha_id.ids, "prs": pr_id.ids}, f, indent=2)
+        print(f"\n  Saved this run's id map to {args.id_map_out} -- local only, do not commit or submit this file")
 
 
 if __name__ == "__main__":
